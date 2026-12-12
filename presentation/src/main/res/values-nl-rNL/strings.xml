@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Deze bucket is niet gevonden</string>
 	<string name="error_masterkey_location_not_supported">Aangepaste Masterkey locatie nog niet ondersteund</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Kan niet communiceren met de F-Droid app. Niet geïnstalleerd?</string>
-	<string name="error_hub_vault_operation_not_supported">Kluis bewerking wordt niet ondersteund voor Hub</string>
-	<string name="error_hub_authentication_failed">Verificatie van Hub is mislukt</string>
-	<string name="error_hub_device_already_register_for_other_user">Dit apparaat is al geregistreerd voor een andere gebruiker. Probeer de account te wijzigen of gebruik een ander apparaat.</string>
-	<string name="error_hub_invalid_setup_code">De Account Keyl is ongeldig.</string>
-	<string name="error_hub_invalid_version">Niet-ondersteunde Hub versie.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Upgrade je Hub-licentie om schrijfrechten voor deze kluis in te schakelen.</string>
 	<string name="toast_purchase_revoked_refunded">Je aankoop voor het leven is terugbetaald. Je hebt nu alleen-lezen toegang.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Je abonnement is niet langer actief. Je hebt nu alleen-lezen toegang.</string>
 	<string name="screen_license_check_locked_create_vault">Ontgrendel volledige versie om kluizen te maken</string>

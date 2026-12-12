@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Nenhum bucket encontrado</string>
 	<string name="error_masterkey_location_not_supported">O local da Masterkey personalizada ainda não é suportada</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Falha na comunicação com o aplicativo F-Droid. Ele está instalado?</string>
-	<string name="error_hub_vault_operation_not_supported">A operação de cofre não é suportada para o Hub</string>
-	<string name="error_hub_authentication_failed">Falha ao autenticar o Hub</string>
-	<string name="error_hub_device_already_register_for_other_user">Este dispositivo já está registrado para um usuário diferente. Tente alterar a conta de usuário ou use um dispositivo diferente.</string>
-	<string name="error_hub_invalid_setup_code">A Chave de Conta é inválida.</string>
-	<string name="error_hub_invalid_version">Versão do Hub não suportada.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Atualize sua licença do Hub para ativar a gravação para este cofre.</string>
 	<string name="toast_purchase_revoked_refunded">Compra reembolsada. Agora o acesso está restrito a somente leitura.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Sua assinatura não está mais ativa. Agora o acesso está restrito a somente leitura.</string>
 	<string name="screen_license_check_locked_create_vault">Desbloqueie a versão completa para criar cofres</string>

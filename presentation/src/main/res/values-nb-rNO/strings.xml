@@ -35,7 +35,6 @@
 	<string name="error_no_such_bucket">Ingen slik bøtte</string>
 	<string name="error_masterkey_location_not_supported">Egendefinert lokasjon for Hovednøkkel er foreløpig ikke støttet</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Mislyktes i å kommunisere med F-Droid-app\'en. Ikke installert?</string>
-	<string name="error_hub_device_already_register_for_other_user">Denne enheten er allerede registrert for en annen bruker. Prøv å endre brukerkontoen eller bruk en annen enhet.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Familiedeling</string>
 	<string name="screen_license_check_benefit_write_access">Skrivetilgang til hvelvene dine</string>

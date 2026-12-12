@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Nessun bucket di questo tipo</string>
 	<string name="error_masterkey_location_not_supported">Posizione personalizzata della Chiave Principale non ancora supportata</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Impossibile comunicare con l\'app F-Droid. Forse non è installata?</string>
-	<string name="error_hub_vault_operation_not_supported">Hub non supporta l\'operazione sulla cassaforte</string>
-	<string name="error_hub_authentication_failed">Autenticazione su Hub non riuscita</string>
-	<string name="error_hub_device_already_register_for_other_user">Questo dispositivo è già registrato per un utente diverso. Prova a cambiare l\'account utente o usa un altro dispositivo.</string>
-	<string name="error_hub_invalid_setup_code">Chiave account non valida.</string>
-	<string name="error_hub_invalid_version">Versione Hub non supportata.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Aggiorna la licenza del tuo Hub per abilitare la scrittura su questa cassaforte.</string>
 	<string name="toast_purchase_revoked_refunded">Il tuo acquisto della licenza \"a vita\" è stato rimborsato. Adesso hai accesso in sola lettura.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Il tuo abbonamento non è più attivo. Adesso hai accesso in sola lettura.</string>
 	<string name="screen_license_check_locked_create_vault">Sblocca la versione completa per creare casseforti</string>

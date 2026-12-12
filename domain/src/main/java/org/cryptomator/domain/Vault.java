@@ -18,8 +18,6 @@ public class Vault implements Serializable {
 	private final int format;
 	private final int shorteningThreshold;
 	private final int position;
-	private final boolean hubVault;
-	private final boolean hubPaidLicense;
 
 	private Vault(Builder builder) {
 		this.id = builder.id;
@@ -33,8 +31,6 @@ public class Vault implements Serializable {
 		this.format = builder.format;
 		this.shorteningThreshold = builder.shorteningThreshold;
 		this.position = builder.position;
-		this.hubVault = builder.hubVault;
-		this.hubPaidLicense = builder.hubPaidLicense;
 	}
 
 	public static Builder aVault() {
@@ -52,9 +48,7 @@ public class Vault implements Serializable {
 				.withSavedPassword(vault.getPassword(), vault.getPasswordCryptoMode()) //
 				.withFormat(vault.getFormat()) //
 				.withShorteningThreshold(vault.getShorteningThreshold()) //
-				.withPosition(vault.getPosition()) //
-				.withHubVault(vault.isHubVault()) //
-				.withHubPaidLicense(vault.hasHubPaidLicense());
+				.withPosition(vault.getPosition());
 	}
 
 	public Long getId() {
@@ -105,14 +99,6 @@ public class Vault implements Serializable {
 		return false; //TODO Implement read-only check
 	}
 
-	public boolean isHubVault() {
-		return hubVault;
-	}
-
-	public boolean hasHubPaidLicense() {
-		return hubPaidLicense;
-	}
-
 	@Override
 	public boolean equals(Object obj) {
 		if (obj == null || getClass() != obj.getClass()) {
@@ -146,8 +132,6 @@ public class Vault implements Serializable {
 		private int format = -1;
 		private int shorteningThreshold = -1;
 		private int position = -1;
-		private boolean hubVault;
-		private boolean hubPaidLicense;
 
 		private Builder() {
 		}
@@ -221,16 +205,6 @@ public class Vault implements Serializable {
 
 		public Builder withShorteningThreshold(int shorteningThreshold) {
 			this.shorteningThreshold = shorteningThreshold;
-			return this;
-		}
-
-		public Builder withHubPaidLicense(boolean hubPaidLicense) {
-			this.hubPaidLicense = hubPaidLicense;
-			return this;
-		}
-
-		public Builder withHubVault(boolean hubVault) {
-			this.hubVault = hubVault;
 			return this;
 		}
 

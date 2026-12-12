@@ -584,7 +584,6 @@ class BrowseFilesPresenter @Inject constructor( //
 		if (lowerFileName.endsWith(".txt") || lowerFileName.endsWith(".md") || lowerFileName.endsWith(".todo")) {
 			val intent = Intents.textEditorIntent()
 				.withTextFile(cloudFile)
-				.withHubWriteAllowed(licenseEnforcer.hasWriteAccessForVault(view?.folder?.vault()))
 				.build(this)
 			startIntent(intent)
 		} else if (lowerFileName.endsWith(".pdf")) {
@@ -1407,7 +1406,6 @@ class BrowseFilesPresenter @Inject constructor( //
 					if (internalEditor) {
 						val editorIntent = Intents.textEditorIntent()
 							.withTextFile(textFile)
-							.withHubWriteAllowed(licenseEnforcer.hasWriteAccessForVault(view?.folder?.vault()))
 							.build(this@BrowseFilesPresenter)
 						startIntent(editorIntent)
 					} else {

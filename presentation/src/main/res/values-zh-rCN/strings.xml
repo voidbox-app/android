@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">没有这样的 bucket</string>
 	<string name="error_masterkey_location_not_supported">尚不支持自定义 Masterkey 路径</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">无法找到 F-Droid 应用程序。可能未安装？</string>
-	<string name="error_hub_vault_operation_not_supported">Hub 不支持保险库操作</string>
-	<string name="error_hub_authentication_failed">Hub 身份验证失败</string>
-	<string name="error_hub_device_already_register_for_other_user">此设备已被注册给另一位用户。请尝试更改用户帐户或使用别的设备。</string>
-	<string name="error_hub_invalid_setup_code">账户密钥无效</string>
-	<string name="error_hub_invalid_version">不支持的 Hub 版本</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">家庭成员共享</string>
 	<string name="screen_license_check_benefit_write_access">保险库写入访问权限</string>

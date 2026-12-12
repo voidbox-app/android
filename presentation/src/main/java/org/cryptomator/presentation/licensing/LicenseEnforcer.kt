@@ -2,7 +2,6 @@ package org.cryptomator.presentation.licensing
 
 import android.app.Activity
 import android.content.Intent
-import android.widget.Toast
 import androidx.annotation.StringRes
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.intent.Intents
@@ -111,20 +110,10 @@ class LicenseEnforcer @Inject constructor(private val sharedPreferencesHandler: 
 	}
 
 	fun hasWriteAccessForVault(vault: VaultModel?): Boolean {
-		if (vault?.isHubVault == true) {
-			return vault.hasHubPaidLicense || hasWriteAccess()
-		}
 		return hasWriteAccess()
 	}
 
 	fun ensureWriteAccessForVault(activity: Activity, vault: VaultModel?, action: LockedAction): Boolean {
-		if (vault?.isHubVault == true) {
-			if (hasWriteAccessForVault(vault)) {
-				return true
-			}
-			Toast.makeText(activity, R.string.read_only_reason_hub_inactive, Toast.LENGTH_LONG).show()
-			return false
-		}
 		return ensureWriteAccess(activity, action)
 	}
 

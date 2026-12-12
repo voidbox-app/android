@@ -7,9 +7,10 @@ import androidx.biometric.BiometricManager
 import com.google.common.base.Optional
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.CloudType
-import org.cryptomator.domain.UnverifiedHubVaultConfig
 import org.cryptomator.domain.UnverifiedVaultConfig
 import org.cryptomator.domain.Vault
+import org.cryptomator.domain.exception.vaultconfig.UnsupportedKeyLoadingStrategyException
+import org.cryptomator.domain.exception.vaultconfig.VaultConfigLoadException
 import org.cryptomator.domain.usecases.ResultHandler
 import org.cryptomator.domain.usecases.vault.ChangePasswordUseCase
 import org.cryptomator.domain.usecases.vault.DeleteVaultUseCase
@@ -54,15 +55,6 @@ class UnlockVaultPresenterTest {
 		.build()
 	private val vaultModel = VaultModel(vault)
 
-	private val hubConfig = UnverifiedHubVaultConfig(
-		"jwt",
-		URI("hub+https://hub.example.com/api/vaults/123"),
-		8,
-		"client",
-		URI("https://hub.example.com/auth"),
-		URI("https://hub.example.com/token"),
-		URI("https://hub.example.com/api/")
-	)
 	private val masterkeyConfig = UnverifiedVaultConfig("jwt", URI("masterkeyfile:masterkey"), 8)
 
 	private val changePasswordUseCase = mock<ChangePasswordUseCase>()
@@ -80,6 +72,7 @@ class UnlockVaultPresenterTest {
 	private val context = mock<Context>()
 	private val view = mock<UnlockVaultView>()
 	private val intent = mock<UnlockVaultIntent>()
+	private val exceptionHandlers = mock<ExceptionHandlers>()
 
 	private lateinit var inTest: UnlockVaultPresenter
 
@@ -102,7 +95,7 @@ class UnlockVaultPresenterTest {
 			saveVaultUseCase,
 			mock<AuthenticationExceptionHandler>(),
 			sharedPreferencesHandler,
-			mock<ExceptionHandlers>()
+			exceptionHandlers
 		)
 		inTest.intent = intent
 		inTest.view = view
@@ -110,19 +103,33 @@ class UnlockVaultPresenterTest {
 
 	@ParameterizedTest
 	@EnumSource(value = UnlockVaultIntent.VaultAction::class, names = ["UNLOCK", "UNLOCK_FOR_BIOMETRIC_AUTH", "CHANGE_PASSWORD"])
-	fun testHubVaultShowsNotSupportedAndFinishes(vaultAction: UnlockVaultIntent.VaultAction) {
+	fun testUnsupportedKeyLoadingStrategyShowsMessageAndFinishes(vaultAction: UnlockVaultIntent.VaultAction) {
 		whenever(intent.vaultAction()).thenReturn(vaultAction)
 
 		expectNotSupportedToast {
 			inTest.setup()
-			vaultConfigRetrieved(Optional.of(hubConfig))
+			vaultConfigFailed(UnsupportedKeyLoadingStrategyException())
 		}
 
-		verifyHubVaultRejected()
+		verifyVaultRejected()
 	}
 
 	@Test
-	fun testHubVaultAfterCloudAuthenticationShowsNotSupportedAndFinishes() {
+	fun testOtherVaultConfigErrorGoesToExceptionHandlersAndFinishes() {
+		whenever(intent.vaultAction()).thenReturn(UnlockVaultIntent.VaultAction.UNLOCK)
+		val error = VaultConfigLoadException("broken")
+
+		inTest.setup()
+		vaultConfigFailed(error)
+
+		verify(exceptionHandlers).handle(view, error)
+		verify(activity).setResult(Activity.RESULT_CANCELED)
+		verify(view).finish()
+		verifyNoInteractions(prepareUnlockUseCase, unlockVaultUsingMasterkeyUseCase)
+	}
+
+	@Test
+	fun testUnsupportedKeyLoadingStrategyAfterCloudAuthenticationShowsMessageAndFinishes() {
 		whenever(intent.vaultAction()).thenReturn(UnlockVaultIntent.VaultAction.UNLOCK)
 		val cloud = mock<Cloud>()
 		whenever(cloud.type()).thenReturn(CloudType.LOCAL)
@@ -134,10 +141,10 @@ class UnlockVaultPresenterTest {
 
 		expectNotSupportedToast {
 			inTest.authenticatedAfterGettingVaultConfig(result, vault)
-			vaultConfigRetrieved(Optional.of(hubConfig))
+			vaultConfigFailed(UnsupportedKeyLoadingStrategyException())
 		}
 
-		verifyHubVaultRejected()
+		verifyVaultRejected()
 	}
 
 	@Test
@@ -221,10 +228,17 @@ class UnlockVaultPresenterTest {
 		handler.firstValue.onSuccess(config)
 	}
 
+	private fun vaultConfigFailed(e: Throwable) {
+		verify(getUnverifiedVaultConfigUseCase).withVault(any())
+		val handler = argumentCaptor<ResultHandler<Optional<UnverifiedVaultConfig>>>()
+		verify(getUnverifiedVaultConfigLauncher).run(handler.capture())
+		handler.firstValue.onError(e)
+	}
+
 	private fun expectNotSupportedToast(block: () -> Unit) {
 		Mockito.mockStatic(Toast::class.java).use { toastStatic ->
 			val toast = mock<Toast>()
-			toastStatic.`when`<Toast> { Toast.makeText(context, R.string.error_hub_vaults_not_supported, Toast.LENGTH_LONG) }.thenReturn(toast)
+			toastStatic.`when`<Toast> { Toast.makeText(context, R.string.error_vault_unlock_method_not_supported, Toast.LENGTH_LONG) }.thenReturn(toast)
 
 			block()
 
@@ -232,13 +246,13 @@ class UnlockVaultPresenterTest {
 		}
 	}
 
-	private fun verifyHubVaultRejected() {
+	private fun verifyVaultRejected() {
 		verify(activity).setResult(Activity.RESULT_CANCELED)
 		verify(view).finish()
 		verify(view, never()).showEnterPasswordDialog(any())
 		verify(view, never()).showBiometricDialog(any())
 		verify(view, never()).showChangePasswordDialog(any(), any())
-		verifyNoInteractions(prepareUnlockUseCase, unlockVaultUsingMasterkeyUseCase, changePasswordUseCase, saveVaultUseCase, deleteVaultUseCase, lockVaultUseCase, sharedPreferencesHandler)
+		verifyNoInteractions(prepareUnlockUseCase, unlockVaultUsingMasterkeyUseCase, changePasswordUseCase, saveVaultUseCase, deleteVaultUseCase, lockVaultUseCase, sharedPreferencesHandler, exceptionHandlers)
 	}
 
 	private fun verifyPasswordPath(config: Optional<UnverifiedVaultConfig>) {

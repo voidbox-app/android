@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Aucun bucket correspondant</string>
 	<string name="error_masterkey_location_not_supported">L\'emplacement personnalisé de la clé principale n\'est pas encore pris en charge</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Impossible de communiquer avec l\'application F-Droid. Est-elle installée ?</string>
-	<string name="error_hub_vault_operation_not_supported">Opération du coffre non prise en charge pour le Hub</string>
-	<string name="error_hub_authentication_failed">L’authentification sur Hub a échoué</string>
-	<string name="error_hub_device_already_register_for_other_user">Cet appareil est déjà enregistré pour un autre utilisateur. Essayez de changer de compte ou utilisez un autre appareil.</string>
-	<string name="error_hub_invalid_setup_code">La clé de compte est invalide.</string>
-	<string name="error_hub_invalid_version">Version Hub non prise en charge .</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Mettez à jour votre licence Hub pour activer l\'écriture pour ce coffre.</string>
 	<string name="toast_purchase_revoked_refunded">Votre achat à vie a été remboursé. Vous avez maintenant un accès en lecture seule.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Votre abonnement n\'est plus actif. Vous avez maintenant un accès en lecture seule.</string>
 	<string name="screen_license_check_locked_create_vault">Déverrouillez la version complète pour créer des coffres</string>
