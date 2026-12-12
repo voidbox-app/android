@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">لا يوجد مخزن بهذه المعلومات في S3</string>
 	<string name="error_masterkey_location_not_supported">موقع المفتاح الرئيسي غير مدعوم بعد</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">فشل في التواصل مع تطبيق F-Droid. غير مثبت؟</string>
-	<string name="error_hub_vault_operation_not_supported">عملية المخزن غير مدعومة في Hub</string>
-	<string name="error_hub_authentication_failed">فشل المصادقة ضد Hub</string>
-	<string name="error_hub_device_already_register_for_other_user">هذا الجهاز مسجل لمستخدم مختلف بالفعل. حاول تغيير حساب المستخدم أو استخدام جهاز مختلف.</string>
-	<string name="error_hub_invalid_setup_code">Account Key غير صالح.</string>
-	<string name="error_hub_invalid_version">إصدار Hub غير مدعوم.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">قم بترقية ترخيص Hub الخاص بك لتمكين الكتابة في هذه الخزنة.</string>
 	<string name="toast_purchase_revoked_refunded">تم رد المبلغ المدفوع لعملية الشراء مدى الحياة. أصبح لديك الآن حق الوصول للقراءة فقط.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">لم يعد اشتراكك نشطًا. أصبح لديك الآن حق الوصول للقراءة فقط.</string>
 	<string name="screen_license_check_locked_create_vault">افتح النسخة الكاملة لإنشاء الخزائن</string>

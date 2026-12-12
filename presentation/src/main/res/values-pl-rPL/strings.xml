@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">Nie ma takiego bucketu</string>
 	<string name="error_masterkey_location_not_supported">Niestandardowa lokalizacja klucza głównego jest jeszcze nieobsługiwana</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Nie udało się połączyć z aplikacją F-Droid. Nie ma aplikacji?</string>
-	<string name="error_hub_vault_operation_not_supported">Operacja sejfu nie jest obsługiwana dla Huba</string>
-	<string name="error_hub_authentication_failed">Uwierzytelnianie w Hubie nie powiodło się</string>
-	<string name="error_hub_device_already_register_for_other_user">To urządzenie jest już zarejestrowane dla innego użytkownika. Spróbuj zmienić konto użytkownika lub użyć innego urządzenia.</string>
-	<string name="error_hub_invalid_setup_code">Klucz konta jest nieprawidłowy.</string>
-	<string name="error_hub_invalid_version">Nieobsługiwana wersja Hubu.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Plan rodzinny</string>
 	<string name="screen_license_check_benefit_write_access">Zapis w Twoich sejfach</string>

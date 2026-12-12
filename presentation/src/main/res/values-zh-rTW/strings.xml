@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">沒有該儲存貯體</string>
 	<string name="error_masterkey_location_not_supported">尚未支援自訂主金鑰位置</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">無法找到F-Droid應用程式。可能未安裝？</string>
-	<string name="error_hub_vault_operation_not_supported">Hub不支援的加密檔案庫操作</string>
-	<string name="error_hub_authentication_failed">Hub 驗證失敗</string>
-	<string name="error_hub_device_already_register_for_other_user">其他使用者已在此裝置上註冊。請切換至該使用者帳戶或使用其他裝置進行註冊。</string>
-	<string name="error_hub_invalid_setup_code">帳戶金鑰無效。</string>
-	<string name="error_hub_invalid_version">不支援的 Hub 版本。</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">家庭共享</string>
 	<string name="screen_license_check_benefit_write_access">寫入加密檔案庫功能</string>

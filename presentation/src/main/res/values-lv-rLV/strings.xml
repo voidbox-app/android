@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">Nav šāda krājuma</string>
 	<string name="error_masterkey_location_not_supported">Pielāgota galvenās atslēgas atrašanās vieta vēl netiek nodrošināta</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Neizdevās sazināties ar F-Droid lietotni. Nav uzstādīta?</string>
-	<string name="error_hub_vault_operation_not_supported">Glabātavas darbība netiek atblastīta Hub</string>
-	<string name="error_hub_authentication_failed">Autentificēšana Hub neizdevās</string>
-	<string name="error_hub_device_already_register_for_other_user">Šī ierīce jau ir reģistrēta citam lietotājam. Jamēģina nomainīt lietotāja kontu vai izmantot citu ierīci.</string>
-	<string name="error_hub_invalid_setup_code">Konta atslēga ir nederīga.</string>
-	<string name="error_hub_invalid_version">Neatbalstīta Hub versija.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_title">Atslēgt rakstīšanas piekļuvi</string>
 	<string name="screen_license_check_benefit_title">Tavi ieguvumi</string>

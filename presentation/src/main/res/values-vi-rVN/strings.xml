@@ -35,7 +35,6 @@
 	<string name="error_no_such_bucket">Không có vùng lưu trữ như vậy</string>
 	<string name="error_masterkey_location_not_supported">Vị trí tùy chọn của Khoá Chính chưa được hỗ trợ</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Không giao tiếp được với ứng dụng F-Droid. Chưa cài đặt?</string>
-	<string name="error_hub_device_already_register_for_other_user">Thiết bị này đã được đăng ký cho người dùng khác. Hãy thử tài khoản khác hoặc sử dụng một thiết bị khác.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Chia sẻ trong gia đình</string>
 	<string name="screen_license_check_benefit_write_access">Quyền ghi vào những vault của bạn</string>

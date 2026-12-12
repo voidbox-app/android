@@ -1,8 +1,6 @@
 package org.cryptomator.presentation.licensing
 
 import android.app.Activity
-import android.widget.Toast
-import org.cryptomator.presentation.R
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.util.FlavorConfig
 import org.cryptomator.util.SharedPreferencesHandler
@@ -19,7 +17,6 @@ import org.mockito.ArgumentMatchers.anyBoolean
 import org.mockito.ArgumentMatchers.anyLong
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mockito.mock
-import org.mockito.Mockito.mockStatic
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
@@ -88,86 +85,24 @@ class LicenseEnforcerTest {
 	// -- hasWriteAccessForVault --
 
 	@Test
-	fun `hasWriteAccessForVault returns true for non-hub vault with write access`() {
+	fun `hasWriteAccessForVault returns true for vault with write access`() {
 		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("some-token")
 		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
 		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
 		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(false)
 
 		assertTrue(licenseEnforcer.hasWriteAccessForVault(vault))
 	}
 
 	@Test
-	fun `hasWriteAccessForVault returns false for non-hub vault without write access`() {
+	fun `hasWriteAccessForVault returns false for vault without write access`() {
 		assumeTrue(!FlavorConfig.isPremiumFlavor, "Licensing logic is bypassed on this flavor")
 		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("")
 		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
 		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
 		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(false)
 
 		assertFalse(licenseEnforcer.hasWriteAccessForVault(vault))
-	}
-
-	@Test
-	fun `hasWriteAccessForVault returns true for hub vault with paid license`() {
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(true)
-
-		assertTrue(licenseEnforcer.hasWriteAccessForVault(vault))
-	}
-
-	@Test
-	fun `hasWriteAccessForVault returns false for hub vault without paid license and no local license`() {
-		assumeTrue(!FlavorConfig.isPremiumFlavor, "Licensing logic is bypassed on this flavor")
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(false)
-		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("")
-		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
-		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
-
-		assertFalse(licenseEnforcer.hasWriteAccessForVault(vault))
-	}
-
-	@Test
-	fun `hasWriteAccessForVault returns true for hub vault without paid license but with local license`() {
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(false)
-		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("some-token")
-		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
-		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
-
-		assertTrue(licenseEnforcer.hasWriteAccessForVault(vault))
-	}
-
-	@Test
-	fun `hasWriteAccessForVault returns true for hub vault without paid license but with active trial`() {
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(false)
-		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("")
-		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
-		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(System.currentTimeMillis() + 86400000L)
-		`when`(sharedPreferencesHandler.isTrialExpired()).thenReturn(false)
-
-		assertTrue(licenseEnforcer.hasWriteAccessForVault(vault))
-	}
-
-	@Test
-	fun `ensureWriteAccessForVault returns true for hub vault without paid license but with local license`() {
-		val activity: Activity = mock()
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(false)
-		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("some-token")
-		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
-		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
-
-		assertTrue(licenseEnforcer.ensureWriteAccessForVault(activity, vault, LicenseEnforcer.LockedAction.UPLOAD_FILES))
 	}
 
 	@Test
@@ -192,33 +127,15 @@ class LicenseEnforcerTest {
 	// -- ensureWriteAccessForVault --
 
 	@Test
-	fun `ensureWriteAccessForVault returns true for hub vault with paid license`() {
+	fun `ensureWriteAccessForVault returns true for vault with write access`() {
 		val activity: Activity = mock()
 		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(true)
-
-		assertTrue(licenseEnforcer.ensureWriteAccessForVault(activity, vault, LicenseEnforcer.LockedAction.UPLOAD_FILES))
-	}
-
-	@Test
-	fun `ensureWriteAccessForVault returns false for hub vault without paid license and no local license`() {
-		assumeTrue(!FlavorConfig.isPremiumFlavor, "Licensing logic is bypassed on this flavor")
-		val activity: Activity = mock()
-		val vault: VaultModel = mock()
-		`when`(vault.isHubVault).thenReturn(true)
-		`when`(vault.hasHubPaidLicense).thenReturn(false)
-		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("")
+		`when`(sharedPreferencesHandler.licenseToken()).thenReturn("some-token")
 		`when`(sharedPreferencesHandler.hasRunningSubscription()).thenReturn(false)
 		`when`(sharedPreferencesHandler.trialExpirationDate()).thenReturn(0L)
 
-		mockStatic(Toast::class.java).use { toastMock ->
-			val toast: Toast = mock()
-			toastMock.`when`<Toast> { Toast.makeText(activity, R.string.read_only_reason_hub_inactive, Toast.LENGTH_LONG) }.thenReturn(toast)
-
-			assertFalse(licenseEnforcer.ensureWriteAccessForVault(activity, vault, LicenseEnforcer.LockedAction.UPLOAD_FILES))
-			verify(toast).show()
-		}
+		assertTrue(licenseEnforcer.ensureWriteAccessForVault(activity, vault, LicenseEnforcer.LockedAction.UPLOAD_FILES))
+		verify(activity, never()).startActivity(any())
 	}
 
 	// -- hasPaidLicense --

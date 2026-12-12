@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Такого S3-кошика не існує</string>
 	<string name="error_masterkey_location_not_supported">Власне розташування Masterkey ще не підтримується</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Не вдалося зв’язатися зі застосунком F-Droid. Можливо, його не встановлено?</string>
-	<string name="error_hub_vault_operation_not_supported">Операція зі сховищем не підтримується для Hub</string>
-	<string name="error_hub_authentication_failed">Автентифікація через Hub невдала</string>
-	<string name="error_hub_device_already_register_for_other_user">Цей пристрій вже зареєстровано для іншого користувача. Спробуйте змінити обліковий запис або скористайтеся іншим пристроєм.</string>
-	<string name="error_hub_invalid_setup_code">Ключ облікового запису недійсний.</string>
-	<string name="error_hub_invalid_version">Непідтримувана версія Hub.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Оновіть ліцензію Hub, щоб увімкнути запис для цього сховища.</string>
 	<string name="toast_purchase_revoked_refunded">Ваша покупка довічної ліцензії була повернена. Тепер ви маєте доступ лише для читання.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Ваша підписка більше не активна. Тепер ви маєте доступ лише для читання.</string>
 	<string name="screen_license_check_locked_create_vault">Розблокуйте повну версію, щоб створювати сховища</string>

@@ -35,7 +35,6 @@
 	<string name="error_no_such_bucket">Hindi matagpuan ang bucket na ito</string>
 	<string name="error_masterkey_location_not_supported">Hindi pa suportado ang custom Masterkey location</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Nabigong makipag-ugnayan sa F-Droid app. Hindi naka-install?</string>
-	<string name="error_hub_device_already_register_for_other_user">Ang device na ito ay registrado na sa ibang user. Subukang palitan ang user account o gumamit ng ibang device.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Pagbabahaginan ng pamilya</string>
 	<string name="screen_license_check_benefit_write_access">Magsulat ng access sa iyong mga vault</string>

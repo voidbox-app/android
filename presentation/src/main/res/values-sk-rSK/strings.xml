@@ -37,7 +37,6 @@
 	<string name="error_masterkey_location_not_supported">Voliteľnost umiestnenia hlavného kľúča zatiaľ nie je podporovaná</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Komunikácia s aplikáciou F-Droid zlyhala. Nie je nainštalovaná?</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Inovujte svoju licenciu Hub, aby ste mohli zapisovať do tohto trezoru.</string>
 	<string name="toast_purchase_revoked_refunded">Váš doživotný nákup bol vrátený. Teraz máte prístup iba na čítanie.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Vaše predplatné už nie je aktívne. Teraz máte prístup iba na čítanie.</string>
 	<string name="screen_license_check_locked_create_vault">Odomknite plnú verziu a vytvorte si trezory</string>

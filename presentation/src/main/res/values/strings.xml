@@ -45,16 +45,9 @@
 	<string name="error_masterkey_location_not_supported">Custom Masterkey location not supported yet</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Failed to communicate with the F-Droid app. Not installed?</string>
 
-	<string name="error_hub_vault_operation_not_supported">Vault operation not supported for Hub</string>
-	<string name="error_hub_authentication_failed">Authentication against Hub failed</string>
-	<string name="error_hub_device_already_register_for_other_user">This device is already registered for a different user. Try to change the user account or use a different device.</string>
-	<string name="error_hub_invalid_setup_code">The Account Key is invalid.</string>
-	<string name="error_hub_invalid_version">Unsupported Hub version.</string>
-
-	<string name="error_hub_vaults_not_supported">This vault is unlocked through an organization\'s server. Voidbox does not support such vaults.</string>
+	<string name="error_vault_unlock_method_not_supported">Voidbox does not support the way this vault is unlocked</string>
 
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Upgrade your Hub license to enable writing for this vault.</string>
 	<string name="toast_purchase_revoked_refunded">Your lifetime purchase was refunded. You now have read-only access.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Your subscription is no longer active. You now have read-only access.</string>
 	<string name="screen_license_check_locked_create_vault">Unlock full version to create vaults</string>

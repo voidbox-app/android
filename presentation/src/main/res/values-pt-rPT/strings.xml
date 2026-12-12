@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">Bucket inexistente</string>
 	<string name="error_masterkey_location_not_supported">A localização de Chave-Mestra personalizada ainda não é suportada</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Falha em comunicar-se com a aplicação F-Droid. Não está instalado?</string>
-	<string name="error_hub_vault_operation_not_supported">Operação do cofre não suportada pelo Hub</string>
-	<string name="error_hub_authentication_failed">Falha na autenticação do Hub</string>
-	<string name="error_hub_device_already_register_for_other_user">Este dispositivo já está registado por um utilizador diferente. Tente alterar a conta de utilizador ou use um dispositivo diferente.</string>
-	<string name="error_hub_invalid_setup_code">A chave da conta é inválida.</string>
-	<string name="error_hub_invalid_version">Versão do Hub não suportada.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Partilha familiar</string>
 	<string name="screen_license_check_benefit_write_access">Acesso de gravação aos seus cofres</string>

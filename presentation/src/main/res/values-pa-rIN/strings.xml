@@ -23,7 +23,6 @@
 	<string name="error_general_update">ਅੱਪਡੇਟ ਜਾਂਚ ਅਸਫ਼ਲ ਹੈ। ਆਮ ਗਲਤੀ ਵਾਪਰੀ ਹੈ।</string>
 	<string name="error_update_no_internet">ਅੱਪਡੇਟ ਜਾਂਚ ਲਈ ਅਸਫ਼ਲ ਹੈ। ਕੋਈ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ।</string>
 	<string name="error_play_services_not_available">Google Play ਸੇਵਾਵਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਹਨ</string>
-	<string name="error_hub_invalid_version">Hub ਵਰਜ਼ਨ ਗ਼ੈਰ-ਸਹਾਇਕ ਹੈ।</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">ਪਰਿਵਾਰ ਲਈ ਸਾਂਝਾ</string>
 	<string name="screen_license_check_benefit_write_access">ਤੁਹਾਡੇ ਵਾਲਟਾਂ ਲਈ ਲਿਖਣ ਪਹੁੰਚ</string>

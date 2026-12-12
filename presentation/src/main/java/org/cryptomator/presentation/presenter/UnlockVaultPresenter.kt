@@ -5,12 +5,12 @@ import android.widget.Toast
 import androidx.biometric.BiometricManager
 import com.google.common.base.Optional
 import org.cryptomator.domain.Cloud
-import org.cryptomator.domain.KeyLoadingStrategy
 import org.cryptomator.domain.UnverifiedVaultConfig
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.NetworkConnectionException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
+import org.cryptomator.domain.exception.vaultconfig.UnsupportedKeyLoadingStrategyException
 import org.cryptomator.domain.usecases.vault.ChangePasswordUseCase
 import org.cryptomator.domain.usecases.vault.DeleteVaultUseCase
 import org.cryptomator.domain.usecases.vault.GetUnverifiedVaultConfigUseCase
@@ -89,7 +89,7 @@ class UnlockVaultPresenter @Inject constructor(
 
 				override fun onError(e: Throwable) {
 					if (!authenticationExceptionHandler.handleAuthenticationException(this@UnlockVaultPresenter, e, ActivityResultCallbacks.authenticatedAfterGettingVaultConfig(vault))) {
-						super.onError(e)
+						showVaultConfigError(e)
 						finishWithResult(null)
 					}
 				}
@@ -108,7 +108,7 @@ class UnlockVaultPresenter @Inject constructor(
 					}
 
 					override fun onError(e: Throwable) {
-						super.onError(e)
+						showVaultConfigError(e)
 						finishWithResult(null)
 					}
 				})
@@ -120,20 +120,24 @@ class UnlockVaultPresenter @Inject constructor(
 		}
 	}
 
+	private fun showVaultConfigError(e: Throwable) {
+		if (e is UnsupportedKeyLoadingStrategyException) {
+			// the screen closes right after, a short toast would be gone before it can be read
+			Toast.makeText(context(), R.string.error_vault_unlock_method_not_supported, Toast.LENGTH_LONG).show()
+		} else {
+			showError(e)
+		}
+	}
+
 	private fun onUnverifiedVaultConfigRetrieved(unverifiedVaultConfig: Optional<UnverifiedVaultConfig>) {
-		if (!unverifiedVaultConfig.isPresent || unverifiedVaultConfig.get().keyLoadingStrategy() == KeyLoadingStrategy.MASTERKEY) {
-			when (intent.vaultAction()) {
-				UnlockVaultIntent.VaultAction.UNLOCK, UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH -> {
-					startedUsingPrepareUnlock = sharedPreferencesHandler.backgroundUnlockPreparation()
-					pendingUnlockFor(intent.vaultModel().toVault())?.unverifiedVaultConfig = unverifiedVaultConfig.orNull()
-					unlockVault(intent.vaultModel())
-				}
-				UnlockVaultIntent.VaultAction.CHANGE_PASSWORD -> view?.showChangePasswordDialog(intent.vaultModel(), unverifiedVaultConfig.orNull())
-				else -> {}
+		when (intent.vaultAction()) {
+			UnlockVaultIntent.VaultAction.UNLOCK, UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH -> {
+				startedUsingPrepareUnlock = sharedPreferencesHandler.backgroundUnlockPreparation()
+				pendingUnlockFor(intent.vaultModel().toVault())?.unverifiedVaultConfig = unverifiedVaultConfig.orNull()
+				unlockVault(intent.vaultModel())
 			}
-		} else if (unverifiedVaultConfig.isPresent && unverifiedVaultConfig.get().keyLoadingStrategy() == KeyLoadingStrategy.HUB) {
-			Toast.makeText(context(), R.string.error_hub_vaults_not_supported, Toast.LENGTH_LONG).show()
-			finishWithResult(null)
+			UnlockVaultIntent.VaultAction.CHANGE_PASSWORD -> view?.showChangePasswordDialog(intent.vaultModel(), unverifiedVaultConfig.orNull())
+			else -> {}
 		}
 	}
 

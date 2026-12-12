@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">バケットがありません</string>
 	<string name="error_masterkey_location_not_supported">好きな場所に Masterkey を置くことはまだできません</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droidアプリと通信ができません。インストールしてありませんか？</string>
-	<string name="error_hub_vault_operation_not_supported">ハブではサポートされていない金庫の操作です</string>
-	<string name="error_hub_authentication_failed">ハブに対する認証に失敗しました</string>
-	<string name="error_hub_device_already_register_for_other_user">このデバイスは既に別のユーザーに登録されています。ユーザーアカウントを変更するか、別のデバイスを使用してください。</string>
-	<string name="error_hub_invalid_setup_code">アカウントキーが無効です。</string>
-	<string name="error_hub_invalid_version">サポートされていないハブのバージョンです。</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">ファミリー共有</string>
 	<string name="screen_license_check_benefit_write_access">金庫への書き込みアクセス</string>

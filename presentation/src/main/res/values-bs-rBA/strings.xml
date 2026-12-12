@@ -5,8 +5,6 @@
 	<!-- # error messages -->
 	<string name="error_generic">Došlo je do greške</string>
 	<string name="error_authentication_failed">Provjera autentičnosti nije uspjela</string>
-	<string name="error_hub_invalid_setup_code">Account Key je nevažeći.</string>
-	<string name="error_hub_invalid_version">Nepodržana Hub verzija.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Dobrodošli,</string>
 	<string name="next">Sljedeće</string>

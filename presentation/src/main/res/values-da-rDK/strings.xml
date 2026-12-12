@@ -35,11 +35,6 @@
 	<string name="error_no_such_bucket">Bucket findes ikke</string>
 	<string name="error_masterkey_location_not_supported">Brugerdefineret hovednøgle-placering understøttes ikke endnu</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Kunne ikke kommunikere med F-Droid appen. Er den ikke installeret?</string>
-	<string name="error_hub_vault_operation_not_supported">Bokshandling understøttes ikke for Hub</string>
-	<string name="error_hub_authentication_failed">Godkendelse mod Hub mislykkedes</string>
-	<string name="error_hub_device_already_register_for_other_user">Denne enhed er allerede registreret af en anden bruger. Prøv at ændre brugerkontoen eller brug en anden enhed.</string>
-	<string name="error_hub_invalid_setup_code">Kontonøglen er ugyldig.</string>
-	<string name="error_hub_invalid_version">Ikke understøttet Hub version.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Familiedeling</string>
 	<string name="screen_license_check_benefit_write_access">Skriveadgang til dine bokse</string>

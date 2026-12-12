@@ -8,7 +8,6 @@
 	<string name="error_vault_has_been_locked">Vault ถูกล็อก</string>
 	<string name="error_server_not_found">ไม่พบเซิฟเวอร์</string>
 	<string name="error_biometric_auth_aborted">การยืนยันตัวตนด้วยไบโอเมตริกซ์ถูกยกเลิก</string>
-	<string name="error_hub_device_already_register_for_other_user">อุปกรณ์นี้ลงทะเบียนไว้แล้วสำหรับผู้ใชอื่น โปรดลองเปลี่ยนบัญชีผู้ใช้หรือลงทะเบียนอุปกรณ์อื่น</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">การแชร์กันในครอบครัว</string>
 	<string name="screen_license_check_benefit_support">การพัฒนาแบบ Open-source</string>

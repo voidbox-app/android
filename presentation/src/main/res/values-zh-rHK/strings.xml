@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">沒有指定的儲存槽（bucket）</string>
 	<string name="error_masterkey_location_not_supported">尚未支援自訂主金鑰位置</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">無法連結到 F-Droid，是否未安裝 F-Droid?</string>
-	<string name="error_hub_vault_operation_not_supported">Hub不支援的加密庫操作</string>
-	<string name="error_hub_authentication_failed">Hub 驗證失敗</string>
-	<string name="error_hub_device_already_register_for_other_user">此裝置已註冊為其他使用者。請嘗試更改使用者帳戶或使用其他裝置。</string>
-	<string name="error_hub_invalid_setup_code">帳戶金鑰無效。</string>
-	<string name="error_hub_invalid_version">不支援的 Hub 版本。</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">升級您的Hub授權以啓用寫入加密庫。</string>
 	<string name="toast_purchase_revoked_refunded">你的終身授權購買已經退款。你現有只讀權限。</string>
 	<string name="toast_purchase_revoked_subscription_inactive">您的訂閲已經不再有效。你現有只讀權限。</string>
 	<string name="screen_license_check_locked_create_vault">解鎖完整版本以創建加密庫</string>

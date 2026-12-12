@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">해당 버킷을 찾을 수 없습니다.</string>
 	<string name="error_masterkey_location_not_supported">사용자 지정 마스터키 경로는 아직 지원하지 않습니다</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid 앱을 찾을 수 없습니다. 앱을 설치했는지 확인해주세요.</string>
-	<string name="error_hub_vault_operation_not_supported">Hub에서 지원되지 않는 Vault 작업입니다.</string>
-	<string name="error_hub_authentication_failed">Hub에 대한 인증이 실패했습니다.</string>
-	<string name="error_hub_device_already_register_for_other_user">이 기기는 이미 다른 사용자에 등록되어 있습니다. 다른 사용자 계정이나 다른 기기를 사용해보세요.</string>
-	<string name="error_hub_invalid_setup_code">Account Key가 올바르지 않습니다.</string>
-	<string name="error_hub_invalid_version">지원되지 않는 Hub 버전입니다.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">이 Vault에 대한 쓰기 권한을 활성화하려면 Hub 라이선스를 업그레이드하십시오.</string>
 	<string name="toast_purchase_revoked_refunded">평생 라이선스 구매 항목이 환불되었습니다. 현재 읽기 전용 권한으로 제한됩니다.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">구독이 만료되었습니다. 현재 읽기 전용 권한으로 제한됩니다.</string>
 	<string name="screen_license_check_locked_create_vault">정식 버전으로 업그레이드하여 Vault를 생성하세요</string>

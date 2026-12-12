@@ -36,14 +36,8 @@
 	<string name="error_no_such_bucket">Нет такого бакета</string>
 	<string name="error_masterkey_location_not_supported">Произвольное расположение Masterkey пока не поддерживается</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Не удалось связаться с приложением F-Droid. Не установлено?</string>
-	<string name="error_hub_vault_operation_not_supported">Операция с хранилищем не поддерживается для хаба</string>
-	<string name="error_hub_authentication_failed">Ошибка аутентификации через хаб</string>
-	<string name="error_hub_device_already_register_for_other_user">Это устройство уже зарегистрировано другим пользователем. Попробуйте изменить учётную запись или используйте другое устройство.</string>
-	<string name="error_hub_invalid_setup_code">Неверный ключ учётной записи.</string>
-	<string name="error_hub_invalid_version">Неподдерживаемая версия хаба.</string>
-	<string name="error_hub_vaults_not_supported">Это хранилище открывается через сервер организации. Voidbox не поддерживает такие хранилища.</string>
+	<string name="error_vault_unlock_method_not_supported">Voidbox не поддерживает способ разблокировки этого хранилища</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Обновите свою лицензию на хаб, чтобы разрешить запись в это хранилище.</string>
 	<string name="toast_purchase_revoked_refunded">Ваша бессрочная покупка была возвращена. Теперь у вас доступ только для чтения.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Ваша подписка больше не активна. Теперь у вас доступ только для чтения.</string>
 	<string name="screen_license_check_locked_create_vault">Разблокируйте полную версию для создания хранилищ</string>

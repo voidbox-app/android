@@ -35,7 +35,6 @@
 	<string name="error_no_such_bucket">Nu există așa găleată</string>
 	<string name="error_masterkey_location_not_supported">Nu este suportată încă utilizarea locației personalizate pentru cheia master</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Nu s-a putut comunicat cu aplicația F-Droid. Este posibil ca aplicația sa nu fie instalata?</string>
-	<string name="error_hub_device_already_register_for_other_user">Acest dispozitiv este deja înregistrat pentru un alt utilizator. Încercați să schimbați contul de utilizator sau folosiți un alt dispozitiv.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Partajare cu familia</string>
 	<string name="screen_license_check_benefit_write_access">Acces fără restricții la seifurile dvs.</string>

@@ -13,7 +13,6 @@
 	<string name="error_vault_config_file_missing_due_to_format_999">ھۆججەت ئامبىرىڭىزدا %1$s تېپىلمىدى. بۇ ھۆججەتنىڭ بۇلۇت سۇپىسىدىكى ئامبىرىڭىزدا بارلىقىغا كاپالەتلىك قىلىڭ.</string>
 	<string name="error_vault_already_exists">ئوخشاش ئامبار با.</string>
 	<string name="error_no_such_file">ھۆججەت تېپىلمىدى.</string>
-	<string name="error_hub_device_already_register_for_other_user">بۇ ئۈسكۈنە ئاللىقاچان باشقا بىر ئىشلەتكۈچى ئۈچۈن تىزىملانغان. ئىشلەتكۈچى ھېساباتىنى ئۆزگەرتىشكە ئۇرۇنۇڭ ياكى باشقا بىر ئۈسكۈنە ئىشلىتىڭ.</string>
 	<!-- # read-only & purchases -->
 	<string name="next">كېيىنكى</string>
 	<string name="back">قايت</string>

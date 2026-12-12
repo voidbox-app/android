@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Bucket existiert nicht</string>
 	<string name="error_masterkey_location_not_supported">Benutzerdefinierter Ort der Masterkey-Datei wird noch nicht unterstützt</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Fehler bei der Kommunikation mit der F-Droid-App. Nicht installiert?</string>
-	<string name="error_hub_vault_operation_not_supported">Tresor-Funktion wird im Hub nicht unterstützt</string>
-	<string name="error_hub_authentication_failed">Die Authentifizierung im Hub ist fehlgeschlagen</string>
-	<string name="error_hub_device_already_register_for_other_user">Dieses Gerät ist bereits für einen anderen Benutzer registriert. Ändere das Benutzerkonto oder verwende ein anderes Gerät.</string>
-	<string name="error_hub_invalid_setup_code">Der Kontoschlüssel ist ungültig.</string>
-	<string name="error_hub_invalid_version">Nicht unterstützte Hubversion.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Erweitere deine Hub-Lizenz, um Bearbeitungsrechte für diesen Tresor zu erhalten.</string>
 	<string name="toast_purchase_revoked_refunded">Dein lebenslanger Kauf wurde erstattet. Du hast jetzt Nur-Lese-Zugriff.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Dein Abonnement ist nicht mehr aktiv. Du hast jetzt Nur-Lese-Zugriff.</string>
 	<string name="screen_license_check_locked_create_vault">Vollversion freischalten, um Tresore zu erstellen</string>

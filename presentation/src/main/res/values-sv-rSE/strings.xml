@@ -36,13 +36,7 @@
 	<string name="error_no_such_bucket">Ingen sådan bucket</string>
 	<string name="error_masterkey_location_not_supported">Anpassad Masterkey-plats stöds inte ännu</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Det gick inte att kommunicera med F-Droid-appen. Inte installerad?</string>
-	<string name="error_hub_vault_operation_not_supported">Valvoperation stöds inte för Hub</string>
-	<string name="error_hub_authentication_failed">Autentisering mot Hub misslyckades</string>
-	<string name="error_hub_device_already_register_for_other_user">Denna enhet är redan registrerad för en annan användare. Försök att ändra användarkontot eller använda en annan enhet.</string>
-	<string name="error_hub_invalid_setup_code">Kontonyckeln är ogiltig.</string>
-	<string name="error_hub_invalid_version">Hub-versionen stöds inte.</string>
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Uppgradera din Hub-licens för att möjliggöra skrivning till detta valv.</string>
 	<string name="toast_purchase_revoked_refunded">Ditt livstidsköp har återbetalats. Du har nu skrivskyddad tillgång.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Din prenumeration är inte längre aktiv. Du har nu skrivskyddad åtkomst.</string>
 	<string name="screen_license_check_locked_create_vault">Köp fullversionen för att skapa valv</string>
