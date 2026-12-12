@@ -198,7 +198,6 @@
 	<string name="screen_settings_live_search_summary">Opdatér søgeresultateterne, mens du taster</string>
 	<string name="screen_settings_glob_search">Søg vha. glob-mønster</string>
 	<string name="screen_settings_glob_search_summary">Brug glob-mønster til at matche. Fx alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Nulstil ukendte Hub-værter</string>
 	<string name="screen_settings_section_auto_lock">Automatisk låsning</string>
 	<string name="screen_settings_auto_lock_timeout">Lås efter</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Når skærmen er slukket</string>
@@ -439,7 +438,6 @@
 	<string name="notification_open_writable_file_message">Boks forbliver låst op indtil du er færdig med redigeringen</string>
 	<string name="notification_update_check_finished_latest">Nyeste version er installeret</string>
 	<string name="notification_authenticating">Godkender&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Slettede betroede værter</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Gem nyligt tilgåede filer i cachen, i krypteret form, så de hurtigt kan åbnes igen senere</string>
 	<string name="screen_settings_lru_cache_size">Total cachestørrelse</string>

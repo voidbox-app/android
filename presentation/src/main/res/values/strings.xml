@@ -322,7 +322,6 @@
 	<string name="screen_settings_live_search_summary">Update search results while entering the query</string>
 	<string name="screen_settings_glob_search">Search using glob pattern</string>
 	<string name="screen_settings_glob_search_summary">Use glob pattern matching like alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Reset Unknown Hub Hosts</string>
 
 	<string name="screen_settings_section_auto_lock">Automatic locking</string>
 	<string name="screen_settings_auto_lock_timeout">Lock after</string>
@@ -710,8 +709,6 @@
 	<string name="notification_update_check_finished_latest">Latest version installed</string>
 
 	<string name="notification_authenticating">Authenticating&#8230;</string>
-
-	<string name="notification_cleared_trusted_hosts">Cleared trusted hosts</string>
 
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_thumbnails">Thumbnails</string>

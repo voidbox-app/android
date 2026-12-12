@@ -202,7 +202,6 @@
 	<string name="screen_settings_live_search_summary">Actualizar los resultados de la búsqueda mientras se ingresa la consulta</string>
 	<string name="screen_settings_glob_search">Buscar usando el patrón glob</string>
 	<string name="screen_settings_glob_search_summary">Usar la coincidencia de patrón glob como alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Restablecer hosts de Hub Desconocidos</string>
 	<string name="screen_settings_section_auto_lock">Bloqueo automático</string>
 	<string name="screen_settings_auto_lock_timeout">Bloquear después de</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Cuando la pantalla está desactivada</string>
@@ -443,7 +442,6 @@
 	<string name="notification_open_writable_file_message">La bóveda permanece desbloqueada hasta finalizar la edición</string>
 	<string name="notification_update_check_finished_latest">Última versión instalada</string>
 	<string name="notification_authenticating">Autenticando&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Hosts de confianza limpiados</string>
 	<string name="screen_settings_lru_cache">Caché</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Almacene en caché los archivos cifrados localmente a los que accedió recientemente en el dispositivo para su posterior reutilización cuando se vuelvan a abrir</string>
 	<string name="screen_settings_lru_cache_size">Tamaño total de la caché</string>

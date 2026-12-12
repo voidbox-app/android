@@ -224,7 +224,6 @@
 	<string name="screen_settings_live_search_summary">Aggiorna i risultati della ricerca durante l\'inserimento della query</string>
 	<string name="screen_settings_glob_search">Cerca di usare lo schema a globo</string>
 	<string name="screen_settings_glob_search_summary">Usa lo schema a globo corrispondente come alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Ripristina Host Hub Sconosciuti</string>
 	<string name="screen_settings_section_auto_lock">Blocco automatico</string>
 	<string name="screen_settings_auto_lock_timeout">Blocca dopo</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Quando lo schermo è disabilitato</string>
@@ -463,7 +462,6 @@
 	<string name="notification_open_writable_file_message">La cassaforte rimane sbloccata fino alla modifica completata</string>
 	<string name="notification_update_check_finished_latest">Ultima versione installata</string>
 	<string name="notification_authenticating">Autenticazione&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Host attendibili cancellati</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">La cache ha recentemente acceso ai file crittografati localmente sul dispositivo per un riutilizzo successivo quando riaperto</string>
 	<string name="screen_settings_lru_cache_size">Dimensione totale della cache</string>

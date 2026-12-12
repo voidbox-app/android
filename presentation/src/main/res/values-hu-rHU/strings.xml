@@ -224,7 +224,6 @@
 	<string name="screen_settings_live_search_summary">Frissítse a keresési eredményeket a keresőszavak beírása közben közben</string>
 	<string name="screen_settings_glob_search">Keresés glob-mintával</string>
 	<string name="screen_settings_glob_search_summary">Használjon glob-minta keresést, pl. alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Ismeretlen Hub hosztok visszaállítása</string>
 	<string name="screen_settings_section_auto_lock">Automatikus zárolás</string>
 	<string name="screen_settings_auto_lock_timeout">Lezárás ennyi idő után</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Amikor a képernyőt inaktív</string>
@@ -463,7 +462,6 @@
 	<string name="notification_open_writable_file_message">A tároló a szerkesztés idejéig feloldva marad</string>
 	<string name="notification_update_check_finished_latest">A legfrissebb verzió van telepítve</string>
 	<string name="notification_authenticating">Hitelesítés&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Megbízható gazdagépek törölve</string>
 	<string name="screen_settings_lru_cache">Gyorsítótár</string>
 	<string name="screen_settings_lru_cache_toggle_summary">A készüléken helyileg titkosított, legutóbb megnyitott fájlok gyorsítótárazása a későbbi újbóli megnyitáskor történő újrafelhasználás céljából</string>
 	<string name="screen_settings_lru_cache_size">Gyorsítótár mérete</string>

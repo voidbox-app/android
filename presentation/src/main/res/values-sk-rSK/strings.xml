@@ -228,7 +228,6 @@
 	<string name="screen_settings_live_search_summary">Aktualizovať výsledky hľadania počas zadávania otázky</string>
 	<string name="screen_settings_glob_search">Vyhľadávanie pomocou \'glob\' vzorky</string>
 	<string name="screen_settings_glob_search_summary">Použiť \'glob\' vzorku obsahujúcu napríklad alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Zresetovať neznáme Hub hosty</string>
 	<string name="screen_settings_section_auto_lock">Automatické uzamknutie</string>
 	<string name="screen_settings_auto_lock_timeout">Uzamknúť po</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Keď je obrazovka zakázaná</string>
@@ -472,7 +471,6 @@
 	<string name="notification_open_writable_file_message">Trezor zostáva odomknutý pokial nie je ukončené editovanie</string>
 	<string name="notification_update_check_finished_latest">Najnovšia verzia inštalovaná</string>
 	<string name="notification_authenticating">Autentikujem&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Zmazané dôveryhodné hosty</string>
 	<string name="screen_settings_lru_cache">Vyrovnávacia pamäť</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Nedávno sprístupnené súbory vyrovnávaciej pamäťe lokálne zašifrované na zariadení pre neskoršie použitie pri novom otvoreni</string>
 	<string name="screen_settings_lru_cache_size">Celková veľkosť vyrovovnávacej pamäte</string>

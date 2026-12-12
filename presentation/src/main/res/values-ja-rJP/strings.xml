@@ -195,7 +195,6 @@
 	<string name="screen_settings_live_search_summary">クエリを入力中に検索結果を更新する</string>
 	<string name="screen_settings_glob_search">glob パターンを使用して検索</string>
 	<string name="screen_settings_glob_search_summary">alice.*.jpg のような glob パターン一致を使用する</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">不明なハブのホストをリセット</string>
 	<string name="screen_settings_section_auto_lock">自動的な施錠</string>
 	<string name="screen_settings_auto_lock_timeout">次の場合に施錠する</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">画面がロックされたとき</string>
@@ -429,7 +428,6 @@
 	<string name="notification_open_writable_file_message">編集が完了するまで金庫は施錠されます</string>
 	<string name="notification_update_check_finished_latest">最新版がインストールされています</string>
 	<string name="notification_authenticating">認証中&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">信頼できるホストを消去しました</string>
 	<string name="screen_settings_lru_cache">キャッシュ</string>
 	<string name="screen_settings_lru_cache_toggle_summary">最近アクセスしたファイルを暗号化して端末のローカルにキャッシュし、後で再び開いたときに再利用することができます。</string>
 	<string name="screen_settings_lru_cache_size">キャッシュの合計サイズ</string>
