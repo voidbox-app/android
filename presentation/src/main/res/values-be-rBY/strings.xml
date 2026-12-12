@@ -153,7 +153,6 @@
 	<string name="dialog_app_is_obscured_info_neutral_button">Зачыніць</string>
 	<string name="dialog_enter_license_decline_button">Скасаваць</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
-	<string name="dialog_hub_vault_access_forbidden_title">Адмова ў доступе</string>
 	<!-- # error reports -->
 	<!-- # misc -->
 	<!-- ## file size helper -->

@@ -40,8 +40,6 @@
 	<string name="error_hub_device_already_register_for_other_user">Este dispositivo ya se ha registrado para otro usuario. Intente cambiar la cuenta de usuario o utilice un dispositivo diferente.</string>
 	<string name="error_hub_invalid_setup_code">La Account Key no es válida.</string>
 	<string name="error_hub_invalid_version">Versión de Hub no soportada.</string>
-	<string name="error_hub_unlock_pre_31">Hub solo es compatible con Android 12 o superior.</string>
-	<string name="error_hub_not_trustworthy">Hub no es fiable.</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">Cuota familiar</string>
 	<string name="screen_license_check_benefit_write_access">Acceso de escritura a sus bóvedas</string>
@@ -397,26 +395,8 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Migración de contraseña de bóveda requerida</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Debido a las mejoras de seguridad, se le pedirá la autenticación biométrica dos veces por cada bóveda para volver a cifrar sus contraseñas de bóveda. Esto es necesario para continuar protegiendo sus contraseñas de bóveda con la última tecnología. Si no desea que esto suceda, se eliminarán las contraseñas almacenadas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="dialog_create_hub_device_title">Registrar dispositivo Hub</string>
-	<string name="dialog_create_hub_device_name_label">Nombre</string>
-	<string name="dialog_create_hub_device_name_hint">Este parece ser el primer acceso al Hub desde este dispositivo. Para identificarlo y autorizar el acceso, necesita nombrar este dispositivo.</string>
-	<string name="dialog_create_hub_device_name_empty">El nombre no puede estar vacío.</string>
-	<string name="dialog_create_hub_device_setup_code_label">Account Key</string>
-	<string name="dialog_create_hub_device_setup_code_hint">Se requiere su clave de cuenta para iniciar sesión desde nuevas aplicaciones o navegadores. Puede encontrarse en su perfil.</string>
-	<string name="dialog_create_hub_device_setup_code_empty">La Account Key no puede estar vacía.</string>
-	<string name="dialog_progress_creating_hub_device_setup">Creando dispositivo&#8230;</string>
-	<string name="dialog_hub_vault_access_forbidden_title">Acceso denegado</string>
-	<string name="dialog_hub_vault_access_forbidden_hint">Su usuario aún no ha sido autorizado para acceder a esta bóveda. Pídale al propietario de la bóveda que lo autorice.\"</string>
-	<string name="dialog_hub_license_upgrade_required_title">Comprobar licencia de Hub</string>
-	<string name="dialog_hub_license_upgrade_required_hint">Su instancia de Cryptomator Hub tiene una licencia inválida. Informe a un administrador del Hub para actualizar o renovar la licencia.\"</string>
-	<string name="dialog_hub_vault_archived_title">Bóveda archivada</string>
-	<string name="dialog_hub_vault_archived_hint">Esta bóveda está archivada y no puede ser desbloqueada. Para desbloquearla, el propietario de la bóveda debe desarchivarla.</string>
 	<string name="dialog_restore_successful_title">Restauración exitosa</string>
 	<string name="dialog_no_full_version_title">Sin versión completa</string>
-	<string name="dialog_hub_user_setup_required_title">Configuración de usuario requerida</string>
-	<string name="dialog_hub_user_setup_required_hint">Para continuar, complete los pasos necesarios en su perfil de usuario de Hub.</string>
-	<string name="dialog_hub_user_setup_required_neutral_button">Ir al Perfil</string>
-	<string name="dialog_hub_check_host_authenticity_title">¿Confiar en estos hosts?</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox necesita acceso de almacenamiento para usar bóvedas locales</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox necesita acceso de almacenamiento para cargar fotos automáticamente</string>
 	<string name="permission_snackbar_notifications">Voidbox necesita permisos de notificación para mostrar el estado de la bóveda por ejemplo</string>

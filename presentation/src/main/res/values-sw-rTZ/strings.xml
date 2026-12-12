@@ -360,7 +360,6 @@
 	<string name="dialog_no_more_images_to_display">Hakuna picha zaidi za kuonyesha&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Hati za utambulisho za \'%1$s\' zimesasishwa</string>
 	<string name="dialog_pcloud_credentials_updated">Ikiwa ulitaka kuongeza akaunti mpya ya pCloud, gusa url hii <a href="https://www.pcloud.com">www.pcloud.com</a>, ondoka kwenye akaunti ya sasa na uguse tena \'+\' katika programu hii ili kuunda muunganisho mpya wa wingu.</string>
-	<string name="dialog_hub_vault_access_forbidden_title">Ufikiaji umekataliwa</string>
 	<string name="dialog_restore_successful_title">Urejeshi Imefanikiwa</string>
 	<string name="dialog_no_full_version_title">Hakuna Toleo Kamili</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox inahitaji ufikiaji wa kuhifadhi ili kutumia kuba za ndani</string>
