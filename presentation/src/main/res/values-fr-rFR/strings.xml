@@ -226,7 +226,6 @@
 	<string name="screen_settings_live_search_summary">Mettre à jour les résultats de la recherche pendant la saisie de la requête</string>
 	<string name="screen_settings_glob_search">Recherche avec le modèle glob</string>
 	<string name="screen_settings_glob_search_summary">Utilisez le modèle de correspondance glob comme alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Réinitialiser les hôtes de Hub inconnus</string>
 	<string name="screen_settings_section_auto_lock">Verrouillage automatique</string>
 	<string name="screen_settings_auto_lock_timeout">Verrouillage après</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Lorsque l\'écran est éteint</string>
@@ -471,7 +470,6 @@
 	<string name="notification_open_writable_file_message">Le coffre-fort reste déverrouillé jusqu\'à la fin des modifications</string>
 	<string name="notification_update_check_finished_latest">Dernière version installée</string>
 	<string name="notification_authenticating">Authentification en cours&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Hôtes de confiance effacés</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Mettre en cache les fichiers récemment consultés chiffrés localement sur l\'appareil pour une réutilisation lors d\'une réouverture ultérieure</string>
 	<string name="screen_settings_lru_cache_size">Taille totale du cache</string>

@@ -210,7 +210,6 @@
 	<string name="screen_settings_live_search_summary">輸入查詢時更新搜索結果</string>
 	<string name="screen_settings_glob_search">以 glob 模式搜索</string>
 	<string name="screen_settings_glob_search_summary">以像 alice.*.jpg 這樣的 glob 模式搜索</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">重設未知的Hub主機</string>
 	<string name="screen_settings_section_auto_lock">自動鎖定</string>
 	<string name="screen_settings_auto_lock_timeout">在多久後鎖定</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">當螢幕被鎖定</string>
@@ -444,7 +443,6 @@
 	<string name="notification_open_writable_file_message">加密庫將在編輯期間保持解鎖狀態</string>
 	<string name="notification_update_check_finished_latest">已安裝最新版本</string>
 	<string name="notification_authenticating">正在驗證 &#8230;</string>
-	<string name="notification_cleared_trusted_hosts">已清除信任的主機</string>
 	<string name="screen_settings_lru_cache">快取</string>
 	<string name="screen_settings_lru_cache_toggle_summary">將本機上最近開啟的加密檔案加入快取，以便以後重新打開時使用</string>
 	<string name="screen_settings_lru_cache_size">快取總大小</string>

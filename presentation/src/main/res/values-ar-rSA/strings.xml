@@ -228,7 +228,6 @@
 	<string name="screen_settings_live_search_summary">تحديث نتائج البحث أثناء إدخال الإستعلام</string>
 	<string name="screen_settings_glob_search">البحث باستخدام نمط المطابقة glob</string>
 	<string name="screen_settings_glob_search_summary">استخدام نمط المطابقة glob مثل alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">إعادة تعيين مضيفي Hub غير المعروفين</string>
 	<string name="screen_settings_section_auto_lock">قفل تلقائي</string>
 	<string name="screen_settings_auto_lock_timeout">أقفال بعد</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">عند تعطيل الشاشة</string>
@@ -468,7 +467,6 @@
 	<string name="notification_open_writable_file_message">تظل الخزنة مفتوحة حتى الانتهاء من التعديل</string>
 	<string name="notification_update_check_finished_latest">تم تثبيت آخر إصدارة</string>
 	<string name="notification_authenticating">جارٍ التحقُقُ من &#8230;</string>
-	<string name="notification_cleared_trusted_hosts">تم مسح المضيفين الموثوقين</string>
 	<string name="screen_settings_lru_cache">ذاكرة التخزين المؤقت</string>
 	<string name="screen_settings_lru_cache_toggle_summary">سيتم حفظ الملفات المشفرة محليا على الجهاز، لتسهيل الوصول إليها لاحقا</string>
 	<string name="screen_settings_lru_cache_size">إجمالي حجم ذاكرة التخزين المؤقت</string>

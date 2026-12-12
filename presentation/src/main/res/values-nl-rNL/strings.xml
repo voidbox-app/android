@@ -227,7 +227,6 @@
 	<string name="screen_settings_live_search_summary">Zoekresultaten bijwerken tijdens het invoeren</string>
 	<string name="screen_settings_glob_search">Zoek met behulp van glob patroon</string>
 	<string name="screen_settings_glob_search_summary">Gebruik glob patroon overeenkomsten zoals alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Reset Onbekende Hub Hosts</string>
 	<string name="screen_settings_section_auto_lock">Automatisch vergrendelen</string>
 	<string name="screen_settings_auto_lock_timeout">Vergrendel na</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Wanneer scherm is uitgeschakeld</string>
@@ -472,7 +471,6 @@
 	<string name="notification_open_writable_file_message">Kluis blijft ontgrendeld tot het bewerken voltooid is</string>
 	<string name="notification_update_check_finished_latest">Laatste versie geïnstalleerd</string>
 	<string name="notification_authenticating">Verifiëren&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Vertrouwde hosts vrijgegeven</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Bewaar recent geopende bestanden versleuteld en lokaal op het apparaat voor later hergebruik</string>
 	<string name="screen_settings_lru_cache_size">Totale cache grootte</string>

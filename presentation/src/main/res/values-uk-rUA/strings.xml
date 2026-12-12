@@ -229,7 +229,6 @@
 	<string name="screen_settings_live_search_summary">Оновлювати результати пошуку при введенні запиту</string>
 	<string name="screen_settings_glob_search">Пошук за допомогою glob-шаблону</string>
 	<string name="screen_settings_glob_search_summary">Використовувати зіставлення за glob-шаблоном, наприклад: alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Скинути невідомі хости Hub</string>
 	<string name="screen_settings_section_auto_lock">Автоматичне блокування</string>
 	<string name="screen_settings_auto_lock_timeout">Блокувати через</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">Коли екран вимкнено</string>
@@ -474,7 +473,6 @@
 	<string name="notification_open_writable_file_message">Сховище залишиться розблокованим до завершення редагування</string>
 	<string name="notification_update_check_finished_latest">Встановлено найновішу версію</string>
 	<string name="notification_authenticating">Авторизація&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">Очищені довірені хости</string>
 	<string name="screen_settings_lru_cache">Кешування</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Кешувати нещодавно відкриті зашифровані файли локально на пристрої для повторного використання під час наступного відкриття</string>
 	<string name="screen_settings_lru_cache_size">Загальний розмір кеша</string>
