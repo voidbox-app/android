@@ -33,7 +33,7 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	lateinit var textEditorIntent: TextEditorIntent
 
 	private fun hasWriteAccess(): Boolean {
-		return licenseEnforcer.hasWriteAccess() || textEditorIntent.hubWriteAllowed() == true
+		return licenseEnforcer.hasWriteAccess()
 	}
 
 	override val textFileContent: String

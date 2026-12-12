@@ -140,8 +140,6 @@
 	<string name="dialog_update_available_cancel">Vėliau</string>
 	<string name="dialog_sym_link_back_button">Atgal</string>
 	<string name="dialog_no_dir_file_title">Nepavyko įkelti katalogo turinio</string>
-	<string name="dialog_create_hub_device_setup_code_label">Paskyros raktas</string>
-	<string name="dialog_progress_creating_hub_device_setup">Kuriamas įrenginys&#8230;</string>
 	<!-- # error reports -->
 	<!-- # misc -->
 	<!-- ## file size helper -->

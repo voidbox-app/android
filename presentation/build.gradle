@@ -62,10 +62,6 @@ android {
 		resValues true
 	}
 
-	defaultConfig.manifestPlaceholders = [
-			'appAuthRedirectScheme': 'org.cryptomator.android'
-	]
-
 	buildTypes {
 		release {
 			crunchPngs false
@@ -220,8 +216,6 @@ dependencies {
 	implementation dependencies.androidxPreference
 	implementation dependencies.androidxBiometric
 	implementation dependencies.androidxLocalBroadcastManager
-
-	implementation dependencies.appauth
 
 	// cloud
 	addToFlavors(cloudFlavors, dependencies.dropboxCore)

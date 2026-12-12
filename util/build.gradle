@@ -86,8 +86,6 @@ dependencies {
 
 	implementation dependencies.androidxPreference
 
-	implementation dependencies.joseJwt
-
 	// test
 	androidTestImplementation dependencies.junitParams
 	androidTestImplementation dependencies.androidxTestCore

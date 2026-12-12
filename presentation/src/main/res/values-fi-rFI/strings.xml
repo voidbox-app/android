@@ -34,12 +34,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Tiedosto ei ole enää saatavilla Voidboxiin palaamisen jälkeen. Mahdollisia muutoksia ei voida siirtää pilveen.</string>
 	<string name="error_masterkey_location_not_supported">Mukautettua pääavaimen sijaintia ei vielä tueta</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid -sovellukseen yhdistäminen epäonnistui. Onko se asennettu?</string>
-	<string name="error_hub_vault_operation_not_supported">Holvitoimintoa ei tueta Hubille</string>
-	<string name="error_hub_authentication_failed">Hubiin varmentaminen epäonnistui</string>
-	<string name="error_hub_device_already_register_for_other_user">Tämä laite on jo rekisteröity toiselle käyttäjälle. Yritä vaihtaa käyttäjätiliä tai käytää toista laitetta.</string>
-	<string name="error_hub_invalid_setup_code">Tilin avain on virheellinen.</string>
-	<string name="error_hub_invalid_version">Hub -versiota ei tueta.</string>
-	<string name="error_hub_unlock_pre_31">Hub on tuettu vain Android 12 ja uudemmilla versioilla.</string>
 	<!-- # read-only & purchases -->
 	<string name="next">Seuraava</string>
 	<string name="back">Takaisin</string>
@@ -201,7 +195,6 @@
 	<string name="dialog_app_is_obscured_info_neutral_button">Sulje</string>
 	<string name="dialog_enter_license_decline_button">Peruuta</string>
 	<string name="dialog_sym_link_back_button">Takaisin</string>
-	<string name="dialog_hub_vault_access_forbidden_title">Pääsy estetty</string>
 	<!-- # error reports -->
 	<!-- # misc -->
 	<!-- ## file size helper -->

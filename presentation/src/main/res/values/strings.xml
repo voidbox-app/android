@@ -45,17 +45,9 @@
 	<string name="error_masterkey_location_not_supported">Custom Masterkey location not supported yet</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Failed to communicate with the F-Droid app. Not installed?</string>
 
-	<string name="error_hub_vault_operation_not_supported">Vault operation not supported for Hub</string>
-	<string name="error_hub_authentication_failed">Authentication against Hub failed</string>
-	<string name="error_hub_device_already_register_for_other_user">This device is already registered for a different user. Try to change the user account or use a different device.</string>
-	<string name="error_hub_invalid_setup_code">The Account Key is invalid.</string>
-	<string name="error_hub_invalid_version">Unsupported Hub version.</string>
-	<string name="error_hub_unlock_pre_31">Hub is only supported on Android 12 and above.</string>
-
-	<string name="error_hub_not_trustworthy">Hub is not trustworthy.</string>
+	<string name="error_vault_unlock_method_not_supported">Voidbox does not support the way this vault is unlocked</string>
 
 	<!-- # read-only & purchases -->
-	<string name="read_only_reason_hub_inactive">Upgrade your Hub license to enable writing for this vault.</string>
 	<string name="toast_purchase_revoked_refunded">Your lifetime purchase was refunded. You now have read-only access.</string>
 	<string name="toast_purchase_revoked_subscription_inactive">Your subscription is no longer active. You now have read-only access.</string>
 	<string name="screen_license_check_locked_create_vault">Unlock full version to create vaults</string>
@@ -329,7 +321,6 @@
 	<string name="screen_settings_live_search_summary">Update search results while entering the query</string>
 	<string name="screen_settings_glob_search">Search using glob pattern</string>
 	<string name="screen_settings_glob_search_summary">Use glob pattern matching like alice.*.jpg</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">Reset Unknown Hub Hosts</string>
 
 	<string name="screen_settings_section_auto_lock">Automatic locking</string>
 	<string name="screen_settings_auto_lock_timeout">Lock after</string>
@@ -630,28 +621,6 @@
 	<string name="dialog_cbc_password_vaults_migration_action">Migrate</string>
 	<string name="dialog_cbc_password_vaults_migration_cancel" translatable="false">@string/screen_vault_list_vault_action_delete</string>
 
-	<string name="dialog_create_hub_device_title">Register Hub device</string>
-	<string name="dialog_create_hub_device_positive_button" translatable="false">@string/screen_enter_vault_name_button_text</string>
-	<string name="dialog_create_hub_device_name_label">Name</string>
-	<string name="dialog_create_hub_device_name_hint">This seems to be the first Hub access from this device. In order to identify it for access authorization, you need to name this device.</string>
-	<string name="dialog_create_hub_device_name_empty">Name can\'t be empty.</string>
-	<string name="dialog_create_hub_device_setup_code_label">Account Key</string>
-	<string name="dialog_create_hub_device_setup_code_hint">Your Account Key is required to login from new apps or browsers. It can be found in your profile.</string>
-	<string name="dialog_create_hub_device_setup_code_empty">Account Key can\'t be empty.</string>
-	<string name="dialog_progress_creating_hub_device_setup">Creating device&#8230;</string>
-
-	<string name="dialog_hub_vault_access_forbidden_title">Access denied</string>
-	<string name="dialog_hub_vault_access_forbidden_hint">Your user has not yet been authorized to access this vault. Ask the vault owner to authorize it."</string>
-	<string name="dialog_hub_vault_access_forbidden_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-
-	<string name="dialog_hub_license_upgrade_required_title">Check Hub license</string>
-	<string name="dialog_hub_license_upgrade_required_hint">Your Cryptomator Hub instance has an invalid license. Please inform a Hub administrator to upgrade or renew the license."</string>
-	<string name="dialog_hub_license_upgrade_required_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-
-	<string name="dialog_hub_vault_archived_title">Vault archived</string>
-	<string name="dialog_hub_vault_archived_hint">This vault is archived and cannot be unlocked. To unlock it, a vault owner must unarchive it.</string>
-	<string name="dialog_hub_vault_archived_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-
 	<string name="dialog_restore_successful_title">Restore Successful</string>
 	<string name="dialog_restore_successful_message">Your purchase has been restored and is now active on this device.</string>
 	<string name="dialog_restore_successful_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
@@ -663,14 +632,6 @@
 	<string name="dialog_restore_failed_title">Restore Failed</string>
 	<string name="dialog_restore_failed_message">We couldn\u0027t reach the Play Store. Please check your connection and try again.</string>
 	<string name="dialog_restore_failed_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-
-	<string name="dialog_hub_user_setup_required_title">User setup required</string>
-	<string name="dialog_hub_user_setup_required_hint">To proceed, please complete the steps required in your Hub user profile.</string>
-	<string name="dialog_hub_user_setup_required_neutral_button">Go to Profile</string>
-	<string name="dialog_hub_user_setup_required_negative_button" translatable="false">@string/dialog_button_cancel</string>
-
-	<string name="dialog_hub_check_host_authenticity_title">Trust this hosts?</string>
-	<string name="dialog_hub_check_host_authenticity_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
 	<string name="permission_snackbar_auth_local_vault">Voidbox needs storage access to use local vaults</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox needs storage access to use auto photo upload</string>
@@ -747,8 +708,6 @@
 	<string name="notification_update_check_finished_latest">Latest version installed</string>
 
 	<string name="notification_authenticating">Authenticating&#8230;</string>
-
-	<string name="notification_cleared_trusted_hosts">Cleared trusted hosts</string>
 
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_thumbnails">Thumbnails</string>

@@ -35,13 +35,6 @@
 	<string name="error_no_such_bucket">バケットがありません</string>
 	<string name="error_masterkey_location_not_supported">好きな場所に Masterkey を置くことはまだできません</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droidアプリと通信ができません。インストールしてありませんか？</string>
-	<string name="error_hub_vault_operation_not_supported">ハブではサポートされていない金庫の操作です</string>
-	<string name="error_hub_authentication_failed">ハブに対する認証に失敗しました</string>
-	<string name="error_hub_device_already_register_for_other_user">このデバイスは既に別のユーザーに登録されています。ユーザーアカウントを変更するか、別のデバイスを使用してください。</string>
-	<string name="error_hub_invalid_setup_code">アカウントキーが無効です。</string>
-	<string name="error_hub_invalid_version">サポートされていないハブのバージョンです。</string>
-	<string name="error_hub_unlock_pre_31">Hub は Android 12 以降でのみサポートされています。</string>
-	<string name="error_hub_not_trustworthy">ハブは信頼できません。</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_license_check_benefit_family_sharing">ファミリー共有</string>
 	<string name="screen_license_check_benefit_write_access">金庫への書き込みアクセス</string>
@@ -202,7 +195,6 @@
 	<string name="screen_settings_live_search_summary">クエリを入力中に検索結果を更新する</string>
 	<string name="screen_settings_glob_search">glob パターンを使用して検索</string>
 	<string name="screen_settings_glob_search_summary">alice.*.jpg のような glob パターン一致を使用する</string>
-	<string name="screen_hub_reset_unknown_hub_hosts_title">不明なハブのホストをリセット</string>
 	<string name="screen_settings_section_auto_lock">自動的な施錠</string>
 	<string name="screen_settings_auto_lock_timeout">次の場合に施錠する</string>
 	<string name="screen_settings_auto_lock_on_screen_lock">画面がロックされたとき</string>
@@ -383,26 +375,8 @@
 	<string name="dialog_cbc_password_vaults_migration_title">金庫のパスワード移行が必要です</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">セキュリティ強化のため、金庫ごとに生体認証を２回ずつ要求されます。これは最新技術で金庫のパスワードを保護し続けるために必要です。これを行いたくない場合は保存されたパスワードが削除されます。</string>
 	<string name="dialog_cbc_password_vaults_migration_action">移行</string>
-	<string name="dialog_create_hub_device_title">ハブデバイスを登録</string>
-	<string name="dialog_create_hub_device_name_label">名前</string>
-	<string name="dialog_create_hub_device_name_hint"></string>
-	<string name="dialog_create_hub_device_name_empty">名前を空にすることはできません。</string>
-	<string name="dialog_create_hub_device_setup_code_label">アカウントキー</string>
-	<string name="dialog_create_hub_device_setup_code_hint">アカウントキーは新しいアプリやブラウザからログインするために必要です。プロフィール中に記載されています。</string>
-	<string name="dialog_create_hub_device_setup_code_empty">アカウントキーは空にできません。</string>
-	<string name="dialog_progress_creating_hub_device_setup">デバイスを作成中&#8230;</string>
-	<string name="dialog_hub_vault_access_forbidden_title">アクセスが拒否されました</string>
-	<string name="dialog_hub_vault_access_forbidden_hint">あなたのユーザーはこの金庫にアクセスする権限がありません。金庫の所有者に権限を認可してもらってください。</string>
-	<string name="dialog_hub_license_upgrade_required_title">ハブライセンスを確認</string>
-	<string name="dialog_hub_license_upgrade_required_hint">Cryptomator Hub インスタンスのライセンスが無効です。ライセンスをアップグレードまたは更新するには、Hub の管理者にご連絡ください。</string>
-	<string name="dialog_hub_vault_archived_title">金庫をアーカイブしました</string>
-	<string name="dialog_hub_vault_archived_hint">この金庫はアーカイブされており解錠できません。解錠するには金庫の所有者がアーカイブを取り消す必要があります。</string>
 	<string name="dialog_restore_successful_title">正常に復元されました</string>
 	<string name="dialog_no_full_version_title">フルバージョンではありません</string>
-	<string name="dialog_hub_user_setup_required_title">ユーザー設定が必要です</string>
-	<string name="dialog_hub_user_setup_required_hint">続行するにはHubユーザープロフィールで必要な手順を完了してください。</string>
-	<string name="dialog_hub_user_setup_required_neutral_button">プロフィールへ移動</string>
-	<string name="dialog_hub_check_host_authenticity_title">このホストを信頼しますか？</string>
 	<string name="permission_snackbar_auth_local_vault">ローカルの金庫を使用するには、Voidbox がストレージにアクセスする許可が必要です</string>
 	<string name="permission_snackbar_auth_auto_upload">自動的に画像をアップロードするには、Voidbox がストレージにアクセスする許可が必要です</string>
 	<string name="permission_snackbar_notifications">金庫の状態などを表示するには、Voidbox に通知権限が必要です。</string>
@@ -454,7 +428,6 @@
 	<string name="notification_open_writable_file_message">編集が完了するまで金庫は施錠されます</string>
 	<string name="notification_update_check_finished_latest">最新版がインストールされています</string>
 	<string name="notification_authenticating">認証中&#8230;</string>
-	<string name="notification_cleared_trusted_hosts">信頼できるホストを消去しました</string>
 	<string name="screen_settings_lru_cache">キャッシュ</string>
 	<string name="screen_settings_lru_cache_toggle_summary">最近アクセスしたファイルを暗号化して端末のローカルにキャッシュし、後で再び開いたときに再利用することができます。</string>
 	<string name="screen_settings_lru_cache_size">キャッシュの合計サイズ</string>
