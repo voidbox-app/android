@@ -70,7 +70,9 @@ class CloudConnectionListPresenter @Inject constructor( //
 			.withCloudType(CloudTypeModel.valueOf(selectedCloudType.get())) //
 			.run(object : DefaultResultHandler<List<Cloud>>() {
 				override fun onSuccess(clouds: List<Cloud>) {
-					view?.showCloudModels(clouds.map { cloud -> cloudModelMapper.toModel(cloud) })
+					// Nextcloud connections are stored as WebDAV; the WebDAV list keeps showing them too
+					val shown = if (selectedCloudType.get() == CloudTypeModel.NEXTCLOUD) clouds.filter { CloudTypeModel.isNextcloud(it) } else clouds
+					view?.showCloudModels(shown.map { cloud -> cloudModelMapper.toModel(cloud) })
 				}
 			})
 	}
@@ -138,6 +140,7 @@ class CloudConnectionListPresenter @Inject constructor( //
 			CloudTypeModel.ONEDRIVE -> addOnedriveCloud()
 			CloudTypeModel.SHAREPOINT -> view?.showDialog(EnterSharepointUrlDialog.newInstance())
 			CloudTypeModel.WEBDAV -> requestActivityResult(ActivityResultCallbacks.addChangeMultiCloud(), Intents.webDavAddOrChangeIntent())
+			CloudTypeModel.NEXTCLOUD -> requestActivityResult(ActivityResultCallbacks.nextcloudLoginFinished(), Intents.nextcloudLoginIntent())
 			CloudTypeModel.PCLOUD -> requestActivityResult(ActivityResultCallbacks.pCloudAuthenticationFinished(), Intents.authenticatePCloudIntent())
 			CloudTypeModel.S3 -> requestActivityResult(ActivityResultCallbacks.addChangeMultiCloud(), Intents.s3AddOrChangeIntent())
 			CloudTypeModel.LOCAL -> openDocumentTree()
@@ -291,6 +294,12 @@ class CloudConnectionListPresenter @Inject constructor( //
 	@Callback
 	fun addChangeMultiCloud(result: ActivityResult?) {
 		loadCloudList()
+	}
+
+	@Callback(dispatchResultOkOnly = false)
+	fun nextcloudLoginFinished(result: ActivityResult) {
+		loadCloudList()
+		(result.intent()?.getSerializableExtra(NextcloudLoginPresenter.LOGIN_ERROR) as? Throwable)?.let { showError(it) }
 	}
 
 	@Callback
