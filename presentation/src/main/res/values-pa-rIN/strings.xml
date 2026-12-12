@@ -304,19 +304,8 @@
 	<string name="dialog_pcloud_credentials_updated_title">\'%1$s\' ਲਈ ਸਨਦਾਂ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ</string>
 	<string name="dialog_cbc_password_vaults_migration_title">ਵਾਲਟ ਦੇ ਪਾਸਵਰਡ ਨੂੰ ਮਾਈਗਰੇਟ ਕਰਨ ਦੀ ਲੋੜ ਹੈ</string>
 	<string name="dialog_cbc_password_vaults_migration_action">ਮਾਈਗਰੇਟ</string>
-	<string name="dialog_create_hub_device_title">Hub ਡਿਵਾਈਸ ਨੂੰ ਰਜਿਸਟਰ ਕਰੋ</string>
-	<string name="dialog_create_hub_device_name_label">ਨਾਂ</string>
-	<string name="dialog_create_hub_device_name_empty">ਨਾਂ ਨੂੰ ਖਾਲੀ ਨਹੀਂ ਛੱਡਿਆ ਜਾ ਸਕਦਾ।</string>
-	<string name="dialog_create_hub_device_setup_code_label">Account Key</string>
-	<string name="dialog_create_hub_device_setup_code_hint">ਤੁਹਾਡੀ Account Key ਨਵੀਆਂ ਐਪਾਂ ਜਾਂ ਬਰਾਊਜ਼ਰਾਂ ਵਿੱਚ ਲਾਗਇਨ ਕਰਨ ਸਮੇਂ ਚਾਹੀਦੀ ਹੈ। ਇਸ ਨੂੰ ਤੁਹਾਡੇ ਪਰੋਫਾਇਲ ਵਿੱਚ ਲੱਭਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
-	<string name="dialog_progress_creating_hub_device_setup">ਡਿਵਾਈਸ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ&#8230;</string>
-	<string name="dialog_hub_vault_access_forbidden_title">ਪਹੁੰਚ ਤੋਂ ਇਨਾਕਰ</string>
-	<string name="dialog_hub_license_upgrade_required_title">Hub ਲਸੰਸ ਦੀ ਜਾਂਚ ਕਰੋ</string>
 	<string name="dialog_restore_successful_title">ਬਹਾਲ ਕਰਨਾ ਕਾਮਯਾਬ ਰਿਹਾ</string>
 	<string name="dialog_no_full_version_title">ਪੂਰਾ ਵਰਜ਼ਨ ਨਹੀਂ ਹੈ</string>
-	<string name="dialog_hub_user_setup_required_title">ਵਰਤੋਂਕਾਰ ਸੈਟਅੱਪ ਚਾਹੀਦਾ ਹੈ</string>
-	<string name="dialog_hub_user_setup_required_hint">ਜਾਰੀ ਰੱਖਣ ਲਈ ਆਪਣੇ Hub ਵਰਤੋਂਕਾਰ ਪਰੋਫਾਇਲ ਵਿੱਚ ਲੋੜੀਂਦੇ ਪੜਾਅ ਪੂਰੇ ਕਰੋ।</string>
-	<string name="dialog_hub_user_setup_required_neutral_button">ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਜਾਓ</string>
 	<!-- # error reports -->
 	<!-- # misc -->
 	<!-- ## file size helper -->
