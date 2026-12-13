@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Oblak već postoji.</string>
 	<string name="error_activity_not_found">Molimo preuzmite program koji može otvoriti ovu datoteku.</string>
 	<string name="error_server_not_found">Poslužitelj nije pronađen.</string>
-	<string name="error_device_policy_manager_not_found">Molimo otvorite postavke svog uređaja i ručno postavite zaključavanje zaslona</string>
 	<string name="error_export_illegal_file_name">Izvoz neuspješan. Uklonite posebne znakove iz imena datoteka i izvezite ponovno.</string>
 	<string name="error_name_contains_invalid_characters">Ne može sadržavati posebne znakove.</string>
 	<string name="error_names_contains_invalid_characters">Nazivi datoteka ne mogu sadržavati posebne znakove.</string>
 	<string name="error_vault_name_contains_invalid_characters">Naziv trezora ne može sadržavati posebne znakove.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Neuspješno dešifriranje WebDAV lozinke, molimo ponovno ju dodajte u postavke</string>
 	<string name="error_play_services_not_available">Usluge za Google Play nisu instalirane</string>
-	<string name="error_biometric_auth_aborted">Biometrijska autentikacija prekinuta</string>
 	<string name="error_vault_version_mismatch">Verzija navedena u %1$s je drugačija od one u %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ne odgovara onom u %2$s</string>
 	<string name="error_vault_config_loading">Opća greška kod učitavanja postavki trezora</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nepostojeća kanta</string>
 	<string name="error_masterkey_location_not_supported">Prilagođena lokacija glavnog ključa još nije podržano</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Dobrodošli</string>
 	<string name="screen_welcome_continue_button">Nastavi</string>
 	<string name="screen_welcome_screen_lock_button">Postaviti zaključavanje zaslona</string>
 	<string name="next">Sljedeći</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Lokalna pohrana</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox treba pristup pohrani da izveze datoteke</string>
-	<string name="permission_message_upload_file">Voidbox treba pristup pohrani da prenese datoteke</string>
-	<string name="permission_message_share_file">Voidbox treba pristup pohrani da dijeli datoteke</string>
 	<string name="permission_revoked_re_request_permission">Voidbox je izgubio dozvolu pristupa ovoj lokaciji. Ponovno odaberite mapu za povrat dozvole.</string>
 	<string name="snack_bar_action_title_settings">Postavke</string>
 	<string name="snack_bar_action_title_search">Traži</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Izradi novi trezor</string>
 	<string name="screen_vault_list_action_add_existing_vault">Dodaj postojeći trezor</string>
 	<string name="screen_vault_list_vault_action_delete">Ukloni</string>
-	<string name="screen_vault_list_vault_creation_hint">Dodirnite ovdje za izradu novog trezora</string>
 	<string name="screen_vault_list_change_password_successful">Lozinka je uspješno promijenjena</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Trezor</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datoteka izvezena</string>
 	<string name="screen_file_browser_msg_files_exported">Datoteke izvezene</string>
 	<string name="screen_file_browser_nothing_to_export">Ništa za izvoz</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Neuspješno stvaranje mape za preuzimanje</string>
 	<string name="screen_file_browser_node_action_share">Podijeli</string>
 	<string name="screen_file_browser_node_action_rename">Preimenuj</string>
 	<string name="screen_file_browser_node_action_edit_text">Izmjeni</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Usluga u oblaku</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Odaberi lokaciju</string>
-	<string name="screen_cloud_connections_no_connections">Dodirnite ovdje za dodavanje lokacija</string>
 	<string name="screen_cloud_error_webdav_not_supported">Čini se da poslužitelj nije WebDAV kompatibilan</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nije pronađen upravitelj dodateka koji podržava otvaranje mapa</string>
 	<!-- ## screen: webdav settings -->
@@ -219,9 +210,6 @@
 	<string name="dialog_vault_not_found_title">Trezor %1$s nije pronađen</string>
 	<string name="dialog_vault_not_found_message">Trezor je preimenovan, pomaknut ili obrisan. Uklonite trezor s liste i dodajte ga ponovno za nastavak. Ukloniti sada?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Ukloni</string>
-	<string name="dialog_existing_file_title">Datoteka već postoji</string>
-	<string name="dialog_existing_file_positive_button">Zamijeni</string>
-	<string name="dialog_existing_file_message">Datoteka s imenom \'%1$s\' već postoji.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Preskoči postojeće</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Zamijeni sve</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Zamijeni postojeće</string>
@@ -307,7 +295,6 @@
 	<string name="dialog_no_more_images_to_display">Nema više slika za prikaz&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Vjerodajnice od \'%1$s\' ažurirane</string>
 	<string name="dialog_pcloud_credentials_updated">Ako ste namjeravali dodati novi pCloud račun, dodirnite ovaj url <a href="https://www.pcloud.com">www.pcloud.com</a>, odjavite se s trenutačnog računa i ponovno dodirnite \'+\' u ovoj aplikaciji za stvaranje nove veze u oblaku.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox treba pristup pohrani da koristi lokalne trezore</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox treba pristup pohrani da koristi automatski prijenos slika</string>
 	<!-- # error reports -->
 	<!-- # misc -->

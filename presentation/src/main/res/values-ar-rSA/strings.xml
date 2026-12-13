@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">موفر الخدمة السحابية موجود مسبقاً.</string>
 	<string name="error_activity_not_found">الرجاء تحميل تطبيق يمكنه فتح هذا الملف.</string>
 	<string name="error_server_not_found">لم يتم العثور على المخدم.</string>
-	<string name="error_device_policy_manager_not_found">الرجاء فتح إعدادات جهازك وتعيين قفل الشاشة يدوياً</string>
 	<string name="error_export_illegal_file_name">فشل التصدير. حاول إزالة المحارف الخاصة من أسماء الملفات وتصديرها مرة أخرى.</string>
 	<string name="error_name_contains_invalid_characters">لا يمكن أن يحتوي على محارف خاصة.</string>
 	<string name="error_names_contains_invalid_characters">اسم الملف لا يمكن أن يحتوي على محارف خاصة.</string>
 	<string name="error_vault_name_contains_invalid_characters">اسم المخزن لا يمكن أن يحتوي على محارف خاصة.</string>
 	<string name="error_failed_to_decrypt_webdav_password">فشل فك تشفير كلمة المرور WebDAV، الرجاء إضافتها في الإعدادات</string>
 	<string name="error_play_services_not_available">خدمات متجر Google غير مثبتة!</string>
-	<string name="error_biometric_auth_aborted">تم إلغاء استخدام البصمة في عملية التوثيق</string>
 	<string name="error_vault_version_mismatch">الإصدار المحدد في %1$s مختلف عن %2$s</string>
 	<string name="error_vault_key_invalid">%1$s لا يتطابق مع هذا %2$s</string>
 	<string name="error_vault_config_loading">خطأ عام أثناء تحميل إعدادات المخزن</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">لا يوجد مخزن بهذه المعلومات في S3</string>
 	<string name="error_masterkey_location_not_supported">موقع المفتاح الرئيسي غير مدعوم بعد</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">أهلاً وسهلاً</string>
 	<string name="screen_welcome_notifications_title">ابقَ على اطلاع</string>
 	<string name="screen_welcome_notifications_message">اسمح بالإشعارات حتى يتمكن Voidbox من إبلاغك بالنشاط في الخلفية أو التحميل التلقائي أو الأحداث المهمة الأخرى.</string>
 	<string name="screen_welcome_notifications_button">السماح بالإشعارات</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">ذاكرة التخزين المحلية</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox يحتاج صلاحية الوصول الي التخزين لكي يستطيع تصدير الملفات</string>
-	<string name="permission_message_upload_file">Voidbox يحتاج صلاحية الوصول الي التخزين لكي يستطيع رفع الملفات</string>
-	<string name="permission_message_share_file">Voidbox يحتاج صلاحية الوصول الي التخزين لكي تستطيع مشاركة الملفات</string>
 	<string name="permission_revoked_re_request_permission">لقد فقد Voidbox الإذن للوصول إلى هذا الموقع. الرجاء تحديد هذا المجلد مرة أخرى لاستعادة الإذن.</string>
 	<string name="snack_bar_action_title_settings">الإعدادات</string>
 	<string name="snack_bar_action_title_search">بحث</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">إنشاء مخزن جديد</string>
 	<string name="screen_vault_list_action_add_existing_vault">إضافة مخزن موجود مسبقاً</string>
 	<string name="screen_vault_list_vault_action_delete">حذف</string>
-	<string name="screen_vault_list_vault_creation_hint">أنقر هنا لإنشاء خزينة جديدة</string>
 	<string name="screen_vault_list_change_password_successful">تم تغيير كلمة المرور بنجاح</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">الخزينة</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">تم تصدير الملف</string>
 	<string name="screen_file_browser_msg_files_exported">تم تصدير الملفات</string>
 	<string name="screen_file_browser_nothing_to_export">لا يوجد شيء للتصدير</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">فشل إنشاء مجلد التحميل</string>
 	<string name="screen_file_browser_node_action_share">مشاركة</string>
 	<string name="screen_file_browser_node_action_rename">إعادة تسمية</string>
 	<string name="screen_file_browser_node_action_edit_text">تعديل</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">الخدمات السحابية</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">اختر المسار</string>
-	<string name="screen_cloud_connections_no_connections">انقر هنا لإضافة مسارات</string>
 	<string name="screen_cloud_error_webdav_not_supported">لا يبدو أن الخادم متوافق مع WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">لم يتم العثور على مدير ملفات يدعم فتح مجلدات الملفات</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">المخزن %1$s غير موجود</string>
 	<string name="dialog_vault_not_found_message">تم حذف، نقل أو تغيير اسم الخزنة. قم بحذف هذه الخزنة من اللائحة ثم أضفها مرة أخرى للمتابعة. هل تود حذفها الآن؟</string>
 	<string name="dialog_vault_not_found_positive_button_text">حذف</string>
-	<string name="dialog_existing_file_title">الملف موجود مسبقا</string>
-	<string name="dialog_existing_file_positive_button">إستبدال</string>
-	<string name="dialog_existing_file_message">الملف المسمى \'%1$s\' موجود بالفعل.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">ابقاء الملفات الموجودة</string>
 	<string name="dialog_replace_positive_button_all_files_exist">استبدل الكلّ</string>
 	<string name="dialog_replace_positive_button_some_files_exist">استبدال الموجود</string>
@@ -323,7 +311,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">مطلوب نقل كلمة مرور الخزنة</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">بسبب التحسينات الأمنية، سوف يطلب منك المصادقة البيومترية مرتين لكل خزانة لإعادة تشفير كلمات المرور الخاصة بك. هذا ضروري للاستمرار في حماية كلمات المرور الخاصة بالمخزن مع أحدث التكنولوجيا. إذا كنت لا ترغب في أن يحدث ذلك، سيتم إزالة كلمات المرور المخزنة.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">نقل</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox يحتاج صلاحية الوصول إلي التخزين ليستطيع استعمال الخزائن المحلية</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox يحتاج صلاحية الوصول إلي التخزين ليستطيع تحميل الصور تلقائيا</string>
 	<string name="permission_snackbar_notifications">Voidbox يحتاج إلى صَلاحِيَة إظهار الإشعارات لعرض حالة المخزن على سبيل المثال</string>
 	<!-- # error reports -->

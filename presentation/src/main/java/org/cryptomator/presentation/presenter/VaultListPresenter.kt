@@ -1,10 +1,6 @@
 package org.cryptomator.presentation.presenter
 
 import android.Manifest
-import android.app.KeyguardManager
-import android.app.admin.DevicePolicyManager
-import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -43,7 +39,6 @@ import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper
 import org.cryptomator.presentation.ui.activity.WelcomeActivity
 import org.cryptomator.presentation.ui.activity.view.VaultListView
 import org.cryptomator.presentation.ui.dialog.AppIsObscuredInfoDialog
-import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
 import org.cryptomator.presentation.ui.dialog.EnterPasswordDialog
 import org.cryptomator.presentation.ui.dialog.VaultsRemovedDuringMigrationDialog
@@ -115,14 +110,6 @@ class VaultListPresenter @Inject constructor( //
 	fun prepareView() {
 		if (launchWelcomeFlowIfNeeded()) {
 			return
-		}
-
-		if (!sharedPreferencesHandler.isScreenLockDialogAlreadyShown) {
-			val keyguardManager = context().getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-			if (!keyguardManager.isDeviceSecure) {
-				view?.showDialog(AskForLockScreenDialog.newInstance())
-			}
-			sharedPreferencesHandler.setScreenLockDialogAlreadyShown()
 		}
 
 		sharedPreferencesHandler.vaultsRemovedDuringMigration()?.let {
@@ -526,17 +513,6 @@ class VaultListPresenter @Inject constructor( //
 
 	fun onRenameVaultClicked(vaultModel: VaultModel) {
 		startVaultAction(vaultModel, VaultAction.RENAME)
-	}
-
-	fun onAskForLockScreenFinished(setScreenLock: Boolean) {
-		if (setScreenLock) {
-			try {
-				view?.activity()?.startActivity(Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD))
-			} catch (e: ActivityNotFoundException) {
-				Timber.tag("VaultListPresenter").d(e, "Device Policy Manager not found")
-				view?.showError(R.string.error_device_policy_manager_not_found)
-			}
-		}
 	}
 
 	fun onFilteredTouchEventForSecurity() {

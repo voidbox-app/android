@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">אחסון ענן זה כבר בשימוש.</string>
 	<string name="error_activity_not_found">אנא הורד אפליקציה שתומכת בפתיחה של קובץ זה.</string>
 	<string name="error_server_not_found">שרת לא נמצא.</string>
-	<string name="error_device_policy_manager_not_found">אנא הפעל מסך נעילה בהגדרות המכשיר</string>
 	<string name="error_export_illegal_file_name">הייצוא נכשל. מחק תווים מיוחדים משמות הקבצים ונסה שוב.</string>
 	<string name="error_name_contains_invalid_characters">הקלט לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_names_contains_invalid_characters">שם קובץ לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_vault_name_contains_invalid_characters">שם הכספת לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_failed_to_decrypt_webdav_password">פענוח סיסמת WebDAV נכשל, וודא בהגדרות האפליקצייה שהסיסמה שהוכנסה נכונה</string>
 	<string name="error_play_services_not_available">שירותי Google Play אינם מותקנים</string>
-	<string name="error_biometric_auth_aborted">אימות ביומטרי הופסק</string>
 	<string name="error_vault_version_mismatch">הגרסה ב %1$s שונה מזו שב %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ו %2$s אינם תואמים</string>
 	<string name="error_vault_config_loading">שגיאה כללית בזמן טעינת הגדרות הכספת</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">דלי לא נמצא</string>
 	<string name="error_masterkey_location_not_supported">שינוי מיקום ה Masterkey עדיין לא נתמך</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">ברוך הבא</string>
 	<string name="screen_welcome_continue_button">המשך</string>
 	<string name="screen_welcome_screen_lock_button">הגדר נעילת מסך</string>
 	<string name="next">הבא</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">אחסון מקומי</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לייצא קבצים</string>
-	<string name="permission_message_upload_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי להעלות קבצים</string>
-	<string name="permission_message_share_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לשתף קבצים</string>
 	<string name="permission_revoked_re_request_permission">Voidbox איבד את הרשאות הגישה לתיקייה זו. אנא בחר תיקייה זו בשנית כדי להחזיר את הרשאה.</string>
 	<string name="snack_bar_action_title_settings">הגדרות</string>
 	<string name="snack_bar_action_title_search">חיפוש</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">צור כספת חדשה</string>
 	<string name="screen_vault_list_action_add_existing_vault">הוסף כספת קיימת</string>
 	<string name="screen_vault_list_vault_action_delete">הסר</string>
-	<string name="screen_vault_list_vault_creation_hint">לחץ כאן ליצירת כספת חדשה</string>
 	<string name="screen_vault_list_change_password_successful">הסיסמא שונתה בהצלחה</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">כספת</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">הקובץ יוצא</string>
 	<string name="screen_file_browser_msg_files_exported">הקבצים יוצאו</string>
 	<string name="screen_file_browser_nothing_to_export">אין מה לייצא</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">יצירת תיקיית הורדות נכשלה</string>
 	<string name="screen_file_browser_node_action_share">שתף</string>
 	<string name="screen_file_browser_node_action_rename">שנה שם</string>
 	<string name="screen_file_browser_node_action_edit_text">ערוך</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">שירותי אחסון בענן</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">בחר מיקום</string>
-	<string name="screen_cloud_connections_no_connections">לחץ כאן להוספת מיקומים</string>
 	<string name="screen_cloud_error_webdav_not_supported">נראה שהשרת אינו תומך ב WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">לא נמצא סייר קבצים שתומך בפתיחה של תיקיות</string>
 	<!-- ## screen: webdav settings -->
@@ -219,9 +210,6 @@
 	<string name="dialog_vault_not_found_title">הכספת %1$s לא נמצאה</string>
 	<string name="dialog_vault_not_found_message">ה Vault הנבחר נמחק, הועבר או השם השתנה. נא להסיר את ה Vault מהרשימה ולהוסיף מחדש בכדי להמשיך. להסיר עכשיו?</string>
 	<string name="dialog_vault_not_found_positive_button_text">הסר</string>
-	<string name="dialog_existing_file_title">הקובץ כבר קיים</string>
-	<string name="dialog_existing_file_positive_button">החלף</string>
-	<string name="dialog_existing_file_message">כבר קיים קובץ בשם %1$s.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">דלג על קיימים</string>
 	<string name="dialog_replace_positive_button_all_files_exist">החלף הכל</string>
 	<string name="dialog_replace_positive_button_some_files_exist">החלף קיימים</string>
@@ -307,7 +295,6 @@
 	<string name="dialog_no_more_images_to_display">אין עוד תמונות להציג&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">פרטי ההתחברות של \'%1$s\' עודכנו</string>
 	<string name="dialog_pcloud_credentials_updated">אם ברצונך להוסיף חשבון pCloud חדש, לחץ על הקישור <a href="https://www.pcloud.com">www.pcloud.com</a>, התנתק מהחשבון הנוכחי ולחץ על ה \'+\' בישום זה ליצירת חיבור ענן חדש.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי להשתמש בכספת מקומית</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לבצע העלאה אוטומטית של תמונות</string>
 	<string name="permission_snackbar_notifications">Voidbox צריך הרשאה לשליחת התראות על מנת, לדוגמה, להציג לכם את מצב הכספת</string>
 	<!-- # error reports -->

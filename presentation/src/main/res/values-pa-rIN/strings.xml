@@ -16,13 +16,11 @@
 	<string name="error_cloud_already_exists">ਕਲਾਉਡ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।</string>
 	<string name="error_activity_not_found">ਇਸ ਫ਼ਾਇਲ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਐਪ ਡਾਊਨਲੋਡ ਕਰੋ ਜੀ।</string>
 	<string name="error_server_not_found">ਸਰਵਰ ਨਹੀਂ ਲੱਭਿਆ।</string>
-	<string name="error_device_policy_manager_not_found">ਆਪਣੇ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਖੋਲ੍ਹੋ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਖੁਦ ਸੈੱਟ ਕਰੋ</string>
 	<string name="error_name_contains_invalid_characters">ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
 	<string name="error_names_contains_invalid_characters">ਫਾਇਲ ਦੇ ਨਾਂ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
 	<string name="error_vault_name_contains_invalid_characters">ਵਾਲਟ ਦੇ ਨਾਂ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
 	<string name="error_play_services_not_available">Google Play ਸੇਵਾਵਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਹਨ</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">ਜੀ ਆਇਆਂ ਨੂੰ</string>
 	<string name="screen_welcome_continue_button">ਜਾਰੀ ਰੱਖੋ</string>
 	<string name="screen_welcome_screen_lock_button">ਸਕਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰੋ</string>
 	<string name="next">ਅੱਗੇ</string>
@@ -32,9 +30,6 @@
 	<string name="cloud_names_local_storage">ਲੋਕਲ ਸਟੋਰੇਜ਼</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox ਨੂੰ ਫ਼ਾਇਲਾਂ ਐਕਸਪੋਰਟ ਕਰਨ ਲਈ ਸਟੋਰੇਜ਼ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
-	<string name="permission_message_upload_file">Voidbox ਨੂੰ ਫ਼ਾਇਲਾਂ ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਸਟੋਰੇਜ਼ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
-	<string name="permission_message_share_file">Voidbox ਨੂੰ ਫ਼ਾਇਲਾਂ ਸਾਂਝੀਆਂ ਕਰਨ ਲਈ ਸਟੋਰੇਜ਼ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ਨੇ ਇਸ ਟਿਕਾਣੇ ਲਈ ਪਹੁੰਚ ਦੀ ਮਨਜ਼ੂਰ ਗੁਆ ਦਿੱਤੀ ਹੈ। ਮਨਜ਼ੂਰੀ ਨੂੰ ਬਹਾਲ ਕਰਨ ਵਾਸਤੇ ਇਸ ਫੋਲਡਰ ਨੂੰ ਮੁੜ ਚੁਣੋ।</string>
 	<string name="snack_bar_action_title_settings">ਸੈਟਿੰਗਾਂ</string>
 	<string name="snack_bar_action_title_search">ਖੋਜੋ</string>
@@ -53,7 +48,6 @@
 	<string name="screen_vault_list_action_create_new_vault">ਨਵਾਂ ਵਾਲਟ ਬਣਾਓ</string>
 	<string name="screen_vault_list_action_add_existing_vault">ਮੌਜੂਦਾ ਵਾਲਟ ਨੂੰ ਜੋੜੋ</string>
 	<string name="screen_vault_list_vault_action_delete">ਹਟਾਓ</string>
-	<string name="screen_vault_list_vault_creation_hint">ਨਵਾਂ ਵਾਲਟ ਬਣਾਉਣ ਲਈ ਇੱਥੇ ਛੂਹੋ</string>
 	<string name="screen_vault_list_change_password_successful">ਪਾਸਵਰਡ ਨੂੰ ਕਾਮਯਾਬੀ ਨਾਲ ਬਦਲਿਆ</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">ਵਾਲਟ</string>
@@ -75,7 +69,6 @@
 	<string name="screen_file_browser_msg_file_exported">ਫਾਇਲ ਐਕਸਪੋਰਟ ਕੀਤੀ</string>
 	<string name="screen_file_browser_msg_files_exported">ਫਾਇਲਾਂ ਨੂੰ ਐਕਸਪੋਰਟ ਕੀਤਾ</string>
 	<string name="screen_file_browser_nothing_to_export">ਐਕਸਪੋਰਟ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">ਡਾਊਨਲੋਡ ਡਾਇਰੈਕਟਰੀ ਬਣਾਉਣ ਲਈ ਅਸਫ਼ਲ ਹੈ</string>
 	<string name="screen_file_browser_node_action_share">ਸਾਂਝਾ ਕਰੋ</string>
 	<string name="screen_file_browser_node_action_rename">ਨਾਂ ਬਦਲੋ</string>
 	<string name="screen_file_browser_node_action_edit_text">ਸੋਧੋ</string>
@@ -104,7 +97,6 @@
 	<string name="screen_choose_cloud_service_title">ਕਲਾਉਡ ਸੇਵਾ</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">ਟਿਕਾਣੇ ਨੂੰ ਚੁਣੋ</string>
-	<string name="screen_cloud_connections_no_connections">ਟਿਕਾਣੇ ਨੂੰ ਜੋੜਨ ਲਈ ਇੱਥੇ ਛੂਹੋ</string>
 	<!-- ## screen: webdav settings -->
 	<string name="screen_webdav_settings_url_port_label">URL</string>
 	<string name="screen_webdav_settings_username_label">ਵਰਤੋਂਕਾਰ ਨਾਂ</string>
@@ -194,9 +186,6 @@
 	<string name="dialog_vault_not_found_title">%1$s ਵਾਲਟ ਨਹੀਂ ਲੱਭਿਆ</string>
 	<string name="dialog_vault_not_found_message">ਵਾਲਟ ਦਾ ਨਾਂ ਬਦਲਿਆ ਗਿਆ, ਹਿਲਾਇਆ ਗਿਆ ਜਾਂ ਹਟਾਇਆ ਗਿਆ ਹੈ। ਸੂਚੀ ਤੋਂ ਇਸ ਵਾਲਟ ਨੂੰ ਹਟਾਓ ਅਤੇ ਜਾਰੀ ਰੱਖਣ ਲਈ ਇਸ ਨੂੰ ਫੇਰ ਜੋੜੋ। ਹੁਣੇ ਹਟਾਉਣਾ ਹੈ?</string>
 	<string name="dialog_vault_not_found_positive_button_text">ਹਟਾਓ</string>
-	<string name="dialog_existing_file_title">ਫਾਇਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ</string>
-	<string name="dialog_existing_file_positive_button">ਬਦਲੋ</string>
-	<string name="dialog_existing_file_message">\'%1$s\' ਨਾਂ ਨਾਲ ਫਾਇਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">ਮੌਜੂਦਾ ਨੂੰ ਛੱਡੋ</string>
 	<string name="dialog_replace_positive_button_all_files_exist">ਸਭ ਨੂੰ ਬਦਲੋ</string>
 	<string name="dialog_replace_positive_button_some_files_exist">ਮੌਜੂਦਾ ਨੂੰ ਬਦਲੋ</string>

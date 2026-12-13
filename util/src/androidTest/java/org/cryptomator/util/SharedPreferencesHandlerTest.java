@@ -24,17 +24,6 @@ public class SharedPreferencesHandlerTest {
 	}
 
 	@Test
-	public void testIsScreenLockDialogAlreadyShownWithoutSetLeadsToFalse() {
-		assertThat(inTest.isScreenLockDialogAlreadyShown(), is(false));
-	}
-
-	@Test
-	public void testFingerprintDialogAlreadyShownWithSetLeadsToTrue() {
-		inTest.setScreenLockDialogAlreadyShown();
-		assertThat(inTest.isScreenLockDialogAlreadyShown(), is(true));
-	}
-
-	@Test
 	public void testDefaultLockTimeout() {
 		assertThat(inTest.getLockTimeout(), is(LockTimeout.ONE_MINUTE));
 	}

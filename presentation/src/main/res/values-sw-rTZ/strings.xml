@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Wingu tayari lipo.</string>
 	<string name="error_activity_not_found">Tafadhali pakua programu amabyo inaweza kufungua faili hii.</string>
 	<string name="error_server_not_found">Server haijapatikana.</string>
-	<string name="error_device_policy_manager_not_found">Tafadhali fungua mpangilio wa kifaa chako na useti loku ya skrini kwa mkono</string>
 	<string name="error_export_illegal_file_name">Uhamishaji umeshindikana. Jaribu kuondoa vibambo maalum kutoka kwa majina ya faili na kuhamisha tena.</string>
 	<string name="error_name_contains_invalid_characters">Haiwezi kuwa na vibambo maalum.</string>
 	<string name="error_names_contains_invalid_characters">Jina na la faili haliwezi kuwa na vibambo maalum.</string>
 	<string name="error_vault_name_contains_invalid_characters">Jina la kuba haliwezi kuwa na vibambo maalum.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Imeshindwa kusimbua neno la siri ya WebDAV, tafadhali ongeza tena katika mpangilio</string>
 	<string name="error_play_services_not_available">Huduma ya Google Play haijasanikishwa</string>
-	<string name="error_biometric_auth_aborted">Uhalalishaji wan biometriska umefutwa</string>
 	<string name="error_vault_version_mismatch">Toleo lililobainishwa katika %1$s ni tofati na %2$s</string>
 	<string name="error_vault_key_invalid">%1$s hailingani na hii %2$s</string>
 	<string name="error_vault_config_loading">Kosa la jumla wakati wa kupakia conf ya kuba</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Hakuna ndoo ya utafutaji</string>
 	<string name="error_masterkey_location_not_supported">Mahali maalumu pa Masterkey bado haijategemezwa bado</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Karibu</string>
 	<string name="screen_welcome_continue_button">Endelea</string>
 	<string name="screen_welcome_screen_lock_button">Weka kufuli skrini</string>
 	<string name="next">Nyingine</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Hifadhi ya ndani</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox inahitaji ufikiaji wa kuhifadhi ili kuhamisha mafaili</string>
-	<string name="permission_message_upload_file">Voidbox inahitaji ufikiaji wa kuhifadhi ili kupakia mafaili</string>
-	<string name="permission_message_share_file">Voidbox inahitaji ufikiaji wa kuhifadhi ili kusiriki mafaili</string>
 	<string name="permission_revoked_re_request_permission">Voidbox imepoteza ruhusa ya kufikia mahali hapa. Tafadhali teua kabrasha hili tena ili kurejesha kibali.</string>
 	<string name="snack_bar_action_title_settings">Kipimo</string>
 	<string name="snack_bar_action_title_search">Tafuta</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Unda kuba mpya</string>
 	<string name="screen_vault_list_action_add_existing_vault">Ongeza kuba iliyopo</string>
 	<string name="screen_vault_list_vault_action_delete">Ondoa</string>
-	<string name="screen_vault_list_vault_creation_hint">Gusa hapa ili kuunda kuba mpya</string>
 	<string name="screen_vault_list_change_password_successful">Neno la siri limebadilishwa kwa ufanisi</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Kuba</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Faili imehamishwa</string>
 	<string name="screen_file_browser_msg_files_exported">Faili zilizohamishwa</string>
 	<string name="screen_file_browser_nothing_to_export">Hakuna kitu cha kuuza nje</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Kuunda mpangilio orodha wa upakuaji umeshindikana</string>
 	<string name="screen_file_browser_node_action_share">Kushiriki</string>
 	<string name="screen_file_browser_node_action_rename">Ita jina jipya</string>
 	<string name="screen_file_browser_node_action_edit_text">Hariri</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Huduma ya wingu</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Chagua mahali</string>
-	<string name="screen_cloud_connections_no_connections">Gusa hapa ili kuongeza maeneo</string>
 	<string name="screen_cloud_error_webdav_not_supported">Seva haionekani kuwa sambamba na WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Hakuna faili maneja lililopatikana inasaidia kufungua saraka</string>
 	<!-- ## screen: webdav settings -->
@@ -219,9 +210,6 @@
 	<string name="dialog_vault_not_found_title">Kuba%1$s haijapatikana</string>
 	<string name="dialog_vault_not_found_message">Kuba imepewa jina jipya, kuhamishwa au kufutwa. Ondoa kuba hii kutoka kwenye orodha na uiongeze tena ili kuendelea. Ondoa sasa?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Ondoa</string>
-	<string name="dialog_existing_file_title">Faili tayari ipo</string>
-	<string name="dialog_existing_file_positive_button">Badilisha</string>
-	<string name="dialog_existing_file_message">Faili inayoitwa \'%1$s\' tayari ipo.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Ruka iliyopo</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Badilisha yote</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Badilisha iliyopo</string>
@@ -307,7 +295,6 @@
 	<string name="dialog_no_more_images_to_display">Hakuna picha zaidi za kuonyesha&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Hati za utambulisho za \'%1$s\' zimesasishwa</string>
 	<string name="dialog_pcloud_credentials_updated">Ikiwa ulitaka kuongeza akaunti mpya ya pCloud, gusa url hii <a href="https://www.pcloud.com">www.pcloud.com</a>, ondoka kwenye akaunti ya sasa na uguse tena \'+\' katika programu hii ili kuunda muunganisho mpya wa wingu.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox inahitaji ufikiaji wa kuhifadhi ili kutumia kuba za ndani</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox inahitaji ufikiaji wa kuhifadhi ili kutumia upakiaji wa picha kiotomatiki</string>
 	<string name="permission_snackbar_notifications">Voidbox inahitaji ruhusa za taarifa ili kuonyesha hali ya kuba kwa mfano</string>
 	<!-- # error reports -->

@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Облакът вече съществува.</string>
 	<string name="error_activity_not_found">Изтеглете приложение, което може да отвори този файл.</string>
 	<string name="error_server_not_found">Сървърът не е намерен.</string>
-	<string name="error_device_policy_manager_not_found">Отворете настройките на устройството и ръчно задайте заключване на екрана</string>
 	<string name="error_export_illegal_file_name">Експортирането е неуспешно. Премахнете специалните знаци от имената на файловете и опитайте отново.</string>
 	<string name="error_name_contains_invalid_characters">Не са позволени специални знаци.</string>
 	<string name="error_names_contains_invalid_characters">Имената на файловете не трябва да съдържат специални знаци.</string>
 	<string name="error_vault_name_contains_invalid_characters">Имената на хранилищата не трябва да съдържат специални знаци.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Неуспешно декриптиране на паролата за WebDAV, добавете я отново от настройките</string>
 	<string name="error_play_services_not_available">Услугите на Google Play не са инсталирани</string>
-	<string name="error_biometric_auth_aborted">Биометричното удостоверяване е прекъснато</string>
 	<string name="error_vault_version_mismatch">Посочената версия в %1$s е различна от тази в %2$s</string>
 	<string name="error_vault_key_invalid">%1$s не съвпада с %2$s</string>
 	<string name="error_vault_config_loading">Обща грешка при зареждане на настройките на хранилището</string>
@@ -39,9 +37,6 @@
 	<string name="cloud_names_local_storage">Местно хранилище</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">За да експортира файлове Криптоматор иска достъп до местното хранилище</string>
-	<string name="permission_message_upload_file">За да качва файлове Криптоматор иска достъп до местното хранилище</string>
-	<string name="permission_message_share_file">За да споделя файлове Криптоматор иска достъп до местното хранилище</string>
 	<string name="permission_revoked_re_request_permission">Криптоматор е загубил достъпа до тук. За да го възстановите изберете папката отново.</string>
 	<string name="snack_bar_action_title_settings">Настройки</string>
 	<string name="snack_bar_action_title_search">Търсене</string>
@@ -60,7 +55,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Ново хранилище</string>
 	<string name="screen_vault_list_action_add_existing_vault">Добавяне на съществуващо хранилище</string>
 	<string name="screen_vault_list_vault_action_delete">Премахване</string>
-	<string name="screen_vault_list_vault_creation_hint">Докоснете за създаване на хранилище</string>
 	<string name="screen_vault_list_change_password_successful">Паролата е сменена</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Хранилище</string>
@@ -82,7 +76,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файлът е експортиран</string>
 	<string name="screen_file_browser_msg_files_exported">Файловете са експортирани</string>
 	<string name="screen_file_browser_nothing_to_export">Няма нищо за експортиране</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Грешка при създаване на папка за изтегляне</string>
 	<string name="screen_file_browser_node_action_share">Споделяне</string>
 	<string name="screen_file_browser_node_action_rename">Преименуване</string>
 	<string name="screen_file_browser_node_action_edit_text">Редактиране</string>
@@ -111,7 +104,6 @@
 	<string name="screen_choose_cloud_service_title">Облачна услуга</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Избор на местоположение</string>
-	<string name="screen_cloud_connections_no_connections">Докоснете за добавяне на местоположения</string>
 	<string name="screen_cloud_error_webdav_not_supported">Изглежда сървърът е несъвместим с WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Не е намерено приложение за управлрние на файлове, което да отваря папки</string>
 	<!-- ## screen: webdav settings -->

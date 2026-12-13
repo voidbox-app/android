@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Mākonis jau pastāv.</string>
 	<string name="error_activity_not_found">Lūgums lejupielādēt lietotni, kas var atvērt šo datni.</string>
 	<string name="error_server_not_found">Serveris nav atrasts.</string>
-	<string name="error_device_policy_manager_not_found">Lūgums atvērt savas ierīces iestatījumus un pašrocīgi iestatīt ekrāna aizslēgšanu</string>
 	<string name="error_export_illegal_file_name">Izgūšana neizdevās. Jāmēģina no datņu nosaukumiem noņemt īpašās rakstzīmes un jāizgūst vēlreiz.</string>
 	<string name="error_name_contains_invalid_characters">Nevar saturēt īpašas rakstzīmes.</string>
 	<string name="error_names_contains_invalid_characters">Datņu nosaukumi nevar saturēt īpašas rakstzīmes.</string>
 	<string name="error_vault_name_contains_invalid_characters">Glabātavas nosaukums nevar saturēt īpašas rakstzīmes.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Neizdevās atšifrēt WebDAV paroli, lūgums to iestatījumos pievienot no jauna</string>
 	<string name="error_play_services_not_available">Nav uzstādīti Google Play Pakalpojumi</string>
-	<string name="error_biometric_auth_aborted">Pārtraukta autentificēšanās ar biometriju</string>
 	<string name="error_vault_version_mismatch">%1$s norādītā versija atšķiras no %2$s</string>
 	<string name="error_vault_key_invalid">%1$s neatbilst %2$s</string>
 	<string name="error_vault_config_loading">Vispārēja kļūda glabātavas konfigurācijas ielādēšanā</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nav šāda krājuma</string>
 	<string name="error_masterkey_location_not_supported">Pielāgota galvenās atslēgas atrašanās vieta vēl netiek nodrošināta</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Laipni lūdzam</string>
 	<string name="screen_welcome_continue_button">Turpināt</string>
 	<string name="screen_welcome_screen_lock_button">Iestatīt ekrāna aizslēgšanu</string>
 	<string name="next">Tālāk</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Vietēja krātuve</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox ir nepieciešama piekļuve krātuvei, lai izgūtu datnes</string>
-	<string name="permission_message_upload_file">Voidbox ir nepieciešama piekļuve krātuvei, lai augšupielādētu datnes</string>
-	<string name="permission_message_share_file">Voidbox ir nepieciešama piekļuve krātuvei, lai kopīgotu datnes</string>
 	<string name="permission_revoked_re_request_permission">Voidbox zaudēja atļauju piekļūt šai atrašanās vietai. Lūgums vēlreiz atlasīt šo mapi, lai atjaunotu atļauju.</string>
 	<string name="snack_bar_action_title_settings">Iestatījumi</string>
 	<string name="snack_bar_action_title_search">Meklēt</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Izveidot jaunu glabātavu</string>
 	<string name="screen_vault_list_action_add_existing_vault">Pievienot esošu glabātavu</string>
 	<string name="screen_vault_list_vault_action_delete">Noņemt</string>
-	<string name="screen_vault_list_vault_creation_hint">Piesist šeit, lai izveidotu jaunu glabātavu</string>
 	<string name="screen_vault_list_change_password_successful">Parole sekmīgi nomainīta</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Glabātava</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datne izgūta</string>
 	<string name="screen_file_browser_msg_files_exported">Datnes izgūtas</string>
 	<string name="screen_file_browser_nothing_to_export">Nav nekā, ko izgūt</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Lejupielāžu mapes izveidošana neizdevās</string>
 	<string name="screen_file_browser_node_action_share">Kopīgot</string>
 	<string name="screen_file_browser_node_action_rename">Pārdēvēt</string>
 	<string name="screen_file_browser_node_action_edit_text">Labot</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Mākoņpakalpojums</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Izvēlēties atrašanās vietu</string>
-	<string name="screen_cloud_connections_no_connections">Piesist šeit, lai pievienotu atrašanās vietas</string>
 	<string name="screen_cloud_error_webdav_not_supported">Neizskatās, ka serveris būtu saderīgs ar WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Netika atrasts neviens datņu pārvaldnieks, kas nodrošina mapju atvēršanu</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Glabātava %1$s nav atrasta</string>
 	<string name="dialog_vault_not_found_message">Glabātava tika pārdēvēta, pārvietota vai izdzēsta. Lai turpinātu, tā ir jānoņem no saraksta un jāpievieno atkārtoti. Noņemt tagad?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Noņemt</string>
-	<string name="dialog_existing_file_title">Datne jau pastāv</string>
-	<string name="dialog_existing_file_positive_button">Aizstāt</string>
-	<string name="dialog_existing_file_message">Datne ar nosaukumu \"%1$s\" jau pastāv.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Izlaist pastāvošās</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Aizstāt visas</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Aizstāt pastāvošās</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Nepieciešama glabātavas paroles pārcelšana</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Drošības uzlabojumu dēļ katrai glabātavai divreiz tiks vaicāta biometriskā autentificēšanās, lai no jauna šifrētu glabātavu paroles. Tas ir nepiciešams, lai turpinātu aizsargāt glabātavu paroles ar jaunākajām tehnoloģijām. Ja nav vēlēšanas, lai tas notiktu, saglabātās paroles tiks noņemtas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Pārcelt</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox ir nepieciešama piekļuve krātuvei, lai izmantotu vietējās krātuves</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox ir nepieciešama piekļuve krātuvei, lai izmantotu automātiski augšupielādētu fotoattēlus</string>
 	<string name="permission_snackbar_notifications">Voidbox ir nepieciešamas paziņojumu atļaujas, lai, piemēram, attēlotu glabātavas stāvokli</string>
 	<!-- # error reports -->

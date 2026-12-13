@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Usługa już istnieje.</string>
 	<string name="error_activity_not_found">Pobierz aplikację, która może otworzyć ten plik.</string>
 	<string name="error_server_not_found">Nie znaleziono serwera.</string>
-	<string name="error_device_policy_manager_not_found">Otwórz ustawienia urządzenia i ustaw ręcznie blokadę ekranu</string>
 	<string name="error_export_illegal_file_name">Eksport nie powiódł się. Spróbuj usunąć znaki specjalne z nazw plików i spróbuj ponownie.</string>
 	<string name="error_name_contains_invalid_characters">Nie może zawierać znaków specjalnych.</string>
 	<string name="error_names_contains_invalid_characters">Nazwa pliku nie może zawierać znaków specjalnych.</string>
 	<string name="error_vault_name_contains_invalid_characters">Nazwa sejfu nie może zawierać znaków specjalnych.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Błąd odszyfrowania hasła WebDAV, proszę dodać je ponownie w ustawieniach</string>
 	<string name="error_play_services_not_available">Usługi Google Play nie są zainstalowane</string>
-	<string name="error_biometric_auth_aborted">Przerwano biometryczną autoryzację</string>
 	<string name="error_vault_version_mismatch">Wersja zapisana w %1$s różni się od tej w %2$s</string>
 	<string name="error_vault_key_invalid">%1$s nie pasuje do tego %2$s</string>
 	<string name="error_vault_config_loading">Ogólny błąd podczas ładowania konfiguracji sejfu</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nie ma takiego bucketu</string>
 	<string name="error_masterkey_location_not_supported">Niestandardowa lokalizacja klucza głównego jest jeszcze nieobsługiwana</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Witamy</string>
 	<string name="screen_welcome_continue_button">Kontynuuj</string>
 	<string name="screen_welcome_screen_lock_button">Ustaw blokadę ekranu</string>
 	<string name="next">Dalej</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Pamięć wewnętrzna</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox potrzebuje dostępu do pamięci masowej do eksportu plików</string>
-	<string name="permission_message_upload_file">Voidbox potrzebuje dostępu do pamięci masowej, aby przesłać pliki</string>
-	<string name="permission_message_share_file">Voidbox potrzebuje dostępu do pamięci masowej, aby udostępniać pliki</string>
 	<string name="permission_revoked_re_request_permission">Voidbox stracił uprawnienia do dostępu do tej lokalizacji. Wybierz ten katalog ponownie, aby przywrócić uprawnienia.</string>
 	<string name="snack_bar_action_title_settings">Ustawienia</string>
 	<string name="snack_bar_action_title_search">Szukaj</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Utwórz nowy sejf</string>
 	<string name="screen_vault_list_action_add_existing_vault">Dodaj istniejący sejf</string>
 	<string name="screen_vault_list_vault_action_delete">Usuń</string>
-	<string name="screen_vault_list_vault_creation_hint">Kliknij tutaj, aby dodać nowy sejf</string>
 	<string name="screen_vault_list_change_password_successful">Hasło zostało pomyślnie zmienione</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Sejf</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Plik został wyeksportowany</string>
 	<string name="screen_file_browser_msg_files_exported">Pliki zostały wyeksportowane</string>
 	<string name="screen_file_browser_nothing_to_export">Nie ma nic do wyeksportowania</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Tworzenie katalogu pobierania nie powiodło się</string>
 	<string name="screen_file_browser_node_action_share">Udostępnij</string>
 	<string name="screen_file_browser_node_action_rename">Zmień nazwę</string>
 	<string name="screen_file_browser_node_action_edit_text">Edytuj</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Usługi chmury</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Wybierz lokalizację</string>
-	<string name="screen_cloud_connections_no_connections">Kliknij tutaj, aby dodać nową lokalizację</string>
 	<string name="screen_cloud_error_webdav_not_supported">Serwer wydaje się być niekompatybilny z WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Brak menedżera plików z obsługą otwierania katalogów</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Sejfu %1$s nie odnaleziono</string>
 	<string name="dialog_vault_not_found_message">Sejf został przeniesiony, usunięty albo zmieniono jego nazwę. Usuń ten sejf z listy i dodaj go ponownie. Usunąć teraz?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Usuń</string>
-	<string name="dialog_existing_file_title">Plik już istnieje</string>
-	<string name="dialog_existing_file_positive_button">Zastąp</string>
-	<string name="dialog_existing_file_message">Plik \'%1$s\' już istnieje.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Pomiń istniejące</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Zastąp wszystko</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Zastąp istniejące</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Wymagana migracja hasła sejfu</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Z powodu ulepszenia zabezpieczeń, dla każdego sejfu zostaniesz dwukrotnie poproszony o weryfikację biometryczną celem ponownego zaszyfrowania haseł. Jest to konieczne, aby nadal chronić hasła za pomocą najnowszej technologii. Jeśli sobie tego nie życzysz, przechowywane hasła zostaną usunięte.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migruj</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox potrzebuje dostępu do pamięci lokalnej, aby uzyskać dostęp do sejfu</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox potrzebuje dostępu do pamięci lokalnej, aby automatycznie przesyłać zdjęcia</string>
 	<string name="permission_snackbar_notifications">Voidbox potrzebuje uprawnień do powiadomień, aby wyświetlić np. status sejfu</string>
 	<!-- # error reports -->

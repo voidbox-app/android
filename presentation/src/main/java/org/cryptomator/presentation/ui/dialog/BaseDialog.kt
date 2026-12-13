@@ -10,7 +10,6 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
@@ -21,7 +20,6 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewbinding.ViewBinding
 import org.cryptomator.generator.Dialog
-import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.util.KeyboardHelper
 import org.cryptomator.util.SharedPreferencesHandler
 import java.util.function.Supplier
@@ -72,7 +70,7 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 		setupDialog(builder)
 
 		val dialog = builder.create()
-		dialog.window?.decorView?.filterTouchesWhenObscured = disableDialogWhenObscured()
+		DialogWindowProtection.filterTouchesWhenObscured(dialog.window, disableDialogWhenObscured())
 
 		return dialog
 	}
@@ -88,11 +86,7 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 
 	protected fun applySecureScreenFlag() {
 		val config = javaClass.getAnnotation(Dialog::class.java)
-		if (config?.secure == true && SharedPreferencesHandler(requireContext()).secureScreen() && !BuildConfig.DEBUG) {
-			dialog?.window?.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-		} else {
-			dialog?.window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-		}
+		DialogWindowProtection.applySecureScreenFlag(dialog?.window, config?.secure == true && SharedPreferencesHandler(requireContext()).secureScreen())
 	}
 
 	protected open fun disableDialogWhenObscured(): Boolean {

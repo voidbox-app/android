@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Compte Cloud déjà existant.</string>
 	<string name="error_activity_not_found">Veuillez télécharger une application qui peut ouvrir ce fichier.</string>
 	<string name="error_server_not_found">Serveur introuvable.</string>
-	<string name="error_device_policy_manager_not_found">Veuillez ouvrir les paramètres de votre appareil et activer le verrouillage manuel de l\'écran</string>
 	<string name="error_export_illegal_file_name">L\'exportation a échoué. Essayez de supprimer les caractères spéciaux des noms de fichiers et d\'exporter à nouveau.</string>
 	<string name="error_name_contains_invalid_characters">Ne peut pas contenir de caractères spéciaux.</string>
 	<string name="error_names_contains_invalid_characters">Les noms de fichiers ne peuvent pas contenir de caractères spéciaux.</string>
 	<string name="error_vault_name_contains_invalid_characters">Le nom du coffre-fort ne peut pas contenir de caractères spéciaux.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Échec lors du déchiffrement du mot de passe WebDAV, veuillez l\'ajouter une nouvelle fois dans les paramètres</string>
 	<string name="error_play_services_not_available">Services Google Play non installés</string>
-	<string name="error_biometric_auth_aborted">Authentification biométrique avortée</string>
 	<string name="error_vault_version_mismatch">La version spécifiée dans %1$s est différente de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ne correspond pas à ce %2$s</string>
 	<string name="error_vault_config_loading">Erreur générale lors du chargement de la configuration du coffre</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Aucun bucket correspondant</string>
 	<string name="error_masterkey_location_not_supported">L\'emplacement personnalisé de la clé principale n\'est pas encore pris en charge</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Bienvenue</string>
 	<string name="screen_welcome_notifications_title">Restez informé</string>
 	<string name="screen_welcome_notifications_message">Autoriser les notifications afin que Voidbox puisse vous informer sur l\'activité en arrière-plan, les téléchargements automatiques ou d\'autres événements importants.</string>
 	<string name="screen_welcome_notifications_button">Autoriser les notifications</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Stockage local</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox a besoin de l\'accès au stockage pour exporter des fichiers</string>
-	<string name="permission_message_upload_file">Voidbox a besoin de l\'accès au stockage pour envoyer des fichiers</string>
-	<string name="permission_message_share_file">Voidbox a besoin de l\'accès au stockage pour partager des fichiers</string>
 	<string name="permission_revoked_re_request_permission">Voidbox n\'a plus accès à cet emplacement. Merci de re-sélectionner ce répertoire pour restaurer les droits d\'accès.</string>
 	<string name="snack_bar_action_title_settings">Paramètres</string>
 	<string name="snack_bar_action_title_search">Rechercher</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Créer un nouveau coffre-fort</string>
 	<string name="screen_vault_list_action_add_existing_vault">Ajouter un coffre-fort existant</string>
 	<string name="screen_vault_list_vault_action_delete">Retirer</string>
-	<string name="screen_vault_list_vault_creation_hint">Tapez ici pour créer un nouvel espace chiffré</string>
 	<string name="screen_vault_list_change_password_successful">Mot de passe modifié avec succès</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Coffre</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fichier exporté</string>
 	<string name="screen_file_browser_msg_files_exported">Fichiers exportés</string>
 	<string name="screen_file_browser_nothing_to_export">Rien à exporter</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Échec de la création du répertoire de téléchargement</string>
 	<string name="screen_file_browser_node_action_share">Partager</string>
 	<string name="screen_file_browser_node_action_rename">Renommer</string>
 	<string name="screen_file_browser_node_action_edit_text">Éditer</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Service cloud</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Choisissez l\'emplacement</string>
-	<string name="screen_cloud_connections_no_connections">Tapez ici pour ajouter des emplacements</string>
 	<string name="screen_cloud_error_webdav_not_supported">Le serveur ne semble pas compatible avec WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Aucun gestionnaire de fichiers trouvé qui supporte l\'ouverture des répertoires</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Coffre-fort %1$s introuvable</string>
 	<string name="dialog_vault_not_found_message">Le coffre-fort a été renommé, déplacé ou supprimé. Supprimez ce coffre-fort de la liste et ajoutez-le à nouveau pour continuer. Supprimer maintenant ?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Supprimer</string>
-	<string name="dialog_existing_file_title">Le fichier existe déjà</string>
-	<string name="dialog_existing_file_positive_button">Remplacer</string>
-	<string name="dialog_existing_file_message">Un fichier nommé \'%1$s\' existe déjà.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Ignorer l\'existant</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Remplacer tout</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Remplacer existant</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Migration du mot de passe du coffre requise</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">En raison des améliorations apportées à la sécurité, votre authentification biométrique vous sera demandée deux fois pour chaque coffre-fort afin de re-chiffrer vos mots de passe. Ceci est nécessaire pour continuer à protéger vos mots de passe de coffres-forts à l\'aide des technologies les plus récentes. Si vous ne souhaitez pas vous réauthentifier, les mots de passe stockés seront supprimés.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrer</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox a besoin de l\'accès au stockage pour utiliser les coffres locaux</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox a besoin de l\'accès au stockage pour effectuer le téléversement automatique de photos</string>
 	<string name="permission_snackbar_notifications">Voidbox requiert des permissions de notification pour afficher le statut du coffre, par exemple</string>
 	<!-- # error reports -->

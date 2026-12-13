@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Konto finns redan.</string>
 	<string name="error_activity_not_found">Ladda ner en app som kan öppna denna fil.</string>
 	<string name="error_server_not_found">Servern hittades inte.</string>
-	<string name="error_device_policy_manager_not_found">Öppna enhetsinställningarna och ställ in skärmlåset för manuellt</string>
 	<string name="error_export_illegal_file_name">Exporten misslyckades. Försök att ta bort specialtecken från filnamn och exportera igen.</string>
 	<string name="error_name_contains_invalid_characters">Får inte innehålla specialtecken.</string>
 	<string name="error_names_contains_invalid_characters">Filnamn får inte innehålla specialtecken.</string>
 	<string name="error_vault_name_contains_invalid_characters">Valvnamn får inte innehålla specialtecken.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Misslyckades att dekryptera WebDAV-lösenordet, lägg till det igen i inställningarna</string>
 	<string name="error_play_services_not_available">Google Play Services är inte installerat</string>
-	<string name="error_biometric_auth_aborted">Biometrisk autentisering avbruten</string>
 	<string name="error_vault_version_mismatch">Version som anges i %1$s är annan än %2$s</string>
 	<string name="error_vault_key_invalid">%1$s matchar inte med %2$s</string>
 	<string name="error_vault_config_loading">Allmänt fel vid inläsning av valvkonfiguration</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Ingen sådan bucket</string>
 	<string name="error_masterkey_location_not_supported">Anpassad Masterkey-plats stöds inte ännu</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Välkommen</string>
 	<string name="screen_welcome_continue_button">Fortsätt</string>
 	<string name="screen_welcome_screen_lock_button">Ställ in skärmlås</string>
 	<string name="next">Nästa</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Lokal lagring</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox behöver åtkomst till lagringsutrymme för att exportera filer</string>
-	<string name="permission_message_upload_file">Voidbox behöver åtkomst till lagringsutrymme för att ladda upp filer</string>
-	<string name="permission_message_share_file">Voidbox behöver åtkomst till lagringsutrymme för att dela filer</string>
 	<string name="permission_revoked_re_request_permission">Voidbox har förlorat behörighet att komma åt den här platsen. Välj denna mapp igen för att återställa behörigheten.</string>
 	<string name="snack_bar_action_title_settings">Inställningar</string>
 	<string name="snack_bar_action_title_search">Sök</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Skapa nytt valv</string>
 	<string name="screen_vault_list_action_add_existing_vault">Lägg till befintligt valv</string>
 	<string name="screen_vault_list_vault_action_delete">Ta bort</string>
-	<string name="screen_vault_list_vault_creation_hint">Klicka här för att skapa ett nytt valv</string>
 	<string name="screen_vault_list_change_password_successful">Lösenordet har ändrats</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Valv</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fil exporterad</string>
 	<string name="screen_file_browser_msg_files_exported">Filer exporterade</string>
 	<string name="screen_file_browser_nothing_to_export">Inget att exportera</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Det gick inte att skapa nedladdningskatalog</string>
 	<string name="screen_file_browser_node_action_share">Dela</string>
 	<string name="screen_file_browser_node_action_rename">Byt namn</string>
 	<string name="screen_file_browser_node_action_edit_text">Redigera</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Molntjänst</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Välj en plats</string>
-	<string name="screen_cloud_connections_no_connections">Tryck här för att lägga till platser</string>
 	<string name="screen_cloud_error_webdav_not_supported">Servern verkar inte vara WebDAV-kompatibel</string>
 	<string name="screen_cloud_local_error_no_content_provider">Hittade ingen filhanterare som har stöd för att öppna kataloger</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Valvet %1$s hittades inte</string>
 	<string name="dialog_vault_not_found_message">Valvet har döpts om, flyttats eller tagits bort. Ta bort detta valv från listan och lägg till det igen för att fortsätta. Ta bort nu?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Ta bort</string>
-	<string name="dialog_existing_file_title">Filen finns redan</string>
-	<string name="dialog_existing_file_positive_button">Ersätt</string>
-	<string name="dialog_existing_file_message">En fil som heter \'%1$s\' finns redan.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Hoppa över befintliga</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Ersätt alla</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Ersätt befintliga</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Lösenorden behöver överföras till nya valvet</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">På grund av säkerhetsförbättringar kommer du att bli ombedd att använda din biometriska autentisering två gånger för varje valv för att omkryptera dina valvlösenord. Detta är nödvändigt för att fortsätta att skydda ditt valv lösenord med den senaste tekniken. Om du inte vill att detta ska ske kommer de sparade lösenorden att tas bort.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrera</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox behöver åtkomst till lagringsutrymmet för att använda lokala valv</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox behöver åtkomst till lagringsutrymmet för att kunna använda automatisk uppladdning av foton</string>
 	<string name="permission_snackbar_notifications">Voidbox behöver aviseringsbehörigheter för att till exempel visa valvstatus</string>
 	<!-- # error reports -->

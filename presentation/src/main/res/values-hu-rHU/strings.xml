@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">A felhő már létezik.</string>
 	<string name="error_activity_not_found">Kérjük, töltsön le egy alkalmazást, amely képes megnyitni ezt a fájlt.</string>
 	<string name="error_server_not_found">Szerver nem található.</string>
-	<string name="error_device_policy_manager_not_found">Kérjük, nyissa meg a készülék beállításait, majd állítsa be a képernyőzárat kézzel</string>
 	<string name="error_export_illegal_file_name">Az exportálás sikertelen. Próbálja meg eltávolítani a speciális karaktereket a fájlnevekből és exportálja újra.</string>
 	<string name="error_name_contains_invalid_characters">Nem tartalmazhat speciális karaktereket.</string>
 	<string name="error_names_contains_invalid_characters">A fájl neve nem tartalmazhat speciális karaktereket.</string>
 	<string name="error_vault_name_contains_invalid_characters">A tároló neve nem tartalmazhat speciális karaktereket.</string>
 	<string name="error_failed_to_decrypt_webdav_password">A WebDAV jelszó visszafejtése sikertelen. Kérjük, adja meg újra a beállításokban</string>
 	<string name="error_play_services_not_available">A Google Play szolgáltatások nincsenek telepítve</string>
-	<string name="error_biometric_auth_aborted">Sikertelen biometrikus azonosítás</string>
 	<string name="error_vault_version_mismatch">A %1$s -ban megadott verzió eltér a %2$s -tól</string>
 	<string name="error_vault_key_invalid">A(z) %1$s nem egyezik a következővel: %2$s</string>
 	<string name="error_vault_config_loading">Általános hiba a tároló konfigjának betöltése közben</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nem található ilyen adat</string>
 	<string name="error_masterkey_location_not_supported">Az egyéni Masterkey hely választása még nem támogatott</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Üdvözöljük</string>
 	<string name="screen_welcome_notifications_title">Maradjon naprakész</string>
 	<string name="screen_welcome_notifications_message">Engedélyezze az értesítéseket, hogy a Voidbox tájékoztathassa a háttérben zajló tevékenységekről, az automatikus feltöltésekről vagy egyéb fontos eseményekről.</string>
 	<string name="screen_welcome_notifications_button">Értesítések engedélyezése</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Helyi tároló</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">A Voidboxnak tárhely-hozzáférésre van szüksége a fájlok exportálásához</string>
-	<string name="permission_message_upload_file">A Voidboxnak tárhely-hozzáférésre van szüksége a fájlok feltöltéséhez</string>
-	<string name="permission_message_share_file">A Voidboxnak tárhely-hozzáférésre van szüksége a fájlok megosztásához</string>
 	<string name="permission_revoked_re_request_permission">A Voidbox elvesztette a hozzáférési jogosultságát ehhez a forráshoz. Kérjük, válassza ki újra ezt a mappát az engedély visszaállításához.</string>
 	<string name="snack_bar_action_title_settings">Beállítások</string>
 	<string name="snack_bar_action_title_search">Keresés</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Új titkosított tároló készítése</string>
 	<string name="screen_vault_list_action_add_existing_vault">Meglévő tárolóhoz adás</string>
 	<string name="screen_vault_list_vault_action_delete">Eltávolítás</string>
-	<string name="screen_vault_list_vault_creation_hint">Koppintson ide egy új titkosított tároló létrehozásához</string>
 	<string name="screen_vault_list_change_password_successful">Jelszó sikeresen megváltoztatva</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Titkosított tároló</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fájl exportálva</string>
 	<string name="screen_file_browser_msg_files_exported">Fájlok exportálva</string>
 	<string name="screen_file_browser_nothing_to_export">Nincs mit exportálni</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Letöltések mappa létrehozása sikertelen</string>
 	<string name="screen_file_browser_node_action_share">Megosztás</string>
 	<string name="screen_file_browser_node_action_rename">Átnevezés</string>
 	<string name="screen_file_browser_node_action_edit_text">Szerkesztés</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Felhőszolgáltatás</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Válasszon helyt</string>
-	<string name="screen_cloud_connections_no_connections">Koppintson ide helyek hozzáadásához</string>
 	<string name="screen_cloud_error_webdav_not_supported">A kiszolgáló nem tűnik WebDAV kompatibilisnek</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nem találtunk fájlkezelőt, mely képes megnyitni könyvtárakat</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">A titkosított tároló nem található: %1$s</string>
 	<string name="dialog_vault_not_found_message">A tárolót átnevezték, áthelyezték vagy törölték. Távolítsa el ezt a titkosított tárolót a listáról, majd adja hozzá újra a folytatáshoz. Eltávolítja most?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Eltávolítás</string>
-	<string name="dialog_existing_file_title">A fájl már létezik</string>
-	<string name="dialog_existing_file_positive_button">Csere</string>
-	<string name="dialog_existing_file_message">Már létezik „%1$s” nevű fájl.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">A meglévő kihagyása</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Összes lecserélése</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Létezők lecserélése</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Tároló jelszó migráció szükséges</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">A biztonsági fejlesztések miatt minden tároló esetében kétszer kérjük a biometrikus hitelesítést a tároló jelszavainak újratitkosításához. Ez szükséges ahhoz, hogy a tároló jelszavait a legújabb technológiával védjük továbbra is. Ha nem kívánja ezt végrehajtani, a tárolt jelszavak eltávolításra kerülnek.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migráció</string>
-	<string name="permission_snackbar_auth_local_vault">A Voidboxnak tárhely-hozzáférésre van szüksége a titkosított tárolók használatához</string>
 	<string name="permission_snackbar_auth_auto_upload">A Voidboxnak tárhely-hozzáférésre van szüksége az automatikus fotófeltöltés használatához</string>
 	<string name="permission_snackbar_notifications">A Voidboxnak értesítési engedélyekre van szüksége például a tároló állapotának megjelenítéséhez</string>
 	<!-- # error reports -->

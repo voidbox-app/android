@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Облако уже существует.</string>
 	<string name="error_activity_not_found">Скачайте приложение, которое может открыть этот файл.</string>
 	<string name="error_server_not_found">Сервер не найден.</string>
-	<string name="error_device_policy_manager_not_found">Откройте настройки устройства и установите блокировку экрана вручную</string>
 	<string name="error_export_illegal_file_name">Ошибка экспорта. Попробуйте удалить спецсимволы из имён файлов и экспортировать снова.</string>
 	<string name="error_name_contains_invalid_characters">Не может содержать спецсимволы.</string>
 	<string name="error_names_contains_invalid_characters">В имени файла не может быть спецсимволов.</string>
 	<string name="error_vault_name_contains_invalid_characters">В имени хранилища не может быть спецсимволов.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Не удалось расшифровать пароль WebDAV, добавьте его заново в настройках</string>
 	<string name="error_play_services_not_available">Не установлены сервисы Google Play</string>
-	<string name="error_biometric_auth_aborted">Биометрическая аутентификация прервана</string>
 	<string name="error_vault_version_mismatch">Версия, указанная в %1$s, отличается от %2$s</string>
 	<string name="error_vault_key_invalid">%1$s не совпадает с %2$s</string>
 	<string name="error_vault_config_loading">Общая ошибка при загрузке конфигурации хранилища</string>
@@ -33,7 +31,6 @@
 	<string name="error_masterkey_location_not_supported">Произвольное расположение Masterkey пока не поддерживается</string>
 	<string name="error_vault_unlock_method_not_supported">Voidbox не поддерживает способ разблокировки этого хранилища</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Добро пожаловать</string>
 	<string name="screen_welcome_notifications_title">Получать уведомления</string>
 	<string name="screen_welcome_notifications_message">Разрешить уведомления, чтобы Voidbox мог информировать вас о фоновой активности, автозагрузках или других важных событиях.</string>
 	<string name="screen_welcome_notifications_button">Показывать уведомления</string>
@@ -48,9 +45,6 @@
 	<string name="cloud_names_local_storage">Локальное хранилище</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">У Voidbox должен быть доступ к хранилищу для экспорта файлов</string>
-	<string name="permission_message_upload_file">У Voidbox должен быть доступ к хранилищу для отправки файлов</string>
-	<string name="permission_message_share_file">У Voidbox должен быть доступ к хранилищу для обмена файлами</string>
 	<string name="permission_revoked_re_request_permission">У Voidbox больше нет прав доступа к этому местоположению. Выберите эту папку ещё раз, чтобы восстановить права.</string>
 	<string name="snack_bar_action_title_settings">Настройки</string>
 	<string name="snack_bar_action_title_search">Поиск</string>
@@ -71,7 +65,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Создать новое хранилище</string>
 	<string name="screen_vault_list_action_add_existing_vault">Добавить имеющееся хранилище</string>
 	<string name="screen_vault_list_vault_action_delete">Удалить</string>
-	<string name="screen_vault_list_vault_creation_hint">Нажмите здесь, чтобы создать новое хранилище</string>
 	<string name="screen_vault_list_change_password_successful">Пароль успешно изменён</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Хранилище</string>
@@ -101,7 +94,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспортирован</string>
 	<string name="screen_file_browser_msg_files_exported">Файлы экспортированы</string>
 	<string name="screen_file_browser_nothing_to_export">Нечего экспортировать</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Не удалось создать папку загрузок</string>
 	<string name="screen_file_browser_node_action_share">Поделиться</string>
 	<string name="screen_file_browser_node_action_rename">Переименовать</string>
 	<string name="screen_file_browser_node_action_edit_text">Изменить</string>
@@ -134,7 +126,6 @@
 	<string name="screen_choose_cloud_service_title">Облачные сервисы</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Выберите место</string>
-	<string name="screen_cloud_connections_no_connections">Нажмите, чтобы добавить местоположения</string>
 	<string name="screen_cloud_error_webdav_not_supported">Похоже, сервер не совместим с WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Не найден файловый менеджер, поддерживающий открытие папок</string>
 	<!-- ## screen: webdav settings -->
@@ -182,7 +173,7 @@
 	<string name="screen_settings_block_app_when_obscured">Блокировать при перекрытии</string>
 	<string name="screen_settings_block_app_when_obscured_summary">Блокировать перехват ввода, показывая ложный интерфейс</string>
 	<string name="screen_settings_secure_screen">Блокировать скриншоты</string>
-	<string name="screen_settings_secure_screen_summary">Блокировать скриншоты в списке недавних и внутри приложения</string>
+	<string name="screen_settings_secure_screen_summary">Скриншоты и запись экрана не отображают содержимое, в списке недавних приложений карточка пустая</string>
 	<string name="screen_settings_section_search">Поиск</string>
 	<string name="screen_settings_live_search">Поиск в реальном времени</string>
 	<string name="screen_settings_live_search_summary">Обновлять результаты поиска по мере ввода запроса</string>
@@ -200,6 +191,7 @@
 	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">Только по Wi-Fi</string>
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Отправка видео</string>
 	<string name="screen_settings_auto_photo_upload_title">Сохранять автозагруженные файлы в&#8230;</string>
+	<string name="screen_settings_section_social">Ссылки</string>
 	<string name="screen_settings_website_label">Voidbox на GitHub</string>
 	<string name="screen_settings_section_legal">Правовая информация</string>
 	<string name="screen_settings_licenses_label">Лицензии</string>
@@ -243,9 +235,6 @@
 	<string name="dialog_vault_not_found_title">Хранилище %1$s не найдено</string>
 	<string name="dialog_vault_not_found_message">Хранилище было переименовано, перемещено или удалено. Удалите это хранилище из списка и добавьте снова, чтобы продолжить. Удалить?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Удалить</string>
-	<string name="dialog_existing_file_title">Файл уже существует</string>
-	<string name="dialog_existing_file_positive_button">Заменить</string>
-	<string name="dialog_existing_file_message">Файл с именем \'%1$s\' уже существует.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Пропустить имеющийся</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Заменить все</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Заменить имеющиеся</string>
@@ -309,7 +298,7 @@
 	<string name="dialog_debug_mode_disclaimer_title">Внимание</string>
 	<string name="dialog_debug_mode_positive_button">Вкл.</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Из-за ошибки в приложениях Microsoft, редактируемый файл должен быть передан этим приложениям в публичной папке на вашем устройстве. После возобновления работы Voidbox общедоступный файл снова удаляется, но Voidbox не может влиять на то, что случилось с этим файлом. При активации этой опции убедитесь, что вы знаете об таком поведении. Применимо только к типам файлов Microsoft.\n\nПосле активации Voidbox будет перезапущен.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что осознаёте риски.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Пока защита включена, Voidbox не реагирует на нажатия, когда другое приложение что-то показывает поверх него. Так никто не сможет подсунуть вам чужую кнопку вместо настоящей.\n\nЕсли отключить, Voidbox будет работать и под экранным фильтром или плавающим окном, но без этой защиты.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Внимание</string>
 	<string name="dialog_disable_app_obscured_positive_button">Выкл.</string>
 	<string name="dialog_app_is_obscured_info_title">Приложение перекрыто</string>
@@ -319,7 +308,7 @@
 	<string name="dialog_vaults_removed_during_migration_hint">Во время переноса в эту версию приложения необходимо удалить следующие хранилища из приложения:\n%2s \n\nЭти хранилища не удаляются из облака, а только из приложения. Извините за неудобства и добавьте снова эти хранилища, чтобы продолжить работу с ними.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Хранилище — это корневая папка подключения к облаку</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Создайте новое облачное соединение, в котором вы выберете по крайней мере родительскую папку этой папки хранилища в качестве корневой папки для добавления этого хранилища.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что осознаёте риски.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Пока защита включена, Voidbox блокирует отображение своего содержимого на скриншотах и записях экрана. Рекомендуется оставить её включённой для защиты данных.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Вы действительно хотите удалить это облачное соединение?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Это действие удалит облако и все хранилища в нём.</string>
 	<string name="dialog_confirm_delete_multiple_title">Удалить %1$d элем.?</string>
@@ -339,7 +328,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Требуется миграция пароля</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">В связи с повышением безопасности вам будет предложено дважды использовать биометрическую аутентификацию для каждого хранилища для повторного шифрования паролей. Это необходимо, чтобы продолжать защищать ваши пароли с помощью новейших технологий. Если вы не хотите, чтобы это произошло, сохранённые пароли будут удалены.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Миграция</string>
-	<string name="permission_snackbar_auth_local_vault">Для использования локальных хранилищ необходим доступ к месту хранения</string>
 	<string name="permission_snackbar_auth_auto_upload">Для автозагрузки фото у Voidbox должен быть доступ к месту хранения</string>
 	<string name="permission_snackbar_notifications">Для отображения состояния хранилища Voidbox требуется разрешение на уведомление</string>
 	<string name="permission_snackbar_local_network">Для серверов в локальной сети Voidbox нужен доступ к ней</string>

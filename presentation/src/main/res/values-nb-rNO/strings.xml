@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Skylagringen finnes allerede.</string>
 	<string name="error_activity_not_found">Vennligst last ned en app som kan åpne denne filen.</string>
 	<string name="error_server_not_found">Serveren ble ikke funnet.</string>
-	<string name="error_device_policy_manager_not_found">Vennligst åpne enhetsinnstillingene og angi skjermlås manuelt</string>
 	<string name="error_export_illegal_file_name">Eksporteringen mislyktes. Prøv å fjerne spesialtegn fra filnavnet og eksporter på nytt.</string>
 	<string name="error_name_contains_invalid_characters">Kan ikke inneholde spesialtegn.</string>
 	<string name="error_names_contains_invalid_characters">Filnavn kan ikke inneholde spesialtegn.</string>
 	<string name="error_vault_name_contains_invalid_characters">Navn på hvelvet kan ikke inneholde spesialtegn.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Klarte ikke å dekryptere WebDAV-passord, vennligst legg inn nytt i innstillingene</string>
 	<string name="error_play_services_not_available">Google Play Services er ikke installert</string>
-	<string name="error_biometric_auth_aborted">Biometrisk autentisering avbrutt</string>
 	<string name="error_vault_version_mismatch">Versjon spesifisert i %1$s er forskjellig fra %2$s</string>
 	<string name="error_vault_key_invalid">%1$s samsvarer ikke med denne %2$s</string>
 	<string name="error_vault_config_loading">Generell feil under lasting av hvelvkonfigurasjon</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Ingen slik bøtte</string>
 	<string name="error_masterkey_location_not_supported">Egendefinert lokasjon for Hovednøkkel er foreløpig ikke støttet</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Velkommen</string>
 	<string name="screen_welcome_continue_button">Fortsett</string>
 	<string name="screen_welcome_screen_lock_button">Sett skjermlås</string>
 	<string name="next">Neste</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Lokal lagring</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox trenger lagringstilgang for å eksportere filer</string>
-	<string name="permission_message_upload_file">Voidbox trenger lagringstilgang for å laste opp filer</string>
-	<string name="permission_message_share_file">Voidbox trenger lagringstilgang for å dele filer</string>
 	<string name="permission_revoked_re_request_permission">Voidbox har mistet tilgangen til denne plasseringen. Velg mappen på nytt for å gjenopprette tillatelsen.</string>
 	<string name="snack_bar_action_title_settings">Innstillinger</string>
 	<string name="snack_bar_action_title_search">Søk</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Opprett et nytt hvelv</string>
 	<string name="screen_vault_list_action_add_existing_vault">Legg til et eksisterende hvelv</string>
 	<string name="screen_vault_list_vault_action_delete">Fjern</string>
-	<string name="screen_vault_list_vault_creation_hint">Trykk her for å lage et nytt hvelv</string>
 	<string name="screen_vault_list_change_password_successful">Passordet er endret</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Hvelv</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fil eksportert</string>
 	<string name="screen_file_browser_msg_files_exported">Filer eksportert</string>
 	<string name="screen_file_browser_nothing_to_export">Ingenting å eksportere</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Opprettelse av nedlastingsmappe feilet</string>
 	<string name="screen_file_browser_node_action_share">Del</string>
 	<string name="screen_file_browser_node_action_rename">Endre navn</string>
 	<string name="screen_file_browser_node_action_edit_text">Rediger</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Skylagringstjeneste</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Velg en plassering</string>
-	<string name="screen_cloud_connections_no_connections">Klikk her for å legge til lokasjoner</string>
 	<string name="screen_cloud_error_webdav_not_supported">Serveren ser ikke ut til å være WebDAV-kompatibel</string>
 	<string name="screen_cloud_local_error_no_content_provider">Ingen filbehandler funnet som støtter å åpne mapper</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Hvelvet %1$s ble ikke funnet</string>
 	<string name="dialog_vault_not_found_message">Hvelvet har fått nytt navn, blitt endret eller slettet. Fjern hvelvet fra listen og legg det til igjen for å fortsette. Fjern nå?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Fjern</string>
-	<string name="dialog_existing_file_title">Filen finnes allerede</string>
-	<string name="dialog_existing_file_positive_button">Erstatt</string>
-	<string name="dialog_existing_file_message">En fil med navnet \'%1$s\' finnes allerede.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Hopp over eksisterende</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Erstatt alle</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Erstatt eksisterende</string>
@@ -310,7 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Ingen flere bilder å vise&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Legitimasjonen til \'%1$s\' er oppdatert</string>
 	<string name="dialog_pcloud_credentials_updated">Dersom du akter å legge til en ny pCloud-konto, trykk på denne URL-en <a href="https://www.pcloud.com">www.pcloud.com</a>, logg ut fra den nåværende kontoen og trykk på «+» i denne app\'en for å opprette en ny nettskyforbindelse.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox trenger lagringstilgang for å bruke lokale hvelv</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox trenger lagringstilgang for å bruke automatisk bildeopplasting</string>
 	<string name="permission_snackbar_notifications">Voidbox trenger varseltillatelser for å for eksempel vise hvelvets status</string>
 	<!-- # error reports -->

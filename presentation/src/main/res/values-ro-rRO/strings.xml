@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Acest cloud există deja.</string>
 	<string name="error_activity_not_found">Vă rugăm să descărcați o aplicație care poate deschide acest fișier.</string>
 	<string name="error_server_not_found">Serverul nu a fost găsit.</string>
-	<string name="error_device_policy_manager_not_found">Deschideți setările dispozitivelor dvs. și setați blocarea ecranului manual</string>
 	<string name="error_export_illegal_file_name">Exportul a eșuat. Încercați să eliminați caracterele speciale din numele fișierelor și să exportați din nou.</string>
 	<string name="error_name_contains_invalid_characters">Nu poate să conțină caractere speciale.</string>
 	<string name="error_names_contains_invalid_characters">Numele fișierelor nu pot conține caractere speciale.</string>
 	<string name="error_vault_name_contains_invalid_characters">Numele seifului nu poate conține caractere speciale.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Nu s-a reușit decriptarea parolei WebDAV, vă rugăm să o introduceți din nou în setări</string>
 	<string name="error_play_services_not_available">Serviciile Google Play nu sunt instalate</string>
-	<string name="error_biometric_auth_aborted">Autentificare biometrică anulată</string>
 	<string name="error_vault_version_mismatch">Versiunea specificată în %1$s este diferită de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s nu se potrivește cu %2$s</string>
 	<string name="error_vault_config_loading">Eroare generală în timpul încărcării configurației seifului</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nu există așa găleată</string>
 	<string name="error_masterkey_location_not_supported">Nu este suportată încă utilizarea locației personalizate pentru cheia master</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Bine ați venit</string>
 	<string name="screen_welcome_continue_button">Continuați</string>
 	<string name="screen_welcome_screen_lock_button">Setați blocarea ecranului</string>
 	<string name="next">Următorul</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Stocare locală</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox are nevoie de acces la stocare pentru a exporta fișiere</string>
-	<string name="permission_message_upload_file">Voidbox are nevoie de acces la stocare pentru a încărca fișiere</string>
-	<string name="permission_message_share_file">Voidbox are nevoie de acces la stocare pentru a exporta fișiere</string>
 	<string name="permission_revoked_re_request_permission">Criptomatorul a pierdut permisiunea de a accesa această locație. Vă rugăm să selectați din nou acest dosar pentru a restabili permisiunea.</string>
 	<string name="snack_bar_action_title_settings">Setări</string>
 	<string name="snack_bar_action_title_search">Căutare</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Creează seif nou</string>
 	<string name="screen_vault_list_action_add_existing_vault">Adaugă seif existent</string>
 	<string name="screen_vault_list_vault_action_delete">Șterge</string>
-	<string name="screen_vault_list_vault_creation_hint">Faceți clic aici pentru a crea un seif nou</string>
 	<string name="screen_vault_list_change_password_successful">Parola a fost modificată cu succes</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Seif</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fișier exportat</string>
 	<string name="screen_file_browser_msg_files_exported">Fișiere exportate</string>
 	<string name="screen_file_browser_nothing_to_export">Nimic de exportat</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Acțiunea de creare a dosarului de descărcări a eșuat</string>
 	<string name="screen_file_browser_node_action_share">Distribuie</string>
 	<string name="screen_file_browser_node_action_rename">Redenumește</string>
 	<string name="screen_file_browser_node_action_edit_text">Editează</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Serviciu Cloud</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Alegeți o locație</string>
-	<string name="screen_cloud_connections_no_connections">Apasă aici pentru a adăuga o locație nouă</string>
 	<string name="screen_cloud_error_webdav_not_supported">Serverul nu pare să fie compatibil cu WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nu a fost găsit niciun manager de fișiere care acceptă deschiderea de dosare</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Seiful %1$s nu a fost găsit</string>
 	<string name="dialog_vault_not_found_message">Seiful a fost redenumit, mutat sau şters. Vă rugăm sa ștergeți acest seif din listă și adaugați-l din nou pentru a continua. Doriți sa îl ștergeți acum?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Șterge</string>
-	<string name="dialog_existing_file_title">Fişierul există deja</string>
-	<string name="dialog_existing_file_positive_button">Înlocuiește</string>
-	<string name="dialog_existing_file_message">Un fişier numit \'%1$s\' există deja.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Sari peste existente</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Înlocuiește tot</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Înlocuiește existente</string>
@@ -316,7 +304,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Este necesară migrarea parolei seifului</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Din cauza actualizărilor de securitate, ți se va cere autentificarea biometrică de două ori pentru fiecare seif ca să re-criptați parolele seifului. Acest lucru este necesar pentru a continua să îți protejezi parolele seifului cu ajutorul tehnologiei de ultimă oră. Dacă nu doriţi să se întâmple acest lucru, parolele stocate vor fi eliminate.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrează</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox are nevoie de acces la stocare pentru a utiliza seifuri locale</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox are nevoie de acces la stocare pentru a folosi încărcarea automată a fotografiilor</string>
 	<string name="permission_snackbar_notifications">Voidbox are nevoie de permisiuni de notificare pentru a afișa starea seifului de exemplu</string>
 	<!-- # error reports -->

@@ -6,7 +6,6 @@
 	<string name="error_generic">Došlo je do greške</string>
 	<string name="error_authentication_failed">Provjera autentičnosti nije uspjela</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Dobrodošli,</string>
 	<string name="next">Sljedeće</string>
 	<string name="back">Nazad</string>
 	<!-- # clouds -->

@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Il Cloud esiste già.</string>
 	<string name="error_activity_not_found">Scarica un\'app che possa aprire questo file.</string>
 	<string name="error_server_not_found">Server non trovato.</string>
-	<string name="error_device_policy_manager_not_found">Si prega di aprire le impostazioni del dispositivo e impostare il blocco schermo a mano</string>
 	<string name="error_export_illegal_file_name">Esportazione non riuscita. Prova a rimuovere i caratteri speciali dai nomi dei file ed esportare di nuovo.</string>
 	<string name="error_name_contains_invalid_characters">Non può contenere caratteri speciali.</string>
 	<string name="error_names_contains_invalid_characters">I nomi dei file non possono contenere caratteri speciali.</string>
 	<string name="error_vault_name_contains_invalid_characters">Il nome della cassaforte non può contenere caratteri speciali.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Impossibile decriptare la password WebDAV, aggiungere nuovamente nelle impostazioni</string>
 	<string name="error_play_services_not_available">Google Play Services non installati</string>
-	<string name="error_biometric_auth_aborted">Autenticazione biometrica interrotta</string>
 	<string name="error_vault_version_mismatch">La versione specificata in %1$s è diversa da %2$s</string>
 	<string name="error_vault_key_invalid">%1$s non corrisponde a questo %2$s</string>
 	<string name="error_vault_config_loading">Errore generale durante il caricamento della configurazione della cassaforte</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nessun bucket di questo tipo</string>
 	<string name="error_masterkey_location_not_supported">Posizione personalizzata della Chiave Principale non ancora supportata</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Benvenuto</string>
 	<string name="screen_welcome_notifications_title">Rimani informato</string>
 	<string name="screen_welcome_notifications_message">Consenti le notifiche in modo che Voidbox possa informarti sulle attività in background, i caricamenti automatici o altri eventi importanti.</string>
 	<string name="screen_welcome_notifications_button">Consenti le notifiche</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Archivio locale</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox necessita dell\'accesso all\'archivio per esportare i file</string>
-	<string name="permission_message_upload_file">Voidbox ha bisogno di accesso all\'archivio per caricare i file</string>
-	<string name="permission_message_share_file">Voidbox ha bisogno di accesso all\'archivio per condividere i file</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ha perso il permesso di accedere a questa posizione. Si prega di selezionare nuovamente questa cartella per ripristinare il permesso.</string>
 	<string name="snack_bar_action_title_settings">Impostazioni</string>
 	<string name="snack_bar_action_title_search">Cerca</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Crea nuova cassaforte</string>
 	<string name="screen_vault_list_action_add_existing_vault">Aggiungi cassaforte esistente</string>
 	<string name="screen_vault_list_vault_action_delete">Rimuovi</string>
-	<string name="screen_vault_list_vault_creation_hint">Tocca qui per creare una nuova cassaforte</string>
 	<string name="screen_vault_list_change_password_successful">Password modificata con successo</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Cassaforte</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">File esportato</string>
 	<string name="screen_file_browser_msg_files_exported">File esportati</string>
 	<string name="screen_file_browser_nothing_to_export">Niente da esportare</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Creazione directory download fallita</string>
 	<string name="screen_file_browser_node_action_share">Condividi</string>
 	<string name="screen_file_browser_node_action_rename">Rinomina</string>
 	<string name="screen_file_browser_node_action_edit_text">Modifica</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Servizio cloud</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Scegli una posizione</string>
-	<string name="screen_cloud_connections_no_connections">Tocca qui per aggiungere posizioni</string>
 	<string name="screen_cloud_error_webdav_not_supported">Il server non sembra essere compatibile con WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nessun file manager trovato che supporta l\'apertura di cartelle</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Cassaforte %1$s non trovata</string>
 	<string name="dialog_vault_not_found_message">La cassaforte è stata rinominata, spostata o eliminata. Rimuovere questa cassaforte dalla lista e aggiungerla di nuovo per procedere. Rimuovere ora?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Rimuovi</string>
-	<string name="dialog_existing_file_title">Il file esiste già</string>
-	<string name="dialog_existing_file_positive_button">Sostituisci</string>
-	<string name="dialog_existing_file_message">Un file chiamato \'%1$s\' esiste già.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Salta esistente</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Sostituisci tutto</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Sostituisci esistente</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Richiesta migrazione password della cassaforte</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">A causa di miglioramenti di sicurezza, ti verrà chiesta l\'autenticazione biometrica due volte per ogni cassaforte per ri-crittografare la password della tua cassaforte. Questo è necessario per continuare a proteggere le password della tua cassaforte con la tecnologia più recente. Se non si desidera che ciò accada, le password memorizzate verranno rimosse.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migra</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox ha bisogno dell\'accesso all\'archivio per utilizzare le cassaforti locali</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox ha bisogno di accesso all\'archivio per utilizzare il caricamento automatico delle foto</string>
 	<string name="permission_snackbar_notifications">Voidbox necessita dei permessi di notifica per visualizzare lo stato della cassaforte ad esempio</string>
 	<!-- # error reports -->

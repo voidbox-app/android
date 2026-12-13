@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Болот бар инде.</string>
 	<string name="error_activity_not_found">Был файлды аса алған ҡушымтаны күсереп алығыҙ.</string>
 	<string name="error_server_not_found">Сервер табылманы.</string>
-	<string name="error_device_policy_manager_not_found">Йыһаз көйләүҙәрен асығыҙ һәм экран биген ҡул менән көйләгеҙ</string>
 	<string name="error_export_illegal_file_name">Экспортлау уңышһыҙ булды. Файл исемдәренән махсус билдәләрҙе алып ташлағыҙ һәм яңынан экспортлап ҡарағыҙ.</string>
 	<string name="error_name_contains_invalid_characters">Махсус билдәләр булырға тейеш түгел.</string>
 	<string name="error_names_contains_invalid_characters">Файл исемдәрендә махсус билдәләр була алмай.</string>
 	<string name="error_vault_name_contains_invalid_characters">Һаҡлағыс исемендә махсус билдәләр була алмай.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV серһүҙ шифрын асып булманы. Зинһар, көйләүҙәрҙә ҡабаттан өҫтәгеҙ</string>
 	<string name="error_play_services_not_available">Google Play сервистары ҡуйылмаған</string>
-	<string name="error_biometric_auth_aborted">Биометрик аутентиклау өҙөлдө</string>
 	<string name="error_vault_version_mismatch">Тәғәйенләнгән %1$s версияһы %2$s версияһынан айырала</string>
 	<string name="error_vault_key_invalid">%1$s менән %2$s тап килмәй</string>
 	<string name="error_vault_config_loading">Һаҡлағыс конфигурацияһын йөкләгәндә дөйөм хата</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Бындай bucket юҡ</string>
 	<string name="error_masterkey_location_not_supported">Ирекле Masterkey урыны терәкләнмәй</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Рәхим итегеҙ</string>
 	<string name="screen_welcome_continue_button">Дауам ит</string>
 	<string name="screen_welcome_screen_lock_button">Экран биге ҡуйыу</string>
 	<string name="next">Киләһе</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Урындағы һаҡлағыс</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Файлдарҙы экспортлау өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
-	<string name="permission_message_upload_file">Файлдарҙы тейәү өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
-	<string name="permission_message_share_file">Файлдарҙы уртаҡлашыу өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_revoked_re_request_permission">Voidbox был урынға инеү рөхсәтен юғалтҡан. Рөхсәтте тергеҙеү өсөн был папканы ҡабаттан һайлағыҙ.</string>
 	<string name="snack_bar_action_title_settings">Көйләүҙәр</string>
 	<string name="snack_bar_action_title_search">Эҙлә</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Яңы һаҡлағыс яһау</string>
 	<string name="screen_vault_list_action_add_existing_vault">Булған һаҡлағыс өҫтәү</string>
 	<string name="screen_vault_list_vault_action_delete">Алып ташлау</string>
-	<string name="screen_vault_list_vault_creation_hint">Яңы һаҡлағыс яһау өсөн бында баҫығыҙ</string>
 	<string name="screen_vault_list_change_password_successful">Серһүҙ уңышлы үҙгәртелде</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Һаҡлағыс</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспортланды</string>
 	<string name="screen_file_browser_msg_files_exported">Файлдар экспортланды</string>
 	<string name="screen_file_browser_nothing_to_export">Экспортланасаҡ бер нәмә лә юҡ</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Күсереп алыу каталогын яһау булманы</string>
 	<string name="screen_file_browser_node_action_share">Уртаҡлаш</string>
 	<string name="screen_file_browser_node_action_rename">Исемен үҙгәрт</string>
 	<string name="screen_file_browser_node_action_edit_text">Төҙәт</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Болот хеҙмәте</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Урын һайлағыҙ</string>
-	<string name="screen_cloud_connections_no_connections">Урын өҫтәү өсөн бында баҫығыҙ</string>
 	<string name="screen_cloud_error_webdav_not_supported">Сервер WebDAV менән яраҡлы түгел</string>
 	<string name="screen_cloud_local_error_no_content_provider">Каталогтарҙы асыу терәге булған файл менеджеры табылманы</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">%1$s һаҡлағысы табылманы</string>
 	<string name="dialog_vault_not_found_message">Һаҡлағыстың исеме үҙгәртелгән, күсерелгән йәки юйылған. Дауам итер өсөн уны исемлектән алып ташлағыҙ һәм яңынан өҫтәгеҙ. Хәҙер алып ташларғамы?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Алып ташлау</string>
-	<string name="dialog_existing_file_title">Файл бар инде</string>
-	<string name="dialog_existing_file_positive_button">Алмаштыр</string>
-	<string name="dialog_existing_file_message">\'%1$s\' исемле файл бар инде.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Булғандарҙы үт</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Барыһын да алмаштыр</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Булғандарҙы алмаштыр</string>
@@ -310,7 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Күрһәтерлек һүрәттәр юҡ&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">\'%1$s\' иҫәп яҙыуы мәғлүмәттәре яңыртылды</string>
 	<string name="dialog_pcloud_credentials_updated">Әгәр ҙә һеҙ яңы pCloud иҫәп яҙмаһы өҫтәргә ниәтләһәгеҙ, ошо url <a href="https://www.pcloud.com">www.pcloud.com</a> аша күсегеҙ, ағымдағы иҫәп яҙмаһынан сығығыҙ һәм яңы болот бәйләнеше булдырыу өсөн был ҡушымталағы \'+\' төймәһенә баҫығыҙ.</string>
-	<string name="permission_snackbar_auth_local_vault">Урындағы һаҡлағыстарҙы ҡулланыу өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_auth_auto_upload">Автоматик фото тейәү өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_notifications">Voidbox-ға белдереү ебәреү хоҡуҡтары кәрәк. Мәҫәлән, һаҡлағыс торошо тураһында.</string>
 	<!-- # error reports -->

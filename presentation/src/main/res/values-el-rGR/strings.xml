@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Το Cloud υπάρχει ήδη.</string>
 	<string name="error_activity_not_found">Κάντε λήψη μιας εφαρμογής που μπορεί να ανοίξει αυτό το αρχείο.</string>
 	<string name="error_server_not_found">Ο διακομιστής δεν βρέθηκε.</string>
-	<string name="error_device_policy_manager_not_found">Ανοίξτε τις ρυθμίσεις της συσκευής σας και ορίστε το κλείδωμα οθόνης με το χέρι</string>
 	<string name="error_export_illegal_file_name">Η εξαγωγή απέτυχε. Προσπαθήστε να αφαιρέσετε ειδικούς χαρακτήρες από τα ονόματα αρχείων και να εξαγάγετε ξανά.</string>
 	<string name="error_name_contains_invalid_characters">Δεν μπορεί να περιέχει ειδικούς χαρακτήρες.</string>
 	<string name="error_names_contains_invalid_characters">Τα ονόματα αρχείων δεν μπορούν να περιέχουν ειδικούς χαρακτήρες.</string>
 	<string name="error_vault_name_contains_invalid_characters">Το όνομα της κρύπτης δεν μπορεί να περιέχει ειδικούς χαρακτήρες.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Αποτυχία αποκρυπτογράφησης κωδικού πρόσβασης WebDAV, προσθέστε ξανά στις ρυθμίσεις</string>
 	<string name="error_play_services_not_available">Οι Υπηρεσίες Google Play δεν έχουν εγκατασταθεί</string>
-	<string name="error_biometric_auth_aborted">Η βιομετρική πιστοποίηση ματαιώθηκε</string>
 	<string name="error_vault_version_mismatch">Η έκδοση που καθορίστηκε στο %1$s είναι διαφορετική από %2$s</string>
 	<string name="error_vault_key_invalid">%1$s δεν ταιριάζει με αυτό %2$s</string>
 	<string name="error_vault_config_loading">Γενικό σφάλμα κατά τη φόρτωση της ρύθμισης κρύπτης</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Δεν υπάρχει τέτοιος κάδος</string>
 	<string name="error_masterkey_location_not_supported">Η προσαρμοσμένη τοποθεσία Masterkey δεν υποστηρίζεται ακόμα</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Καλώς ήρθατε</string>
 	<string name="screen_welcome_continue_button">Συνέχεια</string>
 	<string name="screen_welcome_screen_lock_button">Ορισμός κλειδώματος οθόνης</string>
 	<string name="next">Επόμενο</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Τοπικός αποθηκευτικός χώρος</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για την εξαγωγή αρχείων</string>
-	<string name="permission_message_upload_file">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για μεταφόρτωση αρχείων</string>
-	<string name="permission_message_share_file">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για κοινή χρήση αρχείων</string>
 	<string name="permission_revoked_re_request_permission">Το Voidbox έχει χάσει την άδεια πρόσβασης σε αυτήν την τοποθεσία. Παρακαλώ επιλέξτε ξανά αυτόν το φάκελο για να επαναφέρετε το δικαίωμα.</string>
 	<string name="snack_bar_action_title_settings">Ρυθμίσεις</string>
 	<string name="snack_bar_action_title_search">Αναζήτηση</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Δημιουργία νέας κρύπτης</string>
 	<string name="screen_vault_list_action_add_existing_vault">Προσθήκη υπάρχοντος κρύπτης</string>
 	<string name="screen_vault_list_vault_action_delete">Αφαίρεση</string>
-	<string name="screen_vault_list_vault_creation_hint">Πατήστε εδώ για να δημιουργήσετε μια κρύπτη</string>
 	<string name="screen_vault_list_change_password_successful">Ο κωδικός πρόσβασης άλλαξε επιτυχώς</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Κρύπτη</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Έγινε εξαγωγή αρχείου</string>
 	<string name="screen_file_browser_msg_files_exported">Έγινε εξαγωγή αρχείων</string>
 	<string name="screen_file_browser_nothing_to_export">Τίποτα για εξαγωγή</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Η δημιουργία καταλόγου λήψης απέτυχε</string>
 	<string name="screen_file_browser_node_action_share">Κοινοποίηση</string>
 	<string name="screen_file_browser_node_action_rename">Μετονομασία</string>
 	<string name="screen_file_browser_node_action_edit_text">Επεξεργασία</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Υπηρεσίες cloud</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Επιλέξτε μια τοποθεσία</string>
-	<string name="screen_cloud_connections_no_connections">Πατήστε εδώ για να προσθέσετε τοποθεσίες</string>
 	<string name="screen_cloud_error_webdav_not_supported">Ο διακομιστής δεν φαίνεται να είναι συμβατός με WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Δε βρέθηκε διαχειριστής αρχείων που να υποστηρίζει το άνοιγμα καταλόγων</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Η κρύπτη %1$s δεν βρέθηκε</string>
 	<string name="dialog_vault_not_found_message">Η κρύπτη μετονομάστηκε, μετακινήθηκε ή διαγράφηκε. Αφαιρέστε αυτή την κρύπτη από την λίστα και προσθέστε την ξανά για να συνεχίσετε. Αφαίρεση τώρα;</string>
 	<string name="dialog_vault_not_found_positive_button_text">Αφαίρεση</string>
-	<string name="dialog_existing_file_title">Το αρχείο υπάρχει ήδη</string>
-	<string name="dialog_existing_file_positive_button">Αντικατάσταση</string>
-	<string name="dialog_existing_file_message">Ένα αρχείο με όνομα \'%1$s\' υπάρχει ήδη.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Παράλειψη υπάρχοντος</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Αντικατάσταση όλων</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Αντικατάσταση υπάρχοντος</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Απαιτείται κωδικός πρόσβασης μετεγκατάστασης κρύπτης</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Λόγω βελτιώσεων ασφαλείας, θα σας ζητηθεί η βιομετρική ταυτοποίησή σας δύο φορές για κάθε κρύπτη για να επανκρυπτογραφήσετε τους κωδικούς πρόσβασης της κρύπτης σας. Αυτό είναι απαραίτητο για να συνεχίσετε να προστατεύετε τους κωδικούς πρόσβασης της κρύπτης σας με την τελευταία τεχνολογία. Αν δεν επιθυμείτε να συμβεί αυτό, οι αποθηκευμένοι κωδικοί πρόσβασης θα αφαιρεθούν.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Μετεγκατάσταση</string>
-	<string name="permission_snackbar_auth_local_vault">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για τη χρήση τοπικών κρυπτών</string>
 	<string name="permission_snackbar_auth_auto_upload">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για να χρησιμοποιηθεί η αυτόματη μεταφόρτωση φωτογραφιών</string>
 	<string name="permission_snackbar_notifications">Το Voidbox χρειάζεται δικαιώματα ειδοποίησης για να εμφανίσει για παράδειγμα την κατάσταση κρύπτης</string>
 	<!-- # error reports -->
