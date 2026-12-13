@@ -9,7 +9,6 @@ import androidx.test.filters.SmallTest
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.base.Optional
 import org.cryptomator.domain.CloudType
-import org.cryptomator.util.FlavorConfig
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.crypto.CredentialCryptor
 import org.cryptomator.util.crypto.CryptoMode
@@ -70,7 +69,7 @@ class UpgradeDatabaseTest {
 		Upgrade12To13(context).migrate(db)
 		Upgrade13To14(sharedPreferencesHandler).migrate(db)
 		Upgrade14To15().migrate(db)
-		Upgrade15To16().migrate(db)
+		Upgrade15To16(sharedPreferencesHandler).migrate(db)
 
 		// the clouds seeded for v1 that no later upgrade removes
 		Sql.query("CLOUD_ENTITY").executeOn(db).use {
@@ -1005,9 +1004,6 @@ class UpgradeDatabaseTest {
 		Upgrade13To14(sharedPreferencesHandler).migrate(db)
 
 		Assert.assertThat(sharedPreferencesHandler.hasCompletedWelcomeFlow(), CoreMatchers.`is`(true))
-		if (!FlavorConfig.isPremiumFlavor) {
-			Assert.assertThat(sharedPreferencesHandler.licenseToken(), CoreMatchers.`is`(licenseToken))
-		}
 
 		Sql.query("UPDATE_CHECK_ENTITY").executeOn(db).use {
 			it.moveToFirst()
@@ -1053,7 +1049,6 @@ class UpgradeDatabaseTest {
 		Upgrade13To14(sharedPreferencesHandler).migrate(db)
 
 		Assert.assertThat(sharedPreferencesHandler.hasCompletedWelcomeFlow(), CoreMatchers.`is`(true))
-		Assert.assertThat(sharedPreferencesHandler.licenseToken(), CoreMatchers.`is`(""))
 
 		Sql.query("UPDATE_CHECK_ENTITY").executeOn(db).use {
 			it.moveToFirst()
@@ -1168,7 +1163,13 @@ class UpgradeDatabaseTest {
 			.integer("SHORTENING_THRESHOLD", 220) //
 			.executeOn(db)
 
-		Upgrade15To16().migrate(db)
+		val preferences = context.getSharedPreferences(context.packageName + "_preferences", Context.MODE_PRIVATE)
+		preferences.edit().putString("licenseToken", "licenseToken").putString("mail", "mail").commit()
+
+		Upgrade15To16(sharedPreferencesHandler).migrate(db)
+
+		Assert.assertThat(preferences.contains("licenseToken"), CoreMatchers.`is`(false))
+		Assert.assertThat(preferences.contains("mail"), CoreMatchers.`is`(false))
 
 		db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'UPDATE_CHECK_ENTITY'").use {
 			Assert.assertThat(it.count, CoreMatchers.`is`(0))

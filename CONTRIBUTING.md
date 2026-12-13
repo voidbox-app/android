@@ -39,11 +39,11 @@ walkthroughs go into a comment, not the description.
 JDK 21 and the Android SDK are required.
 
 ```bash
-./gradlew :presentation:assembleLiteDebug        # debug APK
-./gradlew :presentation:koverXmlReportLite       # unit tests of all modules with coverage
+./gradlew :presentation:assembleDebug            # debug APK
+./gradlew :presentation:koverXmlReportDebug      # unit tests of all modules with coverage
 ```
 
-The APK lands in `presentation/build/outputs/apk/lite/debug/`.
+The APK lands in `presentation/build/outputs/apk/debug/`.
 
 ## Releases
 

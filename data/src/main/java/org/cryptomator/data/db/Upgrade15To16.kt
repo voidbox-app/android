@@ -1,11 +1,12 @@
 package org.cryptomator.data.db
 
 import androidx.sqlite.db.SupportSQLiteDatabase
+import org.cryptomator.util.SharedPreferencesHandler
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-internal class Upgrade15To16 @Inject constructor() : DatabaseUpgrade(15, 16) {
+internal class Upgrade15To16 @Inject constructor(private val sharedPreferencesHandler: SharedPreferencesHandler) : DatabaseUpgrade(15, 16) {
 
 	override fun internalMigrate(db: SupportSQLiteDatabase) {
 		db.beginTransaction()
@@ -16,6 +17,7 @@ internal class Upgrade15To16 @Inject constructor() : DatabaseUpgrade(15, 16) {
 		} finally {
 			db.endTransaction()
 		}
+		sharedPreferencesHandler.removeLicenseData()
 	}
 
 	private fun dropUpdateCheckEntity(db: SupportSQLiteDatabase) {

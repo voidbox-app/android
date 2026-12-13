@@ -49,18 +49,9 @@ class CryptomatorApp : Application(), HasComponent<ApplicationComponent> {
 		setupLogging()
 		val sharedPreferencesHandler = SharedPreferencesHandler(applicationContext())
 
-		@Suppress("KotlinConstantConditions") //
-		val flavor = when (BuildConfig.FLAVOR) {
-			"apkstore" -> "APK Store Edition"
-			"fdroid" -> "F-Droid Edition"
-			"lite" -> "F-Droid Main Repo Edition"
-			"accrescent" -> "Accrescent Edition"
-			"playstoreiap" -> "IAP Google Play Edition"
-			else -> "Google Play Edition"
-		}
 		Timber.tag("App").i(
 			"Cryptomator v%s (%d) \"%s\" started on android %s / API%d using a %s",  //
-			BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, flavor,  //
+			BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, "F-Droid Main Repo Edition",  //
 			Build.VERSION.RELEASE, Build.VERSION.SDK_INT,  //
 			Build.MODEL
 		)

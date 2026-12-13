@@ -13,7 +13,6 @@ import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
 import org.cryptomator.domain.usecases.cloud.LogoutCloudUseCase
 import org.cryptomator.generator.Callback
 import org.cryptomator.presentation.R
-import org.cryptomator.util.FlavorConfig
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.model.CloudModel
@@ -132,7 +131,6 @@ class CloudSettingsPresenter @Inject constructor( //
 		override fun onSuccess(clouds: List<Cloud>) {
 			val cloudModel = cloudModelMapper.toModels(clouds) //
 				.filter { isSingleLoginCloud(it) } //
-				.filter { cloud -> !(FlavorConfig.excludesGoogleDrive && cloud.cloudType() == CloudTypeModel.GOOGLE_DRIVE) } //
 				.toMutableList() //
 				.also {
 					it.add(aOnedriveCloud())
@@ -141,11 +139,11 @@ class CloudSettingsPresenter @Inject constructor( //
 					it.add(aS3Cloud())
 					it.add(aLocalCloud())
 				}
-				.filter { cloud -> !(FlavorConfig.isLiteFlavor && excludeApiCloudsInLite(cloud.cloudType())) } //
+				.filter { cloud -> !excludeApiClouds(cloud.cloudType()) } //
 			view?.render(cloudModel)
 		}
 
-		private fun excludeApiCloudsInLite(cloudType: CloudTypeModel): Boolean {
+		private fun excludeApiClouds(cloudType: CloudTypeModel): Boolean {
 			return when (cloudType) {
 				CloudTypeModel.GOOGLE_DRIVE -> {
 					true
