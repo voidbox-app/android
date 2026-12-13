@@ -184,7 +184,7 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	// one item by its name, shortened in the middle in code when it does not fit on the line; several items by their number
 	private fun showMoveText(movingNodeName: String, movingNodeCount: Int) {
 		val extraText = binding.chooseLocationLayout.extraText
-		// never TextView's middle ellipsis (with letter spacing it leaves a gap); the view cuts at the end only as a last resort
+		// never TextView's middle ellipsis (see FittingText); the view cuts at the end only as a last resort
 		extraText.ellipsize = TextUtils.TruncateAt.END
 		// the whole room up to the button, the text at its start edge in both directions; the fit is measured against that room
 		extraText.layoutParams = (extraText.layoutParams as RelativeLayout.LayoutParams).apply { width = RelativeLayout.LayoutParams.MATCH_PARENT }
@@ -193,8 +193,8 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 			extraText.text = resources.getQuantityString(R.plurals.screen_file_browser_move_items_count, movingNodeCount, movingNodeCount)
 			return
 		}
-		// the platform's middle cut: measured with the view's paint, no filler characters, clusters kept whole; the result is measured
-		// again, since shaping after the cut can make it wider; "" means not even "…" and one character fit, then the view cuts the full name at the end
+		// the platform's middle cut: no filler characters, clusters kept whole; "" means not even "…" and one character fit,
+		// then the view cuts the full name at the end
 		moveTextFit.set { paint, width ->
 			FittingText.cutToFit(
 				width,

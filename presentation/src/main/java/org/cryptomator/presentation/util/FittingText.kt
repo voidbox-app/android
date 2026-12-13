@@ -1,20 +1,20 @@
 package org.cryptomator.presentation.util
 
 /**
- * Cuts a path at its start in code, folder by folder, instead of TextView's start ellipsis: with letter spacing (LabelMedium)
- * TextView draws a gap for every character that ellipsis removes and clips the rest.
- * [cutAtStart]'s fits says whether a candidate fits the view; it must be true for shorter candidates whenever it is for longer ones.
+ * Shortens one-line texts in code instead of TextView's start and middle ellipsis: with letter spacing (the M3 text
+ * appearances) TextView draws a gap for every character its ellipsis removes and clips the rest.
  */
 object FittingText {
 
-	const val ELLIPSIS = "…"
+	private const val ELLIPSIS = "…"
 
 	/** How many times [cutToFit] cuts at most. */
 	const val MAX_CUTS = 4
 
 	/**
 	 * Path parts joined by [separator]; when too wide, parts give way from the start: "… › Quarterly reports 2025 › Final signed versions".
-	 * If even "… › last" does not fit it is returned anyway, for the view to cut at the end.
+	 * [fits] says whether a candidate fits; it must be true for shorter candidates whenever it is for longer ones.
+	 * A single part is returned as it is; if even "… › last" does not fit it is returned anyway, for the view to cut at the end.
 	 */
 	fun cutAtStart(parts: List<String>, separator: String, fits: (String) -> Boolean): String {
 		val full = parts.joinToString(separator)
