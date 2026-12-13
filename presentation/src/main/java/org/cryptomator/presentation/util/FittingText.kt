@@ -34,8 +34,12 @@ object FittingText {
 	 * [cut] shortens a text for a width, [measure] gives the width of a result. A cut can measure wider than asked
 	 * (an Arabic letter next to "…" takes another form), so a result wider than [width] is cut again for less, at most [MAX_CUTS] times.
 	 * An empty result is returned as it is; if nothing fits within the cuts, the last result is returned for the view to cut at the end.
+	 * With [whole], the uncut text, it is returned without a cut when it measures within [width].
 	 */
-	fun cutToFit(width: Float, cut: (Float) -> CharSequence, measure: (CharSequence) -> Float): CharSequence {
+	fun cutToFit(width: Float, cut: (Float) -> CharSequence, measure: (CharSequence) -> Float, whole: CharSequence? = null): CharSequence {
+		if (whole != null && measure(whole) <= width) {
+			return whole
+		}
 		var target = width
 		var result = cut(target)
 		repeat(MAX_CUTS - 1) {

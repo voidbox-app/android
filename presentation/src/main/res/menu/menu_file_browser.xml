@@ -40,6 +40,12 @@
 		</menu>
 	</item>
 
+	<!-- title set in onPrepareOptionsMenu: "Grid view" while in the list, "List view" while in the grid -->
+	<item
+		android:id="@+id/action_switch_view"
+		android:title="@string/snack_bar_action_title_grid_view"
+		app:showAsAction="never" />
+
 	<item
 		android:id="@+id/action_select_items"
 		android:title="@string/screen_file_browser_select_items"

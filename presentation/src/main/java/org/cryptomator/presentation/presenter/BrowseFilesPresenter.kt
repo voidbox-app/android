@@ -2,6 +2,7 @@ package org.cryptomator.presentation.presenter
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.widget.Toast
@@ -94,6 +95,7 @@ import timber.log.Timber
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -105,10 +107,12 @@ import org.cryptomator.domain.CloudType
 import org.cryptomator.presentation.util.FileIcon
 import org.cryptomator.presentation.util.FolderListingCache
 import org.cryptomator.presentation.util.ThumbnailCache
+import org.cryptomator.presentation.util.ThumbnailSize
 import org.cryptomator.presentation.util.RandomAccessMediaDataSource
 import org.cryptomator.presentation.util.VaultMedia
 import org.cryptomator.presentation.util.OfflineFiles
 import io.reactivex.Completable
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 @PerView
@@ -153,7 +157,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<BrowseFilesView>(exceptionMappings) {
 
-	private val pendingThumbnails = ArrayDeque<CloudFileModel>()
+	private val pendingThumbnails = ArrayDeque<ThumbnailRequest>()
 	private var thumbnailInFlight = false
 
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler
@@ -248,6 +252,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	}
 
 	private fun getCloudList(cloudFolderModel: CloudFolderModel) {
+		storedThumbnailLookups.clear()
 		pendingThumbnails.clear()
 		getCloudListUseCase //
 			.withFolder(cloudFolderModel.toCloudNode()) //
@@ -607,14 +612,59 @@ class BrowseFilesPresenter @Inject constructor( //
 
 	// --- thumbnails: fetched one at a time into memory, never written to disk unencrypted
 
-	fun onThumbnailRequested(file: CloudFileModel) {
-		if (!thumbnailsAllowedFor(file) || pendingThumbnails.contains(file)) {
+	fun onThumbnailRequested(file: CloudFileModel, size: ThumbnailSize) {
+		val request = ThumbnailRequest(file, size)
+		if (!thumbnailsAllowedFor(file) || pendingThumbnails.contains(request)) {
 			return
 		}
-		pendingThumbnails.addLast(file)
+		if (size != ThumbnailSize.GRID) {
+			enqueueThumbnail(request)
+			return
+		}
+		if (storedThumbnailExecutor.isShutdown) {
+			return
+		}
+		// what is stored shows at once, read and decrypted beside the queue on a few threads; only making a missing one waits in the queue
+		storedThumbnailLookups.add(storedThumbnail(request, storedThumbnailScheduler).subscribe({ hit ->
+			hit.ifPresent { (storedSize, thumbnail) -> view?.showThumbnail(file, thumbnail, storedSize) }
+			if (hit.map { it.first }.orElse(null) != size) {
+				enqueueThumbnail(request)
+			}
+		}, { enqueueThumbnail(request) }))
+	}
+
+	private fun enqueueThumbnail(request: ThumbnailRequest) {
+		if (pendingThumbnails.contains(request)) {
+			return
+		}
+		pendingThumbnails.addLast(request)
 		if (!thumbnailInFlight) {
 			loadNextThumbnail()
 		}
+	}
+
+	/** The list and the grid want different sizes: what was queued for the other one is dropped, the cells ask again. */
+	fun onThumbnailSizeChanged() {
+		storedThumbnailLookups.clear()
+		pendingThumbnails.clear()
+	}
+
+	/** The best stored size first; for the list, one made from a stored grid thumbnail rather than downloading again. Emits on the main thread. */
+	private fun storedThumbnail(request: ThumbnailRequest, scheduler: Scheduler = Schedulers.io()): Single<Optional<Pair<ThumbnailSize, Bitmap>>> {
+		val file = request.file
+		return Single.fromCallable {
+			Optional.ofNullable(request.size.lookupOrder().firstNotNullOfOrNull { size -> thumbnailCache.get(file, size)?.let { size to it } } ?: listFromGrid(request))
+		} //
+			.subscribeOn(scheduler) //
+			.observeOn(AndroidSchedulers.mainThread())
+	}
+
+	private fun listFromGrid(request: ThumbnailRequest): Pair<ThumbnailSize, Bitmap>? {
+		if (request.size != ThumbnailSize.LIST) {
+			return null
+		}
+		val grid = thumbnailCache.get(request.file, ThumbnailSize.GRID) ?: return null
+		return thumbnailCache.store(request.file, grid, ThumbnailSize.LIST)?.let { ThumbnailSize.LIST to it }
 	}
 
 	private fun thumbnailsAllowedFor(file: CloudFileModel): Boolean {
@@ -640,37 +690,38 @@ class BrowseFilesPresenter @Inject constructor( //
 
 	private fun loadNextThumbnail() {
 		// paused while another screen, such as the player, may need the decoder; resumed() continues
-		val file = if (isPaused) null else pendingThumbnails.removeFirstOrNull()
-		if (file == null) {
+		val request = if (isPaused) null else pendingThumbnails.removeFirstOrNull()
+		if (request == null) {
 			thumbnailInFlight = false
 			return
 		}
 		thumbnailInFlight = true
-		val cached = Single.fromCallable { Optional.ofNullable(thumbnailCache.get(file)) } //
-			.subscribeOn(Schedulers.io()) //
-			.observeOn(AndroidSchedulers.mainThread())
-		thumbnailLoads.add(cached.subscribe({ hit ->
-			if (hit.isPresent) {
-				view?.showThumbnail(file, hit.get())
+		val file = request.file
+		// a smaller stored one is shown while the wanted one is made
+		thumbnailLoads.add(storedThumbnail(request).subscribe({ hit ->
+			val storedSize = hit.map { it.first }.orElse(null)
+			hit.ifPresent { (size, thumbnail) -> view?.showThumbnail(file, thumbnail, size) }
+			if (storedSize == request.size) {
 				loadNextThumbnail()
 			} else if (file.icon == FileIcon.MOVIE) {
-				extractVideoThumbnail(file)
+				extractVideoThumbnail(request)
 			} else {
-				downloadThumbnail(file)
+				downloadThumbnail(request)
 			}
 		}, { loadNextThumbnail() }))
 	}
 
 	// the timeout closes the source, which fails a read the extractor is stuck in
-	private fun extractVideoThumbnail(file: CloudFileModel) {
+	private fun extractVideoThumbnail(request: ThumbnailRequest) {
+		val file = request.file
 		thumbnailLoads.add(Single.using({ RandomAccessMediaDataSource(vaultMedia.open(file)) }, { source ->
-			Single.fromCallable { Optional.ofNullable(vaultMedia.frame(source)?.let { thumbnailCache.store(file, it) }) }
+			Single.fromCallable { Optional.ofNullable(vaultMedia.frame(source, request.size.px)?.let { thumbnailCache.store(file, it, request.size) }) }
 		}, { it.close() }) //
 			.subscribeOn(Schedulers.io()) //
 			.timeout(VIDEO_THUMBNAIL_TIMEOUT_SECONDS, TimeUnit.SECONDS) //
 			.observeOn(AndroidSchedulers.mainThread()) //
 			.subscribe({ thumbnail ->
-				if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get())
+				if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get(), request.size)
 				loadNextThumbnail()
 			}, { e ->
 				Timber.tag("Thumbnails").w(e, "No frame for %s", file.name)
@@ -678,16 +729,17 @@ class BrowseFilesPresenter @Inject constructor( //
 			}))
 	}
 
-	private fun downloadThumbnail(file: CloudFileModel) {
+	private fun downloadThumbnail(request: ThumbnailRequest) {
+		val file = request.file
 		val sink = ByteArrayOutputStream()
 		downloadFilesUseCase //
 			.withDownloadFiles(listOf(DownloadFile.Builder().setDownloadFile(file.toCloudNode()).setDataSink(sink).build())) //
 			.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, DownloadState>() {
 				override fun onSuccess(files: List<CloudFile>) {
-					thumbnailLoads.add(Single.fromCallable { Optional.ofNullable(thumbnailCache.decodeAndStore(file, sink.toByteArray())) } //
+					thumbnailLoads.add(Single.fromCallable { Optional.ofNullable(thumbnailCache.decodeAndStore(file, sink.toByteArray(), request.size)) } //
 						.subscribeOn(Schedulers.io()) //
 						.observeOn(AndroidSchedulers.mainThread()) //
-						.subscribe({ thumbnail -> if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get()) }, { e -> Timber.tag("Thumbnails").w(e, "Could not decode %s", file.name) }))
+						.subscribe({ thumbnail -> if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get(), request.size) }, { e -> Timber.tag("Thumbnails").w(e, "Could not decode %s", file.name) }))
 				}
 
 				override fun onError(e: Throwable) {
@@ -702,9 +754,19 @@ class BrowseFilesPresenter @Inject constructor( //
 
 	private val thumbnailLoads = CompositeDisposable()
 
+	// lookups of stored grid thumbnails: two threads, so a fling does not start a disk read and decryption per cell;
+	// dropped on a new listing or a list/grid switch, shut down with the presenter
+	private val storedThumbnailExecutor = Executors.newFixedThreadPool(STORED_THUMBNAIL_THREADS) { Thread(it, "StoredThumbnails").apply { isDaemon = true } }
+	private val storedThumbnailScheduler = Schedulers.from(storedThumbnailExecutor)
+	private val storedThumbnailLookups = CompositeDisposable()
+
+	private data class ThumbnailRequest(val file: CloudFileModel, val size: ThumbnailSize)
+
 	override fun destroyed() {
 		cancelDelayedLoading()
 		thumbnailLoads.dispose()
+		storedThumbnailLookups.dispose()
+		storedThumbnailExecutor.shutdownNow()
 		streamProbes.dispose()
 		pendingThumbnails.clear()
 		super.destroyed()
@@ -1517,6 +1579,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	companion object {
 
 		private const val VIDEO_THUMBNAIL_TIMEOUT_SECONDS = 30L
+		private const val STORED_THUMBNAIL_THREADS = 2
 		private const val LOADING_INDICATOR_DELAY_MILLIS = 500L
 
 		const val OPEN_FILE_FINISHED = 12

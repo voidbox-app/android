@@ -137,6 +137,8 @@
 	<string name="snack_bar_action_title_sort_oldest">Oldest first</string>
 	<string name="snack_bar_action_title_sort_biggest">Biggest first</string>
 	<string name="snack_bar_action_title_sort_smallest">Smallest first</string>
+	<string name="snack_bar_action_title_grid_view">Grid view</string>
+	<string name="snack_bar_action_title_list_view">List view</string>
 
 	<string name="snack_bar_action_title_save" translatable="false">@string/screen_share_files_save_button_text</string>
 

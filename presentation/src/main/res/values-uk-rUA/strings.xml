@@ -105,6 +105,8 @@
 	<string name="snack_bar_action_title_sort_oldest">Спершу старіші</string>
 	<string name="snack_bar_action_title_sort_biggest">Спершу найбільші</string>
 	<string name="snack_bar_action_title_sort_smallest">Спершу найменші</string>
+	<string name="snack_bar_action_title_grid_view">Вигляд сіткою</string>
+	<string name="snack_bar_action_title_list_view">Вигляд списком</string>
 	<string name="snack_bar_cryptomator_variants_title">Детальніше</string>
 	<string name="snack_bar_cryptomator_variants_hint">Хмара не у списку?</string>
 	<!-- # screens -->
