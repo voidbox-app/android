@@ -1,6 +1,5 @@
 package org.cryptomator.presentation.ui.activity
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -16,7 +15,6 @@ import org.cryptomator.presentation.intent.Intents.browseFilesIntent
 import org.cryptomator.presentation.intent.Intents.settingsIntent
 import org.cryptomator.presentation.intent.VaultListIntent
 import org.cryptomator.presentation.model.CloudFolderModel
-import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.presenter.VaultListPresenter
 import org.cryptomator.presentation.service.OpenWritableFileNotification
@@ -27,8 +25,6 @@ import org.cryptomator.presentation.ui.callback.VaultListCallback
 import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
 import org.cryptomator.presentation.ui.dialog.BetaConfirmationDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.ui.dialog.VaultDeleteConfirmationDialog
 import org.cryptomator.presentation.ui.dialog.VaultRenameDialog
 import org.cryptomator.presentation.ui.fragment.VaultListFragment
@@ -45,8 +41,6 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 	VaultListView, //
 	VaultListCallback, //
 	AskForLockScreenDialog.Callback, //
-	UpdateAppAvailableDialog.Callback, //
-	UpdateAppDialog.Callback, //
 	BetaConfirmationDialog.Callback, //
 	CBCPasswordVaultsMigrationDialog.Callback, //
 	BiometricAuthenticationMigration.Callback {
@@ -215,25 +209,6 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 
 	private fun vaultListFragment(): VaultListFragment = //
 		getCurrentFragment(R.id.fragment_container) as VaultListFragment
-
-	override fun onUpdateAppDialogLoaded() {
-		showProgress(ProgressModel.GENERIC)
-	}
-
-	override fun installUpdate() {
-		vaultListPresenter.installUpdate()
-	}
-
-	override fun cancelUpdateClicked() {
-		closeDialog()
-	}
-
-	override fun showUpdateWebsite() {
-		val url = "https://cryptomator.org/android/"
-		val intent = Intent(Intent.ACTION_VIEW)
-		intent.data = Uri.parse(url)
-		startActivity(intent)
-	}
 
 	override fun onAskForBetaConfirmationFinished() {
 		sharedPreferencesHandler.setBetaScreenDialogAlreadyShown(true)

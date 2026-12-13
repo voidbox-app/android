@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Không được chứa kí tự đặc biệt.</string>
 	<string name="error_names_contains_invalid_characters">Tên tệp tin không thể chứa ký tự đặc biệt.</string>
 	<string name="error_vault_name_contains_invalid_characters">Tên vault không được chứa các ký tự đặc biệt.</string>
-	<string name="error_general_update">Kiểm tra cập nhật không thành công. Đã xảy ra lỗi chung.</string>
-	<string name="error_hash_mismatch_update">Kiểm tra cập nhật không thành công. Hàm băm được tính toán không khớp với tệp đã tải lên</string>
-	<string name="error_update_no_internet">Kiểm tra cập nhật không thành công. Không có kết nối mạng.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Giải mã mật khẩu WebDAV thất bại, vui lòng thêm lại vào cài đặt</string>
 	<string name="error_play_services_not_available">Dịch vụ Google Play chưa được cài đặt</string>
 	<string name="error_biometric_auth_aborted">Xác thực sinh trắc học bị huỷ bỏ</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Tệp cục bộ không còn xuất hiện nữa sau khi chuyển về Voidbox. Những thay đổi có thể xảy ra không thể được truyền trở lại đám mây.</string>
 	<string name="error_no_such_bucket">Không có vùng lưu trữ như vậy</string>
 	<string name="error_masterkey_location_not_supported">Vị trí tùy chọn của Khoá Chính chưa được hỗ trợ</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Không giao tiếp được với ứng dụng F-Droid. Chưa cài đặt?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Chào mừng</string>
 	<string name="screen_welcome_continue_button">Tiếp tục</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Cũ nhất trước</string>
 	<string name="snack_bar_action_title_sort_biggest">Lớn nhất trước</string>
 	<string name="snack_bar_action_title_sort_smallest">Nhỏ nhất trước</string>
-	<string name="snack_bar_cryptomator_variants_title">Xem thêm</string>
-	<string name="snack_bar_cryptomator_variants_hint">Đám mây không có trong danh sách?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Thêm vào Voidbox</string>
@@ -216,19 +210,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s không thể được xác thực.</string>
 	<string name="screen_update_pcloud_connections_title">Cập nhật thông tin đăng nhập pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Các biến thể của Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Kho F-Droid Chính</string>
-	<string name="screen_cryptomator_variants_lite_description">Bị loại trừ vì chúng yêu cầu khoá API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Cài đặt</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Kho F-Droid Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Bị loại trừ vì nó chứa các phụ thuộc độc quyền.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Thêm kho Voidbox vào ứng dụng F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Thêm</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Cài đặt Voidbox bằng F-Droid.\nNếu lỗi không tìm thấy hiển thị, hãy đợi cho đến khi quá trình đồng bộ hoá F-Droid kết thúc.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Chứa các phụ thuộc độc quyền.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Chuyển đổi từ hoặc đến biến thể trên kho F-Droid chính yêu cầu thiết lập lại ứng dụng.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Hủy</string>
 	<string name="dialog_enter_password_positive_button">Mở khoá</string>
@@ -323,13 +304,6 @@
 	<string name="dialog_confirm_delete_folder_message">Thao tác này sẽ xoá tất cả nội dung của thư mục. Bạn có chắc chắn muốn xoá thư mục này?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Đã tắt tính năng xác thực sinh trắc học</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Vì khoá đã bị vô hiệu nên tính năng xác thực sinh trắc học đã bị tắt. Để bật lại, hãy mở cài đặt Voidbox.</string>
-	<string name="dialog_update_available_title">Đã có bản cập nhật</string>
-	<string name="dialog_update_available_message">Cập nhật Voidbox lên phiên bản mới nhất. Bằng cách nhấn OK, chúng tôi sẽ tải xuống ứng dụng ở chế độ nền và sẽ yêu cầu bạn cài đặt ứng dụng đó.</string>
-	<string name="dialog_update_available_update">Cập nhật ngay</string>
-	<string name="dialog_update_available_download_site">Đến trang tải xuống</string>
-	<string name="dialog_update_available_cancel">Để sau</string>
-	<string name="dialog_download_update_title">Đang tải</string>
-	<string name="dialog_download_update_message">Đang tải phiên bản mới nhất của Voidbox</string>
 	<string name="dialog_sym_link_title">Thư mục là một liên kết tượng trưng</string>
 	<string name="dialog_sym_link_message">Bạn không thể điều hướng vào liên kết tượng trưng này</string>
 	<string name="dialog_sym_link_back_button">Quay lại</string>
@@ -387,16 +361,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Nhấn để làm mới xác thực.</string>
 	<string name="notification_open_writable_file_title">Mở tệp có thể ghi</string>
 	<string name="notification_open_writable_file_message">Vault vẫn mở khoá cho đến khi chỉnh sửa xong</string>
-	<string name="notification_update_check_finished_latest">Phiên bản mới nhất được cài đặt</string>
 	<string name="notification_authenticating">Đang xác thực&#8230;</string>
 	<string name="screen_settings_lru_cache">Bộ nhớ cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Lưu đệm các tệp được truy cập gần đây trong khi mã hoá cục bộ trên thiết bị để sử dụng lại sau này khi mở lại</string>
 	<string name="screen_settings_lru_cache_size">Tổng kích thước bộ đệm</string>
 	<string name="screen_settings_clear_lru_cache_size">Xóa bộ nhớ Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Các thay đổi sẽ được áp dụng vào lần tiếp theo ứng dụng khởi động lại</string>
-	<string name="dialog_settings_update_check_interval_title">Khoảng thời gian kiểm tra cập nhật</string>
-	<string name="screen_settings_check_updates">Kiểm tra cập nhật</string>
-	<string name="screen_settings_last_check_updates">Lần chạy cuối %1$s</string>
 	<string name="dialog_cache_size_title">Kích thước bộ đệm trên mỗi đám mây</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Ngay lập tức</string>
@@ -417,6 +387,4 @@
 	<string name="follow_system">Tự động (theo hệ thống)</string>
 	<string name="light">Sáng</string>
 	<string name="dark">Tối</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Ngày một lần</string>
 </resources>

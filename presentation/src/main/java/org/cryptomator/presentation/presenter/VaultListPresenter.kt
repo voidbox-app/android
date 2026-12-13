@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
-import com.google.common.base.Optional
 import org.cryptomator.data.cloud.crypto.CryptoCloud
 import org.cryptomator.data.util.NetworkConnectionCheck
 import org.cryptomator.domain.Cloud
@@ -17,11 +16,8 @@ import org.cryptomator.domain.CloudFolder
 import org.cryptomator.domain.CloudType
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.di.PerView
-import org.cryptomator.domain.usecases.DoUpdateCheckUseCase
-import org.cryptomator.domain.usecases.DoUpdateUseCase
 import org.cryptomator.domain.usecases.GetDecryptedCloudForVaultUseCase
 import org.cryptomator.domain.usecases.NoOpResultHandler
-import org.cryptomator.domain.usecases.UpdateCheck
 import org.cryptomator.domain.usecases.cloud.GetRootFolderUseCase
 import org.cryptomator.domain.usecases.vault.DeleteVaultUseCase
 import org.cryptomator.domain.usecases.vault.GetVaultListUseCase
@@ -34,7 +30,6 @@ import org.cryptomator.domain.usecases.vault.SaveVaultUseCase
 import org.cryptomator.domain.usecases.vault.SaveVaultsUseCase
 import org.cryptomator.domain.usecases.vault.UpdateVaultParameterIfChangedRemotelyUseCase
 import org.cryptomator.generator.Callback
-import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.CryptomatorApp
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
@@ -51,17 +46,13 @@ import org.cryptomator.presentation.ui.dialog.AppIsObscuredInfoDialog
 import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
 import org.cryptomator.presentation.ui.dialog.EnterPasswordDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.ui.dialog.VaultsRemovedDuringMigrationDialog
-import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.presentation.workflow.AddExistingVaultWorkflow
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.presentation.workflow.CreateNewVaultWorkflow
 import org.cryptomator.presentation.workflow.PermissionsResult
 import org.cryptomator.presentation.workflow.Workflow
-import org.cryptomator.util.FlavorConfig
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.crypto.CryptoMode
 import javax.inject.Inject
@@ -83,14 +74,11 @@ class VaultListPresenter @Inject constructor( //
 	private val createNewVaultWorkflow: CreateNewVaultWorkflow,  //
 	private val saveVaultUseCase: SaveVaultUseCase,  //
 	private val moveVaultPositionUseCase: MoveVaultPositionUseCase, //
-	private val updateCheckUseCase: DoUpdateCheckUseCase,  //
-	private val updateUseCase: DoUpdateUseCase,  //
 	private val updateVaultParameterIfChangedRemotelyUseCase: UpdateVaultParameterIfChangedRemotelyUseCase, //
 	private val listCBCEncryptedPasswordVaultsUseCase: ListCBCEncryptedPasswordVaultsUseCase, //
 	private val removeStoredVaultPasswordsUseCase: RemoveStoredVaultPasswordsUseCase, //
 	private val saveVaultsUseCase: SaveVaultsUseCase, //
 	private val networkConnectionCheck: NetworkConnectionCheck,  //
-	private val fileUtil: FileUtil,  //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
@@ -143,48 +131,8 @@ class VaultListPresenter @Inject constructor( //
 			sharedPreferencesHandler.vaultsRemovedDuringMigration(null)
 		}
 
-		if (FlavorConfig.isApkStoreFlavor && sharedPreferencesHandler.doUpdate()) {
-			checkForAppUpdates()
-		}
-
 		checkPermissions()
 	}
-
-	private fun checkForAppUpdates() {
-		if (networkConnectionCheck.isPresent) {
-			updateCheckUseCase //
-				.withVersion(BuildConfig.VERSION_NAME) //
-				.run(object : NoOpResultHandler<Optional<UpdateCheck>>() {
-					override fun onSuccess(updateCheck: Optional<UpdateCheck>) {
-						if (updateCheck.isPresent) {
-							updateStatusRetrieved(updateCheck.get(), context())
-						} else {
-							Timber.tag("VaultListPresenter").i("UpdateCheck finished, latest version")
-						}
-						sharedPreferencesHandler.updateExecuted()
-					}
-
-					override fun onError(e: Throwable) {
-						showError(e)
-					}
-				})
-		} else {
-			Timber.tag("VaultListPresenter").i("Update check not started due to no internet connection")
-		}
-	}
-
-	private fun updateStatusRetrieved(updateCheck: UpdateCheck, context: Context) {
-		showNextMessage(updateCheck.releaseNote(), context)
-	}
-
-	private fun showNextMessage(message: String, context: Context) {
-		if (message.isNotEmpty()) {
-			view?.showDialog(UpdateAppAvailableDialog.newInstance(message))
-		} else {
-			view?.showDialog(UpdateAppAvailableDialog.newInstance(context.getText(R.string.dialog_update_available_message).toString()))
-		}
-	}
-
 
 	private fun checkPermissions() {
 		if (sharedPreferencesHandler.usePhotoUpload()) {
@@ -618,28 +566,6 @@ class VaultListPresenter @Inject constructor( //
 		UNLOCK, RENAME
 	}
 
-	fun installUpdate() {
-		view?.showDialog(UpdateAppDialog.newInstance())
-		val uri = fileUtil.contentUriForNewTempFile("cryptomator.apk")
-		val file = fileUtil.tempFile("cryptomator.apk")
-		updateUseCase //
-			.withFile(file) //
-			.run(object : NoOpResultHandler<Void?>() {
-				override fun onError(e: Throwable) {
-					showError(e)
-				}
-
-				override fun onSuccess(aVoid: Void?) {
-					super.onSuccess(aVoid)
-					val intent = Intent(Intent.ACTION_VIEW)
-					intent.setDataAndType(uri, "application/vnd.android.package-archive")
-					intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-					intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-					context().startActivity(intent)
-				}
-			})
-	}
-
 	init {
 		unsubscribeOnDestroy( //
 			deleteVaultUseCase,  //
@@ -648,8 +574,6 @@ class VaultListPresenter @Inject constructor( //
 			getVaultListUseCase,  //
 			saveVaultUseCase,  //
 			moveVaultPositionUseCase, //
-			updateCheckUseCase,  //
-			updateUseCase, //
 			listCBCEncryptedPasswordVaultsUseCase, //
 			removeStoredVaultPasswordsUseCase, //
 			saveVaultsUseCase, //

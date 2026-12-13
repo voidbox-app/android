@@ -14,7 +14,6 @@ import org.cryptomator.presentation.ui.activity.ChooseCloudServiceActivity;
 import org.cryptomator.presentation.ui.activity.CloudConnectionListActivity;
 import org.cryptomator.presentation.ui.activity.CloudSettingsActivity;
 import org.cryptomator.presentation.ui.activity.CreateVaultActivity;
-import org.cryptomator.presentation.ui.activity.CryptomatorVariantsActivity;
 import org.cryptomator.presentation.ui.activity.ImagePreviewActivity;
 import org.cryptomator.presentation.ui.activity.MediaPreviewActivity;
 import org.cryptomator.presentation.ui.activity.PdfPreviewActivity;
@@ -134,8 +133,6 @@ public interface ActivityComponent {
 	void inject(S3AddOrChangeActivity s3AddOrChangeActivity);
 
 	void inject(S3AddOrChangeFragment s3AddOrChangeFragment);
-
-	void inject(CryptomatorVariantsActivity cryptomatorVariantsActivity);
 
 	void inject(WelcomeActivity welcomeActivity);
 

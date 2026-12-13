@@ -43,7 +43,6 @@
 	<!-- ## screen: cloud settings -->
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">بىكار قىل</string>
 	<string name="dialog_enter_password_positive_button">قۇلۇپنى ئاچ</string>
@@ -61,5 +60,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

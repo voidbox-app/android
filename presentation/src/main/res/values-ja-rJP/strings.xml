@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">特殊文字を含めることはできません。</string>
 	<string name="error_names_contains_invalid_characters">特殊文字を含むファイル名は使用できません。</string>
 	<string name="error_vault_name_contains_invalid_characters">金庫名に特殊文字を含めることはできません。</string>
-	<string name="error_general_update">更新の確認に失敗しました。エラーが発生しました。</string>
-	<string name="error_hash_mismatch_update">更新の確認に失敗しました。ハッシュ値がアップロードされたファイルと一致しません。</string>
-	<string name="error_update_no_internet">更新の確認に失敗しました。インターネット接続がありません。</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV パスワードの復号に失敗しました。設定を再度追加してください</string>
 	<string name="error_play_services_not_available">Google Playサービスがインストールされていません</string>
 	<string name="error_biometric_auth_aborted">生体認証が中断されました</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Voidboxに切り替えた後、ローカルファイルは存在しなくなりました。変更をクラウドに戻すことはできません。</string>
 	<string name="error_no_such_bucket">バケットがありません</string>
 	<string name="error_masterkey_location_not_supported">好きな場所に Masterkey を置くことはまだできません</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droidアプリと通信ができません。インストールしてありませんか？</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">ようこそ</string>
 	<string name="screen_welcome_continue_button">続行</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">古い順</string>
 	<string name="snack_bar_action_title_sort_biggest">大きい順</string>
 	<string name="snack_bar_action_title_sort_smallest">小さい順</string>
-	<string name="snack_bar_cryptomator_variants_title">もっと読む</string>
-	<string name="snack_bar_cryptomator_variants_hint">クラウドがリストにありませんか？</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Voidbox に追加</string>
@@ -218,19 +212,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s は認証できませんでした。</string>
 	<string name="screen_update_pcloud_connections_title">pCloud アカウント情報を更新</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidboxの種類</string>
-	<string name="screen_cryptomator_variants_lite_title">F-Droid のメインリポジトリ</string>
-	<string name="screen_cryptomator_variants_lite_description">APIキーが必要なため除外しています。</string>
-	<string name="screen_cryptomator_variants_lite_install">インストール</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid リポジトリ</string>
-	<string name="screen_cryptomator_variants_fdroid_description">独自の依存関係が含まれているため除外します。</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">F-Droid アプリに Voidbox リポジトリを追加します。</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">追加</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">F-Droidを使用してVoidboxをインストールします。\n見つかりませんとエラーが表示される場合は、F-Droidの同期が完了するまでお待ちください。</string>
-	<string name="screen_cryptomator_variants_website_title">ウェブサイト</string>
-	<string name="screen_cryptomator_variants_website_description">独自の依存関係が含まれています。</string>
-	<string name="screen_cryptomator_variants_installation_hint">F-Droid リポジトリのバリアントに切り替えるには、アプリの再インストールが必要です。</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">キャンセル</string>
 	<string name="dialog_enter_password_positive_button">解錠</string>
@@ -328,13 +309,6 @@
 	<string name="dialog_confirm_delete_folder_message">この操作はフォルダーの内容をすべて削除します。本当にこのフォルダーを削除してもよろしいですか？</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">生体認証機能が無効になりました</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">鍵が無効になったため、生体認証が無効になりました。再度有効にするには、Voidbox の設定を開いてください。</string>
-	<string name="dialog_update_available_title">利用可能なアップデートがあります</string>
-	<string name="dialog_update_available_message">Voidbox を最新のバージョンに更新します。OK を押すとバックグラウンドでアプリがダウンロードされ、インストール可能になると通知されます。</string>
-	<string name="dialog_update_available_update">すぐに更新</string>
-	<string name="dialog_update_available_download_site">ダウンロードサイトに行く</string>
-	<string name="dialog_update_available_cancel">あとで</string>
-	<string name="dialog_download_update_title">ダウンロード中</string>
-	<string name="dialog_download_update_message">Voidbox の最新バージョンをダウンロード中</string>
 	<string name="dialog_sym_link_title">フォルダがシンボリックリンクです</string>
 	<string name="dialog_sym_link_message">このシンボリックリンクに移動することはできません</string>
 	<string name="dialog_sym_link_back_button">戻る</string>
@@ -395,16 +369,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">タップして認証を更新します。</string>
 	<string name="notification_open_writable_file_title">書き込み可能なファイルを開く</string>
 	<string name="notification_open_writable_file_message">編集が完了するまで金庫は施錠されます</string>
-	<string name="notification_update_check_finished_latest">最新版がインストールされています</string>
 	<string name="notification_authenticating">認証中&#8230;</string>
 	<string name="screen_settings_lru_cache">キャッシュ</string>
 	<string name="screen_settings_lru_cache_toggle_summary">最近アクセスしたファイルを暗号化して端末のローカルにキャッシュし、後で再び開いたときに再利用することができます。</string>
 	<string name="screen_settings_lru_cache_size">キャッシュの合計サイズ</string>
 	<string name="screen_settings_clear_lru_cache_size">キャッシュを削除する</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">変更は次のアプリの再起動時に適用されます</string>
-	<string name="dialog_settings_update_check_interval_title">更新確認の間隔</string>
-	<string name="screen_settings_check_updates">更新の確認</string>
-	<string name="screen_settings_last_check_updates">最終実行 %1$s</string>
 	<string name="dialog_cache_size_title">クラウドごとのキャッシュ サイズ</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">即時</string>
@@ -425,6 +395,4 @@
 	<string name="follow_system">自動（システムに従う）</string>
 	<string name="light">ライト</string>
 	<string name="dark">ダーク</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">毎日</string>
 </resources>

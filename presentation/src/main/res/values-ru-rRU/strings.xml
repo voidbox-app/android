@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Не может содержать спецсимволы.</string>
 	<string name="error_names_contains_invalid_characters">В имени файла не может быть спецсимволов.</string>
 	<string name="error_vault_name_contains_invalid_characters">В имени хранилища не может быть спецсимволов.</string>
-	<string name="error_general_update">Не удалось проверить наличие обновления. Общая ошибка.</string>
-	<string name="error_hash_mismatch_update">Не удалось проверить обновление. Вычисленный хеш не соответствует отправленному файлу.</string>
-	<string name="error_update_no_internet">Ошибка проверки обновления. Нет подключения к Интернету.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Не удалось расшифровать пароль WebDAV, добавьте его заново в настройках</string>
 	<string name="error_play_services_not_available">Не установлены сервисы Google Play</string>
 	<string name="error_biometric_auth_aborted">Биометрическая аутентификация прервана</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Локальный файл больше не существует после переключения на Voidbox. Возможные изменения не могут быть переданы обратно в облако.</string>
 	<string name="error_no_such_bucket">Нет такого бакета</string>
 	<string name="error_masterkey_location_not_supported">Произвольное расположение Masterkey пока не поддерживается</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Не удалось связаться с приложением F-Droid. Не установлено?</string>
 	<string name="error_vault_unlock_method_not_supported">Voidbox не поддерживает способ разблокировки этого хранилища</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Добро пожаловать</string>
@@ -69,8 +65,6 @@
 	<string name="snack_bar_action_title_sort_smallest">Сначала маленькие</string>
 	<string name="snack_bar_action_title_grid_view">Вид сеткой</string>
 	<string name="snack_bar_action_title_list_view">Вид списком</string>
-	<string name="snack_bar_cryptomator_variants_title">Подробнее</string>
-	<string name="snack_bar_cryptomator_variants_hint">Облака нет в списке?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Добавить в Voidbox</string>
@@ -242,19 +236,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">Аутентификация %1$s невозможна.</string>
 	<string name="screen_update_pcloud_connections_title">Обновить учётные данные pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Варианты Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Основной репозиторий F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Исключено, потому что требуются API-ключи.</string>
-	<string name="screen_cryptomator_variants_lite_install">Установить</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Репозиторий F-Droid Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Исключено, поскольку содержит собственные зависимости.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Добавить репозиторий Voidbox в приложение F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Добавить</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Установить Voidbox с помощью F-Droid.\nЕсли отображается сообщение об ошибке \"Не найдено\", дождитесь окончания синхронизации F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Сайт</string>
-	<string name="screen_cryptomator_variants_website_description">Содержит собственные зависимости.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Переключение с главного варианта репозитория F-Droid или на него требует новой настройки приложения.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Отмена</string>
 	<string name="dialog_enter_password_positive_button">Разблокировать</string>
@@ -353,13 +334,6 @@
 	<string name="dialog_confirm_delete_folder_message">Это удалит всё содержимое папки. Вы уверены, что хотите удалить папку?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Биометрическая аутентификация отключена</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Поскольку ключ был аннулирован, биометрическая аутентификация была отключена. Для повторной активации откройте настройки Voidbox.</string>
-	<string name="dialog_update_available_title">Доступно обновление</string>
-	<string name="dialog_update_available_message">Обновите Voidbox до новейшей версии. Нажмите OK, чтобы загрузить приложение в фоновом режиме, затем появится запрос на установку.</string>
-	<string name="dialog_update_available_update">Обновить</string>
-	<string name="dialog_update_available_download_site">Перейти на сайт загрузки</string>
-	<string name="dialog_update_available_cancel">Позже</string>
-	<string name="dialog_download_update_title">Идёт загрузка</string>
-	<string name="dialog_download_update_message">Загрузка новейшей версии Voidbox</string>
 	<string name="dialog_sym_link_title">Эта папка - символическая ссылка</string>
 	<string name="dialog_sym_link_message">Вы не можете перейти по этой символической ссылке</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
@@ -427,16 +401,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Нажмите, чтобы обновить аутентификацию.</string>
 	<string name="notification_open_writable_file_title">Открыть файл, доступный для записи</string>
 	<string name="notification_open_writable_file_message">Хранилище разблокировано до завершения редактирования</string>
-	<string name="notification_update_check_finished_latest">Установлена новейшая версия</string>
 	<string name="notification_authenticating">Аутентификация&#8230;</string>
 	<string name="screen_settings_lru_cache">Кэш</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Кэшировать файлы, зашифрованные локально на устройстве, к которым недавно был доступ, для последующего использования при повторном открытии</string>
 	<string name="screen_settings_lru_cache_size">Общий размер кэша</string>
 	<string name="screen_settings_clear_lru_cache_size">Очистить кэш</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Изменения будут применены при следующем перезапуске приложения</string>
-	<string name="dialog_settings_update_check_interval_title">Интервал проверки обновлений</string>
-	<string name="screen_settings_check_updates">Проверить обновления</string>
-	<string name="screen_settings_last_check_updates">Последняя проверка %1$s</string>
 	<string name="dialog_cache_size_title">Размер кэша в облаке</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Сразу</string>
@@ -457,8 +427,6 @@
 	<string name="follow_system">Автоматически (как в системе)</string>
 	<string name="light">Светлая</string>
 	<string name="dark">Тёмная</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Раз в день</string>
 	<string name="dialog_create_folder_hint">Имя папки</string>
 	<string name="screen_vault_list_empty_title">Хранилищ пока нет</string>
 	<string name="screen_vault_list_empty_body">Хранилище держит ваши файлы зашифрованными в выбранном облаке. Создайте новое или добавьте уже существующее.</string>
@@ -467,7 +435,6 @@
 	<string name="screen_cloud_connections_empty_body">Добавьте подключение и выберите его здесь, чтобы держать в нём хранилище.</string>
 	<string name="screen_cloud_connections_add_location">Добавить локацию</string>
 	<string name="dialog_enter_password_location">%1$s · %2$s</string>
-	<string name="screen_settings_cryptomator_variants_summary">Показать варианты этого приложения</string>
 	<!-- # nextcloud sign-in -->
 	<string name="screen_nextcloud_login_title">Nextcloud</string>
 	<string name="screen_nextcloud_login_intro">Voidbox откроет ваш Nextcloud в браузере. Подтвердите вход там и вернитесь: сервер сам создаст пароль приложения для Voidbox.</string>

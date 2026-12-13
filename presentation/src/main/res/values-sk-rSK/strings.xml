@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Nemôže obsahovať špeciálne znaky.</string>
 	<string name="error_names_contains_invalid_characters">Názvy súborov nesmú obsahovať špeciálne znaky.</string>
 	<string name="error_vault_name_contains_invalid_characters">Meno trezoru nemôže obsahovať špeciálne znaky.</string>
-	<string name="error_general_update">Kontrola aktualizácie zlyhala. Vyskytol sa problém.</string>
-	<string name="error_hash_mismatch_update">Kontrola aktualizácie zlyhala. Vypočítaný hash nekorešponduje s nahratým súborom</string>
-	<string name="error_update_no_internet">Kontrola aktualizácie zlyhala. Neexistuje spojenie s internetom.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Dešifrovanie WebDAV hesla zlyhalo, prosím o znovu zadanie v nastaveniach</string>
 	<string name="error_play_services_not_available">Služby Google Play nie sú inštalované</string>
 	<string name="error_biometric_auth_aborted">Biometrická autentikácia prerušená</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Lokálny súbor nie je viac prezentovaný po prepnutí naspäť do Voidbox-a. Možné zmeny sa neprenesú späť do cloudu.</string>
 	<string name="error_no_such_bucket">Bucket neexistuje</string>
 	<string name="error_masterkey_location_not_supported">Voliteľnost umiestnenia hlavného kľúča zatiaľ nie je podporovaná</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Komunikácia s aplikáciou F-Droid zlyhala. Nie je nainštalovaná?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Vitajte</string>
 	<string name="screen_welcome_notifications_title">Zostaňte informovaní</string>
@@ -66,8 +62,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Od najstaršieho</string>
 	<string name="snack_bar_action_title_sort_biggest">Od najväčšieho</string>
 	<string name="snack_bar_action_title_sort_smallest">Od najmenšieho</string>
-	<string name="snack_bar_cryptomator_variants_title">Čítať viac</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud nie je v ponuke?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Pridať do Voidbox-a</string>
@@ -225,19 +219,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s nemohol byť autentikovaný.</string>
 	<string name="screen_update_pcloud_connections_title">Aktualizovať pCloud prístupy</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianty Voidboxa</string>
-	<string name="screen_cryptomator_variants_lite_title">Hlavný F-Droid repozitár</string>
-	<string name="screen_cryptomator_variants_lite_description">Vynechané z dôvodu vyžadovaných API kľúčov.</string>
-	<string name="screen_cryptomator_variants_lite_install">Inštalovať</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid repozitár</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Vynechané z dôvodu, že obsahuje proprietárne závislosti.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Pridať Voidbox depozitár do F-Droid aplikácie.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Pridať</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Inštalovať Voidbox použitím F-Droid.\nAk sa zobrazí nájdená chyba, počkajte kým sa dokončí synchronizácia F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Webstránka</string>
-	<string name="screen_cryptomator_variants_website_description">Obsahuje proprietárne závislosti.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Prepnutie z alebo do hlavného F-Droid repozitára vyžaduje čerstvé nastavenie aplikácie.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Zrušiť</string>
 	<string name="dialog_enter_password_positive_button">Odomknúť</string>
@@ -335,13 +316,6 @@
 	<string name="dialog_confirm_delete_folder_message">Toto zmaže obsah celého adresára. Ste si istý že chcete zmazať tento adresár?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Funkcia biometrickej autentikácie je deaktivovaná</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Pretože kľúč bol zneplatnený, funkcia biometrickej autentikácie bola deaktivovaná. Pre opätovné povolenie, otvorte nastavenia Voidbox-a.</string>
-	<string name="dialog_update_available_title">Aktualizácia k dispozícii</string>
-	<string name="dialog_update_available_message">Aktualizujte Voidbox na najnovšiu verziu. Stlačením OK sa stiahne aplikácia na pozadí a opýta Vás pre inštalovanie.</string>
-	<string name="dialog_update_available_update">Aktualizovať teraz</string>
-	<string name="dialog_update_available_download_site">Prejsť na stránku sťahovania</string>
-	<string name="dialog_update_available_cancel">Neskôr</string>
-	<string name="dialog_download_update_title">Prebieha sťahovanie</string>
-	<string name="dialog_download_update_message">Sťahovanie najnovšej verzie Voidbox-a</string>
 	<string name="dialog_sym_link_title">Adresár je symbolická linka</string>
 	<string name="dialog_sym_link_message">Nemožno prejsť na túto symbolickú linku</string>
 	<string name="dialog_sym_link_back_button">Späť</string>
@@ -407,16 +381,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Klepnutím obnovíte autentikáciu.</string>
 	<string name="notification_open_writable_file_title">Otvoriť zapisovateľný súbor</string>
 	<string name="notification_open_writable_file_message">Trezor zostáva odomknutý pokial nie je ukončené editovanie</string>
-	<string name="notification_update_check_finished_latest">Najnovšia verzia inštalovaná</string>
 	<string name="notification_authenticating">Autentikujem&#8230;</string>
 	<string name="screen_settings_lru_cache">Vyrovnávacia pamäť</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Nedávno sprístupnené súbory vyrovnávaciej pamäťe lokálne zašifrované na zariadení pre neskoršie použitie pri novom otvoreni</string>
 	<string name="screen_settings_lru_cache_size">Celková veľkosť vyrovovnávacej pamäte</string>
 	<string name="screen_settings_clear_lru_cache_size">Vyprázdniť vyrovnávaciu pamäť</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Zmeny sa uplatnia pro reštarte aplikácie</string>
-	<string name="dialog_settings_update_check_interval_title">Interval kontroly aktualizácii</string>
-	<string name="screen_settings_check_updates">Skontrolovať dostupnosť aktualizácií</string>
-	<string name="screen_settings_last_check_updates">Naposledy %1$s</string>
 	<string name="dialog_cache_size_title">Veľkosť vyrovnávaciej pamäťe na Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Okamžite</string>
@@ -437,6 +407,4 @@
 	<string name="follow_system">Automaticky (nasleduj systém)</string>
 	<string name="light">Svetlý</string>
 	<string name="dark">Tmavý</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Raz za deň</string>
 </resources>

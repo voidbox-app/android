@@ -70,16 +70,14 @@ class UpgradeDatabaseTest {
 		Upgrade12To13(context).migrate(db)
 		Upgrade13To14(sharedPreferencesHandler).migrate(db)
 		Upgrade14To15().migrate(db)
+		Upgrade15To16().migrate(db)
 
-		// the clouds seeded for v1 that no later upgrade removes, and the single update check row
+		// the clouds seeded for v1 that no later upgrade removes
 		Sql.query("CLOUD_ENTITY").executeOn(db).use {
 			Assert.assertThat(it.count, CoreMatchers.`is`(2))
 		}
 		Sql.query("VAULT_ENTITY").executeOn(db).use {
 			Assert.assertThat(it.count, CoreMatchers.`is`(0))
-		}
-		Sql.query("UPDATE_CHECK_ENTITY").executeOn(db).use {
-			Assert.assertThat(it.count, CoreMatchers.`is`(1))
 		}
 	}
 
@@ -1121,5 +1119,33 @@ class UpgradeDatabaseTest {
 				Assert.assertThat(it.getString(it.getColumnIndex("SHAREPOINT_DRIVE_ID")), CoreMatchers.`is`("driveId"))
 				Assert.assertThat(it.getString(it.getColumnIndex("SHAREPOINT_DRIVE_NAME")), CoreMatchers.`is`("driveName"))
 			}
+	}
+
+	@Test
+	fun upgrade15To16() {
+		LegacyDatabaseV1.createOn(db)
+		Upgrade1To2().migrate(db)
+		Upgrade2To3(context).migrate(db)
+		Upgrade3To4().migrate(db)
+		Upgrade4To5().migrate(db)
+		Upgrade5To6().migrate(db)
+		Upgrade6To7().migrate(db)
+		Upgrade7To8().migrate(db)
+		Upgrade8To9(sharedPreferencesHandler).migrate(db)
+		Upgrade9To10(sharedPreferencesHandler).migrate(db)
+		Upgrade10To11().migrate(db)
+		Upgrade11To12(sharedPreferencesHandler).migrate(db)
+		Upgrade12To13(context).migrate(db)
+		Upgrade13To14(sharedPreferencesHandler).migrate(db)
+		Upgrade14To15().migrate(db)
+
+		Upgrade15To16().migrate(db)
+
+		db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'UPDATE_CHECK_ENTITY'").use {
+			Assert.assertThat(it.count, CoreMatchers.`is`(0))
+		}
+		Sql.query("CLOUD_ENTITY").executeOn(db).use {
+			Assert.assertThat(it.count, CoreMatchers.`is`(2))
+		}
 	}
 }

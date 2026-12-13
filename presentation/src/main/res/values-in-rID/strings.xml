@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Tidak boleh mengandung karakter khusus.</string>
 	<string name="error_names_contains_invalid_characters">Nama berkas tidak boleh mengandung karakter khusus.</string>
 	<string name="error_vault_name_contains_invalid_characters">Nama brankas tidak boleh mengandung karakter khusus.</string>
-	<string name="error_general_update">Pemeriksaan pembaruan gagal. Terjadi kesalahan umum.</string>
-	<string name="error_hash_mismatch_update">Pemeriksaan pembaruan gagal. Hash yang dihitung tidak cocok dengan berkas yang diunggah</string>
-	<string name="error_update_no_internet">Pemeriksaan pembaruan gagal. Tidak ada koneksi internet.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Gagal mendekripsi kata sandi WebDAV, harap tambahkan kembali di pengaturan</string>
 	<string name="error_play_services_not_available">Google Play Services belum terpasang</string>
 	<string name="error_biometric_auth_aborted">Autentikasi biometrik digugurkan</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Berkas lokal sudah tidak tersedia lagi setelah beralih kembali ke Voidbox. Perubahan yang ada tidak dapat disimpan kembali ke cloud.</string>
 	<string name="error_no_such_bucket">Bucket tidak ada</string>
 	<string name="error_masterkey_location_not_supported">Lokasi Kunci utama belum didukung</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Gagal berkomunikasi dengan aplikasi F-Droid. Belum dipasang?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Selamat Datang</string>
 	<string name="screen_welcome_continue_button">Lanjut</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Diurutkan mulai dari yang terlama</string>
 	<string name="snack_bar_action_title_sort_biggest">Diurutkan mulai dari yang terbesar</string>
 	<string name="snack_bar_action_title_sort_smallest">Diurutkan mulai dari yang terkecil</string>
-	<string name="snack_bar_cryptomator_variants_title">Baca lebih lanjut</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud tidak ada di dalam daftar?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Tambah ke Voidbox</string>
@@ -218,19 +212,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s tidak dapat diautentikasi.</string>
 	<string name="screen_update_pcloud_connections_title">Perbarui kredensial pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varian Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Repositori Utama F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Dikecualikan karena mereka memerlukan kunci API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Pasang</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Repositori Voidbox F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Dikecualikan karena mengandung dependensi hak milik.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Tambahkan repositori Voidbox ke aplikasi F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Tambah</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Pasang Voidbox menggunakan F-Droid.\nJika muncul error tidak ditemukan, tunggu hingga sinkronisasi F-Droid selesai.</string>
-	<string name="screen_cryptomator_variants_website_title">Situs Web</string>
-	<string name="screen_cryptomator_variants_website_description">Berisi dependensi hak milik.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Beralih dari atau ke varian repositori utama F-Droid memerlukan pengaturan aplikasi yang baru.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Batalkan</string>
 	<string name="dialog_enter_password_positive_button">Buka Kunci</string>
@@ -328,13 +309,6 @@
 	<string name="dialog_confirm_delete_folder_message">Ini akan menghapus semua isi folder. Anda yakin ingin menghapus folder ini?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Fitur autentikasi biometrik dinonaktifkan</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Karena kunci telah dibatalkan, fitur autentikasi biometrik telah dinonaktifkan. Untuk mengaktifkan kembali, buka pengaturan Voidbox.</string>
-	<string name="dialog_update_available_title">Pembaruan tersedia</string>
-	<string name="dialog_update_available_message">Perbarui Voidbox ke versi terbaru. Dengan menekan OK, kami akan mengunduh aplikasi di latar belakang dan akan meminta Anda untuk menginstalnya.</string>
-	<string name="dialog_update_available_update">Perbarui sekarang</string>
-	<string name="dialog_update_available_download_site">Buka situs unduhan</string>
-	<string name="dialog_update_available_cancel">Nanti</string>
-	<string name="dialog_download_update_title">Unduh berjalan</string>
-	<string name="dialog_download_update_message">Mengunduh Voidbox versi terbaru</string>
 	<string name="dialog_sym_link_title">Folder adalah tautan simbolis</string>
 	<string name="dialog_sym_link_message">Anda tidak dapat menavigasi ke tautan simbolis ini</string>
 	<string name="dialog_sym_link_back_button">Kembali</string>
@@ -396,16 +370,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Ketuk untuk menyegarkan otentikasi.</string>
 	<string name="notification_open_writable_file_title">Buka file yang dapat ditulis</string>
 	<string name="notification_open_writable_file_message">Vault tetap tidak terkunci sampai selesai mengedit</string>
-	<string name="notification_update_check_finished_latest">Versi terbaru sudah terpasang</string>
 	<string name="notification_authenticating">Mengautentikasi&#8230;</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Gunakan cache yang terenkripsi di perangkat lokal untuk file yang baru-baru ini diakses agar bisa digunakan lagi ketika dibuka kembali</string>
 	<string name="screen_settings_lru_cache_size">Total ukuran cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Bersihkan Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Perubahan akan diterapkan pada saat aplikasi dibuka kembali</string>
-	<string name="dialog_settings_update_check_interval_title">Jangka waktu pembaruan</string>
-	<string name="screen_settings_check_updates">Periksa untuk pembaruan</string>
-	<string name="screen_settings_last_check_updates">Terakhir dijalankan %1$s</string>
 	<string name="dialog_cache_size_title">Ukuran cache per Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Instan</string>
@@ -426,6 +396,4 @@
 	<string name="follow_system">Otomatis (mengikuti sistem)</string>
 	<string name="light">Terang</string>
 	<string name="dark">Gelap</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Sehari sekali</string>
 </resources>

@@ -8,13 +8,9 @@ import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
 import androidx.preference.PreferenceManager
 import com.google.common.base.Optional
 import org.cryptomator.util.LockTimeout.ONE_MINUTE
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.WeakHashMap
 import java.util.function.Consumer
 import javax.inject.Inject
-import kotlin.math.abs
 
 class SharedPreferencesHandler @Inject
 constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListener {
@@ -230,38 +226,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		defaultSharedPreferences.setValue(UPDATE_INTERVAL, "Never")
 	}
 
-	fun lastUpdateCheck(): Date? {
-		val date = defaultSharedPreferences.getString(LAST_UPDATE_CHECK, "")
-		if (date.isNullOrEmpty()) {
-			return null
-		}
-		return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).parse(date)
-	}
-
-	fun updateExecuted() {
-		val formatted = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).format(Date())
-		defaultSharedPreferences.setValue(LAST_UPDATE_CHECK, formatted)
-	}
-
-	fun doUpdate(): Boolean {
-		val updateIntervalInDays = updateIntervalInDays()
-		if (!updateIntervalInDays.isPresent) {
-			return false
-		}
-
-		val lastUpdateCheck = lastUpdateCheck() ?: return true
-
-		val currentDate = Date()
-		val different = abs(currentDate.time - lastUpdateCheck.time)
-
-		val secondsInMilli = 1000
-		val minutesInMilli = secondsInMilli * 60
-		val hoursInMilli = minutesInMilli * 60
-		val daysInMilli = hoursInMilli * 24
-
-		return different / daysInMilli >= updateIntervalInDays.get()
-	}
-
 	fun backgroundUnlockPreparation(): Boolean {
 		return defaultSharedPreferences.getBoolean(BACKGROUND_UNLOCK_PREPARATION, true)
 	}
@@ -331,7 +295,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		private const val BACKGROUND_UNLOCK_PREPARATION = "backgroundUnlockPreparation"
 		private const val VAULTS_REMOVED_DURING_MIGRATION = "vaultsRemovedDuringMigration"
 		private const val VAULTS_REMOVED_DURING_MIGRATION_TYPE = "vaultsRemovedDuringMigrationType"
-		private const val LAST_UPDATE_CHECK = "lastUpdateCheck"
 		private const val WELCOME_FLOW_COMPLETED = "welcomeFlowCompleted"
 		const val DEBUG_MODE = "debugMode"
 		const val DISABLE_APP_WHEN_OBSCURED = "disableAppWhenObscured"
@@ -353,7 +316,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		const val UPDATE_INTERVAL = "updateInterval"
 		const val CLOUD_SETTINGS = "cloudSettings"
 		const val BIOMETRIC_AUTHENTICATION = "biometricAuthentication"
-		const val CRYPTOMATOR_VARIANTS = "cryptomatorVariants"
 		const val LICENSES_ACTIVITY = "licensesActivity"
 	}
 

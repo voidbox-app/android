@@ -119,9 +119,6 @@
 			android:name=".ui.activity.CloudSettingsActivity"
 			android:exported="false" />
 		<activity
-			android:name=".ui.activity.CryptomatorVariantsActivity"
-			android:exported="false" />
-		<activity
 			android:name=".ui.activity.LicensesActivity"
 			android:exported="false" />
 		<activity

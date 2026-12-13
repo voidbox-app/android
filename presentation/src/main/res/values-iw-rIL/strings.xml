@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">הקלט לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_names_contains_invalid_characters">שם קובץ לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_vault_name_contains_invalid_characters">שם הכספת לא יכול להכיל תווים מיוחדים.</string>
-	<string name="error_general_update">עדכון גרסה נכשל. התרחשה שגיאה כללית.</string>
-	<string name="error_hash_mismatch_update">עדכון גרסה נכשל. אין תאימות בין הקובץ שהועלה לערך ה hash שחושב</string>
-	<string name="error_update_no_internet">עדכון גרסה נכשל. אין חיבור לאינטרנט.</string>
 	<string name="error_failed_to_decrypt_webdav_password">פענוח סיסמת WebDAV נכשל, וודא בהגדרות האפליקצייה שהסיסמה שהוכנסה נכונה</string>
 	<string name="error_play_services_not_available">שירותי Google Play אינם מותקנים</string>
 	<string name="error_biometric_auth_aborted">אימות ביומטרי הופסק</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">קובץ מקומי לא יופיע לאחר מעבר חזרה ל Voidbox. שינויים שנעשו עלולים לא להתעדכן בחזרה לענן.</string>
 	<string name="error_no_such_bucket">דלי לא נמצא</string>
 	<string name="error_masterkey_location_not_supported">שינוי מיקום ה Masterkey עדיין לא נתמך</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">כשלון בתקשורת מול ישום F-Droid. האם הוא מותקן?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">ברוך הבא</string>
 	<string name="screen_welcome_continue_button">המשך</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">הישן ביותר</string>
 	<string name="snack_bar_action_title_sort_biggest">הגדול ביותר</string>
 	<string name="snack_bar_action_title_sort_smallest">הקטן ביותר</string>
-	<string name="snack_bar_cryptomator_variants_title">למידע נוסף</string>
-	<string name="snack_bar_cryptomator_variants_hint">ענן לא ברשימה?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">הוסף ל-Voidbox</string>
@@ -214,19 +208,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">האימות מול \'%1$s\' נכשל.</string>
 	<string name="screen_update_pcloud_connections_title">עדכן את פרטי ההתחברות אל pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">מהדורות שונות של Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">מאגר F-Droid ראשי</string>
-	<string name="screen_cryptomator_variants_lite_description">הוסרו כיוון שהם דורשים מפתחות API.</string>
-	<string name="screen_cryptomator_variants_lite_install">התקנה</string>
-	<string name="screen_cryptomator_variants_fdroid_title">מאגר Voidbox ב-F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">לא זמין בגלל שהוא כולל רכיבים קנייניים.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">הוספת מאגר Voidbox לישום F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">הוספה</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">התקנת Voidbox באמצעות F-Droid.\nאם שגיאה של לא נמצא מוצגת, המתן עד שתהליך הסנכרון של F-Droid יסתיים.</string>
-	<string name="screen_cryptomator_variants_website_title">אתר</string>
-	<string name="screen_cryptomator_variants_website_description">מכיל דרישות קדם קנייניות.</string>
-	<string name="screen_cryptomator_variants_installation_hint">החלפה מ/אל המהדורה של מאגר F-Droid דורשת התקנה נקיה של הישום.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ביטול</string>
 	<string name="dialog_enter_password_positive_button">בטל נעילה</string>
@@ -320,13 +301,6 @@
 	<string name="dialog_confirm_delete_folder_message">אתה בטוח שברצונך למחוק תיקייה זו? הפעולה תמחק גם את כל הקבצים שנמצאים בתוך התיקייה.</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">האימות הביומטרי בוטל</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">בגלל שמפתח זה כבר לא חוקי, הזיהו הביומטרי הופסק. להפעלה מחדש יש לפתוח את מסך ההגדרות של Voidbox.</string>
-	<string name="dialog_update_available_title">עדכון זמין</string>
-	<string name="dialog_update_available_message">עדכן לגרסה החדשה ביותר של Voidbox. לאחר שתסכים, העדכון ירד ברקע וכשההורדה תסתיים, תתבקש לבצע את ההתקנה.</string>
-	<string name="dialog_update_available_update">עדכן עכשיו</string>
-	<string name="dialog_update_available_download_site">למעבר לאתר הההורדות</string>
-	<string name="dialog_update_available_cancel">מאוחר יותר</string>
-	<string name="dialog_download_update_title">מוריד</string>
-	<string name="dialog_download_update_message">מוריד את הגרסה העדכנית ביותר של Voidbox</string>
 	<string name="dialog_sym_link_title">התיקייה היא קישור סימבולי</string>
 	<string name="dialog_sym_link_message">לא ניתן לנווט אל תוך קישור סימבולי זה</string>
 	<string name="dialog_sym_link_back_button">חזור</string>
@@ -383,16 +357,12 @@
 	<string name="notification_auto_upload_failed_due_to_vault_not_found">הכספת המוגדרת להעלאה אוטומטית של קבצים לא קיימת יותר.</string>
 	<string name="notification_open_writable_file_title">קובץ פתוח לעריכה</string>
 	<string name="notification_open_writable_file_message">ה vault יישאר פתוח עד לסיום העריכה</string>
-	<string name="notification_update_check_finished_latest">הגרסה העדכנית ביותר מותקנת</string>
 	<string name="notification_authenticating">אימות&#8230;</string>
 	<string name="screen_settings_lru_cache">מטמון</string>
 	<string name="screen_settings_lru_cache_toggle_summary">קבצים שהיו בשימוש לאחרונה יוצפנו באופן מקומי לשימוש נוסף בעתיד</string>
 	<string name="screen_settings_lru_cache_size">נפח מטמון</string>
 	<string name="screen_settings_clear_lru_cache_size">נקה מטמון</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">השינויים יכנסו לתוקף בהפעלה מחדש הבאה של הישום</string>
-	<string name="dialog_settings_update_check_interval_title">בדוק עדכונים אוטומטית</string>
-	<string name="screen_settings_check_updates">חפש עדכונים</string>
-	<string name="screen_settings_last_check_updates">בדיקה אחרונה %1$s</string>
 	<string name="dialog_cache_size_title">גודל המטמון עבור כל שירות ענן</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">מיידי</string>
@@ -413,6 +383,4 @@
 	<string name="follow_system">אוטומטי (לפי מערכת הפעלה)</string>
 	<string name="light">בהיר</string>
 	<string name="dark">כהה</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">פעם ביום</string>
 </resources>

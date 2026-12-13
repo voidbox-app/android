@@ -7,14 +7,7 @@ import android.os.AsyncTask
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
-import android.widget.Toast
-import com.google.common.base.Optional
-import org.cryptomator.data.util.NetworkConnectionCheck
 import org.cryptomator.domain.di.PerView
-import org.cryptomator.domain.usecases.DoUpdateCheckUseCase
-import org.cryptomator.domain.usecases.DoUpdateUseCase
-import org.cryptomator.domain.usecases.NoOpResultHandler
-import org.cryptomator.domain.usecases.UpdateCheck
 import org.cryptomator.generator.Callback
 import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.R
@@ -25,10 +18,7 @@ import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.service.PhotoContentJob
 import org.cryptomator.presentation.ui.activity.view.SettingsView
 import org.cryptomator.presentation.ui.dialog.AskIgnoreBatteryOptimizationsDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.util.EmailBuilder
-import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.workflow.PermissionsResult
 import org.cryptomator.util.SharedPreferencesHandler
 import java.io.File
@@ -43,11 +33,7 @@ import timber.log.Timber
 
 @PerView
 class SettingsPresenter @Inject internal constructor(
-	private val updateCheckUseCase: DoUpdateCheckUseCase,  //
-	private val updateUseCase: DoUpdateUseCase,  //
-	private val networkConnectionCheck: NetworkConnectionCheck,  //
 	exceptionMappings: ExceptionHandlers,  //
-	private val fileUtil: FileUtil,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler
 ) : Presenter<SettingsView>(exceptionMappings) {
 
@@ -147,65 +133,6 @@ class SettingsPresenter @Inject internal constructor(
 		}
 	}
 
-	fun onCheckUpdateClicked() {
-		if (networkConnectionCheck.isPresent) {
-			updateCheckUseCase //
-				.withVersion(BuildConfig.VERSION_NAME)
-				.run(object : NoOpResultHandler<Optional<UpdateCheck>>() {
-					override fun onSuccess(result: Optional<UpdateCheck>) {
-						if (result.isPresent) {
-							updateStatusRetrieved(result.get(), context())
-						} else {
-							Timber.tag("SettingsPresenter").i("UpdateCheck finished, latest version")
-							Toast.makeText(context(), getString(R.string.notification_update_check_finished_latest), Toast.LENGTH_SHORT).show()
-						}
-						sharedPreferencesHandler.updateExecuted()
-						view?.refreshUpdateTimeView()
-					}
-
-					override fun onError(e: Throwable) {
-						showError(e)
-					}
-				})
-		} else {
-			Toast.makeText(context(), R.string.error_update_no_internet, Toast.LENGTH_SHORT).show()
-		}
-	}
-
-	private fun updateStatusRetrieved(updateCheck: UpdateCheck, context: Context) {
-		showNextMessage(updateCheck.releaseNote(), context)
-	}
-
-	private fun showNextMessage(message: String, context: Context) {
-		if (message.isNotEmpty()) {
-			view?.showDialog(UpdateAppAvailableDialog.newInstance(message))
-		} else {
-			view?.showDialog(UpdateAppAvailableDialog.newInstance(context.getText(R.string.dialog_update_available_message).toString()))
-		}
-	}
-
-	fun installUpdate() {
-		view?.showDialog(UpdateAppDialog.newInstance())
-		val uri = fileUtil.contentUriForNewTempFile("cryptomator.apk")
-		val file = fileUtil.tempFile("cryptomator.apk")
-		updateUseCase //
-			.withFile(file) //
-			.run(object : NoOpResultHandler<Void?>() {
-				override fun onError(e: Throwable) {
-					showError(e)
-				}
-
-				override fun onSuccess(result: Void?) {
-					super.onSuccess(result)
-					val intent = Intent(Intent.ACTION_VIEW)
-					intent.setDataAndType(uri, "application/vnd.android.package-archive")
-					intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-					intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-					context().startActivity(intent)
-				}
-			})
-	}
-
 	fun restartApp() {
 		// process gets restarted so just exit it
 		exitProcess(0)
@@ -285,9 +212,5 @@ class SettingsPresenter @Inject internal constructor(
 	companion object {
 
 		private const val EOF = -1
-	}
-
-	init {
-		unsubscribeOnDestroy(updateCheckUseCase, updateUseCase)
 	}
 }

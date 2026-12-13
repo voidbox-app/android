@@ -29,7 +29,6 @@
 	<!-- ## screen: cloud settings -->
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Otkaži</string>
 	<string name="dialog_enter_password_positive_button">Otključaj</string>
@@ -48,5 +47,4 @@
 	<!-- screen scheme mode names -->
 	<string name="light">Svetla</string>
 	<string name="dark">Tamna</string>
-	<!-- update interval names -->
 </resources>

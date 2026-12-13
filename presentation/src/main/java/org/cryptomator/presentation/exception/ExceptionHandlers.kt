@@ -14,8 +14,6 @@ import org.cryptomator.domain.exception.UnableToDecryptWebdavPasswordException
 import org.cryptomator.domain.exception.VaultAlreadyExistException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
-import org.cryptomator.domain.exception.update.GeneralUpdateErrorException
-import org.cryptomator.domain.exception.update.HashMismatchUpdateCheckException
 import org.cryptomator.domain.exception.vaultconfig.MissingVaultConfigFileException
 import org.cryptomator.domain.exception.vaultconfig.UnsupportedKeyLoadingStrategyException
 import org.cryptomator.domain.exception.vaultconfig.UnsupportedMasterkeyLocationException
@@ -47,9 +45,7 @@ class ExceptionHandlers @Inject constructor(private val context: Context, defaul
 		staticHandler(NoSuchCloudFileException::class.java, R.string.error_no_such_file)
 		staticHandler(IllegalFileNameException::class.java, R.string.error_export_illegal_file_name)
 		staticHandler(UnableToDecryptWebdavPasswordException::class.java, R.string.error_failed_to_decrypt_webdav_password)
-		staticHandler(HashMismatchUpdateCheckException::class.java, R.string.error_hash_mismatch_update)
 		staticHandler(UnsupportedKeyLoadingStrategyException::class.java, R.string.error_vault_unlock_method_not_supported)
-		staticHandler(GeneralUpdateErrorException::class.java, R.string.error_general_update)
 		staticHandler(
 			MissingVaultConfigFileException::class.java, String.format(
 				ResourceHelper.getString(R.string.error_vault_config_file_missing_due_to_format_999),
