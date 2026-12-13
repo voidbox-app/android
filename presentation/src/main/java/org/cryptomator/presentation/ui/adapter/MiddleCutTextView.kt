@@ -9,12 +9,18 @@ import org.cryptomator.presentation.util.FittingText
 
 /**
  * One line of text cut in the middle when it does not fit, measured with this view's own paint (letter spacing
- * included) and cut again whenever the width changes. Used instead of ellipsize="middle", which renders the M3 text
- * appearances with a gap and clips them. The cell gives screen readers the whole text as content description.
+ * included) and cut again whenever the width changes. Used instead of ellipsize="middle" (see [FittingText]).
+ * The cell gives screen readers the whole text as content description.
  */
 class MiddleCutTextView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : MaterialTextView(context, attrs) {
 
-	private var whole: String = ""
+	/** The text to show; what is drawn may be shorter. */
+	var wholeText: String = ""
+		set(value) {
+			field = value
+			fittedTo = NOT_FITTED
+			requestLayout()
+		}
 	private var fittedTo = NOT_FITTED
 
 	init {
@@ -22,15 +28,6 @@ class MiddleCutTextView @JvmOverloads constructor(context: Context, attrs: Attri
 		setSingleLine(true)
 		ellipsize = null
 	}
-
-	/** The text to show; what is drawn may be shorter. */
-	var wholeText: String
-		get() = whole
-		set(value) {
-			whole = value
-			fittedTo = NOT_FITTED
-			requestLayout()
-		}
 
 	override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
 		val available = if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) {
@@ -40,16 +37,15 @@ class MiddleCutTextView @JvmOverloads constructor(context: Context, attrs: Attri
 		}
 		if (available != fittedTo) {
 			fittedTo = available
-			// without preserveLength the platform returns a plain shortened string, no zero-width fillers; its result is
-			// measured again as a whole, as it can come out wider than asked
+			// without preserveLength the platform returns a plain shortened string, no zero-width fillers
 			val fitted = if (available == UNLIMITED) {
-				whole
+				wholeText
 			} else {
 				FittingText.cutToFit(
 					available.toFloat(),
-					{ width -> TextUtils.ellipsize(whole, paint, width, TextUtils.TruncateAt.MIDDLE).toString() },
+					{ width -> TextUtils.ellipsize(wholeText, paint, width, TextUtils.TruncateAt.MIDDLE).toString() },
 					{ Layout.getDesiredWidth(it, paint) },
-					whole
+					wholeText
 				).toString()
 			}
 			if (fitted != text.toString()) {
