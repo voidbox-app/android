@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -39,9 +41,26 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 		show(fragmentManager, javaClass.simpleName)
 	}
 
+	private var holdsOrientationLock = false
+	private var orientationBeforeLock = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+
 	override fun onAttach(context: Context) {
 		super.onAttach(context)
 		callback = context as Callback
+	}
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		savedInstanceState?.let {
+			holdsOrientationLock = it.getBoolean(HOLDS_ORIENTATION_LOCK)
+			orientationBeforeLock = it.getInt(ORIENTATION_BEFORE_LOCK, ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
+		}
+	}
+
+	override fun onSaveInstanceState(outState: Bundle) {
+		super.onSaveInstanceState(outState)
+		outState.putBoolean(HOLDS_ORIENTATION_LOCK, holdsOrientationLock)
+		outState.putInt(ORIENTATION_BEFORE_LOCK, orientationBeforeLock)
 	}
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): android.app.Dialog {
@@ -89,13 +108,43 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 	}
 
 	fun enableOrientationChange(enable: Boolean) {
+		val activity = activity ?: return
 		if (enable) {
-			requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_USER
+			if (holdsOrientationLock) {
+				holdsOrientationLock = false
+				activity.requestedOrientation = orientationBeforeLock
+			}
 		} else {
-			requireActivity().requestedOrientation = if (isLandscape) //
+			if (!holdsOrientationLock) {
+				holdsOrientationLock = true
+				orientationBeforeLock = activity.requestedOrientation
+			}
+			activity.requestedOrientation = if (isLandscape) //
 				ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else  //
 				ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 		}
+	}
+
+	override fun onDestroy() {
+		val activity = activity
+		if (holdsOrientationLock && activity != null && !activity.isChangingConfigurations) {
+			// Posted, so that a dialog shown in place of this one has locked by then and takes the lock over without a rotation in between
+			val restore = orientationBeforeLock
+			val fragmentManager = activity.supportFragmentManager
+			Handler(Looper.getMainLooper()).post {
+				if (activity.isFinishing || activity.isDestroyed) {
+					return@post
+				}
+				val successor = fragmentManager.fragments.firstOrNull { it !== this && it is BaseDialog<*, *> && it.holdsOrientationLock } as BaseDialog<*, *>?
+				if (successor != null) {
+					successor.orientationBeforeLock = restore
+				} else {
+					activity.requestedOrientation = restore
+				}
+			}
+		}
+		holdsOrientationLock = false
+		super.onDestroy()
 	}
 
 	private val isLandscape: Boolean
@@ -135,5 +184,11 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 			}
 			false
 		}
+	}
+
+	companion object {
+
+		private const val HOLDS_ORIENTATION_LOCK = "holdsOrientationLock"
+		private const val ORIENTATION_BEFORE_LOCK = "orientationBeforeLock"
 	}
 }
