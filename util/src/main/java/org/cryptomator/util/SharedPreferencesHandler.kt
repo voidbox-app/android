@@ -171,6 +171,15 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		return defaultSharedPreferences.getValue(VIDEO_THUMBNAILS, false)
 	}
 
+	/** Whether the file browser shows a grid instead of the list; one setting for the whole app, choosers always list. */
+	fun browseFilesAsGrid(): Boolean {
+		return defaultSharedPreferences.getValue(BROWSE_FILES_AS_GRID, false)
+	}
+
+	fun setBrowseFilesAsGrid(grid: Boolean) {
+		defaultSharedPreferences.setValue(BROWSE_FILES_AS_GRID, grid)
+	}
+
 	fun streamMedia(): Boolean {
 		return defaultSharedPreferences.getValue(STREAM_MEDIA, true)
 	}
@@ -390,6 +399,7 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		private const val LOCK_TIMEOUT = "lockTimeout"
 		private const val LOCK_ON_SCREEN_OFF = "lockOnScreenOff"
 		private const val LIVE_SEARCH = "liveSearch"
+		private const val BROWSE_FILES_AS_GRID = "browseFilesAsGrid"
 		private const val GLOB_SEARCH = "globSearch"
 		private const val KEEP_UNLOCKED_WHILE_EDITING = "keepUnlockedWhileEditing"
 		private const val BACKGROUND_UNLOCK_PREPARATION = "backgroundUnlockPreparation"

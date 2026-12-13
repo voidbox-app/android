@@ -66,10 +66,6 @@
 	<string name="screen_file_browser_default_title">Caixa forte</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Colocar aquí</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nome da caixa forte: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Mover %1$s a</item>
-		<item quantity="other">Mover %2$d elementos a</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Mover</string>
 	<string name="screen_file_browser_msg_empty_folder">Cartafol baleiro</string>
 	<string name="screen_file_browser_file_info_label_date">modificado fai %1$s</string>

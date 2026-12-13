@@ -105,6 +105,8 @@
 	<string name="snack_bar_action_title_sort_oldest">Спершу старіші</string>
 	<string name="snack_bar_action_title_sort_biggest">Спершу найбільші</string>
 	<string name="snack_bar_action_title_sort_smallest">Спершу найменші</string>
+	<string name="snack_bar_action_title_grid_view">Вигляд сіткою</string>
+	<string name="snack_bar_action_title_list_view">Вигляд списком</string>
 	<string name="snack_bar_cryptomator_variants_title">Детальніше</string>
 	<string name="snack_bar_cryptomator_variants_hint">Хмара не у списку?</string>
 	<!-- # screens -->
@@ -122,12 +124,14 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Виберіть файл masterkey або vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Розмістити тут</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Назва сховища: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Перемістити %1$s до</item>
-		<item quantity="few">Перемістити %2$d файли до</item>
-		<item quantity="many">Перемістити %2$d файлів до</item>
-		<item quantity="other">Перемістити %2$d файлів до</item>
+	<plurals name="screen_file_browser_move_items_count">
+		<item quantity="one">%1$d елемент</item>
+		<item quantity="few">%1$d елементи</item>
+		<item quantity="many">%1$d елементів</item>
+		<item quantity="other">%1$d елемента</item>
 	</plurals>
+	<string name="screen_file_browser_up">Вгору</string>
+	<string name="screen_file_browser_up_to">Вгору: %1$s</string>
 	<string name="screen_file_browser_move_button_text">Перемістити</string>
 	<string name="screen_file_browser_msg_empty_folder">Порожня папка</string>
 	<string name="screen_file_browser_file_info_label_date">змінено %1$s тому</string>

@@ -122,10 +122,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Selecione o arquivo masterkey ou vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Coloque aqui</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nome do cofre: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Mover %1$s para</item>
-		<item quantity="other">Mover %2$d item(ns) para</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Mover </string>
 	<string name="screen_file_browser_msg_empty_folder">Pasta vazia</string>
 	<string name="screen_file_browser_file_info_label_date">modificado há %1$s</string>

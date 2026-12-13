@@ -94,9 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">选择 Masterkey 或保险库文件</string>
 	<string name="screen_file_browser_create_new_vault_button_text">在此添加</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">保险库名称：%1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">移动 %2$d 个项目到</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">移动</string>
 	<string name="screen_file_browser_msg_empty_folder">空文件夹</string>
 	<string name="screen_file_browser_file_info_label_date">修改于%1$s前</string>

@@ -121,10 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Sélectionner le fichier de clé principal ou le coffre</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Placé ici</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nom du coffre-fort: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Déplacé %1$s vers</item>
-		<item quantity="other">Déplacer des éléments de %2$s vers</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Déplacer</string>
 	<string name="screen_file_browser_msg_empty_folder">Dossier vide</string>
 	<string name="screen_file_browser_file_info_label_date">Modifié il y à %1$s</string>

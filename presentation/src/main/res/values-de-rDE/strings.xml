@@ -121,10 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Wähle die Masterkey- oder Tresor-Datei aus</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Hier ablegen</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Tresorname: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s verschieben nach</item>
-		<item quantity="other">%2$d Elemente verschieben nach</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Verschieben</string>
 	<string name="screen_file_browser_msg_empty_folder">Leerer Ordner</string>
 	<string name="screen_file_browser_file_info_label_date">geändert vor %1$s</string>

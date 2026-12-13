@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grid cell of the file browser: a square tile and a one-line caption. Margins and gaps come from the item decoration. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:background="@drawable/bg_grid_cell"
+	android:foreground="@drawable/fg_grid_cell">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<org.cryptomator.presentation.ui.layout.SquareFrameLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
+
+			<!-- scaled down while the cell is selected -->
+			<FrameLayout
+				android:id="@+id/tile_content"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent">
+
+				<com.google.android.material.imageview.ShapeableImageView
+					android:id="@+id/tile_thumbnail"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:background="?attr/colorSurfaceContainer"
+					android:contentDescription="@null"
+					android:scaleType="centerCrop"
+					app:shapeAppearanceOverlay="@style/ShapeAppearance.Voidbox.GridTile" />
+
+				<ImageView
+					android:id="@+id/tile_icon"
+					android:layout_width="@dimen/browse_files_grid_icon"
+					android:layout_height="@dimen/browse_files_grid_icon"
+					android:layout_gravity="center"
+					android:contentDescription="@null"
+					android:scaleType="fitCenter"
+					app:tint="?attr/colorOnSurfaceVariant" />
+
+				<ImageView
+					android:id="@+id/video_badge"
+					android:layout_width="@dimen/browse_files_grid_badge"
+					android:layout_height="@dimen/browse_files_grid_badge"
+					android:layout_gravity="top|start"
+					android:layout_margin="@dimen/browse_files_grid_badge_inset"
+					android:background="@drawable/bg_grid_badge"
+					android:contentDescription="@null"
+					android:padding="@dimen/browse_files_grid_badge_padding"
+					android:visibility="gone"
+					app:srcCompat="@drawable/ic_play_arrow"
+					app:tint="?attr/colorOnSurface" />
+
+				<LinearLayout
+					android:id="@+id/progress_chip"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_gravity="bottom"
+					android:layout_margin="@dimen/browse_files_grid_chip_inset"
+					android:background="@drawable/bg_grid_progress_chip"
+					android:gravity="center_vertical"
+					android:minHeight="@dimen/browse_files_grid_chip_height"
+					android:orientation="horizontal"
+					android:paddingStart="@dimen/browse_files_grid_chip_padding"
+					android:paddingTop="@dimen/browse_files_grid_chip_padding_vertical"
+					android:paddingEnd="@dimen/browse_files_grid_chip_padding"
+					android:paddingBottom="@dimen/browse_files_grid_chip_padding_vertical"
+					android:visibility="gone">
+
+					<ImageView
+						android:id="@+id/progress_icon"
+						android:layout_width="@dimen/browse_files_grid_chip_icon"
+						android:layout_height="@dimen/browse_files_grid_chip_icon"
+						android:layout_marginEnd="@dimen/browse_files_grid_chip_padding"
+						android:contentDescription="@null"
+						app:tint="?attr/colorOnSurfaceVariant" />
+
+					<com.google.android.material.progressindicator.LinearProgressIndicator
+						android:id="@+id/progress_bar"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:max="100"
+						app:indicatorColor="?attr/colorPrimary"
+						app:indicatorTrackGapSize="0dp"
+						app:trackColor="?attr/colorSurfaceContainerHighest"
+						app:trackCornerRadius="@dimen/browse_files_grid_chip_bar"
+						app:trackStopIndicatorSize="0dp"
+						app:trackThickness="@dimen/browse_files_grid_chip_bar" />
+
+					<!-- up to three lines, hyphenated: one word such as «Розшифрування…» is wider than a 121dp tile's chip -->
+					<TextView
+						android:id="@+id/progress_text"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1"
+						android:ellipsize="end"
+						android:hyphenationFrequency="normal"
+						android:maxLines="3"
+						android:textAppearance="?attr/textAppearanceBodySmall"
+						android:textColor="?attr/colorOnSurfaceVariant"
+						android:visibility="gone" />
+				</LinearLayout>
+			</FrameLayout>
+
+			<!-- "⋮" or, in selection mode, the checkbox, on the same disc; padding 0: the disc's inset would pad the 48dp target -->
+			<FrameLayout
+				android:id="@+id/controls"
+				android:layout_width="@dimen/browse_files_grid_target"
+				android:layout_height="@dimen/browse_files_grid_target"
+				android:layout_gravity="top|end"
+				android:background="@drawable/bg_grid_disc"
+				android:padding="0dp">
+
+				<ImageView
+					android:id="@+id/settings"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:background="?attr/selectableItemBackgroundBorderless"
+					android:contentDescription="@string/screen_settings_title"
+					android:padding="@dimen/browse_files_grid_more_padding"
+					app:srcCompat="@drawable/ic_more_vert"
+					app:tint="?attr/colorOnSurfaceVariant" />
+
+				<com.google.android.material.checkbox.MaterialCheckBox
+					android:id="@+id/item_check_box"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:visibility="gone"
+					app:buttonTint="@color/grid_check_box" />
+			</FrameLayout>
+		</org.cryptomator.presentation.ui.layout.SquareFrameLayout>
+
+		<!-- one line; at least 40dp, taller when a large font needs it -->
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:gravity="center_vertical"
+			android:minHeight="@dimen/browse_files_grid_caption_height"
+			android:orientation="horizontal"
+			android:paddingStart="@dimen/browse_files_grid_caption_padding"
+			android:paddingEnd="@dimen/browse_files_grid_caption_padding">
+
+			<ImageView
+				android:id="@+id/offline_badge"
+				android:layout_width="@dimen/browse_files_grid_offline_icon"
+				android:layout_height="@dimen/browse_files_grid_offline_icon"
+				android:layout_marginEnd="@dimen/browse_files_grid_offline_gap"
+				android:contentDescription="@string/screen_file_browser_msg_kept_offline"
+				android:importantForAccessibility="no"
+				android:visibility="gone"
+				app:srcCompat="@drawable/ic_cloud_download"
+				app:tint="?attr/colorOnSurfaceVariant" />
+
+			<org.cryptomator.presentation.ui.adapter.MiddleCutTextView
+				android:id="@+id/name"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:textAppearance="?attr/textAppearanceBodyMedium"
+				android:textColor="@color/grid_caption_text" />
+		</LinearLayout>
+	</LinearLayout>
+
+	<!-- locking states (moving, deleting): 50% surface over the whole cell -->
+	<View
+		android:id="@+id/wash"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:alpha="0.5"
+		android:background="?attr/colorSurface"
+		android:visibility="gone" />
+</FrameLayout>

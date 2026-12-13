@@ -82,10 +82,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">ਮਾਸਟਰ-ਕੁੰਜੀ ਜਾਂ ਵਾਲਟ ਫਾਇਲ ਨੂੰ ਚੁਣੋ</string>
 	<string name="screen_file_browser_create_new_vault_button_text">ਇੱਥੇ ਰੱਖੋ</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">ਵਾਲਟ ਦਾ ਨਾਂ: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s ਨੂੰ ਇੱਥੇ ਭੇਜੋ</item>
-		<item quantity="other">%2$d ਚੀਜ਼ਾਂ ਨੂੰ ਇੱਥੇ ਭੇਜੋ</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">ਭੇਜੋ</string>
 	<string name="screen_file_browser_msg_empty_folder">ਖਾਲੀ ਫ਼ੋਲਡਰ</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s ਪਹਿਲਾਂ ਸੋਧ ਕੀਤੀ</string>

@@ -62,10 +62,6 @@
 	<string name="screen_file_browser_default_title">பெட்டகம்</string>
 	<string name="screen_file_browser_create_new_vault_button_text">இங்கே வைக்கவும்</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">பெட்டகத்தின் பெயர்: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s -ஐ இதற்கு நகர்த்து</item>
-		<item quantity="other">%2$d உருப்படிகளை இதற்கு நகர்த்து</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">நகர்த்து</string>
 	<string name="screen_file_browser_msg_empty_folder">காலி கோப்புறை</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s முன்பு மாற்றப்பட்டது</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The surface disc of "⋮" and the checkbox on a grid tile: 32dp inside the 48dp target. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="@dimen/browse_files_grid_disc_inset">
+	<shape android:shape="oval">
+		<solid android:color="?attr/colorSurface" />
+	</shape>
+</inset>

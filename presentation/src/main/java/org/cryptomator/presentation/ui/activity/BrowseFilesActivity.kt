@@ -4,10 +4,17 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.view.Gravity
 import android.view.Menu
+import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageButton
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.widget.SearchView
+import androidx.appcompat.widget.Toolbar
+import androidx.appcompat.widget.TooltipCompat
+import androidx.core.view.children
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -17,6 +24,8 @@ import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityLayoutBinding
+import org.cryptomator.presentation.databinding.ViewToolbarFolderChooserBinding
+import org.cryptomator.presentation.databinding.ViewToolbarFolderChooserUpBinding
 import org.cryptomator.presentation.intent.BrowseFilesIntent
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings.NavigationMode.BROWSE_FILES
@@ -52,9 +61,14 @@ import org.cryptomator.presentation.ui.dialog.ReplaceDialog
 import org.cryptomator.presentation.ui.dialog.SymLinkDialog
 import org.cryptomator.presentation.ui.dialog.UploadCloudFileDialog
 import org.cryptomator.presentation.ui.fragment.BrowseFilesFragment
+import org.cryptomator.presentation.ui.layout.FittedText
+import org.cryptomator.presentation.util.FittingText
+import org.cryptomator.presentation.util.FolderLocation
+import org.cryptomator.presentation.util.ThumbnailSize
 import java.util.regex.Pattern
 import javax.inject.Inject
 import android.graphics.Bitmap
+import kotlin.math.roundToInt
 
 @Activity
 class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBinding::inflate), //
@@ -84,6 +98,15 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 	private var navigationMode: ChooseCloudNodeSettings.NavigationMode? = null
 
 	private var finishActivityDueToScreenLockEventReceiver: BroadcastReceiver? = null
+
+	/** Title and path of a folder chooser inside a vault; null on every other screen. */
+	private var folderChooserToolbar: ViewToolbarFolderChooserBinding? = null
+
+	private var folderChooserSubtitle: FittedText? = null
+
+	private var folderChooserUp: ImageButton? = null
+
+	private var switchViewItem: MenuItem? = null
 
 	override fun setupView() {
 		setupToolbar()
@@ -140,19 +163,35 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 				isNavigationMode(SELECT_ITEMS) -> {
 					browseFilesPresenter.disableSelectionMode()
 				}
-				supportFragmentManager.backStackEntryCount > 0 -> {
-					supportFragmentManager.popBackStack()
-				}
-				hasCloudNodeSettings() && isNavigationMode(MOVE_CLOUD_NODE) && browseFilesFragment().folder.hasParent() -> {
-					browseFilesFragment().folder.parent?.let {
-						createBackStackFor(it)
-					} ?: throw ParentFolderIsNullException(browseFilesFragment().folder.name)
+				goToParentFolder() -> {
+					// the parent folder is shown
 				}
 				else -> {
 					performDefaultBackPressed(this)
 				}
 			}
 		}
+	}
+
+	private fun isMoveChooser(): Boolean = hasCloudNodeSettings() && isNavigationMode(MOVE_CLOUD_NODE)
+
+	private fun parentStep(): FolderLocation.ParentStep =
+		FolderLocation.parentStep(supportFragmentManager.backStackEntryCount, isMoveChooser()) { browseFilesFragment().folder.hasParent() }
+
+	/** Shared by system Back and Up: opens the parent folder and returns true, or returns false when there is none to go to. */
+	private fun goToParentFolder(): Boolean = when (parentStep()) {
+		FolderLocation.ParentStep.POP_BACK_STACK -> {
+			supportFragmentManager.popBackStack()
+			true
+		}
+		FolderLocation.ParentStep.OPEN_PARENT -> {
+			val currentFolder = browseFilesFragment().folder
+			currentFolder.parent?.let {
+				createBackStackFor(it)
+			} ?: throw ParentFolderIsNullException(currentFolder.name)
+			true
+		}
+		FolderLocation.ParentStep.NONE -> false
 	}
 
 	private fun setupBackPressedCallback() {
@@ -190,6 +229,12 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		}
 		R.id.action_refresh -> {
 			browseFilesPresenter.onRefreshTriggered(browseFilesFragment().folder)
+			true
+		}
+		R.id.action_switch_view -> {
+			browseFilesFragment().switchListOrGrid()
+			// only the title changes; rebuilding the menu would close an open search while its filter stays
+			switchViewItem?.let { showSwitchViewTitle(it) }
 			true
 		}
 		R.id.action_select_all_items -> {
@@ -277,11 +322,21 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 			menu.findItem(R.id.action_share_items).isEnabled = enableGeneralSelectionActions
 		}
 
+		// list or grid: the browser only, never a chooser
+		switchViewItem = menu.findItem(R.id.action_switch_view)?.apply {
+			isVisible = !hasCloudNodeSettings()
+			showSwitchViewTitle(this)
+		}
+
 		val searchView = menu.findItem(R.id.action_search).actionView as SearchView
 		searchView.setOnQueryTextListener(this)
 		searchView.setOnCloseListener(this)
 
 		return super.onPrepareOptionsMenu(menu)
+	}
+
+	private fun showSwitchViewTitle(item: MenuItem) {
+		item.setTitle(if (sharedPreferencesHandler.browseFilesAsGrid()) R.string.snack_bar_action_title_list_view else R.string.snack_bar_action_title_grid_view)
 	}
 
 	private fun setupToolbar() {
@@ -293,6 +348,99 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		} else {
 			showBackArrow()
 		}
+		if (isFolderChooserInVault()) {
+			setupFolderChooserToolbar()
+		}
+	}
+
+	/** Move, share into a vault and the auto upload folder: choosers that browse a vault (not a plain cloud). */
+	private fun isFolderChooserInVault(): Boolean =
+		hasCloudNodeSettings() && browseFilesIntent.folder()?.vault() != null
+
+	private fun setupFolderChooserToolbar() {
+		val toolbar = binding.mtToolbar.toolbar
+		supportActionBar?.setDisplayShowTitleEnabled(false)
+		toolbar.title = null
+		toolbar.subtitle = null
+		compactNavigationButton(toolbar)
+		// Up is placed by the toolbar exactly like the cross: as tall as the toolbar's buttons and with their top gravity,
+		// which centres both in the toolbar's minimum-height band; the texts follow as a child of their own, centred like any toolbar title.
+		// Child order stays [Up, texts] (custom views are measured in it, so the texts get the room Up leaves); END gravity lays the texts out
+		// from the menu side, so they meet Up in both directions (START views are placed in reverse child order in RTL)
+		val up = ViewToolbarFolderChooserUpBinding.inflate(layoutInflater, toolbar, false).root
+		toolbar.addView(up, Toolbar.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, toolbarButtonHeight(toolbar), Gravity.START or Gravity.TOP))
+		val chooser = ViewToolbarFolderChooserBinding.inflate(layoutInflater, toolbar, false)
+		toolbar.addView(
+			chooser.root,
+			Toolbar.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.CENTER_VERTICAL)
+		)
+		up.setOnClickListener { navigateUpInFolderChooser() }
+		folderChooserUp = up
+		folderChooserSubtitle = FittedText(chooser.folderChooserSubtitle)
+		folderChooserToolbar = chooser
+		browseFilesIntent.folder()?.let { showFolderChooserLocation(it) }
+	}
+
+	// the cross and Up are two 48dp targets side by side; the 4dp start padding keeps the cross where the 56dp navigation button has it.
+	// The padding survives because it is set in onCreate (BaseActivity.onCreate -> setupView), before the window is attached;
+	// ToolbarLayout.onAttachedToWindow -> applySystemBarsPadding reads the padding then as its base and adds the system bar insets to it
+	private fun compactNavigationButton(toolbar: Toolbar) {
+		val navigationIcon = toolbar.navigationIcon ?: return
+		val navigationButton = toolbar.children.filterIsInstance<ImageButton>().firstOrNull { it.drawable === navigationIcon } ?: return
+		navigationButton.minimumWidth = resources.getDimensionPixelSize(R.dimen.folder_chooser_toolbar_target)
+		toolbar.setPaddingRelative(
+			toolbar.paddingStart + resources.getDimensionPixelSize(R.dimen.folder_chooser_toolbar_start_padding),
+			toolbar.paddingTop,
+			toolbar.paddingEnd,
+			toolbar.paddingBottom
+		)
+	}
+
+	// the height the toolbar gives its navigation and menu buttons (maxButtonHeight of the toolbar style)
+	private fun toolbarButtonHeight(toolbar: Toolbar): Int {
+		val attributes = toolbar.context.obtainStyledAttributes(null, androidx.appcompat.R.styleable.Toolbar, androidx.appcompat.R.attr.toolbarStyle, 0)
+		try {
+			val height = attributes.getDimensionPixelSize(androidx.appcompat.R.styleable.Toolbar_maxButtonHeight, -1)
+			return if (height > 0) height else ViewGroup.LayoutParams.WRAP_CONTENT
+		} finally {
+			attributes.recycle()
+		}
+	}
+
+	private fun showFolderChooserLocation(folder: CloudFolderModel) {
+		val chooser = folderChooserToolbar ?: return
+		val vaultName = folder.vault()?.name ?: effectiveTitle(folder)
+		val path = folder.path
+
+		chooser.folderChooserTitle.text = FolderLocation.title(path, vaultName)
+		val partsAbove = FolderLocation.partsAbove(path, vaultName)
+		chooser.folderChooserSubtitle.visibility = if (partsAbove.isEmpty()) View.GONE else View.VISIBLE
+		folderChooserSubtitle?.set { paint, width -> FittingText.cutAtStart(partsAbove, FolderLocation.SEPARATOR) { paint.measureText(it) <= width } }
+
+		val canGoUp = FolderLocation.parentStep(supportFragmentManager.backStackEntryCount, isMoveChooser()) { folder.hasParent() } != FolderLocation.ParentStep.NONE
+		val parentName = FolderLocation.parentName(path, vaultName)
+		val label = if (canGoUp && parentName != null) getString(R.string.screen_file_browser_up_to, parentName) else getString(R.string.screen_file_browser_up)
+		val up = folderChooserUp ?: return
+		if (!canGoUp && up.isFocused) {
+			// a keyboard user who went up to the root lands on the list, not on the cross that would close the chooser
+			browseFilesFragment().focusList()
+		}
+		up.apply {
+			isEnabled = canGoUp
+			isFocusable = canGoUp
+			imageAlpha = if (canGoUp) OPAQUE else DISABLED_ICON_ALPHA
+			contentDescription = label
+			TooltipCompat.setTooltipText(this, if (canGoUp) label else null)
+		}
+	}
+
+	// Up goes exactly where system Back goes, and is enabled only where Back would open a parent folder
+	private fun navigateUpInFolderChooser() {
+		if (parentStep() == FolderLocation.ParentStep.NONE) {
+			return
+		}
+		browseFilesPresenter.onBackPressed()
+		goToParentFolder()
 	}
 
 	private fun showBackArrow() {
@@ -302,17 +450,13 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		}
 	}
 
-	/** E.g. "Vault › Photos"; null at the vault root. */
+	/** E.g. "Vault › Photos"; null at the vault root. Folder choosers show their path in [showFolderChooserLocation]. */
 	private fun parentPath(folder: CloudFolderModel?): String? {
 		if (folder == null || hasCloudNodeSettings()) {
 			return null
 		}
 		val vaultName = folder.vault()?.name ?: return null
-		val above = folder.path.trim('/').split('/').filter { it.isNotEmpty() }.dropLast(1)
-		if (folder.path.trim('/').isEmpty()) {
-			return null
-		}
-		return (listOf(vaultName) + above).joinToString(" › ")
+		return FolderLocation.pathAbove(folder.path, vaultName)
 	}
 
 	private fun effectiveToolbarIcon(extraToolbarIcon: Int) {
@@ -491,6 +635,10 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 	}
 
 	override fun updateTitle(folder: CloudFolderModel) {
+		if (folderChooserToolbar != null) {
+			showFolderChooserLocation(folder)
+			return
+		}
 		binding.mtToolbar.toolbar.title = effectiveTitle(folder)
 		binding.mtToolbar.toolbar.subtitle = parentPath(folder) ?: effectiveSubtitle()
 	}
@@ -605,8 +753,8 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		browseFilesFragment().hideProgress(node)
 	}
 
-	override fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap) {
-		browseFilesFragment().showThumbnail(file, thumbnail)
+	override fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap, size: ThumbnailSize) {
+		browseFilesFragment().showThumbnail(file, thumbnail, size)
 	}
 
 	override fun hideProgress(nodes: List<CloudNodeModel<*>>) {
@@ -685,5 +833,13 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 
 	override fun navigateFolderBackBecauseNoDirFile() {
 		onBackPressedDispatcher.onBackPressed()
+	}
+
+	private companion object {
+
+		const val OPAQUE = 255
+
+		/** on-surface at 38%, the disabled state of an icon button */
+		val DISABLED_ICON_ALPHA = (0.38f * OPAQUE).roundToInt()
 	}
 }

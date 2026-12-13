@@ -74,10 +74,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Изберете \'masterkey\' или \'vault\' файл</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Постави тук</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Име на хранилище: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Преместване на %1$s в</item>
-		<item quantity="other">Преместване на %2$d елемента в</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Преместване</string>
 	<string name="screen_file_browser_msg_empty_folder">Празна папка</string>
 	<string name="screen_file_browser_file_info_label_date">променено преди %1$s</string>

@@ -121,10 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Seleziona la chiave principale o il file della cassaforte</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Posiziona qui</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nome cassaforte: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Sposta %2$d elementi in</item>
-		<item quantity="other">Sposta %2$d elementi in</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Sposta</string>
 	<string name="screen_file_browser_msg_empty_folder">Cartella vuota</string>
 	<string name="screen_file_browser_file_info_label_date">modificato %1$s fa</string>

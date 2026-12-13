@@ -75,10 +75,6 @@
 	<string name="screen_file_browser_default_title">ভোল্ট</string>
 	<string name="screen_file_browser_create_new_vault_button_text">এখানে রাখুন</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">ভোল্টের নাম: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s স্থানান্তর করুন</item>
-		<item quantity="other">%2$d আইটেম স্থানান্তর করুন</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">স্থানান্তর করুন</string>
 	<string name="screen_file_browser_msg_empty_folder">খালি ফোল্ডার</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s আগে পরিবর্তিত হয়েছে</string>

@@ -44,10 +44,6 @@
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">ఖజానా</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">వాల్ట్ పేరు: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$sని తరలించండి</item>
-		<item quantity="other">%2$d అంశాలను దీనికి తరలించండి</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">కదలిక</string>
 	<string name="screen_file_browser_msg_empty_folder">ఖాళీ ఫోల్డర్</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s క్రితం సవరించబడింది</string>

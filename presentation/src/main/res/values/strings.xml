@@ -137,6 +137,8 @@
 	<string name="snack_bar_action_title_sort_oldest">Oldest first</string>
 	<string name="snack_bar_action_title_sort_biggest">Biggest first</string>
 	<string name="snack_bar_action_title_sort_smallest">Smallest first</string>
+	<string name="snack_bar_action_title_grid_view">Grid view</string>
+	<string name="snack_bar_action_title_list_view">List view</string>
 
 	<string name="snack_bar_action_title_save" translatable="false">@string/screen_share_files_save_button_text</string>
 
@@ -168,10 +170,12 @@
 	<string name="screen_file_browser_create_new_vault_button_text">Place here</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Vault name: %1$s</string>
 
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Move %1$s to</item>
-		<item quantity="other">Move %2$d items to</item>
+	<plurals name="screen_file_browser_move_items_count">
+		<item quantity="one">%1$d item</item>
+		<item quantity="other">%1$d items</item>
 	</plurals>
+	<string name="screen_file_browser_up">Up</string>
+	<string name="screen_file_browser_up_to">Up to %1$s</string>
 
 	<string name="screen_file_browser_move_button_text">Move</string>
 
