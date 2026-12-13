@@ -74,7 +74,7 @@ class CryptomatorDatabaseMigrationTest {
 	}
 
 	@Test
-	fun createsTheCloudsAndUpdateCheckRowAFreshInstallStartsOutWith() {
+	fun createsTheCloudsAFreshInstallStartsOutWith() {
 		database = openWithRoom()
 
 		val clouds = database.cloudDao().loadAll().sortedBy { it.id }
@@ -82,7 +82,6 @@ class CryptomatorDatabaseMigrationTest {
 		Assert.assertThat(clouds.map { it.type }, CoreMatchers.`is`(listOf(CloudType.DROPBOX.name, CloudType.GOOGLE_DRIVE.name)))
 
 		Assert.assertThat(database.vaultDao().loadAll().isEmpty(), CoreMatchers.`is`(true))
-		Assert.assertThat(database.updateCheckDao().load(1L), CoreMatchers.notNullValue())
 	}
 
 	private fun assertWebDavVaultSurvived(accessToken: String) {
@@ -103,8 +102,6 @@ class CryptomatorDatabaseMigrationTest {
 		Assert.assertThat(cloud.url, CoreMatchers.`is`("https://example.org/webdav"))
 		Assert.assertThat(cloud.accessTokenCryptoMode, CoreMatchers.`is`(CryptoMode.GCM.name))
 		Assert.assertThat(CredentialCryptor.getInstance(context, CryptoMode.GCM).decrypt(cloud.accessToken), CoreMatchers.`is`(accessToken))
-
-		Assert.assertThat(database.updateCheckDao().load(1L), CoreMatchers.notNullValue())
 	}
 
 	private fun addWebDavVaultTo(db: SupportSQLiteDatabase, accessToken: String) {
@@ -160,7 +157,8 @@ class CryptomatorDatabaseMigrationTest {
 		Upgrade11To12(sharedPreferencesHandler), //
 		Upgrade12To13(context), //
 		Upgrade13To14(sharedPreferencesHandler), //
-		Upgrade14To15()
+		Upgrade14To15(), //
+		Upgrade15To16()
 	)
 
 	companion object {

@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">لا يمكن أن يحتوي على محارف خاصة.</string>
 	<string name="error_names_contains_invalid_characters">اسم الملف لا يمكن أن يحتوي على محارف خاصة.</string>
 	<string name="error_vault_name_contains_invalid_characters">اسم المخزن لا يمكن أن يحتوي على محارف خاصة.</string>
-	<string name="error_general_update">فشل التحقق من التحديث. حدث خطأ عام.</string>
-	<string name="error_hash_mismatch_update">فشل التحقق من التحديث. التجزئة المحسوبة لا تتطابق مع الملف المرفوع</string>
-	<string name="error_update_no_internet">فشل التحقق من التحديث. لا يوجد اتصال بالإنترنت.</string>
 	<string name="error_failed_to_decrypt_webdav_password">فشل فك تشفير كلمة المرور WebDAV، الرجاء إضافتها في الإعدادات</string>
 	<string name="error_play_services_not_available">خدمات متجر Google غير مثبتة!</string>
 	<string name="error_biometric_auth_aborted">تم إلغاء استخدام البصمة في عملية التوثيق</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">بعد إعادة التبديل الي Voidbox لم يعد الملف المحلي موجود. لايمكن نشر التعديلات الي موفر الخدمة السحابية.</string>
 	<string name="error_no_such_bucket">لا يوجد مخزن بهذه المعلومات في S3</string>
 	<string name="error_masterkey_location_not_supported">موقع المفتاح الرئيسي غير مدعوم بعد</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">فشل في التواصل مع تطبيق F-Droid. غير مثبت؟</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">أهلاً وسهلاً</string>
 	<string name="screen_welcome_notifications_title">ابقَ على اطلاع</string>
@@ -66,8 +62,6 @@
 	<string name="snack_bar_action_title_sort_oldest">الأقدم أولاً</string>
 	<string name="snack_bar_action_title_sort_biggest">الأكبر حجماً اولاً</string>
 	<string name="snack_bar_action_title_sort_smallest">الأصغر حجماً اولاً</string>
-	<string name="snack_bar_cryptomator_variants_title">إقرأ المزيد</string>
-	<string name="snack_bar_cryptomator_variants_hint">السحابة ليست في اللائحة؟</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">أضف إلى Voidbox</string>
@@ -223,19 +217,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">تعذر المصادقة على %1$s.</string>
 	<string name="screen_update_pcloud_connections_title">تحديث بيانات اعتماد pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">اصناف Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">مستودع تطبيقات F-Droid الرئيسي</string>
-	<string name="screen_cryptomator_variants_lite_description">مستبعد لأنها تتطلب مفاتيح API.</string>
-	<string name="screen_cryptomator_variants_lite_install">تثبيت</string>
-	<string name="screen_cryptomator_variants_fdroid_title">مستودع تطبيقات Voidbox F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">استبعدت لأنها تعتمد على برامج ملكية خاصة.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">إضافة Voidbox إلى مستودع تطبيقات F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">إضافة</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">تثبيت Voidbox باستخدام F-Droid.\nإذا ظهر خطأ \"لم يتم العثور\"، انتظر حتى الانتهاء من تحديث قائمة تطبيقات F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">الموقع</string>
-	<string name="screen_cryptomator_variants_website_description">تحتوي برامج ملكية خاصة.</string>
-	<string name="screen_cryptomator_variants_installation_hint">التبديل من أو إلى مستودع تطبيقات F-Droid الرئيسي يستلزم إعداد نسخة جديد من التطبيق.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">إلغاء</string>
 	<string name="dialog_enter_password_positive_button">افتح</string>
@@ -334,13 +315,6 @@
 	<string name="dialog_confirm_delete_folder_message">سيؤدي هذا إلى حذف جميع محتويات المجلد. هل أنت متأكد من أنك تريد حذف هذا المجلد؟</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">تم تعطيل خاصية البصمة</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">لأنه تم تعطيل المفتاح ، تم تعطيل خاصية البصمة. لإعادة التفعيل ،الرجاء فتح إعدادات Voidbox.</string>
-	<string name="dialog_update_available_title">تحديث جديد متوفّر</string>
-	<string name="dialog_update_available_message">قم بتحديث Voidbox إلى أحدث إصدار. بالضغط على موافق سوف نقوم بتنزيل التطبيق في الخلفية وسيُطلَبُ منك تثبيته.</string>
-	<string name="dialog_update_available_update">حدّث الآن</string>
-	<string name="dialog_update_available_download_site">انتقل إلى صفحة التحميل</string>
-	<string name="dialog_update_available_cancel">لاحقاً</string>
-	<string name="dialog_download_update_title">جاري التحميل</string>
-	<string name="dialog_download_update_message">تحميل الإصدار الجديد من Voidbox</string>
 	<string name="dialog_sym_link_title">المجلد هو رابط رمزي</string>
 	<string name="dialog_sym_link_message">لا يمكنك التنقل إلى هذا الرابط الرمزي</string>
 	<string name="dialog_sym_link_back_button">رجوع</string>
@@ -402,16 +376,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">انقر لتحديث المصادقة.</string>
 	<string name="notification_open_writable_file_title">فتح ملف قابل للكتابة</string>
 	<string name="notification_open_writable_file_message">تظل الخزنة مفتوحة حتى الانتهاء من التعديل</string>
-	<string name="notification_update_check_finished_latest">تم تثبيت آخر إصدارة</string>
 	<string name="notification_authenticating">جارٍ التحقُقُ من &#8230;</string>
 	<string name="screen_settings_lru_cache">ذاكرة التخزين المؤقت</string>
 	<string name="screen_settings_lru_cache_toggle_summary">سيتم حفظ الملفات المشفرة محليا على الجهاز، لتسهيل الوصول إليها لاحقا</string>
 	<string name="screen_settings_lru_cache_size">إجمالي حجم ذاكرة التخزين المؤقت</string>
 	<string name="screen_settings_clear_lru_cache_size">مسح بيانات الذاكرة المؤقتة</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">سيتم تطبيق التغييرات عند إعادة تشغيل التطبيق</string>
-	<string name="dialog_settings_update_check_interval_title">الفاصل الزمني للتحديث</string>
-	<string name="screen_settings_check_updates">بحث عن تحديثات</string>
-	<string name="screen_settings_last_check_updates">اخر بحث %1$s</string>
 	<string name="dialog_cache_size_title">حجم ذاكرة التخزين المؤقت لكل سحابة</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">فوري</string>
@@ -432,6 +402,4 @@
 	<string name="follow_system">تلقائي (تابع النظام)</string>
 	<string name="light">فاتح (أبيض)</string>
 	<string name="dark">مظلم (أسود)</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">مرة في اليوم</string>
 </resources>

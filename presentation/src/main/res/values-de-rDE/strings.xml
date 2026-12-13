@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Keine Sonderzeichen möglich.</string>
 	<string name="error_names_contains_invalid_characters">Dateinamen können keine Sonderzeichen enthalten.</string>
 	<string name="error_vault_name_contains_invalid_characters">Tresorname kann keine Sonderzeichen enthalten.</string>
-	<string name="error_general_update">Prüfung auf Aktualisierungen fehlgeschlagen. Ein Fehler ist aufgetreten.</string>
-	<string name="error_hash_mismatch_update">Prüfung auf Aktualisierungen fehlgeschlagen. Berechnete Prüfsumme entspricht nicht der hochgeladenen Datei.</string>
-	<string name="error_update_no_internet">Prüfung auf Aktualisierungen fehlgeschlagen. Keine Internetverbindung.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Beim Entschlüsseln des WebDAV-Passworts trat ein Fehler auf. Bitte lege es in den Einstellungen erneut fest.</string>
 	<string name="error_play_services_not_available">Google-Play-Dienste nicht installiert</string>
 	<string name="error_biometric_auth_aborted">Biometrischer Login abgebrochen</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Lokale Datei ist nach dem Zurückwechseln zu Voidbox nicht mehr vorhanden. Mögliche Änderungen können nicht in die Cloud übertragen werden.</string>
 	<string name="error_no_such_bucket">Bucket existiert nicht</string>
 	<string name="error_masterkey_location_not_supported">Benutzerdefinierter Ort der Masterkey-Datei wird noch nicht unterstützt</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Fehler bei der Kommunikation mit der F-Droid-App. Nicht installiert?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Willkommen</string>
 	<string name="screen_welcome_notifications_title">Bleib informiert</string>
@@ -66,8 +62,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Älteste zuerst</string>
 	<string name="snack_bar_action_title_sort_biggest">Größte zuerst</string>
 	<string name="snack_bar_action_title_sort_smallest">Kleinste zuerst</string>
-	<string name="snack_bar_cryptomator_variants_title">Mehr lesen</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud nicht in der Liste?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Zu Voidbox hinzufügen</string>
@@ -226,19 +220,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s-Authentifizierung fehlgeschlagen.</string>
 	<string name="screen_update_pcloud_connections_title">pCloud-Anmeldedaten aktualisieren</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianten von Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Haupt-Repository von F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Ausgeschlossen, da dieses Feature einen API-Schlüssel benötigt.</string>
-	<string name="screen_cryptomator_variants_lite_install">Installieren</string>
-	<string name="screen_cryptomator_variants_fdroid_title">F-Droid-Repository von Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Ausgeschlossen, weil es proprietäre Abhängigkeiten enthält.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Füge das Voidbox-Repository zur F-Droid App hinzu.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Hinzufügen</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Installiere Voidbox über F-Droid.\nWenn der Fehler \"nicht gefunden\" angezeigt wird, warte bis die F-Droid-Synchronisation abgeschlossen ist.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Enthält proprietäre Abhängigkeiten.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Ein Wechsel von oder zu der Hauptvariante des F-Droid-Repository erfordert eine neue Einrichtung der App.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Abbrechen</string>
 	<string name="dialog_enter_password_positive_button">Entsperren</string>
@@ -336,13 +317,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dieser Vorgang wird den gesamten Ordnerinhalt löschen. Bist du sicher, dass du diesen Ordner löschen möchtest?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrischer Login deaktiviert</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Da der Schlüssel nicht mehr zur Verfügung steht, wurde der biometrische Login deaktiviert. Zur Reaktivierung öffne die Voidbox-Einstellungen.</string>
-	<string name="dialog_update_available_title">Neue Version verfügbar</string>
-	<string name="dialog_update_available_message">Voidbox auf die neuste Version aktualisieren. Mit OK wird die neueste Version im Hintergrund heruntergeladen und du wirst aufgefordert, diese zu installieren.</string>
-	<string name="dialog_update_available_update">Jetzt aktualisieren</string>
-	<string name="dialog_update_available_download_site">Download-Seite öffnen</string>
-	<string name="dialog_update_available_cancel">Später</string>
-	<string name="dialog_download_update_title">Download in Ausführung</string>
-	<string name="dialog_download_update_message">Lade die aktuelle Version von Voidbox herunter</string>
 	<string name="dialog_sym_link_title">Dieser Ordner ist ein symbolischer Link</string>
 	<string name="dialog_sym_link_message">Du kannst nicht in diesen symbolischen Link navigieren</string>
 	<string name="dialog_sym_link_back_button">Zurück</string>
@@ -409,16 +383,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Antippen, um die Authentifizierung zu aktualisieren.</string>
 	<string name="notification_open_writable_file_title">Datei mit Schreibrechten geöffnet</string>
 	<string name="notification_open_writable_file_message">Tresor bleibt entsperrt, bis die Bearbeitung abgeschlossen wurde</string>
-	<string name="notification_update_check_finished_latest">Neueste Version installiert</string>
 	<string name="notification_authenticating">Melde an&#8230;</string>
 	<string name="screen_settings_lru_cache">Zwischenspeicher</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Speichere kürzlich geöffnete Dateien lokal und verschlüsselt auf dem Gerät für eine spätere Wiederverwendung beim erneuten öffnen</string>
 	<string name="screen_settings_lru_cache_size">Zwischenspeichergröße gesamt</string>
 	<string name="screen_settings_clear_lru_cache_size">Zwischenspeicher leeren</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Änderungen werden nach einem Neustart der App aktiv</string>
-	<string name="dialog_settings_update_check_interval_title">Intervall der Aktualisierungsprüfung</string>
-	<string name="screen_settings_check_updates">Nach Aktualisierungen suchen</string>
-	<string name="screen_settings_last_check_updates">Letzte Ausführung %1$s</string>
 	<string name="dialog_cache_size_title">Zwischenspeichergröße je Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Sofort</string>
@@ -439,6 +409,4 @@
 	<string name="follow_system">Automatisch (Systemeinstellung verwenden)</string>
 	<string name="light">Hell</string>
 	<string name="dark">Dunkel</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Täglich</string>
 </resources>

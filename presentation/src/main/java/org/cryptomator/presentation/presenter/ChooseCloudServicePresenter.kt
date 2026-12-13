@@ -94,10 +94,6 @@ class ChooseCloudServicePresenter @Inject constructor( //
 		finishWithResult(cloudModelMapper.toModel(cloud))
 	}
 
-	fun showCloudMissingSnackbarHintInLiteVariant() {
-		// Voidbox ships WebDAV, S3 and local storage only; there are no other variants to offer.
-	}
-
 	init {
 		unsubscribeOnDestroy(getCloudsUseCase)
 	}

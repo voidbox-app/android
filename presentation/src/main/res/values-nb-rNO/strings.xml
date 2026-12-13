@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Kan ikke inneholde spesialtegn.</string>
 	<string name="error_names_contains_invalid_characters">Filnavn kan ikke inneholde spesialtegn.</string>
 	<string name="error_vault_name_contains_invalid_characters">Navn på hvelvet kan ikke inneholde spesialtegn.</string>
-	<string name="error_general_update">Oppdateringskontrollen mislyktes. Det oppstod en generell feil.</string>
-	<string name="error_hash_mismatch_update">Oppdateringskontrollen mislyktes. Den beregnede hash-koden stemmer ikke med den opplastede filen</string>
-	<string name="error_update_no_internet">Oppdateringssjekken mislyktes. Ingen internettforbindelse.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Klarte ikke å dekryptere WebDAV-passord, vennligst legg inn nytt i innstillingene</string>
 	<string name="error_play_services_not_available">Google Play Services er ikke installert</string>
 	<string name="error_biometric_auth_aborted">Biometrisk autentisering avbrutt</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Lokal fil finnes ikke lenger etter å ha byttet tilbake til Voidbox. Mulige endringer kan ikke sendes tilbake til skyen.</string>
 	<string name="error_no_such_bucket">Ingen slik bøtte</string>
 	<string name="error_masterkey_location_not_supported">Egendefinert lokasjon for Hovednøkkel er foreløpig ikke støttet</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Mislyktes i å kommunisere med F-Droid-app\'en. Ikke installert?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Velkommen</string>
 	<string name="screen_welcome_continue_button">Fortsett</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Eldste først</string>
 	<string name="snack_bar_action_title_sort_biggest">Største først</string>
 	<string name="snack_bar_action_title_sort_smallest">Minste først</string>
-	<string name="snack_bar_cryptomator_variants_title">Les mer</string>
-	<string name="snack_bar_cryptomator_variants_hint">Nettsky ikke i listen?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Legg til i Voidbox</string>
@@ -216,19 +210,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s kunne ikke autentiseres.</string>
 	<string name="screen_update_pcloud_connections_title">Oppdater pCloud legitimasjoner</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianter av Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">F-Droid\'s hovedlager</string>
-	<string name="screen_cryptomator_variants_lite_description">Ekskluderte fordi de krever API-nøkler.</string>
-	<string name="screen_cryptomator_variants_lite_install">Installer</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid-lager</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Eksluderte fordi de inneholder proprietære avhengigheter.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Legg Voidbox-lageret til i F-Droid-app\'en.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Legg til</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Installer Voidbox ved hjelp av F-Droid.\nDersom en «ikke funnet»-feil blir vist, vent til F-Droid-synkroniseringen er fullført.</string>
-	<string name="screen_cryptomator_variants_website_title">Nettside</string>
-	<string name="screen_cryptomator_variants_website_description">Inneholder proprietære avhengigheter.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Bytting fra eller til F-Droid\'s hovedlager-variant krever en nyinstallasjon av app\'en.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Avbryt</string>
 	<string name="dialog_enter_password_positive_button">Lås opp</string>
@@ -323,13 +304,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dette vil slette hele mappens innhold. Er du sikker på at du vil slette mappen?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrisk autentisering deaktivert</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Fordi nøkkelen er ugyldig, er biometrisk autentisering deaktivert. For å re-aktivere, åpne innstillingene for Voidbox.</string>
-	<string name="dialog_update_available_title">Oppdatering tilgjengelig</string>
-	<string name="dialog_update_available_message">Oppdater Voidbox til den nyeste versjonen. Ved å trykke OK laster vi ned appen i bakgrunnen og ber deg om å installere den.</string>
-	<string name="dialog_update_available_update">Oppdater nå</string>
-	<string name="dialog_update_available_download_site">Gå til nedlastingsside</string>
-	<string name="dialog_update_available_cancel">Senere</string>
-	<string name="dialog_download_update_title">Laster ned</string>
-	<string name="dialog_download_update_message">Laster ned siste versjon av Voidbox</string>
 	<string name="dialog_sym_link_title">Mappen er en symbolsk kobling</string>
 	<string name="dialog_sym_link_message">Du kan ikke navigere i denne symbolske lenken</string>
 	<string name="dialog_sym_link_back_button">Tilbake</string>
@@ -387,16 +361,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Trykk for å oppdatere autentiseringen.</string>
 	<string name="notification_open_writable_file_title">Åpne skrivbar fil</string>
 	<string name="notification_open_writable_file_message">Hvelvet forblir opplåst til redigeringen er ferdig</string>
-	<string name="notification_update_check_finished_latest">Siste versjon er installert</string>
 	<string name="notification_authenticating">Autentiserer&#8230;</string>
 	<string name="screen_settings_lru_cache">Hurtigminne</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Hurtigminnet åpnet nylig filer som er kryptert lokalt på enheten, for senere gjenbruk når de åpnes igjen</string>
 	<string name="screen_settings_lru_cache_size">Total hurtigminnestørrelse</string>
 	<string name="screen_settings_clear_lru_cache_size">Tøm hurtigminnet</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Endringer vil bli tatt i bruk ved neste omstart av appen</string>
-	<string name="dialog_settings_update_check_interval_title">Intervall for å se etter oppdateringer</string>
-	<string name="screen_settings_check_updates">Se etter oppdateringer</string>
-	<string name="screen_settings_last_check_updates">Sist kjørt %1$s</string>
 	<string name="dialog_cache_size_title">Hurtigminnestørrelse per skytjeneste</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Med en gang</string>
@@ -417,6 +387,4 @@
 	<string name="follow_system">Automatisk (følg systemet)</string>
 	<string name="light">Lys</string>
 	<string name="dark">Mørk</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Daglig</string>
 </resources>

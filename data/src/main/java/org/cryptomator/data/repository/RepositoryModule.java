@@ -3,7 +3,6 @@ package org.cryptomator.data.repository;
 import org.cryptomator.domain.repository.CloudContentRepository;
 import org.cryptomator.domain.repository.CloudRepository;
 import org.cryptomator.domain.repository.SharepointRepository;
-import org.cryptomator.domain.repository.UpdateCheckRepository;
 import org.cryptomator.domain.repository.VaultRepository;
 
 import javax.inject.Singleton;
@@ -36,12 +35,6 @@ public class RepositoryModule {
 	@Provides
 	public SharepointRepository provideSharepointRepository(SharepointRepositoryImpl sharepointRepository) {
 		return sharepointRepository;
-	}
-
-	@Singleton
-	@Provides
-	public UpdateCheckRepository provideBetaStatusRepository(UpdateCheckRepositoryImpl updateCheckRepository) {
-		return updateCheckRepository;
 	}
 
 }

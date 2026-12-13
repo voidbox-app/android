@@ -20,9 +20,6 @@
 	<string name="error_name_contains_invalid_characters">Non pode conter caracteres especiais.</string>
 	<string name="error_names_contains_invalid_characters">Os nomes de ficheiro non poden conter caracteres especiais.</string>
 	<string name="error_vault_name_contains_invalid_characters">O nome da caixa forte non pode conter caracteres especiais.</string>
-	<string name="error_general_update">Fallo na comprobación de actualización. Ocorreu un erro xeral.</string>
-	<string name="error_hash_mismatch_update">Fallo na comprobación de actualización. O hash calculado non coincide co do ficheiro subido</string>
-	<string name="error_update_no_internet">Fallo na comprobación de actualización. Non hai conexión a Internet.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Fallo ao descifrar o contrasinal WebDAV, por favor engádao de novo en axustes</string>
 	<string name="error_play_services_not_available">Google Play Services non está instalado</string>
 	<string name="error_biometric_auth_aborted">Autenticación biométrica abortada</string>
@@ -175,7 +172,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s non puido ser autenticado.</string>
 	<string name="screen_update_pcloud_connections_title">Actualizar as credenciais de pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Cancelar</string>
 	<string name="dialog_enter_password_positive_button">Desbloquear</string>
@@ -212,5 +208,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

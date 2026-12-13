@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
 	<string name="error_names_contains_invalid_characters">نام فایل‌ها نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
 	<string name="error_vault_name_contains_invalid_characters">نام مخزن نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
-	<string name="error_general_update">بررسی به‌روزرسانی ناموفق بود. خطای عمومی رخ داده است.</string>
-	<string name="error_hash_mismatch_update">بررسی به‌روزرسانی ناموفق بود. هش محاسبه شده با فایل بارگذاری شده مطابقت ندارد</string>
-	<string name="error_update_no_internet">بررسی به‌روزرسانی ناموفق بود. اتصال به اینترنت وجود ندارد.</string>
 	<string name="error_failed_to_decrypt_webdav_password">رمزگشایی رمز عبور WebDAV موفقیت آمیز نبود، لطفاً دوباره آن را در تنظیمات اضافه کنید</string>
 	<string name="error_play_services_not_available">خدمات گوگل پلی نصب نشده است</string>
 	<string name="error_biometric_auth_aborted">احراز هویت بیومتریک لغو شد</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">پس از بازگشت به کریپتوماتور، فایل محلی دیگر موجود نیست. تغییرات احتمالی را نمی توان به فضای ابری اضافه کرد.</string>
 	<string name="error_no_such_bucket">چنین پارامتری وجود ندارد</string>
 	<string name="error_masterkey_location_not_supported">مکان سفارشی برای کلید اصلی هم اکنون پشتیبانی نمی‌شود</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">برقراری ارتباط با برنامه F-Droid ناموفق بود. نصب نشده است؟</string>
 	<!-- # read-only & purchases -->
 	<string name="next">بعدی</string>
 	<string name="back">بازگشت</string>
@@ -58,8 +54,6 @@
 	<string name="snack_bar_action_title_sort_oldest">ابتدا قدیمی‌ترین</string>
 	<string name="snack_bar_action_title_sort_biggest">ابتدا بزرگترین</string>
 	<string name="snack_bar_action_title_sort_smallest">ابتدا کوچک‌ترین</string>
-	<string name="snack_bar_cryptomator_variants_title">ادامه مطلب</string>
-	<string name="snack_bar_cryptomator_variants_hint">فضای ابری در لیست نمی‌باشد؟</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">اضافه کردن به کریپتوماتور</string>
@@ -182,11 +176,6 @@
 	<string name="screen_cloud_settings_log_in_to"></string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_lite_install">نصب</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">اضافه کردن</string>
-	<string name="screen_cryptomator_variants_website_title">وب سایت</string>
-	<string name="screen_cryptomator_variants_website_description"></string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">انصراف</string>
 	<string name="dialog_enter_password_positive_button">بازکردن قفل</string>
@@ -221,5 +210,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

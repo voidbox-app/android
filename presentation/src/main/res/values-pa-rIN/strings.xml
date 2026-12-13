@@ -20,8 +20,6 @@
 	<string name="error_name_contains_invalid_characters">ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
 	<string name="error_names_contains_invalid_characters">ਫਾਇਲ ਦੇ ਨਾਂ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
 	<string name="error_vault_name_contains_invalid_characters">ਵਾਲਟ ਦੇ ਨਾਂ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਨਹੀਂ ਹੋ ਸਕਦੇ ਹਨ।</string>
-	<string name="error_general_update">ਅੱਪਡੇਟ ਜਾਂਚ ਅਸਫ਼ਲ ਹੈ। ਆਮ ਗਲਤੀ ਵਾਪਰੀ ਹੈ।</string>
-	<string name="error_update_no_internet">ਅੱਪਡੇਟ ਜਾਂਚ ਲਈ ਅਸਫ਼ਲ ਹੈ। ਕੋਈ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ।</string>
 	<string name="error_play_services_not_available">Google Play ਸੇਵਾਵਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਹਨ</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">ਜੀ ਆਇਆਂ ਨੂੰ</string>
@@ -49,8 +47,6 @@
 	<string name="snack_bar_action_title_sort_oldest">ਪੁਰਾਣੇ ਪਹਿਲਾਂ</string>
 	<string name="snack_bar_action_title_sort_biggest">ਸਭ ਤੋਂ ਵੱਡੀ ਪਹਿਲਾਂ</string>
 	<string name="snack_bar_action_title_sort_smallest">ਸਭ ਤੋਂ ਛੋਟੇ ਪਹਿਲਾਂ</string>
-	<string name="snack_bar_cryptomator_variants_title">ਹੋਰ ਪੜ੍ਹੋ</string>
-	<string name="snack_bar_cryptomator_variants_hint">ਕਲਾਉਡ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Voidbox ਵਿੱਚ ਜੋੜੋ</string>
@@ -187,10 +183,6 @@
 	<string name="screen_cloud_settings_sign_out_from_cloud">ਇਸ ਤੋਂ ਸਾਈਨ ਆਉਟ</string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_lite_install">ਇੰਸਟਾਲ ਕਰੋ</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">ਜੋੜੋ</string>
-	<string name="screen_cryptomator_variants_website_title">ਵੈੱਬਸਾਈਟ</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ਰੱਦ ਕਰੋ</string>
 	<string name="dialog_enter_password_positive_button">ਅਣ-ਲਾਕ ਕਰੋ</string>
@@ -267,12 +259,6 @@
 	<string name="dialog_confirm_delete_multiple_message">ਕੀ ਤੁਸੀਂ ਇਹ ਆਈਟਮਾਂ ਨੂੰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
 	<string name="dialog_confirm_delete_file_message">ਕੀ ਤੁਸੀਂ ਇਸ ਫਾਇਲ ਨੂੰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
 	<string name="dialog_confirm_delete_folder_message">ਇਸ ਨਾਲ ਫੋਲਡਰ ਵਿਚਲੀ ਸਾਰੀ ਸਮੱਗਰੀ ਨੂੰ ਵੀ ਹਟਾਇਆ ਜਾਵੇਗਾ। ਕੀ ਤੁਸੀਂ ਇਸ ਫੋਲਡਰ ਨੂੰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
-	<string name="dialog_update_available_title">ਅੱਪਡੇਟ ਮੌਜੂਦ ਹੈ</string>
-	<string name="dialog_update_available_update">ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ</string>
-	<string name="dialog_update_available_download_site">ਡਾਊਨਲੋਡ ਸਾਈਟ ਉੱਤੇ ਜਾਓ</string>
-	<string name="dialog_update_available_cancel">ਬਾਅਦ ਵਿੱਚ</string>
-	<string name="dialog_download_update_title">ਡਾਊਨਲੋਡ ਚੱਲ ਰਿਹਾ ਹੈ</string>
-	<string name="dialog_download_update_message">Voidbox ਨਵਾਂ ਵਰਜ਼ਨ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
 	<string name="dialog_sym_link_back_button">ਪਿੱਛੇ</string>
 	<string name="dialog_no_dir_file_title">ਡਾਇਰੈਕਟਰੀ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਲੋਡ ਕਰਨ ਲਈ ਅਸਮਰੱਥ ਹੈ</string>
 	<string name="dialog_pcloud_credentials_updated_title">\'%1$s\' ਲਈ ਸਨਦਾਂ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ</string>
@@ -315,9 +301,6 @@
 	<string name="screen_settings_lru_cache">ਕੈਸ਼</string>
 	<string name="screen_settings_lru_cache_size">ਕੁੱਲ ਕੈਸ਼ ਆਕਾਰ</string>
 	<string name="screen_settings_clear_lru_cache_size">ਕੈਸ਼ ਨੂੰ ਮਿਟਾਓ</string>
-	<string name="dialog_settings_update_check_interval_title">ਅੱਪਡੇਟ ਚੈਕ ਕਰਨ ਦਾ ਅੰਤਰਾਲ</string>
-	<string name="screen_settings_check_updates">ਅੱਪਡੇਟ ਲਈ ਜਾਂਚ ਕਰੋ</string>
-	<string name="screen_settings_last_check_updates">%1$s ਨੂੰ ਆਖਰੀ ਵਾਰ ਚਲਾਇਆ</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">ਫ਼ੌਰਨ</string>
 	<string name="lock_timeout_1m">1 ਮਿੰਟ</string>
@@ -337,6 +320,4 @@
 	<string name="follow_system">ਆਟੋਮੈਟਿਕ (ਸਿਸਟਮ ਮੁਤਾਬਕ)</string>
 	<string name="light">ਹਲਕਾ</string>
 	<string name="dark">ਗੂੜ੍ਹਾ</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">ਦਿਨ \'ਚ ਇੱਕ ਵਾਰ</string>
 </resources>

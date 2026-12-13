@@ -30,9 +30,6 @@
 	<string name="error_name_contains_invalid_characters">Can\'t contain special characters.</string>
 	<string name="error_names_contains_invalid_characters">File names can\'t contain special characters.</string>
 	<string name="error_vault_name_contains_invalid_characters">Vault name can\'t contain special characters.</string>
-	<string name="error_general_update">Update check failed. General error occurred.</string>
-	<string name="error_hash_mismatch_update">Update check failed. Calculated hash doesn\'t match the uploaded file</string>
-	<string name="error_update_no_internet">Update check failed. No internet connection.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Failed to decrypt WebDAV password, please re-add in settings</string>
 	<string name="error_play_services_not_available">Google Play Services not installed</string>
 	<string name="error_biometric_auth_aborted">Biometric authentication aborted</string>
@@ -42,7 +39,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Local file isn\'t present anymore after switching back to Voidbox. Possible changes cannot be propagated back to the cloud.</string>
 	<string name="error_no_such_bucket">No such bucket</string>
 	<string name="error_masterkey_location_not_supported">Custom Masterkey location not supported yet</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Failed to communicate with the F-Droid app. Not installed?</string>
 
 	<string name="error_vault_unlock_method_not_supported">Voidbox does not support the way this vault is unlocked</string>
 
@@ -101,9 +97,6 @@
 	<string name="snack_bar_action_title_list_view">List view</string>
 
 	<string name="snack_bar_action_title_save" translatable="false">@string/screen_share_files_save_button_text</string>
-
-	<string name="snack_bar_cryptomator_variants_title">Read more</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud not in the list?</string>
 
 	<!-- # screens -->
 
@@ -332,9 +325,6 @@
 	<string name="screen_settings_keep_unlocked_while_editing_files">Keep unlocked</string>
 	<string name="screen_settings_keep_unlocked_while_editing_files_summary">Keep vaults unlocked while editing files</string>
 
-	<string name="screen_settings_cryptomator_variants_label" translatable="false">@string/screen_cryptomator_variants_title</string>
-	<string name="screen_settings_cryptomator_variants_summary">Show variants of this app</string>
-
 	<!-- ## screen: cloud settings -->
 	<string name="screen_cloud_settings_title" translatable="false">@string/screen_settings_cloud_settings_label</string>
 	<string name="screen_cloud_settings_onedrive_connections">OneDrive connections</string>
@@ -352,22 +342,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s could not be authenticated.</string>
 	<string name="screen_update_pcloud_connections_title">Update pCloud credentials</string>
-
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Variants of Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Main F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_lite_description">Excluded because they require API keys.</string>
-	<string name="screen_cryptomator_variants_lite_install">Install</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Excluded because it contains proprietary dependencies.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Add Voidbox repository to the F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Add</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Install Voidbox using F-Droid.\nIf a not found error is displayed, wait until the F-Droid synchronisation is finished.</string>
-	<string name="screen_cryptomator_variants_fdroid_install" translatable="false">@string/screen_cryptomator_variants_lite_install</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Contains proprietary dependencies.</string>
-	<string name="screen_cryptomator_variants_website_install" translatable="false">@string/screen_cryptomator_variants_lite_install</string>
-	<string name="screen_cryptomator_variants_installation_hint">Switching from or to the main F-Droid repository variant requires a fresh setup of the app.</string>
 
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Cancel</string>
@@ -531,15 +505,6 @@
 
 
 
-	<string name="dialog_update_available_title">Update available</string>
-	<string name="dialog_update_available_message">Update Voidbox to the latest version. By pressing OK we will download the app in the background and will ask you to install it.</string>
-	<string name="dialog_update_available_update">Update now</string>
-	<string name="dialog_update_available_download_site">Go to downloads site</string>
-	<string name="dialog_update_available_cancel">Later</string>
-
-	<string name="dialog_download_update_title">Download running</string>
-	<string name="dialog_download_update_message">Downloading latest version of Voidbox</string>
-
 	<string name="dialog_sym_link_title">Folder is a symbolic link</string>
 	<string name="dialog_sym_link_message">You can not navigate into this symbolic link</string>
 	<string name="dialog_sym_link_back_button">Back</string>
@@ -648,8 +613,6 @@
 	<string name="notification_open_writable_file_title">Open writable file</string>
 	<string name="notification_open_writable_file_message">Vault stays unlocked until finished editing</string>
 
-	<string name="notification_update_check_finished_latest">Latest version installed</string>
-
 	<string name="notification_authenticating">Authenticating&#8230;</string>
 
 	<string name="screen_settings_lru_cache">Cache</string>
@@ -667,11 +630,6 @@
 	<string name="screen_settings_clear_lru_cache_size">Clear Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Changes will be applied on next app restart</string>
 
-
-	<string name="dialog_settings_update_check_interval_title">Update check interval</string>
-	<string name="screen_settings_check_updates">Check for updates</string>
-	<string name="screen_settings_last_check_updates">Last run %1$s</string>
-	<string name="screen_settings_last_check_updates_never" translatable="false">@string/lock_timeout_never</string>
 
 	<string name="dialog_cache_size_title">Cache size per Cloud</string>
 
@@ -696,10 +654,6 @@
 	<string name="follow_system">Automatic (follow system)</string>
 	<string name="light">Light</string>
 	<string name="dark">Dark</string>
-
-	<!-- update interval names -->
-	<string name="update_interval_1d">Once a day</string>
-	<string name="update_interval_never" translatable="false">@string/lock_timeout_never</string>
 
 
 	<!-- # nextcloud sign-in -->

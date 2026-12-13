@@ -27,8 +27,6 @@
 	<string name="snack_bar_action_title_sort_za">Z - A</string>
 	<string name="snack_bar_action_title_sort_newest">เรียงจากใหม่สุดก่อน</string>
 	<string name="snack_bar_action_title_sort_oldest">เรียงจากเก่าสุดก่อน</string>
-	<string name="snack_bar_cryptomator_variants_title">อ่านเพิ่มเติม</string>
-	<string name="snack_bar_cryptomator_variants_hint">ไม่มีคลาวด์ในรายการ?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">เพิ่มไปยัง Voidbox</string>
@@ -135,11 +133,6 @@
 	<string name="screen_cloud_settings_s3_connections">S3 connections</string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">รูปแบบต่างๆ ของ Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_install">ติดตั้ง</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">เพิ่ม</string>
-	<string name="screen_cryptomator_variants_website_title">เว็บไซต์</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ยกเลิก</string>
 	<string name="dialog_enter_password_positive_button">ปลดล็อก</string>
@@ -189,9 +182,6 @@
 	<string name="dialog_confirm_delete_multiple_title">ลบ %1$d รายการ?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">การยืนยันตัวตนด้วยไบโอเมตริกซ์ถูกยกเลิก</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">เนื่องจากรหัสการตรวจสอบถูกยกเลิก ฟีเจอร์การตรวจสอบแบบไบโอเมตริกซ์จึงถูกปิดใช้งาน หากต้องการเปิดใช้งานอีกครั้ง โปรดเปิดการตั้งค่า Voidbox</string>
-	<string name="dialog_update_available_title">มีการอัปเดตพร้อมใช้งาน</string>
-	<string name="dialog_update_available_update">อัปเดตตอนนี้</string>
-	<string name="dialog_update_available_cancel">ภายหลัง</string>
 	<string name="dialog_sym_link_back_button">ย้อนกลับ</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">เนื่องจากการปรับปรุงด้านความปลอดภัย คุณจะถูกขอให้ตรวจสอบไบโอเมตริกซ์สองครั้งสำหรับแต่ละ vault เพื่อทำการเข้ารหัสรหัสผ่านของคุณใหม่ นี่เป็นสิ่งจำเป็นเพื่อรักษาความปลอดภัยรหัสผ่านของคุณด้วยเทคโนโลยีล่าสุด หากคุณไม่ต้องการ รหัสผ่านที่เก็บไว้จะถูกลบ</string>
 	<string name="dialog_cbc_password_vaults_migration_action">โอนย้าย</string>
@@ -229,11 +219,9 @@
 	<string name="notification_auto_upload_message">กำลังอัปโหลด %1d/%2d</string>
 	<string name="notification_auto_upload_failed_title">การอัปโหลดภาพอัตโนมัติล้มเหลว</string>
 	<string name="notification_open_writable_file_title">เปิดไฟล์ที่เขียนได้</string>
-	<string name="notification_update_check_finished_latest">ติดตั้งเวอร์ชันล่าสุดแล้ว</string>
 	<string name="screen_settings_lru_cache">แคช</string>
 	<string name="screen_settings_lru_cache_size">ขนาดแคชทั้งหมด</string>
 	<string name="screen_settings_clear_lru_cache_size">ล้างแคช</string>
-	<string name="screen_settings_check_updates">ตรวจสอบการอัพเดท</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">ทันที</string>
 	<string name="lock_timeout_1m">1 นาที</string>
@@ -252,6 +240,4 @@
 	<string name="screen_settings_style_mode">สไตล์</string>
 	<string name="light">สว่าง</string>
 	<string name="dark">มืด</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">วันละครั้ง</string>
 </resources>

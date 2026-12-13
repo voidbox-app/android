@@ -82,17 +82,6 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 		return FileProvider.getUriForFile(context, context.applicationContext.packageName + ".fileprovider", decryptedFile)
 	}
 
-	fun contentUriForNewTempFile(fileName: String): Uri {
-		decryptedFileStorage.mkdir()
-		val file = File(decryptedFileStorage, fileName)
-		return FileProvider.getUriForFile(context, context.applicationContext.packageName + ".fileprovider", file)
-	}
-
-	fun tempFile(fileName: String): File {
-		decryptedFileStorage.mkdir()
-		return File(decryptedFileStorage, fileName)
-	}
-
 	fun contentUrisFor(cloudFiles: List<CloudFileModel>): ArrayList<out Parcelable?> {
 		return cloudFiles.mapTo(ArrayList()) { contentUriFor(it) }
 	}

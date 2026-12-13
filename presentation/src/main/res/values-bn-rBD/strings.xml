@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">বিশেষ অক্ষর থাকা যাবে।</string>
 	<string name="error_names_contains_invalid_characters">ফাইলের নামে বিশেষ অক্ষর থাকা যাবে না।</string>
 	<string name="error_vault_name_contains_invalid_characters">ভোল্ট নামে বিশেষ অক্ষর থাকা যাবে না।</string>
-	<string name="error_general_update">সাধারণ ত্রুটি, হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে।</string>
-	<string name="error_hash_mismatch_update">হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে। গণনা করা হ্যাশ আপলোড করা ফাইলের সাথে মেলে না</string>
-	<string name="error_update_no_internet">ইন্টারনেট সংযোগ নেই। হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে।</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDev পাসওয়ার্ড ডিক্রিপশন ব্যর্থ হয়েছে, অনুগ্রহ করে সেটিংসে পুনরায় যোগ করুন</string>
 	<string name="error_play_services_not_available">গুগল প্লে সার্ভিস ইন্সটল করা নয়।</string>
 	<string name="error_biometric_auth_aborted">বায়োমেট্রিক সনাক্তকরণ ব্যর্থ হয়েছে</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">ক্রিপ্টোমেটরে ফিরে যাওয়ার পর লোকাল ফাইলটি বিদ্যমান নয়। তাই সম্ভাব্য পরিবর্তনগুলো আবার ক্লাউডে স্থানান্তর করা হবে না।</string>
 	<string name="error_no_such_bucket">এরকম কোন bucket নেই</string>
 	<string name="error_masterkey_location_not_supported">কাস্টম মাস্টারকি অবস্থান এখনও সমর্থিত নয়</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid অ্যাপের সাথে যোগাযোগ করতে ব্যর্থ হয়েছে৷ ইনস্টল করা হয়নি?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">স্বাগতম</string>
 	<string name="next">পরবর্তী</string>
@@ -59,8 +55,6 @@
 	<string name="snack_bar_action_title_sort_oldest">পুরনো থেকে</string>
 	<string name="snack_bar_action_title_sort_biggest">বড় আকারের থেকে</string>
 	<string name="snack_bar_action_title_sort_smallest">ছোট আকারের থেকে</string>
-	<string name="snack_bar_cryptomator_variants_title">আরও পড়ুন</string>
-	<string name="snack_bar_cryptomator_variants_hint">ক্লাউড তালিকায় নেই?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">ক্রিপ্টোমেটরে যুক্ত করুন</string>
@@ -199,7 +193,6 @@
 	<string name="screen_cloud_settings_sign_out_from_cloud">সাইন আউট</string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">বাতিল করুন</string>
 	<string name="dialog_enter_password_positive_button">আনলক করুন</string>
@@ -256,5 +249,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

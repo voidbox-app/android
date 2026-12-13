@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">不能包含特殊字符</string>
 	<string name="error_names_contains_invalid_characters">文件名不能包含特别字符</string>
 	<string name="error_vault_name_contains_invalid_characters">保险库名称不能包含特别字符</string>
-	<string name="error_general_update">出错了，更新检查失败</string>
-	<string name="error_hash_mismatch_update">更新检查失败，计算出的 HASH 值与上传的文件不匹配</string>
-	<string name="error_update_no_internet">更新检查失败，无网络连接</string>
 	<string name="error_failed_to_decrypt_webdav_password">解密 WebDAV 密码失败，请在设置中重新添加</string>
 	<string name="error_play_services_not_available">Google Play 服务未安装</string>
 	<string name="error_biometric_auth_aborted">生物识别认证已中止</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">切换回 Voidbox 后，本地文件不再存在。期间所做可能的改动无法传回云端。</string>
 	<string name="error_no_such_bucket">没有这样的 bucket</string>
 	<string name="error_masterkey_location_not_supported">尚不支持自定义 Masterkey 路径</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">无法找到 F-Droid 应用程序。可能未安装？</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">欢迎使用</string>
 	<string name="screen_welcome_continue_button">继续</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">旧文件优先</string>
 	<string name="snack_bar_action_title_sort_biggest">大文件优先</string>
 	<string name="snack_bar_action_title_sort_smallest">小文件优先</string>
-	<string name="snack_bar_cryptomator_variants_title">了解更多</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud不在列表中？</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">添加到加密器</string>
@@ -218,19 +212,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s 无法通过身份验证</string>
 	<string name="screen_update_pcloud_connections_title">更新 pCloud 凭证</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidbox变体</string>
-	<string name="screen_cryptomator_variants_lite_title">F-Droid 主仓库</string>
-	<string name="screen_cryptomator_variants_lite_description">已被排除，因为他们需要 API 密钥</string>
-	<string name="screen_cryptomator_variants_lite_install">安装</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid 仓库</string>
-	<string name="screen_cryptomator_variants_fdroid_description">已被排除，因为它包含专有依赖项。</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">将 Voidbox 仓库添加到 F-Droid 应用程序</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">添加</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">使用 F-Droid 安装 Voidbox \n如果未发现错误，请等待 F-Droid 同步完成。</string>
-	<string name="screen_cryptomator_variants_website_title">网站</string>
-	<string name="screen_cryptomator_variants_website_description">包含专有依赖项</string>
-	<string name="screen_cryptomator_variants_installation_hint">在F-Droid主仓库的变体之间切换需要重新设置应用</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">取消</string>
 	<string name="dialog_enter_password_positive_button">解锁</string>
@@ -328,13 +309,6 @@
 	<string name="dialog_confirm_delete_folder_message">这将删除文件夹的所有内容，您确定要删除此文件夹吗？</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">生物识别认证功能已停用</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">由于密钥已失效，生物识别认证功能已停用。重新启用请打开 Voidbox 设置</string>
-	<string name="dialog_update_available_title">发现新版本</string>
-	<string name="dialog_update_available_message">请更新 Voidbox 到最新版本。点击确定后，我们将在后台下载应用并提醒您安装。</string>
-	<string name="dialog_update_available_update">立即更新</string>
-	<string name="dialog_update_available_download_site">转到下载站点</string>
-	<string name="dialog_update_available_cancel">稍后再说</string>
-	<string name="dialog_download_update_title">下载中</string>
-	<string name="dialog_download_update_message">正在下载最新版</string>
 	<string name="dialog_sym_link_title">文件夹是一个符号链接</string>
 	<string name="dialog_sym_link_message">您不能导航到此符号链接</string>
 	<string name="dialog_sym_link_back_button">后退</string>
@@ -396,16 +370,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">轻触刷新身份验证。</string>
 	<string name="notification_open_writable_file_title">打开可写文件</string>
 	<string name="notification_open_writable_file_message">编辑期间保险库保持解锁</string>
-	<string name="notification_update_check_finished_latest">已安装最新版本</string>
 	<string name="notification_authenticating">正在验证 &#8230;</string>
 	<string name="screen_settings_lru_cache">缓存</string>
 	<string name="screen_settings_lru_cache_toggle_summary">缓存最近在本地加密的访问文件，用以下次快速加载</string>
 	<string name="screen_settings_lru_cache_size">缓存总大小</string>
 	<string name="screen_settings_clear_lru_cache_size">清除缓存</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">更改将在下次应用重启时生效</string>
-	<string name="dialog_settings_update_check_interval_title">更新检查频率</string>
-	<string name="screen_settings_check_updates">检查更新</string>
-	<string name="screen_settings_last_check_updates">上次检查 %1$s</string>
 	<string name="dialog_cache_size_title">每个云端缓存大小</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">立即</string>
@@ -426,6 +396,4 @@
 	<string name="follow_system">自动 (跟随系统)</string>
 	<string name="light">浅色</string>
 	<string name="dark">深色</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">每天一次</string>
 </resources>

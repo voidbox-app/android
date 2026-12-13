@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">No pot tenir caràcters especials.</string>
 	<string name="error_names_contains_invalid_characters">Els noms dels fitxers no poden tenir caràcters especials.</string>
 	<string name="error_vault_name_contains_invalid_characters">El nom de la caixa forta no pot tenir caràcters especials.</string>
-	<string name="error_general_update">Ha fallat la comprovació d\'actualització. S\'ha produït un error general.</string>
-	<string name="error_hash_mismatch_update">Ha fallat la comprovació d\'actualització. La suma de comprovació no coincideix amb la del fitxer pujat</string>
-	<string name="error_update_no_internet">Ha fallat la comprovació d\'actualització. No hi ha connexió a Internet.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Error desxifrant la contrasenya WebDAV, torneu a afegir-la a la configuració</string>
 	<string name="error_play_services_not_available">Serveis de Google Play no instal·lats</string>
 	<string name="error_biometric_auth_aborted">Autenticació biomètrica avortada</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">El fitxer local ja no és present després de tornar a canviar a Voidbox. Els possibles canvis no és poden propagar cap al núvol.</string>
 	<string name="error_no_such_bucket">No existeix el cubell</string>
 	<string name="error_masterkey_location_not_supported">Encara no es permet la ubicació personalitzada de la clau mestra</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Error en la comunicació amb l\'aplicació F-Droid. Està instal·lada?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Us donem la benvinguda</string>
 	<string name="screen_welcome_continue_button">Continua</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">El més antic primer</string>
 	<string name="snack_bar_action_title_sort_biggest">El més gros primer</string>
 	<string name="snack_bar_action_title_sort_smallest">El més petit primer</string>
-	<string name="snack_bar_cryptomator_variants_title">Llegir més</string>
-	<string name="snack_bar_cryptomator_variants_hint">El seu servei al núvol (Cloud) no està a la llista?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Afegeix a Criptomator</string>
@@ -217,19 +211,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s no s\'ha pogut autenticar.</string>
 	<string name="screen_update_pcloud_connections_title">Actualitza les credencials de pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Variables de Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Repositori principal de F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Exclosos perquè requereixen claus API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Instal·lar</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Repositori Voidbox F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Exclòs perquè requereix dependències propietàries.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Afegir repositori Voidbox a l\'aplicació F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Afegir</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Instal·lar Voidbox utilitzant F-Droid.\nIf mostra un error de no trobat, esperi fins que finalitzi la sincronització de F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Lloc web</string>
-	<string name="screen_cryptomator_variants_website_description">Conté dependències propietàries.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Canviar des de o cap a la variant principal del repositori F-Droid requereix una nova configuració de l\'aplicació.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Cancel·la</string>
 	<string name="dialog_enter_password_positive_button">Desbloqueja</string>
@@ -327,13 +308,6 @@
 	<string name="dialog_confirm_delete_folder_message">Això esborrarà tots els continguts de la carpeta. Estàs segur que la vols esborrar?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Autenticació biomètrica desactivada</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Ja que aquesta clau ha sigut invalidada, s\'ha desactivat l\'autenticació biomètrica. Per tornar-la a activar, obre la configuració de Voidbox.</string>
-	<string name="dialog_update_available_title">Actualització disponible</string>
-	<string name="dialog_update_available_message">Actualizeu Voidbox a la versió més recent. Si premeu OK l\'app es descarregarà en segon pla i us demanarà permís per a instal·lar-se.</string>
-	<string name="dialog_update_available_update">Actualitza ara</string>
-	<string name="dialog_update_available_download_site">Vés al lloc de descàrregues</string>
-	<string name="dialog_update_available_cancel">Després</string>
-	<string name="dialog_download_update_title">Descàrrega en procés</string>
-	<string name="dialog_download_update_message">Ara es descarrega la versió més recent de Voidbox</string>
 	<string name="dialog_sym_link_title">La carpeta és un enllaç simbòlic</string>
 	<string name="dialog_sym_link_message">No pots navegar cap a aquest enllaç simbòlic</string>
 	<string name="dialog_sym_link_back_button">Enrere</string>
@@ -393,16 +367,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Toqui per refrescar l\'autenticació.</string>
 	<string name="notification_open_writable_file_title">Obre fitxer editable</string>
 	<string name="notification_open_writable_file_message">La caixa forta seguirà desbloquejada fins que acabi l\'edició</string>
-	<string name="notification_update_check_finished_latest">La versió més recent s\'ha instal·lat</string>
 	<string name="notification_authenticating">Autenticació&#8230;</string>
 	<string name="screen_settings_lru_cache">Memòria cau</string>
 	<string name="screen_settings_lru_cache_toggle_summary">La cache dels fitxers accedits recentment s\'ha encriptat localment en el dispositiu per a reaprofitar-se quan es torni a desbloquejar</string>
 	<string name="screen_settings_lru_cache_size">Mida total de la memòria cau</string>
 	<string name="screen_settings_clear_lru_cache_size">Esborra la memòria cau</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Els canvis seran aplicats al reinicialitzar l\'aplicació</string>
-	<string name="dialog_settings_update_check_interval_title">Interval entre comprovacions d\'actualitzacions</string>
-	<string name="screen_settings_check_updates">Cerca actualitzacions</string>
-	<string name="screen_settings_last_check_updates">Darrera comprovació: %1$s</string>
 	<string name="dialog_cache_size_title">Mida de la cache per Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Instantani</string>
@@ -423,6 +393,4 @@
 	<string name="follow_system">Automàtic (fa servir el del sistema)</string>
 	<string name="light">Clar</string>
 	<string name="dark">Fosc</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Una vegada al dia</string>
 </resources>

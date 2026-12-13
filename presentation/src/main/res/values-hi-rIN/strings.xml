@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">नाम में विशेष वर्ण नहीं हो सकते।</string>
 	<string name="error_names_contains_invalid_characters">फ़ाइल नामों में विशेष वर्ण नहीं हो सकते हैं।</string>
 	<string name="error_vault_name_contains_invalid_characters">वॉल्ट के नाम में विशेष वर्ण नहीं हो सकते हैं।</string>
-	<string name="error_general_update">अपडेट की जांच नहीं कर पाए। साधारण गलती हुई है।</string>
-	<string name="error_hash_mismatch_update">अपडेट की जांच नहीं कर पाए। परिकलित हैश अपलोड की गई फ़ाइल से मेल नहीं खाती।</string>
-	<string name="error_update_no_internet">अपडेट की जांच सफल। कोई इंटरनेट कनेक्शन नहीं है।</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV पासवर्ड को डिक्रिप्ट करने में विफल, कृपया सेटिंग्स में फिर से जोड़ें</string>
 	<string name="error_play_services_not_available">Google Play सेवाएं स्थापित नहीं हैं</string>
 	<string name="error_biometric_auth_aborted">बायोमेट्रिक प्रमाणीकरण निरस्त</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Voidbox पर वापस जाने के बाद स्थानीय फ़ाइल अब मौजूद नहीं है। संभावित परिवर्तनों को वापस क्लाउड पर प्रचारित नहीं किया जा सकता है।</string>
 	<string name="error_no_such_bucket">ऐसी कोई बकेट नहीं है।</string>
 	<string name="error_masterkey_location_not_supported">व्यक्तिगत मास्टरकी स्थान का सपोर्ट अभीतक उपलब्ध नहीं हैं |</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid एप्लिकेशन के साथ संचार करने में विफल। स्थापित नहीं है?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">स्वागत है</string>
 	<string name="screen_welcome_continue_button">जारी रखें</string>
@@ -60,8 +56,6 @@
 	<string name="snack_bar_action_title_sort_oldest">सबसे पुराना पहले</string>
 	<string name="snack_bar_action_title_sort_biggest">सबसे बड़ा पहले</string>
 	<string name="snack_bar_action_title_sort_smallest">सबसे छोटा पहले</string>
-	<string name="snack_bar_cryptomator_variants_title">अधिक जानकारी के लिए पढ़ें ।</string>
-	<string name="snack_bar_cryptomator_variants_hint">क्लॉउड सूची में नहीं हैं |</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">क्रिप्टोमेटर में जोड़ें</string>
@@ -215,18 +209,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s को प्रमाणित नहीं किया जा सका |</string>
 	<string name="screen_update_pcloud_connections_title">pCloud क्रेडेंशियल अपडेट करें</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">क्रिप्टोमेटर के प्रकार</string>
-	<string name="screen_cryptomator_variants_lite_title">मुख्य F-Droid संग्रह</string>
-	<string name="screen_cryptomator_variants_lite_description">एपीआई की (API key) की आवश्यकता के कारण छोड़ा गया है |</string>
-	<string name="screen_cryptomator_variants_lite_install">इंस्टॉल करें</string>
-	<string name="screen_cryptomator_variants_fdroid_title">क्रिप्टोमेटर एफ-ड्रॉयड (F-Droid) संग्रह</string>
-	<string name="screen_cryptomator_variants_fdroid_description">मालिकाना निर्भरता के वजेसे छोड़ा गया हैं |</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">क्रिप्टोमेटर संग्रह F-Droid ऐप में जोड़ें |</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">जोड़िये</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">F-Droid का उपयोग करके क्रिप्टोमेटर स्थापित करें।\nयदि कोई त्रुटि नहीं मिली, तो F-Droid सिंक्रनाइज़ेशन समाप्त होने तक प्रतीक्षा करें।</string>
-	<string name="screen_cryptomator_variants_website_title">वेबसाइट</string>
-	<string name="screen_cryptomator_variants_website_description">मालिकाना निर्भरताएँ शामिल हैं।</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">रद्द करें</string>
 	<string name="dialog_enter_password_positive_button">अनलॉक करें</string>
@@ -284,9 +266,6 @@
 	<string name="dialog_http_security_checkbox">HTTPS में बदलें</string>
 	<string name="dialog_http_security_title">HTTPS का उपयोग करें?</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">बंद करें</string>
-	<string name="dialog_update_available_cancel">बाद में</string>
-	<string name="dialog_download_update_title">डाउनलोड चल रहा है।</string>
-	<string name="dialog_download_update_message">क्रिप्टोमेटर का नवीनतम संस्करण डाउनलोड हो रहा है।</string>
 	<string name="dialog_sym_link_back_button">पीछे जाएं</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -306,9 +285,7 @@
 	<string name="notification_auto_upload_finished_title">ऑटो फोटो अपलोड समाप्त</string>
 	<string name="notification_auto_upload_finished_message">%1$d इमेजेस वॉल्ट में अपलोड की गयी</string>
 	<string name="notification_auto_upload_failed_title">ऑटो फोटो अपलोड असफल</string>
-	<string name="notification_update_check_finished_latest">नवीनतम संस्करण इनस्टॉल किया गया</string>
 	<string name="screen_settings_lru_cache">कैशे</string>
-	<string name="screen_settings_last_check_updates">%1$s को चलाया गया है</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_1m">1 मिनट</string>
 	<string name="lock_timeout_2m">2 मिनट</string>
@@ -327,6 +304,4 @@
 	<string name="follow_system">ऑटोमैटिक (सिस्टम को फॉलो करें)</string>
 	<string name="light">लाइट</string>
 	<string name="dark">डार्क</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">दिन में एक बार</string>
 </resources>

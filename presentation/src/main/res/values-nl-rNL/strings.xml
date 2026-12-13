@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Kan geen speciale tekens bevatten.</string>
 	<string name="error_names_contains_invalid_characters">Bestandsnamen mogen geen speciale tekens bevatten.</string>
 	<string name="error_vault_name_contains_invalid_characters">Kluisnaam mag geen speciale tekens bevatten.</string>
-	<string name="error_general_update">Update controle mislukt. Algemene fout opgetreden.</string>
-	<string name="error_hash_mismatch_update">Update controle mislukt. Berekende hash komt niet overeen met het geüploade bestand</string>
-	<string name="error_update_no_internet">Update controle mislukt. Geen internetverbinding.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Fout bij het decoderen van WebDAV wachtwoord, voeg dit opnieuw toe in de instellingen</string>
 	<string name="error_play_services_not_available">Google Play Services niet geïnstalleerd</string>
 	<string name="error_biometric_auth_aborted">Biometrische authenticatie geannuleerd</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Lokaal bestand is niet meer aanwezig na het terugschakelen naar Voidbox. Mogelijke wijzigingen kunnen niet worden verzonden naar de cloud.</string>
 	<string name="error_no_such_bucket">Deze bucket is niet gevonden</string>
 	<string name="error_masterkey_location_not_supported">Aangepaste Masterkey locatie nog niet ondersteund</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Kan niet communiceren met de F-Droid app. Niet geïnstalleerd?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Welkom</string>
 	<string name="screen_welcome_notifications_title">Blijf op de hoogte</string>
@@ -66,8 +62,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Oudste eerst</string>
 	<string name="snack_bar_action_title_sort_biggest">Grootste eerst</string>
 	<string name="snack_bar_action_title_sort_smallest">Kleinste eerst</string>
-	<string name="snack_bar_cryptomator_variants_title">Lees meer</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud niet in de lijst?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Toevoegen aan Voidbox</string>
@@ -226,19 +220,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s kon niet worden geverifieerd.</string>
 	<string name="screen_update_pcloud_connections_title">PCloud inloggegevens bijwerken</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianten van Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Ga naar de F-Droid opslagplek</string>
-	<string name="screen_cryptomator_variants_lite_description">Uitgesloten omdat deze API-sleutels vereisen.</string>
-	<string name="screen_cryptomator_variants_lite_install">Installeren</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Uitgesloten omdat het private afhankelijkheden bevat.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Voeg Voidbox-repository toe aan de F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Toevoegen</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Installeer Voidbox met behulp van F-Droid.\nAls een niet gevonden fout wordt weergegeven, wacht dan tot de F-Droid synchronisatie is voltooid.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Bevat private afhankelijkheden.</string>
-	<string name="screen_cryptomator_variants_installation_hint">De overgang van of naar de hoofdvariant F-Droid repository vereist een nieuwe installatie van de app.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Annuleren</string>
 	<string name="dialog_enter_password_positive_button">Ontgrendel</string>
@@ -336,13 +317,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dit zal alle inhoud van de map verwijderen. Weet u zeker dat u deze map wilt verwijderen?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrische authenticatie functie gedeactiveerd</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Omdat de sleutel niet geldig is, is de biometrische authenticatie functie gedeactiveerd. Open de Voidbox instellingen om deze opnieuw in te schakelen.</string>
-	<string name="dialog_update_available_title">Update beschikbaar</string>
-	<string name="dialog_update_available_message">Werk Voidbox bij naar de laatste versie. Door op OK te drukken, downloaden we de app op de achtergrond en vragen we je om deze te installeren.</string>
-	<string name="dialog_update_available_update">Nu bijwerken</string>
-	<string name="dialog_update_available_download_site">Ga naar Download pagina</string>
-	<string name="dialog_update_available_cancel">Later</string>
-	<string name="dialog_download_update_title">Bezig met downloaden</string>
-	<string name="dialog_download_update_message">Laatste versie van Voidbox downloaden</string>
 	<string name="dialog_sym_link_title">Map is een symbolische link</string>
 	<string name="dialog_sym_link_message">U kunt niet naar deze symbolische link navigeren</string>
 	<string name="dialog_sym_link_back_button">Terug</string>
@@ -409,16 +383,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Aantikken om de authenticatie te vernieuwen.</string>
 	<string name="notification_open_writable_file_title">Open schrijfbaar bestand</string>
 	<string name="notification_open_writable_file_message">Kluis blijft ontgrendeld tot het bewerken voltooid is</string>
-	<string name="notification_update_check_finished_latest">Laatste versie geïnstalleerd</string>
 	<string name="notification_authenticating">Verifiëren&#8230;</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Bewaar recent geopende bestanden versleuteld en lokaal op het apparaat voor later hergebruik</string>
 	<string name="screen_settings_lru_cache_size">Totale cache grootte</string>
 	<string name="screen_settings_clear_lru_cache_size">Cache leegmaken</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Wijzigingen worden toegepast bij het opnieuw opstarten van de app</string>
-	<string name="dialog_settings_update_check_interval_title">Update interval</string>
-	<string name="screen_settings_check_updates">Controleren op updates</string>
-	<string name="screen_settings_last_check_updates">Laatst uitgevoerd %1$s</string>
 	<string name="dialog_cache_size_title">Cachegrootte per Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Onmiddellijk</string>
@@ -439,6 +409,4 @@
 	<string name="follow_system">Automatisch (systeemthema)</string>
 	<string name="light">Licht</string>
 	<string name="dark">Donker</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Een keer per dag</string>
 </resources>

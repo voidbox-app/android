@@ -42,14 +42,6 @@
 		<item>1000</item>
 		<item>5000</item>
 	</string-array>
-	<string-array name="update_interval_entries">
-		<item>@string/update_interval_1d</item>
-		<item>@string/update_interval_never</item>
-	</string-array>
-	<string-array name="update_interval_values">
-		<item>1</item>
-		<item>Never</item>
-	</string-array>
 
 	<string-array name="microsoft_extensions">
 		<item>doc</item>

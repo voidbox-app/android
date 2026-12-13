@@ -22,9 +22,6 @@
 	<string name="error_name_contains_invalid_characters">Hindi maaring maglagay ng espesyal na mga karakter.</string>
 	<string name="error_names_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
 	<string name="error_vault_name_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
-	<string name="error_general_update">Hindi nagtagumpay ang pag update. Karaniwang kamalian ay naganap.</string>
-	<string name="error_hash_mismatch_update">Hindi nagtagumpay ang pag update. Hindi nag tutugma ang calculated hash nang inupload na file</string>
-	<string name="error_update_no_internet">Hindi nagtagumpay ang pag update. Walang internet connection.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Hindi ma decrypt ang WebDAV password, subukang i-dagdag multi ito sa settings</string>
 	<string name="error_play_services_not_available">Hindi naka-install ang Google Play Services</string>
 	<string name="error_biometric_auth_aborted">Kinansela ang biometric authentication</string>
@@ -34,7 +31,6 @@
 	<string name="error_file_not_found_after_opening_using_3party">Ang lokal na file ay hindi na matagpuan pagkatapos lumipat sa Voidbox. Maaaring hindi na ma-i upload pabalik sa cloud.</string>
 	<string name="error_no_such_bucket">Hindi matagpuan ang bucket na ito</string>
 	<string name="error_masterkey_location_not_supported">Hindi pa suportado ang custom Masterkey location</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Nabigong makipag-ugnayan sa F-Droid app. Hindi naka-install?</string>
 	<!-- # read-only & purchases -->
 	<string name="screen_welcome_title">Maligayang pagdating</string>
 	<string name="screen_welcome_continue_button">Magpatuloy</string>
@@ -61,8 +57,6 @@
 	<string name="snack_bar_action_title_sort_oldest">Luma muna</string>
 	<string name="snack_bar_action_title_sort_biggest">Pinakamalaki muna</string>
 	<string name="snack_bar_action_title_sort_smallest">Pinakamaliit muna</string>
-	<string name="snack_bar_cryptomator_variants_title">Magbasa pa</string>
-	<string name="snack_bar_cryptomator_variants_hint">Wala si Cloud sa listahan?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Idagdag sa Voidbox</string>
@@ -216,19 +210,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">Hindi ma-authenticate ang %1$s.</string>
 	<string name="screen_update_pcloud_connections_title">I-update ang mga kredensyal ng pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Mga variant ng Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Pangunahing F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_lite_description">Hindi kasama dahil nangangailangan sila ng mga API key.</string>
-	<string name="screen_cryptomator_variants_lite_install">I-install</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Hindi kasama dahil naglalaman ito ng mga pinagmamay-ariang dependency.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Magdagdag ng Voidbox repository sa F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Idagdag</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">I-install ang Voidbox gamit ang F-Droid.\nKung may ipinapakitang not found error, maghintay hanggang matapos ang F-Droid synchronization.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Naglalaman ng pagmamay-ari na dependencies.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Ang paglipat mula sa o sa pangunahing variant ng repository ng F-Droid ay nangangailangan ng bagong setup ng app.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Kanselahin</string>
 	<string name="dialog_enter_password_positive_button">I-unlock</string>
@@ -326,13 +307,6 @@
 	<string name="dialog_confirm_delete_folder_message">Buburahin nito ang lahat ng laman ng folder. Sigurado ka ba na gusto mong burahin ang folder na ito?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Ang biometric authentication feature ay na deactivate na</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Dahil wala nang bisa ang susi na ito, deactivated na ang biometric authentication feature. Upang paganahin muli, buksan ang settings ng Voidbox.</string>
-	<string name="dialog_update_available_title">Available ang update</string>
-	<string name="dialog_update_available_message">I-update ang Voidbox sa pinakabagong bersyon. Sa pamamagitan ng pagpindot sa OK, ida-download namin ang app sa background at hihilingin sa iyo na i-install ito.</string>
-	<string name="dialog_update_available_update">I-update ngayon</string>
-	<string name="dialog_update_available_download_site">Pumunta sa download site</string>
-	<string name="dialog_update_available_cancel">Mamaya</string>
-	<string name="dialog_download_update_title">Tumatakbo ang pag-download</string>
-	<string name="dialog_download_update_message">Nagda-download ng pinakabagong bersyon ng Voidbox</string>
 	<string name="dialog_sym_link_title">Ang folder na ito ay isang symbolic link</string>
 	<string name="dialog_sym_link_message">Hindi maaaring puntahan ang symbolic link na ito</string>
 	<string name="dialog_sym_link_back_button">Bumalik</string>
@@ -393,16 +367,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">I-tap para i-refresh ang pagpapatotoo.</string>
 	<string name="notification_open_writable_file_title">Buksan ang nasusulat na file</string>
 	<string name="notification_open_writable_file_message">Nananatiling naka-unlock ang Vault hanggang matapos ang pag-edit</string>
-	<string name="notification_update_check_finished_latest">Naka-install ang pinakabagong bersyon</string>
 	<string name="notification_authenticating">Pagpapatunay ng&#8230;</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Na-access kamakailan ng cache ang mga file na naka-encrypt nang lokal sa device para magamit muli sa ibang pagkakataon kapag muling binuksan</string>
 	<string name="screen_settings_lru_cache_size">Kabuuang laki ng cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Linisin ang Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Ang mga pagbabago ay makikita pagkatapos ng pag-restart ng app</string>
-	<string name="dialog_settings_update_check_interval_title">I-update ang agwat ng pagsusuri</string>
-	<string name="screen_settings_check_updates">Tingnan ang mga update</string>
-	<string name="screen_settings_last_check_updates">Huling pagtakbo %1$s</string>
 	<string name="dialog_cache_size_title">Laki ng cache sa bawat Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Instant</string>
@@ -423,6 +393,4 @@
 	<string name="follow_system">Awtomatico (sundan ang system)</string>
 	<string name="light">Light</string>
 	<string name="dark">Dark</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Isang beses sa isang araw</string>
 </resources>
