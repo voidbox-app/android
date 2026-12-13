@@ -164,11 +164,6 @@
 			android:exported="false"
 			android:theme="@style/FullscreenTheme" />
 
-		<activity
-			android:name=".ui.activity.LicenseCheckActivity"
-			android:exported="false"
-			android:launchMode="singleTask" />
-
 		<provider
 			android:name="androidx.core.content.FileProvider"
 			android:authorities="${applicationId}.fileprovider"
@@ -197,10 +192,6 @@
 
 		<service
 			android:name=".service.AutoUploadService"
-			android:enabled="true" />
-
-		<service
-			android:name=".service.IapBillingService"
 			android:enabled="true" />
 
 		<service

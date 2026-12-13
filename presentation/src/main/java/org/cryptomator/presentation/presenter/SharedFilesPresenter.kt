@@ -20,7 +20,6 @@ import org.cryptomator.generator.Callback
 import org.cryptomator.generator.InstanceState
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
-import org.cryptomator.presentation.licensing.LicenseEnforcer
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings
 import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.intent.UnlockVaultIntent
@@ -52,7 +51,6 @@ class SharedFilesPresenter @Inject constructor( //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val progressModelMapper: ProgressModelMapper,  //
-	private val licenseEnforcer: LicenseEnforcer,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<SharedFilesView>(exceptionMappings) {
 
@@ -306,12 +304,6 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	fun onSaveButtonPressed(filesForUpload: List<SharedFileModel>) {
-		if (selectedVault != null && !licenseEnforcer.hasWriteAccessForVault(selectedVault)) {
-			view?.let { v ->
-				licenseEnforcer.ensureWriteAccessForVault(v.activity(), selectedVault, LicenseEnforcer.LockedAction.UPLOAD_FILES)
-			}
-			return
-		}
 		updateFileNames(filesForUpload)
 		when {
 			hasFileNameConflict() -> {

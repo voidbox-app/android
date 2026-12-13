@@ -68,7 +68,6 @@
 	<string name="screen_vault_list_vault_action_delete">حذف</string>
 	<string name="screen_vault_list_vault_creation_hint">برای ایجاد یک مخزن جدید، اینجا را ضربه بزنید</string>
 	<string name="screen_vault_list_change_password_successful">رمز عبور با موفقیت تغییر یافت</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">لغو</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">مخزن</string>
 	<string name="screen_file_browser_create_new_vault_button_text">اینجا قرار دهید</string>
@@ -212,7 +211,6 @@
 	<string name="dialog_file_name_hint">نام فایل</string>
 	<string name="dialog_lock_vault">قفل</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">ببند</string>
-	<string name="dialog_enter_license_decline_button">انصراف</string>
 	<string name="dialog_sym_link_back_button">بازگشت</string>
 	<!-- # error reports -->
 	<!-- # misc -->

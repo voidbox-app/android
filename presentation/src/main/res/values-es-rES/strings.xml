@@ -36,26 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Ubicación personalizada Masterkey aún no soportada</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Error al comunicarse con la aplicación F-Droid. ¿No está instalada?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Cuota familiar</string>
-	<string name="screen_license_check_benefit_write_access">Acceso de escritura a sus bóvedas</string>
-	<string name="screen_license_check_benefit_support">Desarrollo de código abierto</string>
-	<string name="screen_license_check_title_full_version">Desbloquear versión completa</string>
-	<string name="screen_license_check_trial_title">Prueba de 30 días</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">por 30 días</string>
-	<string name="screen_license_check_subscription_title">Suscripción anual</string>
-	<string name="screen_license_check_subscription_subtitle">anual</string>
-	<string name="screen_license_check_lifetime_title">Licencia vitalicia</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% de descuento hasta %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Oferta por tiempo limitado</string>
-	<string name="screen_license_check_lifetime_subtitle">pago único</string>
-	<string name="screen_license_check_restore_purchase">Restaurar compra</string>
-	<string name="screen_license_check_terms">Términos de uso</string>
-	<string name="screen_license_check_privacy">Política de privacidad</string>
-	<string name="screen_license_check_trial_status_active">Activa</string>
-	<string name="screen_license_check_trial_status_expired">Expirada</string>
-	<string name="screen_license_check_trial_expired_info">Su prueba ha expirado.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Ahora tienes una licencia de por vida. Para evitar cargos futuros, cancela tu suscripción anual a través de la opción %1$s en Ajustes.</string>
 	<string name="screen_welcome_title">Bienvenido</string>
 	<string name="screen_welcome_continue_button">Continuar</string>
 	<string name="screen_welcome_screen_lock_button">Establecer bloqueo de pantalla</string>
@@ -91,8 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Eliminar</string>
 	<string name="screen_vault_list_vault_creation_hint">Pulse aquí para crear una bóveda nueva</string>
 	<string name="screen_vault_list_change_password_successful">Contraseña cambiada con éxito</string>
-	<string name="screen_vault_list_sale_promo_banner">🔥 La licencia de por vida tiene %1$d%% de descuento hasta %2$s</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Descartar</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Bóveda</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Seleccionar archivo masterkey o bóveda</string>
@@ -353,14 +331,6 @@
 	<string name="dialog_confirm_delete_folder_message">Esto borrará todo el contenido de la carpeta. ¿Está seguro que desea eliminar esta carpeta?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Función de autenticación biométrica desactivada</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Debido a que la clave ha sido invalidada, la función de autenticación biométrica ha sido desactivada. Para reactivarla, abra los ajustes de Voidbox.</string>
-	<string name="dialog_enter_license_title">Proporcione una licencia válida</string>
-	<string name="dialog_enter_license_content">Hemos detectado que ha instalado Voidbox sin usar Google Play Store. Proporcione una licencia válida, que se puede adquirir en <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">La licencia proporcionada no es válida. Asegúrese de que la ha ingresado correctamente.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">La clave proporcionada es un certificado de soporte de escritorio. Ingrese una licencia válida.</string>
-	<string name="dialog_enter_license_no_content">Ninguna licencia proporcionada. Por favor, ingrese una licencia válida.</string>
-	<string name="dialog_enter_license_decline_button">Salir</string>
-	<string name="dialog_license_confirmation_title">Confirmación de licencia</string>
-	<string name="dialog_license_confirmation_message">Gracias %1$s por proporcionar su licencia válida.</string>
 	<string name="dialog_update_available_title">Actualizacion disponible</string>
 	<string name="dialog_update_available_message">Actualice Voidbox a la última versión. Al pulsar Aceptar descargaremos la aplicación en segundo plano y le pediremos que la instale.</string>
 	<string name="dialog_update_available_update">Actualizar ahora</string>
@@ -385,8 +355,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Migración de contraseña de bóveda requerida</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Debido a las mejoras de seguridad, se le pedirá la autenticación biométrica dos veces por cada bóveda para volver a cifrar sus contraseñas de bóveda. Esto es necesario para continuar protegiendo sus contraseñas de bóveda con la última tecnología. Si no desea que esto suceda, se eliminarán las contraseñas almacenadas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="dialog_restore_successful_title">Restauración exitosa</string>
-	<string name="dialog_no_full_version_title">Sin versión completa</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox necesita acceso de almacenamiento para usar bóvedas locales</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox necesita acceso de almacenamiento para cargar fotos automáticamente</string>
 	<string name="permission_snackbar_notifications">Voidbox necesita permisos de notificación para mostrar el estado de la bóveda por ejemplo</string>
@@ -443,11 +411,6 @@
 	<string name="screen_settings_lru_cache_size">Tamaño total de la caché</string>
 	<string name="screen_settings_clear_lru_cache_size">Vaciar la caché</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Los cambios se aplicarán en el próximo reinicio de la aplicación</string>
-	<string name="screen_settings_license_title_unlock">Desbloquear versión completa</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Gestionar suscripción</string>
-	<string name="screen_settings_upgrade_to_lifetime">Actualice a una suscripción vitalicia</string>
-	<string name="dialog_trial_expired_unlock">Desbloquear versión completa</string>
 	<string name="dialog_settings_update_check_interval_title">Actualizar intervalo de verificación</string>
 	<string name="screen_settings_check_updates">Comprobar actualizaciones</string>
 	<string name="screen_settings_last_check_updates">Última ejecución %1$s</string>

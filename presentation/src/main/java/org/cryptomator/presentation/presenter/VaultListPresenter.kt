@@ -40,23 +40,17 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.intent.UnlockVaultIntent
-import org.cryptomator.presentation.licensing.LicenseEnforcer
 import org.cryptomator.presentation.model.CloudModel
 import org.cryptomator.presentation.model.CloudTypeModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper
-import org.cryptomator.presentation.service.ProductPrices
-import org.cryptomator.presentation.service.ProductPricesCache
-import org.cryptomator.presentation.service.SalePromo
-import org.cryptomator.presentation.service.resolveSalePromo
 import org.cryptomator.presentation.ui.activity.WelcomeActivity
 import org.cryptomator.presentation.ui.activity.view.VaultListView
 import org.cryptomator.presentation.ui.dialog.AppIsObscuredInfoDialog
 import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
 import org.cryptomator.presentation.ui.dialog.EnterPasswordDialog
-import org.cryptomator.presentation.ui.dialog.TrialExpiredDialog
 import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
 import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.ui.dialog.VaultsRemovedDuringMigrationDialog
@@ -70,7 +64,6 @@ import org.cryptomator.presentation.workflow.Workflow
 import org.cryptomator.util.FlavorConfig
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.crypto.CryptoMode
-import java.util.function.Consumer
 import javax.inject.Inject
 import timber.log.Timber
 import org.cryptomator.presentation.util.OfflineFiles
@@ -100,37 +93,18 @@ class VaultListPresenter @Inject constructor( //
 	private val fileUtil: FileUtil,  //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
-	private val licenseEnforcer: LicenseEnforcer,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
-	private val productPricesCache: ProductPricesCache,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<VaultListView>(exceptionMappings) {
 
 	private var vaultAction: VaultAction? = null
-	private val licenseChangeListener = Consumer<String> { _ ->
-		if (!isPaused) {
-			updateSalePromo()
-		}
-	}
 
 	override fun workflows(): Iterable<Workflow<*>> {
 		return listOf(addExistingVaultWorkflow, createNewVaultWorkflow)
 	}
 
 	override fun resumed() {
-		if (launchWelcomeFlowIfNeeded()) {
-			return
-		}
-
-		if (FlavorConfig.isFreemiumFlavor) {
-			val alreadyKnownExpired = sharedPreferencesHandler.isTrialExpired()
-			val trialState = licenseEnforcer.evaluateTrialState()
-			if (!alreadyKnownExpired && trialState.isExpired && !licenseEnforcer.hasPaidLicense()) {
-				view?.showDialog(TrialExpiredDialog.newInstance())
-			}
-			// Invokes the listener right away, so this also evaluates the sale promo on resume.
-			sharedPreferencesHandler.addLicenseChangedListeners(licenseChangeListener)
-		}
+		launchWelcomeFlowIfNeeded()
 	}
 
 	private fun launchWelcomeFlowIfNeeded(): Boolean {
@@ -142,42 +116,6 @@ class VaultListPresenter @Inject constructor( //
 			return true
 		}
 		return false
-	}
-
-	private fun updateSalePromo() {
-		if (licenseEnforcer.hasPaidLicense()) {
-			view?.hideSalePromoBanner()
-		} else {
-			loadSalePromo()
-		}
-	}
-
-	private fun loadSalePromo() {
-		productPricesCache.queryProductPrices { prices ->
-			activity().runOnUiThread {
-				if (!isPaused) {
-					showOrHideSalePromoBanner(prices)
-				}
-			}
-		}
-	}
-
-	private fun showOrHideSalePromoBanner(prices: ProductPrices) {
-		val salePromo = prices.resolveSalePromo(sharedPreferencesHandler.salePromoDismissedUntil(), System.currentTimeMillis())
-		if (salePromo != null && !licenseEnforcer.hasPaidLicense()) {
-			view?.showSalePromoBanner(salePromo)
-		} else {
-			view?.hideSalePromoBanner()
-		}
-	}
-
-	fun onUnlockFullVersionClicked() {
-		Intents.licenseCheckIntent().startActivity(this)
-	}
-
-	fun onSalePromoBannerDismissed(salePromo: SalePromo) {
-		sharedPreferencesHandler.setSalePromoDismissedUntil(salePromo.endTimeMillis)
-		view?.hideSalePromoBanner()
 	}
 
 	fun onWindowFocusChanged(hasFocus: Boolean) {

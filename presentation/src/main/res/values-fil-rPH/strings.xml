@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Hindi pa suportado ang custom Masterkey location</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Nabigong makipag-ugnayan sa F-Droid app. Hindi naka-install?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Pagbabahaginan ng pamilya</string>
-	<string name="screen_license_check_benefit_write_access">Magsulat ng access sa iyong mga vault</string>
-	<string name="screen_license_check_benefit_support">Pag-unlad ng open-source</string>
-	<string name="screen_license_check_title_full_version">I-unlock ang Buong Bersyon</string>
-	<string name="screen_license_check_trial_title">30-Araw na Pagsubok</string>
-	<string name="screen_license_check_trial_price">Libre</string>
-	<string name="screen_license_check_trial_subtitle">sa loob ng 30 araw</string>
-	<string name="screen_license_check_subscription_title">Taunang Subskripsyon</string>
-	<string name="screen_license_check_subscription_subtitle">taun-taon</string>
-	<string name="screen_license_check_lifetime_title">Panghabambuhay na Lisensya</string>
-	<string name="screen_license_check_lifetime_subtitle">isang beses</string>
-	<string name="screen_license_check_restore_purchase">Ibalik ang Pagbili</string>
-	<string name="screen_license_check_terms">Mga Tuntunin ng Paggamit</string>
-	<string name="screen_license_check_privacy">Patakaran sa Privacy</string>
-	<string name="screen_license_check_trial_status_active">Aktibo</string>
-	<string name="screen_license_check_trial_status_expired">Nag-expire na</string>
-	<string name="screen_license_check_trial_expired_info">Ang iyong pagsubok ay nag-expire na.</string>
 	<string name="screen_welcome_title">Maligayang pagdating</string>
 	<string name="screen_welcome_continue_button">Magpatuloy</string>
 	<string name="screen_welcome_screen_lock_button">Itakda ang lock ng screen</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Tanggalin</string>
 	<string name="screen_vault_list_vault_creation_hint">Mag-tap dito para gumawa ng bagong vault</string>
 	<string name="screen_vault_list_change_password_successful">Matagumpay na napalitan ang password</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">I-dismiss</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Ilagay dito</string>
@@ -344,14 +326,6 @@
 	<string name="dialog_confirm_delete_folder_message">Buburahin nito ang lahat ng laman ng folder. Sigurado ka ba na gusto mong burahin ang folder na ito?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Ang biometric authentication feature ay na deactivate na</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Dahil wala nang bisa ang susi na ito, deactivated na ang biometric authentication feature. Upang paganahin muli, buksan ang settings ng Voidbox.</string>
-	<string name="dialog_enter_license_title">Magbigay ng wastong lisensya</string>
-	<string name="dialog_enter_license_content">Natuklasan namin na ang nakainstall mong Voidbox ay hind nanggaling sa Google Play Store. Maaari lamang na magbigay ng wastong lisensya na mabibili sa <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Ang lisensyang binigay ay hindi wasto. Siguraduhing tama ang iyong pagkakalagay.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Ang ibinigay na key ay isang desktop supporter certificate. Mangyaring magpasok ng wastong lisensya.</string>
-	<string name="dialog_enter_license_no_content">Walang ibinigay na lisensya. Mangyaring magpasok ng wastong lisensya.</string>
-	<string name="dialog_enter_license_decline_button">I-sara</string>
-	<string name="dialog_license_confirmation_title">Pagkumpirma ng lisensya</string>
-	<string name="dialog_license_confirmation_message">Salamat %1$s sa pagbigay ng wastong lisensya.</string>
 	<string name="dialog_update_available_title">Available ang update</string>
 	<string name="dialog_update_available_message">I-update ang Voidbox sa pinakabagong bersyon. Sa pamamagitan ng pagpindot sa OK, ida-download namin ang app sa background at hihilingin sa iyo na i-install ito.</string>
 	<string name="dialog_update_available_update">I-update ngayon</string>
@@ -370,8 +344,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Kinakailangan ang paglipat ng password ng Vault</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Dahil sa mga pagpapahusay sa seguridad, hihilingin sa iyo ang iyong biometric na pagpapatotoo nang dalawang beses para sa bawat vault upang muling i-encrypt ang iyong mga password sa vault. Ito ay kinakailangan upang patuloy na maprotektahan ang iyong mga password sa vault gamit ang pinakabagong teknolohiya. Kung hindi mo gustong mangyari ito, aalisin ang mga nakaimbak na password.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Mag-migrate</string>
-	<string name="dialog_restore_successful_title">Ibalik ang Matagumpay</string>
-	<string name="dialog_no_full_version_title">Walang Buong Bersyon</string>
 	<string name="permission_snackbar_auth_local_vault">Kailangan ng Voidbox ng access sa storage para magamit ang mga lokal na vault</string>
 	<string name="permission_snackbar_auth_auto_upload">Kailangan ng Voidbox ng access sa storage upang magamit ang awtomatikong pag-upload ng larawan</string>
 	<string name="permission_snackbar_notifications">Ang Voidbox ay nangangailangan ng mga pahintulot sa abiso upang ipakita ang status ng vault halimbawa</string>
@@ -428,10 +400,6 @@
 	<string name="screen_settings_lru_cache_size">Kabuuang laki ng cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Linisin ang Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Ang mga pagbabago ay makikita pagkatapos ng pag-restart ng app</string>
-	<string name="screen_settings_license_title_unlock">I-unlock ang Buong Bersyon</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Pamahalaan ang Subscription</string>
-	<string name="dialog_trial_expired_unlock">I-unlock ang Buong Bersyon</string>
 	<string name="dialog_settings_update_check_interval_title">I-update ang agwat ng pagsusuri</string>
 	<string name="screen_settings_check_updates">Tingnan ang mga update</string>
 	<string name="screen_settings_last_check_updates">Huling pagtakbo %1$s</string>

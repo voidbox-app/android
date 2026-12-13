@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Nu este suportată încă utilizarea locației personalizate pentru cheia master</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Nu s-a putut comunicat cu aplicația F-Droid. Este posibil ca aplicația sa nu fie instalata?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Partajare cu familia</string>
-	<string name="screen_license_check_benefit_write_access">Acces fără restricții la seifurile dvs.</string>
-	<string name="screen_license_check_benefit_support">Dezvoltare open-source</string>
-	<string name="screen_license_check_title_full_version">Deblochează versiunea completă</string>
-	<string name="screen_license_check_trial_title">30 de zile de încercare</string>
-	<string name="screen_license_check_trial_price">Gratuit</string>
-	<string name="screen_license_check_trial_subtitle">pentru 30 de zile</string>
-	<string name="screen_license_check_subscription_title">Abonament anual</string>
-	<string name="screen_license_check_subscription_subtitle">anual</string>
-	<string name="screen_license_check_lifetime_title">Licență permanenta</string>
-	<string name="screen_license_check_lifetime_subtitle">plată singulară</string>
-	<string name="screen_license_check_restore_purchase">Restabilește achiziția</string>
-	<string name="screen_license_check_terms">Termeni și condiții de utilizare</string>
-	<string name="screen_license_check_privacy">Politică de confidențialitate</string>
-	<string name="screen_license_check_trial_status_active">Activ</string>
-	<string name="screen_license_check_trial_status_expired">Expirat</string>
-	<string name="screen_license_check_trial_expired_info">Perioada de probă a expirat.</string>
 	<string name="screen_welcome_title">Bine ați venit</string>
 	<string name="screen_welcome_continue_button">Continuați</string>
 	<string name="screen_welcome_screen_lock_button">Setați blocarea ecranului</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Șterge</string>
 	<string name="screen_vault_list_vault_creation_hint">Faceți clic aici pentru a crea un seif nou</string>
 	<string name="screen_vault_list_change_password_successful">Parola a fost modificată cu succes</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Renunță</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Seif</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Plasează aici</string>
@@ -344,14 +326,6 @@
 	<string name="dialog_confirm_delete_folder_message">Aceasta va şterge tot conţinutul dosarului. Sunteţi sigur că doriţi să ştergeţi acest dosar?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Funcția de autentificare biometrică dezactivată</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Deoarece cheia a fost invalidată, elementul de autentificare biometrică a fost dezactivat. Pentru a putea fi reutilizat, deschideți setările Voidbox.</string>
-	<string name="dialog_enter_license_title">Furnizați o licență validă</string>
-	<string name="dialog_enter_license_content">Am detectat că ați instalat Voidbox fără să utilizați Google Play Store. Furnizați o licență validă, care poate fi cumpărată pe <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Licența furnizată nu este validă. Asigurați-vă că ați introdus-o corect.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Cheia furnizată este un certificat de suporter desktop. Introduceți o licență validă.</string>
-	<string name="dialog_enter_license_no_content">Nici o licență furnizată. Introduceți o licență validă.</string>
-	<string name="dialog_enter_license_decline_button">Ieșire</string>
-	<string name="dialog_license_confirmation_title">Confirmare licență</string>
-	<string name="dialog_license_confirmation_message">Vă mulțumim %1$s pentru furnizarea licenței dvs. valide.</string>
 	<string name="dialog_update_available_title">Actualizare disponibilă</string>
 	<string name="dialog_update_available_message">Actualizare Voidbox la ultima versiune. Apăsând OK vom descărca aplicația în fundal și vă vom cere să o instalați.</string>
 	<string name="dialog_update_available_update">Actualizează acum</string>
@@ -370,8 +344,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Este necesară migrarea parolei seifului</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Din cauza actualizărilor de securitate, ți se va cere autentificarea biometrică de două ori pentru fiecare seif ca să re-criptați parolele seifului. Acest lucru este necesar pentru a continua să îți protejezi parolele seifului cu ajutorul tehnologiei de ultimă oră. Dacă nu doriţi să se întâmple acest lucru, parolele stocate vor fi eliminate.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrează</string>
-	<string name="dialog_restore_successful_title">Restabilirea licenței a fost efectuată cu succes</string>
-	<string name="dialog_no_full_version_title">Versiunea completă nu a fost găsită</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox are nevoie de acces la stocare pentru a utiliza seifuri locale</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox are nevoie de acces la stocare pentru a folosi încărcarea automată a fotografiilor</string>
 	<string name="permission_snackbar_notifications">Voidbox are nevoie de permisiuni de notificare pentru a afișa starea seifului de exemplu</string>
@@ -428,10 +400,6 @@
 	<string name="screen_settings_lru_cache_size">Total memorie cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Golește memoria cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Modificările vor fi aplicate la următoarea repornire a aplicației</string>
-	<string name="screen_settings_license_title_unlock">Deblochează versiunea completă</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Administrați-vă abonamentul</string>
-	<string name="dialog_trial_expired_unlock">Deblochează versiunea completă</string>
 	<string name="dialog_settings_update_check_interval_title">Interval de verificare a actualizărilor</string>
 	<string name="screen_settings_check_updates">Verifică actualizări</string>
 	<string name="screen_settings_last_check_updates">Ultima execuție %1$s</string>

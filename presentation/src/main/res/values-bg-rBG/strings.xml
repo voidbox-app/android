@@ -68,7 +68,6 @@
 	<string name="screen_vault_list_vault_action_delete">Премахване</string>
 	<string name="screen_vault_list_vault_creation_hint">Докоснете за създаване на хранилище</string>
 	<string name="screen_vault_list_change_password_successful">Паролата е сменена</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Отхвърляне</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Хранилище</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Изберете \'masterkey\' или \'vault\' файл</string>
@@ -235,7 +234,6 @@
 	<string name="dialog_lock_vault">Заключване</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Поради дефект в приложенията на Microsoft, файлът, който трябва да бъде редактиран, трябва да бъде споделен с тези приложения в публична папка на вашето устройство. След възобновяване на работата на Voidbox, публично достъпният файл се изтрива отново, но Voidbox не може да повлияе на случващото се с файла междувременно. Преди да включите тук се уверете, че сте наясно с това поведение. Това ще се прилага само за файлове на Microsoft.\n\nСлед включване Voidbox ще се рестартира.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Затваряне</string>
-	<string name="dialog_enter_license_decline_button">Отказ</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
 	<!-- # error reports -->
 	<!-- # misc -->

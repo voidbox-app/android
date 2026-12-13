@@ -7,7 +7,6 @@
 	<string name="error_authentication_failed">Autentisering misslyckades</string>
 	<string name="error_authentication_failed_re_authenticate">Autentisering misslyckades, vänligen logga in med %1$s</string>
 	<string name="error_no_network_connection">Ingen nätverksanslutning</string>
-	<string name="error_purchase_not_available">Köp är inte tillgängligt. Försök igen senare.</string>
 	<string name="error_invalid_passphrase">Felaktigt lösenord</string>
 	<string name="error_file_or_folder_exists">Filen eller katalogen finns redan.</string>
 	<string name="error_vault_version_not_supported">Valv-version %1$s stöds inte. Detta valv har skapats med en äldre eller nyare version av Voidbox.</string>
@@ -37,26 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Anpassad Masterkey-plats stöds inte ännu</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Det gick inte att kommunicera med F-Droid-appen. Inte installerad?</string>
 	<!-- # read-only & purchases -->
-	<string name="toast_purchase_revoked_refunded">Ditt livstidsköp har återbetalats. Du har nu skrivskyddad tillgång.</string>
-	<string name="toast_purchase_revoked_subscription_inactive">Din prenumeration är inte längre aktiv. Du har nu skrivskyddad åtkomst.</string>
-	<string name="screen_license_check_locked_create_vault">Köp fullversionen för att skapa valv</string>
-	<string name="screen_license_check_benefit_family_sharing">Familjedelning</string>
-	<string name="screen_license_check_benefit_write_access">Skriv-åtkomst till dina valv</string>
-	<string name="screen_license_check_benefit_support">Utveckling av öppen källkod</string>
-	<string name="screen_license_check_title_full_version">Lås upp fullversion</string>
-	<string name="screen_license_check_trial_title">30-dagars provperiod</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">i 30 dagar</string>
-	<string name="screen_license_check_subscription_title">Årsprenumeration</string>
-	<string name="screen_license_check_subscription_subtitle">årligen</string>
-	<string name="screen_license_check_lifetime_title">Livstids-licens</string>
-	<string name="screen_license_check_lifetime_subtitle">en-gångs</string>
-	<string name="screen_license_check_restore_purchase">Återställ köp</string>
-	<string name="screen_license_check_terms">Villkor</string>
-	<string name="screen_license_check_privacy">Integritetspolicy</string>
-	<string name="screen_license_check_trial_status_active">Aktiv</string>
-	<string name="screen_license_check_trial_status_expired">Upphört</string>
-	<string name="screen_license_check_trial_expired_info">Testperioden är slut.</string>
 	<string name="screen_welcome_title">Välkommen</string>
 	<string name="screen_welcome_continue_button">Fortsätt</string>
 	<string name="screen_welcome_screen_lock_button">Ställ in skärmlås</string>
@@ -92,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Ta bort</string>
 	<string name="screen_vault_list_vault_creation_hint">Klicka här för att skapa ett nytt valv</string>
 	<string name="screen_vault_list_change_password_successful">Lösenordet har ändrats</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Avfärda</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Valv</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Välj masterkey eller valvfil</string>
@@ -350,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">Detta kommer att ta bort allt innehåll i mappen. Är du säker på att du vill ta bort denna mapp?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrisk autentiseringsfunktion inaktiverad</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Eftersom nyckeln har ogiltigförklarats har den biometriska autentiseringsfunktionen avaktiverats. För att återaktivera, öppna Voidboxns inställningar.</string>
-	<string name="dialog_enter_license_title">Ange en giltig licens</string>
-	<string name="dialog_enter_license_content">Vi upptäckte att du installerade Voidbox utan att använda Google Play Store. Ange en giltig licens, som kan köpas på <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Den angivna licensen är inte giltig. Se till att du angav den korrekt.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Den angivna nyckeln är ett supportercertifikat för skrivbords-versionen. Ange en giltig licens.</string>
-	<string name="dialog_enter_license_no_content">Ingen licens angiven. Ange en giltig licens.</string>
-	<string name="dialog_enter_license_decline_button">Avsluta</string>
-	<string name="dialog_license_confirmation_title">Licensinformation</string>
-	<string name="dialog_license_confirmation_message">Tack %1$s för att du angivit din giltiga licens.</string>
 	<string name="dialog_update_available_title">Uppdatering tillgänglig</string>
 	<string name="dialog_update_available_message">Uppdatera Voidbox till den senaste versionen. Genom att trycka på OK kommer vi att ladda ner appen i bakgrunden och be dig att installera den.</string>
 	<string name="dialog_update_available_update">Uppdatera nu</string>
@@ -377,8 +347,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Lösenorden behöver överföras till nya valvet</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">På grund av säkerhetsförbättringar kommer du att bli ombedd att använda din biometriska autentisering två gånger för varje valv för att omkryptera dina valvlösenord. Detta är nödvändigt för att fortsätta att skydda ditt valv lösenord med den senaste tekniken. Om du inte vill att detta ska ske kommer de sparade lösenorden att tas bort.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrera</string>
-	<string name="dialog_restore_successful_title">Återställning lyckades</string>
-	<string name="dialog_no_full_version_title">Ingen fullversion</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox behöver åtkomst till lagringsutrymmet för att använda lokala valv</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox behöver åtkomst till lagringsutrymmet för att kunna använda automatisk uppladdning av foton</string>
 	<string name="permission_snackbar_notifications">Voidbox behöver aviseringsbehörigheter för att till exempel visa valvstatus</string>
@@ -435,10 +403,6 @@
 	<string name="screen_settings_lru_cache_size">Total cachestorlek</string>
 	<string name="screen_settings_clear_lru_cache_size">Rensa cachen</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Ändringar kommer att tillämpas vid omstart av appen</string>
-	<string name="screen_settings_license_title_unlock">Lås upp fullversion</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Hantera prenumeration</string>
-	<string name="dialog_trial_expired_unlock">Lås upp fullversion</string>
 	<string name="dialog_settings_update_check_interval_title">Uppdateringsintervall</string>
 	<string name="screen_settings_check_updates">Sök efter uppdateringar</string>
 	<string name="screen_settings_last_check_updates">Senaste körning %1$s</string>

@@ -204,12 +204,6 @@
 	<string name="dialog_confirm_delete_folder_message">ఇది ఫోల్డర్‌లోని అన్ని కంటెంట్‌లను తొలగిస్తుంది. మీరు ఖచ్చితంగా ఈ ఫోల్డర్‌ని తొలగించాలనుకుంటున్నారా?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">బయోమెట్రిక్ ప్రమాణీకరణ ఫీచర్ డియాక్టివేట్ చేయబడింది</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">కీ చెల్లుబాటు కాని కారణంగా, బయోమెట్రిక్ ప్రమాణీకరణ ఫీచర్ నిష్క్రియం చేయబడింది. మళ్లీ ఎనేబుల్ చేయడానికి, క్రిప్టోమేటర్ సెట్టింగ్‌లను తెరవండి.</string>
-	<string name="dialog_enter_license_title">చెల్లుబాటు అయ్యే లైసెన్స్‌ను అందించండి</string>
-	<string name="dialog_enter_license_not_valid_content">అందించిన లైసెన్స్ చెల్లదు. మీరు దాన్ని సరిగ్గా నమోదు చేశారని నిర్ధారించుకోండి.</string>
-	<string name="dialog_enter_license_no_content">లైసెన్స్ అందించబడలేదు. దయచేసి చెల్లుబాటు అయ్యే లైసెన్స్‌ను నమోదు చేయండి.</string>
-	<string name="dialog_enter_license_decline_button">బయటకి దారి</string>
-	<string name="dialog_license_confirmation_title">లైసెన్స్ నిర్ధారణ</string>
-	<string name="dialog_license_confirmation_message">మీ చెల్లుబాటు అయ్యే లైసెన్స్‌ని అందించినందుకు %1$sకి ధన్యవాదాలు.</string>
 	<string name="dialog_update_available_title">అందుబాటులో నవీకరణ</string>
 	<string name="dialog_update_available_update">ఇప్పుడే నవీకరించండి</string>
 	<string name="dialog_update_available_download_site">డౌన్‌లోడ్‌ల సైట్‌కి వెళ్లండి</string>
@@ -256,7 +250,6 @@
 	<string name="screen_settings_lru_cache_size">మొత్తం కాష్ పరిమాణం</string>
 	<string name="screen_settings_clear_lru_cache_size">కాష్ తొలగించండి</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">తదుపరి యాప్ పునఃప్రారంభించినప్పుడు మార్పులు వర్తింపజేయబడతాయి</string>
-	<string name="screen_settings_license_mail">%1$s</string>
 	<string name="dialog_settings_update_check_interval_title">చెక్ విరామాన్ని నవీకరించండి</string>
 	<string name="screen_settings_check_updates">తాజాకరణలకోసం ప్రయత్నించండి</string>
 	<string name="screen_settings_last_check_updates">మునుపటి పని %1$s</string>
