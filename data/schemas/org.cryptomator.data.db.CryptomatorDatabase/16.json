@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 16,
-    "identityHash": "aa7606d8a396f54f2391ea2907123a6c",
+    "identityHash": "723ab89b0f52470023cd045e040b770c",
     "entities": [
       {
         "tableName": "CLOUD_ENTITY",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`_id` INTEGER PRIMARY KEY AUTOINCREMENT, `TYPE` TEXT NOT NULL, `ACCESS_TOKEN` TEXT, `ACCESS_TOKEN_CRYPTO_MODE` TEXT, `URL` TEXT, `USERNAME` TEXT, `WEBDAV_CERTIFICATE` TEXT, `S3_BUCKET` TEXT, `S3_REGION` TEXT, `S3_SECRET_KEY` TEXT, `S3_SECRET_KEY_CRYPTO_MODE` TEXT, `SHAREPOINT_DRIVE_ID` TEXT, `SHAREPOINT_DRIVE_NAME` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`_id` INTEGER PRIMARY KEY AUTOINCREMENT, `TYPE` TEXT NOT NULL, `ACCESS_TOKEN` TEXT, `ACCESS_TOKEN_CRYPTO_MODE` TEXT, `URL` TEXT, `USERNAME` TEXT, `WEBDAV_CERTIFICATE` TEXT, `S3_BUCKET` TEXT, `S3_REGION` TEXT, `S3_SECRET_KEY` TEXT, `S3_SECRET_KEY_CRYPTO_MODE` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -62,16 +62,6 @@
           {
             "fieldPath": "s3SecretKeyCryptoMode",
             "columnName": "S3_SECRET_KEY_CRYPTO_MODE",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "sharepointDriveId",
-            "columnName": "SHAREPOINT_DRIVE_ID",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "sharepointDriveName",
-            "columnName": "SHAREPOINT_DRIVE_NAME",
             "affinity": "TEXT"
           }
         ],
@@ -173,7 +163,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'aa7606d8a396f54f2391ea2907123a6c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '723ab89b0f52470023cd045e040b770c')"
     ]
   }
 }

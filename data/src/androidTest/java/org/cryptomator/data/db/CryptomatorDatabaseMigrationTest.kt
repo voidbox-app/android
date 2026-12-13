@@ -11,6 +11,7 @@ import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.crypto.CredentialCryptor
 import org.cryptomator.util.crypto.CryptoMode
 import org.hamcrest.CoreMatchers
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -71,6 +72,45 @@ class CryptomatorDatabaseMigrationTest {
 		database = openWithRoom()
 
 		assertWebDavVaultSurvived(accessToken)
+	}
+
+	@Test
+	fun upgradesADatabaseCreatedByRoomAtVersion15ToTheSchemaOfAFreshInstall() {
+		val accessToken = "accessToken"
+
+		createRoomDatabaseFromSchema(15) { db ->
+			Sql.insertInto("CLOUD_ENTITY") //
+				.integer("_id", 15) //
+				.text("TYPE", CloudType.WEBDAV.name) //
+				.text("USERNAME", "username") //
+				.text("ACCESS_TOKEN", CredentialCryptor.getInstance(context, CryptoMode.GCM).encrypt(accessToken)) //
+				.text("ACCESS_TOKEN_CRYPTO_MODE", CryptoMode.GCM.name) //
+				.text("URL", "https://example.org/webdav") //
+				.text("SHAREPOINT_DRIVE_ID", "driveId") //
+				.text("SHAREPOINT_DRIVE_NAME", "driveName") //
+				.executeOn(db)
+
+			Sql.insertInto("VAULT_ENTITY") //
+				.integer("_id", 25) //
+				.integer("FOLDER_CLOUD_ID", 15) //
+				.text("FOLDER_PATH", "path") //
+				.text("FOLDER_NAME", "name") //
+				.text("CLOUD_TYPE", CloudType.WEBDAV.name) //
+				.text("PASSWORD", "password") //
+				.executeOn(db)
+		}
+
+		database = openWithRoom()
+
+		assertWebDavVaultSurvived(accessToken)
+		val upgradedSchema = schemaOf(database.openHelper.writableDatabase)
+
+		database.close()
+		context.deleteDatabase(CryptomatorDatabase.NAME)
+		database = openWithRoom()
+
+		Assert.assertThat(upgradedSchema, CoreMatchers.`is`(schemaOf(database.openHelper.writableDatabase)))
+		Assert.assertThat(upgradedSchema.keys.toList(), CoreMatchers.`is`(listOf("CLOUD_ENTITY", "VAULT_ENTITY")))
 	}
 
 	@Test
@@ -135,6 +175,47 @@ class CryptomatorDatabaseMigrationTest {
 		)
 		helper.writableDatabase
 		helper.close()
+	}
+
+	private fun createRoomDatabaseFromSchema(version: Int, fill: (SupportSQLiteDatabase) -> Unit) {
+		val schema = context.assets.open("${CryptomatorDatabase::class.java.name}/$version.json").bufferedReader().use { JSONObject(it.readText()) }.getJSONObject("database")
+		createGreenDaoDatabase(version) { db ->
+			val entities = schema.getJSONArray("entities")
+			for (i in 0 until entities.length()) {
+				val entity = entities.getJSONObject(i)
+				val tableName = entity.getString("tableName")
+				db.execSQL(entity.getString("createSql").replace("\${TABLE_NAME}", tableName))
+				val indices = entity.optJSONArray("indices") ?: continue
+				for (j in 0 until indices.length()) {
+					db.execSQL(indices.getJSONObject(j).getString("createSql").replace("\${TABLE_NAME}", tableName))
+				}
+			}
+			val setupQueries = schema.getJSONArray("setupQueries")
+			for (i in 0 until setupQueries.length()) {
+				db.execSQL(setupQueries.getString(i))
+			}
+			fill(db)
+		}
+	}
+
+	private fun schemaOf(db: SupportSQLiteDatabase): Map<String, List<String>> {
+		val tables = db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT IN ('android_metadata', 'room_master_table') ORDER BY name").use {
+			generateSequence { if (it.moveToNext()) it.getString(0) else null }.toList()
+		}
+		return tables.associateWith { table ->
+			val columns = rowsOf(db, "PRAGMA table_info(`$table`)", "name", "type", "notnull", "dflt_value", "pk").sorted()
+			val foreignKeys = rowsOf(db, "PRAGMA foreign_key_list(`$table`)", "table", "from", "to", "on_update", "on_delete").sorted()
+			val indices = rowsOf(db, "PRAGMA index_list(`$table`)", "name", "unique").sorted().map { index ->
+				index + rowsOf(db, "PRAGMA index_info(`${index.substringBefore('|')}`)", "seqno", "name").sorted().joinToString(",", " (", ")")
+			}
+			columns + foreignKeys + indices
+		}
+	}
+
+	private fun rowsOf(db: SupportSQLiteDatabase, query: String, vararg columns: String): List<String> {
+		return db.query(query).use {
+			generateSequence { if (it.moveToNext()) columns.joinToString("|") { column -> it.getString(it.getColumnIndexOrThrow(column)).orEmpty() } else null }.toList()
+		}
 	}
 
 	private fun openWithRoom(): CryptomatorDatabase {

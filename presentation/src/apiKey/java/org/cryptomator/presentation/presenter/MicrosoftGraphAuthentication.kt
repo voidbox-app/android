@@ -13,7 +13,6 @@ import com.microsoft.identity.client.exception.MsalUiRequiredException
 import com.microsoft.identity.common.java.exception.ClientException
 import org.cryptomator.domain.MicrosoftGraphCloud
 import org.cryptomator.domain.OnedriveCloud
-import org.cryptomator.domain.SharepointCloud
 import org.cryptomator.domain.exception.FatalBackendException
 import org.cryptomator.domain.exception.NetworkConnectionException
 import org.cryptomator.presentation.R
@@ -23,7 +22,7 @@ import timber.log.Timber
 object MicrosoftGraphAuthentication {
 
 	fun refreshOrCheckAuth(activity: Activity, cloud: MicrosoftGraphCloud, success: (cloud: MicrosoftGraphCloud) -> Unit, failed: (e: FatalBackendException) -> Unit) {
-		val scopes = scopesFor(cloud)
+		val scopes = AuthenticateCloudPresenter.onedriveScopes()
 		val onTokenObtained = { authenticationResult: IAuthenticationResult -> success(withAuthenticationResult(activity.applicationContext, cloud, authenticationResult)) }
 		PublicClientApplication.createMultipleAccountPublicClientApplication(
 			activity.applicationContext,
@@ -60,21 +59,11 @@ object MicrosoftGraphAuthentication {
 			})
 	}
 
-	private fun scopesFor(cloud: MicrosoftGraphCloud): Array<String> {
-		return when (cloud) {
-			is SharepointCloud -> AuthenticateCloudPresenter.sharepointScopes()
-			else -> AuthenticateCloudPresenter.onedriveScopes()
-		}
-	}
-
 	private fun withAuthenticationResult(context: Context, cloud: MicrosoftGraphCloud, authenticationResult: IAuthenticationResult): MicrosoftGraphCloud {
 		Timber.tag("AuthenticateCloudPresenter").i("Successfully authenticated")
 		val accessToken = CredentialCryptor.getInstance(context).encrypt(authenticationResult.accessToken)
 		val username = authenticationResult.account.username
-		return when (cloud) {
-			is SharepointCloud -> SharepointCloud.aCopyOf(cloud).withAccessToken(accessToken).withUsername(username).build()
-			else -> OnedriveCloud.aCopyOf(cloud as OnedriveCloud).withAccessToken(accessToken).withUsername(username).build()
-		}
+		return OnedriveCloud.aCopyOf(cloud as OnedriveCloud).withAccessToken(accessToken).withUsername(username).build()
 	}
 
 	private fun getAuthSilentCallback(
@@ -111,10 +100,6 @@ object MicrosoftGraphAuthentication {
 		acquireTokenInteractively(activity, OnedriveCloud.aOnedriveCloud().build(), { cloud -> success(cloud as OnedriveCloud) }, failed)
 	}
 
-	fun getAuthenticatedSharepointCloud(activity: Activity, siteUrl: String, success: (cloud: SharepointCloud) -> Unit, failed: (e: FatalBackendException) -> Unit) {
-		acquireTokenInteractively(activity, SharepointCloud.aSharepointCloud().withSiteUrl(siteUrl).build(), { cloud -> success(cloud as SharepointCloud) }, failed)
-	}
-
 	private fun acquireTokenInteractively(activity: Activity, skeleton: MicrosoftGraphCloud, success: (cloud: MicrosoftGraphCloud) -> Unit, failed: (e: FatalBackendException) -> Unit) {
 		val onTokenObtained = { authenticationResult: IAuthenticationResult -> success(withAuthenticationResult(activity.applicationContext, skeleton, authenticationResult)) }
 		PublicClientApplication.createMultipleAccountPublicClientApplication(
@@ -124,7 +109,7 @@ object MicrosoftGraphAuthentication {
 				override fun onCreated(application: IMultipleAccountPublicClientApplication) {
 					application.getAccounts(object : IPublicClientApplication.LoadAccountsCallback {
 						override fun onTaskCompleted(accounts: List<IAccount>) {
-							application.acquireToken(activity, scopesFor(skeleton), getAuthInteractiveCallback(onTokenObtained, failed))
+							application.acquireToken(activity, AuthenticateCloudPresenter.onedriveScopes(), getAuthInteractiveCallback(onTokenObtained, failed))
 						}
 
 						override fun onError(e: MsalException) {

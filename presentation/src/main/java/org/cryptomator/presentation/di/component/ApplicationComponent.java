@@ -10,7 +10,6 @@ import org.cryptomator.domain.executor.PostExecutionThread;
 import org.cryptomator.domain.executor.ThreadExecutor;
 import org.cryptomator.domain.repository.CloudContentRepository;
 import org.cryptomator.domain.repository.CloudRepository;
-import org.cryptomator.domain.repository.SharepointRepository;
 import org.cryptomator.domain.repository.VaultRepository;
 import org.cryptomator.presentation.di.module.ApplicationModule;
 import org.cryptomator.presentation.di.module.ThreadModule;
@@ -40,8 +39,6 @@ public interface ApplicationComponent {
 	CloudContentRepository cloudContentRepository();
 
 	CloudRepository cloudRepository();
-
-	SharepointRepository sharepointRepository();
 
 	FileUtil fileUtil();
 
