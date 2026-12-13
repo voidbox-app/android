@@ -121,10 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Válassza ki a mesterkulcs vagy tároló fájlt</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Helyezze ide</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Titkosított tároló neve: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s áthelyezése ide</item>
-		<item quantity="other">%2$d elem áthelyezése ide</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Áthelyezés</string>
 	<string name="screen_file_browser_msg_empty_folder">Mappa kiürítése</string>
 	<string name="screen_file_browser_file_info_label_date">módosítva ennyi ideje: %1$s</string>

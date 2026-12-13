@@ -98,10 +98,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Seleccionar archivo masterkey o bóveda</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Dejar aquí</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nombre de la bóveda: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Mover %1$s a</item>
-		<item quantity="other">Mover %2$d elementos a</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Mover</string>
 	<string name="screen_file_browser_msg_empty_folder">Carpeta vacía</string>
 	<string name="screen_file_browser_file_info_label_date">modificado hace %1$s</string>

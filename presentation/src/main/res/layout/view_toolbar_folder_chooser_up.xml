@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folder chooser Up, right after the cancel cross: a toolbar child of its own, placed by the toolbar like the cross. -->
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:id="@+id/folder_chooser_up"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content"
+	android:minWidth="@dimen/folder_chooser_toolbar_target"
+	android:minHeight="@dimen/folder_chooser_toolbar_target"
+	android:background="?attr/actionBarItemBackground"
+	android:contentDescription="@string/screen_file_browser_up"
+	android:scaleType="center"
+	android:src="@drawable/ic_arrow_upward"
+	app:tint="?attr/colorOnSurface" />

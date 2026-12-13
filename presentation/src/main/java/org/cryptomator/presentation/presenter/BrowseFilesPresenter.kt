@@ -1326,7 +1326,7 @@ class BrowseFilesPresenter @Inject constructor( //
 			.withFolder(parent) //
 			.withChooseCloudNodeSettings( //
 				ChooseCloudNodeSettings.chooseCloudNodeSettings() //
-					.withExtraTitle(effectiveMoveExtraTitle(sourceNodes)) //
+					.withMovingNodes(sourceNodes[0].name, sourceNodes.size) //
 					.withButtonText(context().getString(R.string.screen_file_browser_move_button_text)) //
 					.withNavigationMode(ChooseCloudNodeSettings.NavigationMode.MOVE_CLOUD_NODE) //
 					.withExtraToolbarIcon(R.drawable.ic_clear) //
@@ -1340,10 +1340,6 @@ class BrowseFilesPresenter @Inject constructor( //
 		return if (intent.folder().name.isEmpty()) //
 			intent.title() else  //
 			intent.folder().name
-	}
-
-	private fun effectiveMoveExtraTitle(sourceNodes: List<CloudNodeModel<*>>): String {
-		return context().resources.getQuantityString(R.plurals.screen_file_browser_subtitle_move, sourceNodes.size, sourceNodes[0].name, sourceNodes.size)
 	}
 
 	private fun nodesFor(nodes: List<CloudNodeModel<*>>, nodeTypeClass: KClass<out CloudNodeModel<*>>): List<CloudNodeModel<*>> {

@@ -94,12 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Wybierz klucz główny lub plik sejfu</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Umieść tutaj</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nazwa sejfu: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Przenieś %1$s do</item>
-		<item quantity="few">Przenieś %2$d elementów do</item>
-		<item quantity="many">Przenieś %2$d elementów do</item>
-		<item quantity="other">Przenieś %2$d elementów do</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Przenieś</string>
 	<string name="screen_file_browser_msg_empty_folder">Pusty folder</string>
 	<string name="screen_file_browser_file_info_label_date">zmodyfikowano %1$s temu</string>

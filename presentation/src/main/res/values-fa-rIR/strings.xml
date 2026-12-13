@@ -73,10 +73,6 @@
 	<string name="screen_file_browser_default_title">مخزن</string>
 	<string name="screen_file_browser_create_new_vault_button_text">اینجا قرار دهید</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">نام مخزن: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">انتقال %1$s به</item>
-		<item quantity="other">انتقال %2$d مورد به</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">انتقال</string>
 	<string name="screen_file_browser_msg_empty_folder">پوشه خالی</string>
 	<string name="screen_file_browser_file_info_label_date">تغییر داده شده %1$s قبل</string>

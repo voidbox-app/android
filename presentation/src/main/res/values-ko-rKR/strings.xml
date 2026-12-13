@@ -121,9 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">마스터키 또는 Vault 파일 선택</string>
 	<string name="screen_file_browser_create_new_vault_button_text">여기에 만들기</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Vault 이름: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">%2$d 이동 위치</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">이동</string>
 	<string name="screen_file_browser_msg_empty_folder">빈 폴더</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s 전 변경됨</string>

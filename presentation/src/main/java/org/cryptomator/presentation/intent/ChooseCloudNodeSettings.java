@@ -20,6 +20,8 @@ public class ChooseCloudNodeSettings implements Serializable {
 	private final String extraTitle;
 	private final String extraText;
 	private final String buttonText;
+	private final String movingNodeName;
+	private final int movingNodeCount;
 
 	private final SelectionMode selectionMode;
 	private final Pattern namePattern;
@@ -33,6 +35,8 @@ public class ChooseCloudNodeSettings implements Serializable {
 		this.extraTitle = builder.extraTitle;
 		this.extraText = builder.extraText;
 		this.buttonText = builder.buttonText;
+		this.movingNodeName = builder.movingNodeName;
+		this.movingNodeCount = builder.movingNodeCount;
 		this.namePattern = builder.namePattern;
 		this.selectionMode = builder.selectionMode;
 		this.excludeFolderContainingNames = builder.excludeFolderContainingNames;
@@ -58,6 +62,21 @@ public class ChooseCloudNodeSettings implements Serializable {
 	@Nullable
 	public String buttonText() {
 		return buttonText;
+	}
+
+	/**
+	 * @return the name of the first item being moved, or {@code null} if this chooser does not move items
+	 */
+	@Nullable
+	public String movingNodeName() {
+		return movingNodeName;
+	}
+
+	/**
+	 * @return how many items are being moved; 0 if this chooser does not move items
+	 */
+	public int movingNodeCount() {
+		return movingNodeCount;
 	}
 
 	public Pattern namePattern() {
@@ -119,6 +138,8 @@ public class ChooseCloudNodeSettings implements Serializable {
 		private String extraTitle;
 		private String extraText;
 		private String buttonText;
+		private String movingNodeName;
+		private int movingNodeCount;
 		private SelectionMode selectionMode;
 		private Pattern namePattern = ANY_NAME;
 		private int extraToolbarIcon = NO_ICON;
@@ -147,6 +168,15 @@ public class ChooseCloudNodeSettings implements Serializable {
 				throw new IllegalArgumentException();
 			}
 			this.buttonText = buttonText;
+			return this;
+		}
+
+		public Builder withMovingNodes(String firstNodeName, int nodeCount) {
+			if (firstNodeName == null || nodeCount < 1) {
+				throw new IllegalArgumentException();
+			}
+			this.movingNodeName = firstNodeName;
+			this.movingNodeCount = nodeCount;
 			return this;
 		}
 

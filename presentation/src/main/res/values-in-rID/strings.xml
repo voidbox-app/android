@@ -94,9 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Pilih file Masterkey atau berkas brangkas</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Tempatkan disini</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nama vault: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">Pindah %2$d item ke</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Pindah</string>
 	<string name="screen_file_browser_msg_empty_folder">Folder kosong</string>
 	<string name="screen_file_browser_file_info_label_date">dimodifikasi %1$s lalu</string>

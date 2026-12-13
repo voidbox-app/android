@@ -98,10 +98,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Välj masterkey eller valvfil</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Placera här</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Valvets namn: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Flytta %1$s till</item>
-		<item quantity="other">Flytta %2$d objekt till</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Flytta</string>
 	<string name="screen_file_browser_msg_empty_folder">Tom mapp</string>
 	<string name="screen_file_browser_file_info_label_date">ändrad för %1$s sedan</string>

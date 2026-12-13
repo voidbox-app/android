@@ -94,10 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Επιλέξτε masterkey ή αρχείο κρύπτης</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Τοποθέτησε εδώ</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Όνομα κρύπτης: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Μετακίνηση %1$s σε</item>
-		<item quantity="other">Μετακίνηση %2$d στοιχείων σε</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Μετακίνηση</string>
 	<string name="screen_file_browser_msg_empty_folder">Άδειος φάκελος</string>
 	<string name="screen_file_browser_file_info_label_date">τροποποιήθηκε πριν από %1$s</string>

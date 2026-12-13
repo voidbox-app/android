@@ -93,9 +93,6 @@
 	<string name="screen_file_browser_default_title">Һаҡлағыс</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Бында ҡуйығыҙ</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Һаҡлағыс исеме: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">%2$d күсереләсәк урын</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Күсер</string>
 	<string name="screen_file_browser_msg_empty_folder">Буш папка</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s элек үҙгәртелгән</string>

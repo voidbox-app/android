@@ -95,10 +95,6 @@
 	<string name="screen_file_browser_default_title">Caixa forta</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Col·locar aquí</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nom de la caixa forta: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Mou %1$s a</item>
-		<item quantity="other">Mou %2$d a</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Mou</string>
 	<string name="screen_file_browser_msg_empty_folder">Carpeta buida</string>
 	<string name="screen_file_browser_file_info_label_date">modificat fa %1$s</string>

@@ -93,10 +93,6 @@
 	<string name="screen_file_browser_default_title">Hvelv</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Plasser her</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Navn på hvelvet: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Flytt %1$s til</item>
-		<item quantity="other">Flytt %2$d elementer til</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Flytt</string>
 	<string name="screen_file_browser_msg_empty_folder">Tom mappe</string>
 	<string name="screen_file_browser_file_info_label_date">endret for %1$s siden</string>

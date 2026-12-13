@@ -99,11 +99,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Atlasīt galvenās atslēgas vai glabātavas datni</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Novietot šeit</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Glabātavas nosaukums: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="zero">Pārvietot %2$d vienumu uz</item>
-		<item quantity="one">Pārvietot %1$s uz</item>
-		<item quantity="other">Pārvietot %2$d vienumus uz</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Pārvietot</string>
 	<string name="screen_file_browser_msg_empty_folder">Tukša mape</string>
 	<string name="screen_file_browser_file_info_label_date">mainīja pirms %1$s</string>
