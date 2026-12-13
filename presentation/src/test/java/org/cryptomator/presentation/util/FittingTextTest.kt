@@ -28,10 +28,21 @@ class FittingTextTest {
 	}
 
 	@Test
+	fun testCutToFitLeavesAWholeTextThatFitsUncut() {
+		var cuts = 0
+		val result = FittingText.cutToFit(9f, { cuts++; "" }, { it.length.toFloat() }, "photo.jpg")
+
+		assertThat(result.toString(), `is`("photo.jpg"))
+		assertThat(cuts, `is`(0))
+	}
+
+	@Test
 	fun testCutToFitKeepsAResultThatFits() {
 		val result = FittingText.cutToFit(10f, { width -> NAME.take(width.toInt()) }, { it.length.toFloat() })
 
 		assertThat(result.toString(), `is`("IMG_202601"))
+		// a whole text that does not fit is cut
+		assertThat(FittingText.cutToFit(5f, middleCut("abcdefghij"), { it.length.toFloat() }, "abcdefghij").toString(), `is`("ab…ij"))
 	}
 
 	@Test
@@ -46,6 +57,13 @@ class FittingTextTest {
 		assertThat(result.toString(), `is`("IMG_2026"))
 		assertThat(measure(result) <= 10f, `is`(true))
 		assertThat(widths, `is`(listOf(10f, 8f)))
+
+		// as with Arabic, where a letter next to "…" takes a wider form than it had inside the whole name
+		val text = "abcdefghijklmnop"
+		val widerWhenCut = { it: CharSequence -> if (it.contains("…")) it.length + 2f else it.length.toFloat() }
+		val middle = FittingText.cutToFit(9f, middleCut(text), widerWhenCut, text)
+		assertThat(widerWhenCut(middle) <= 9f, `is`(true))
+		assertThat(middle.toString(), `is`("abc…nop"))
 	}
 
 	@Test
@@ -55,6 +73,11 @@ class FittingTextTest {
 
 		assertThat(cuts <= FittingText.MAX_CUTS, `is`(true))
 		assertThat(result.isNotEmpty(), `is`(true))
+
+		var wholeCuts = 0
+		val tooWide = FittingText.cutToFit(5f, { wholeCuts++; "too wide" }, { 100f }, "abcdefghij")
+		assertThat(tooWide.toString(), `is`("too wide"))
+		assertThat(wholeCuts <= FittingText.MAX_CUTS, `is`(true))
 	}
 
 	@Test
@@ -63,6 +86,13 @@ class FittingTextTest {
 	}
 
 	private fun fitsIn(length: Int): (String) -> Boolean = { it.length <= length }
+
+	// keeps as many characters as the width holds, start and end, with "…" in the middle
+	private fun middleCut(text: String): (Float) -> CharSequence = { width ->
+		val keep = (width.toInt() - 1).coerceAtLeast(0)
+		val end = keep / 2
+		text.take(keep - end) + "…" + text.takeLast(end)
+	}
 
 	companion object {
 

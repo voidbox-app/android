@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.view.Gravity
 import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
@@ -63,6 +64,7 @@ import org.cryptomator.presentation.ui.fragment.BrowseFilesFragment
 import org.cryptomator.presentation.ui.layout.FittedText
 import org.cryptomator.presentation.util.FittingText
 import org.cryptomator.presentation.util.FolderLocation
+import org.cryptomator.presentation.util.ThumbnailSize
 import java.util.regex.Pattern
 import javax.inject.Inject
 import android.graphics.Bitmap
@@ -103,6 +105,8 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 	private var folderChooserSubtitle: FittedText? = null
 
 	private var folderChooserUp: ImageButton? = null
+
+	private var switchViewItem: MenuItem? = null
 
 	override fun setupView() {
 		setupToolbar()
@@ -227,6 +231,12 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 			browseFilesPresenter.onRefreshTriggered(browseFilesFragment().folder)
 			true
 		}
+		R.id.action_switch_view -> {
+			browseFilesFragment().switchListOrGrid()
+			// only the title changes; rebuilding the menu would close an open search while its filter stays
+			switchViewItem?.let { showSwitchViewTitle(it) }
+			true
+		}
 		R.id.action_select_all_items -> {
 			browseFilesFragment().selectAllItems()
 			true
@@ -312,11 +322,21 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 			menu.findItem(R.id.action_share_items).isEnabled = enableGeneralSelectionActions
 		}
 
+		// list or grid: the browser only, never a chooser
+		switchViewItem = menu.findItem(R.id.action_switch_view)?.apply {
+			isVisible = !hasCloudNodeSettings()
+			showSwitchViewTitle(this)
+		}
+
 		val searchView = menu.findItem(R.id.action_search).actionView as SearchView
 		searchView.setOnQueryTextListener(this)
 		searchView.setOnCloseListener(this)
 
 		return super.onPrepareOptionsMenu(menu)
+	}
+
+	private fun showSwitchViewTitle(item: MenuItem) {
+		item.setTitle(if (sharedPreferencesHandler.browseFilesAsGrid()) R.string.snack_bar_action_title_list_view else R.string.snack_bar_action_title_grid_view)
 	}
 
 	private fun setupToolbar() {
@@ -733,8 +753,8 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		browseFilesFragment().hideProgress(node)
 	}
 
-	override fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap) {
-		browseFilesFragment().showThumbnail(file, thumbnail)
+	override fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap, size: ThumbnailSize) {
+		browseFilesFragment().showThumbnail(file, thumbnail, size)
 	}
 
 	override fun hideProgress(nodes: List<CloudNodeModel<*>>) {

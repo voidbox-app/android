@@ -32,15 +32,18 @@ class VaultMedia @Inject constructor(private val cloudContentRepository: Dispatc
 		}
 	}
 
-	/** A frame from about 12 % in, skipping blank frames; null when the format is not understood. */
-	fun frame(source: RandomAccessMediaDataSource): Bitmap? {
+	/** A frame from about 12 % in, skipping blank frames, at least [px] on its short side where the clip allows; null when the format is not understood. */
+	fun frame(source: RandomAccessMediaDataSource, px: Int): Bitmap? {
 		val retriever = MediaMetadataRetriever()
 		try {
 			retriever.setDataSource(source)
 			val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+			val width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull()
+			val height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull()
+			val box = VideoFrameBox.side(px, width, height)
 			var frame: Bitmap? = null
 			for (fraction in FRAME_FRACTIONS) {
-				val candidate = retriever.frameAt(frameTimeUs(durationMs, fraction)) ?: break
+				val candidate = retriever.frameAt(frameTimeUs(durationMs, fraction), box) ?: break
 				frame?.recycle()
 				frame = candidate
 				if (!candidate.isBlank()) {
@@ -63,9 +66,9 @@ class VaultMedia @Inject constructor(private val cloudContentRepository: Dispatc
 		return atMs * 1000
 	}
 
-	private fun MediaMetadataRetriever.frameAt(timeUs: Long): Bitmap? {
+	private fun MediaMetadataRetriever.frameAt(timeUs: Long, box: Int): Bitmap? {
 		return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-			getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, FRAME_PX, FRAME_PX)
+			getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, box, box)
 		} else {
 			getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
 		}
@@ -88,7 +91,6 @@ class VaultMedia @Inject constructor(private val cloudContentRepository: Dispatc
 		private val FRAME_FRACTIONS = listOf(0.12, 0.25, 0.5)
 		private const val SHORT_CLIP_MS = 3_000L
 		private const val MIN_FRAME_AT_MS = 1_500L
-		private const val FRAME_PX = 384
 		private const val BLANK_GRID = 8
 		private const val BLACK_LUMA = 24
 		private const val FLAT_LUMA_RANGE = 12

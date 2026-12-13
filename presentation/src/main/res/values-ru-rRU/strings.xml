@@ -106,6 +106,8 @@
 	<string name="snack_bar_action_title_sort_oldest">Сначала старые</string>
 	<string name="snack_bar_action_title_sort_biggest">Сначала большие</string>
 	<string name="snack_bar_action_title_sort_smallest">Сначала маленькие</string>
+	<string name="snack_bar_action_title_grid_view">Вид сеткой</string>
+	<string name="snack_bar_action_title_list_view">Вид списком</string>
 	<string name="snack_bar_cryptomator_variants_title">Подробнее</string>
 	<string name="snack_bar_cryptomator_variants_hint">Облака нет в списке?</string>
 	<!-- # screens -->

@@ -3,13 +3,13 @@ package org.cryptomator.presentation.ui.fragment
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.TextUtils
-import android.util.TypedValue
 import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RelativeLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import org.cryptomator.domain.CloudNode
 import org.cryptomator.generator.Fragment
@@ -27,9 +27,13 @@ import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.presenter.BrowseFilesPresenter
 import org.cryptomator.presentation.ui.adapter.BrowseFilesAdapter
+import org.cryptomator.presentation.ui.adapter.BrowseFilesLayout
+import org.cryptomator.presentation.ui.adapter.FirstVisibleItem
 import org.cryptomator.presentation.ui.layout.FittedText
 import org.cryptomator.presentation.util.FittingText
 import org.cryptomator.presentation.util.ResourceHelper.Companion.getPixelOffset
+import org.cryptomator.presentation.util.ThumbnailSize
+import org.cryptomator.util.SharedPreferencesHandler
 import java.util.Optional
 import javax.inject.Inject
 import android.graphics.Bitmap
@@ -42,6 +46,9 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 
 	@Inject
 	lateinit var browseFilesPresenter: BrowseFilesPresenter
+
+	@Inject
+	lateinit var sharedPreferencesHandler: SharedPreferencesHandler
 
 	private var navigationMode: ChooseCloudNodeSettings.NavigationMode? = null
 
@@ -62,8 +69,8 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	private val refreshListener = SwipeRefreshLayout.OnRefreshListener { browseFilesPresenter.onRefreshTriggered(folder) }
 
 	private val nodeClickListener = object : BrowseFilesAdapter.ItemClickListener {
-		override fun onThumbnailRequested(file: CloudFileModel) {
-			browseFilesPresenter.onThumbnailRequested(file)
+		override fun onThumbnailRequested(file: CloudFileModel, size: ThumbnailSize) {
+			browseFilesPresenter.onThumbnailRequested(file, size)
 		}
 
 		override fun onFolderClicked(cloudFolderModel: CloudFolderModel) {
@@ -109,10 +116,9 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 		cloudNodesAdapter.setChooseCloudNodeSettings(chooseCloudNodeSettings)
 		navigationMode?.let { cloudNodesAdapter.updateNavigationMode(it) }
 
-		binding.recyclerViewLayout.recyclerView.layoutManager = LinearLayoutManager(context())
+		BrowseFilesLayout.apply(binding.recyclerViewLayout.recyclerView, binding.swipeRefreshLayout, cloudNodesAdapter, showsGrid())
 		binding.recyclerViewLayout.recyclerView.adapter = cloudNodesAdapter
 		binding.recyclerViewLayout.recyclerView.setHasFixedSize(true)
-		binding.recyclerViewLayout.recyclerView.setPadding(0, 0, 0, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 88f, resources.displayMetrics).toInt())
 		binding.recyclerViewLayout.recyclerView.clipToPadding = false
 
 		browseFilesPresenter.onFolderRedisplayed(folder)
@@ -277,17 +283,27 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	}
 
 	fun remove(cloudNode: List<CloudNodeModel<*>>?) {
-		cloudNodesAdapter.deleteItems(cloudNode)
+		keepingFirstVisibleItem { cloudNodesAdapter.deleteItems(cloudNode) }
 		updateEmptyFolderHint()
 	}
 
-	fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap) {
-		viewHolderFor(file).ifPresent { it.showThumbnail(thumbnail) }
+	fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap, size: ThumbnailSize) {
+		cloudNodesAdapter.boundHoldersOf(file).forEach { it.showThumbnail(thumbnail, size) }
 	}
 
-	private fun viewHolderFor(nodeModel: CloudNodeModel<*>?): Optional<BrowseFilesAdapter.VaultContentViewHolder> {
+	/** Grid in the browser when the user chose it; choosers always list. */
+	private fun showsGrid(): Boolean = !hasCloudNodeSettings() && sharedPreferencesHandler.browseFilesAsGrid()
+
+	/** Switches the app-wide setting between list and grid; the item at the top stays at the top. */
+	fun switchListOrGrid() {
+		sharedPreferencesHandler.setBrowseFilesAsGrid(!sharedPreferencesHandler.browseFilesAsGrid())
+		browseFilesPresenter.onThumbnailSizeChanged()
+		BrowseFilesLayout.apply(binding.recyclerViewLayout.recyclerView, binding.swipeRefreshLayout, cloudNodesAdapter, showsGrid(), keepFirstVisible = true)
+	}
+
+	private fun viewHolderFor(nodeModel: CloudNodeModel<*>?): Optional<BrowseFilesAdapter.NodeViewHolder> {
 		val positionOf = cloudNodesAdapter.positionOf(nodeModel)
-		return Optional.ofNullable(binding.recyclerViewLayout.recyclerView.findViewHolderForAdapterPosition(positionOf) as? BrowseFilesAdapter.VaultContentViewHolder)
+		return Optional.ofNullable(binding.recyclerViewLayout.recyclerView.findViewHolderForAdapterPosition(positionOf) as? BrowseFilesAdapter.NodeViewHolder)
 	}
 
 	fun replaceRenamedCloudFile(cloudFile: CloudNodeModel<out CloudNode>) {
@@ -319,8 +335,28 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	}
 
 	fun addOrUpdate(cloudNode: CloudNodeModel<*>) {
-		cloudNodesAdapter.addOrReplaceCloudNode(cloudNode)
+		keepingFirstVisibleItem { cloudNodesAdapter.addOrReplaceCloudNode(cloudNode) }
 		updateEmptyFolderHint()
+	}
+
+	/**
+	 * Inserts or removes items with [change] so that the item that was first visible stays in the first visible row at
+	 * the same offset, and the view at the top of the folder stays at the top. Left alone, RecyclerView keeps a cell
+	 * that was on screen in place: the grid one that is in the first column under the new positions, often a later item.
+	 */
+	private fun keepingFirstVisibleItem(change: () -> Unit) {
+		val recyclerView = binding.recyclerViewLayout.recyclerView
+		val layoutManager = recyclerView.layoutManager as? LinearLayoutManager
+		val firstVisible = layoutManager?.findFirstVisibleItemPosition() ?: RecyclerView.NO_POSITION
+		val offset = layoutManager?.findViewByPosition(firstVisible)?.let { layoutManager.getDecoratedTop(it) - recyclerView.paddingTop } ?: 0
+		val atTop = !recyclerView.canScrollVertically(-1)
+		val before = cloudNodesAdapter.all.toList()
+		change()
+		val keep = FirstVisibleItem.positionToKeep(before, cloudNodesAdapter.all, firstVisible, atTop)
+		if (layoutManager != null && keep != FirstVisibleItem.NONE) {
+			// applied in the layout pass of the change itself, after the animations' pre-layout
+			layoutManager.scrollToPositionWithOffset(keep, if (atTop) 0 else offset)
+		}
 	}
 
 	private fun updateEmptyFolderHint() {

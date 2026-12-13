@@ -6,6 +6,7 @@ import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.util.ThumbnailSize
 
 interface BrowseFilesView : View {
 
@@ -19,7 +20,7 @@ interface BrowseFilesView : View {
 	fun showProgress(node: CloudNodeModel<*>, progress: ProgressModel)
 	fun showProgress(nodes: List<CloudNodeModel<*>>, progress: ProgressModel)
 	fun hideProgress(node: CloudNodeModel<*>)
-	fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap)
+	fun showThumbnail(file: CloudFileModel, thumbnail: Bitmap, size: ThumbnailSize)
 	fun hideProgress(nodes: List<CloudNodeModel<*>>)
 	fun showFileTypeNotSupportedDialog(file: CloudFileModel)
 	fun showReplaceDialog(existingFiles: List<String>, size: Int)
