@@ -21,10 +21,6 @@ class InitialDataCallback extends RoomDatabase.Callback {
 
 		createCloud(db, 1, CloudType.DROPBOX);
 		createCloud(db, 2, CloudType.GOOGLE_DRIVE);
-
-		Sql.insertInto("UPDATE_CHECK_ENTITY") //
-				.integer("_id", 1) //
-				.executeOn(db);
 	}
 
 	private void createCloud(SupportSQLiteDatabase db, int id, CloudType type) {

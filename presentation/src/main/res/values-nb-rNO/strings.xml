@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">Skylagringen finnes allerede.</string>
 	<string name="error_activity_not_found">Vennligst last ned en app som kan åpne denne filen.</string>
 	<string name="error_server_not_found">Serveren ble ikke funnet.</string>
-	<string name="error_device_policy_manager_not_found">Vennligst åpne enhetsinnstillingene og angi skjermlås manuelt</string>
 	<string name="error_export_illegal_file_name">Eksporteringen mislyktes. Prøv å fjerne spesialtegn fra filnavnet og eksporter på nytt.</string>
 	<string name="error_name_contains_invalid_characters">Kan ikke inneholde spesialtegn.</string>
 	<string name="error_names_contains_invalid_characters">Filnavn kan ikke inneholde spesialtegn.</string>
 	<string name="error_vault_name_contains_invalid_characters">Navn på hvelvet kan ikke inneholde spesialtegn.</string>
-	<string name="error_general_update">Oppdateringskontrollen mislyktes. Det oppstod en generell feil.</string>
-	<string name="error_hash_mismatch_update">Oppdateringskontrollen mislyktes. Den beregnede hash-koden stemmer ikke med den opplastede filen</string>
-	<string name="error_update_no_internet">Oppdateringssjekken mislyktes. Ingen internettforbindelse.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Klarte ikke å dekryptere WebDAV-passord, vennligst legg inn nytt i innstillingene</string>
 	<string name="error_play_services_not_available">Google Play Services er ikke installert</string>
-	<string name="error_biometric_auth_aborted">Biometrisk autentisering avbrutt</string>
 	<string name="error_vault_version_mismatch">Versjon spesifisert i %1$s er forskjellig fra %2$s</string>
 	<string name="error_vault_key_invalid">%1$s samsvarer ikke med denne %2$s</string>
 	<string name="error_vault_config_loading">Generell feil under lasting av hvelvkonfigurasjon</string>
 	<string name="error_file_not_found_after_opening_using_3party">Lokal fil finnes ikke lenger etter å ha byttet tilbake til Voidbox. Mulige endringer kan ikke sendes tilbake til skyen.</string>
 	<string name="error_no_such_bucket">Ingen slik bøtte</string>
 	<string name="error_masterkey_location_not_supported">Egendefinert lokasjon for Hovednøkkel er foreløpig ikke støttet</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Mislyktes i å kommunisere med F-Droid-app\'en. Ikke installert?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Familiedeling</string>
-	<string name="screen_license_check_benefit_write_access">Skrivetilgang til hvelvene dine</string>
-	<string name="screen_license_check_benefit_support">Utviklet med åpen kildekode</string>
-	<string name="screen_license_check_title_full_version">Lås opp fullversjonen</string>
-	<string name="screen_license_check_trial_title">30-dagers prøveperiode</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">i 30 dager</string>
-	<string name="screen_license_check_subscription_title">Årlig abonnement</string>
-	<string name="screen_license_check_subscription_subtitle">årlig</string>
-	<string name="screen_license_check_lifetime_title">Livsvarig lisens</string>
-	<string name="screen_license_check_lifetime_subtitle">engangs</string>
-	<string name="screen_license_check_restore_purchase">Gjenopprett kjøp</string>
-	<string name="screen_license_check_terms">Bruksvilkår</string>
-	<string name="screen_license_check_privacy">Personvernerklæring</string>
-	<string name="screen_license_check_trial_status_active">Aktiv</string>
-	<string name="screen_license_check_trial_status_expired">Utløpt</string>
-	<string name="screen_license_check_trial_expired_info">Prøveperioden din er utløpt.</string>
-	<string name="screen_welcome_title">Velkommen</string>
 	<string name="screen_welcome_continue_button">Fortsett</string>
 	<string name="screen_welcome_screen_lock_button">Sett skjermlås</string>
 	<string name="next">Neste</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">Lokal lagring</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox trenger lagringstilgang for å eksportere filer</string>
-	<string name="permission_message_upload_file">Voidbox trenger lagringstilgang for å laste opp filer</string>
-	<string name="permission_message_share_file">Voidbox trenger lagringstilgang for å dele filer</string>
 	<string name="permission_revoked_re_request_permission">Voidbox har mistet tilgangen til denne plasseringen. Velg mappen på nytt for å gjenopprette tillatelsen.</string>
 	<string name="snack_bar_action_title_settings">Innstillinger</string>
 	<string name="snack_bar_action_title_search">Søk</string>
@@ -78,25 +51,17 @@
 	<string name="snack_bar_action_title_sort_oldest">Eldste først</string>
 	<string name="snack_bar_action_title_sort_biggest">Største først</string>
 	<string name="snack_bar_action_title_sort_smallest">Minste først</string>
-	<string name="snack_bar_cryptomator_variants_title">Les mer</string>
-	<string name="snack_bar_cryptomator_variants_hint">Nettsky ikke i listen?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Legg til i Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Opprett et nytt hvelv</string>
 	<string name="screen_vault_list_action_add_existing_vault">Legg til et eksisterende hvelv</string>
 	<string name="screen_vault_list_vault_action_delete">Fjern</string>
-	<string name="screen_vault_list_vault_creation_hint">Trykk her for å lage et nytt hvelv</string>
 	<string name="screen_vault_list_change_password_successful">Passordet er endret</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Avvis</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Hvelv</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Plasser her</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Navn på hvelvet: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Flytt %1$s til</item>
-		<item quantity="other">Flytt %2$d elementer til</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Flytt</string>
 	<string name="screen_file_browser_msg_empty_folder">Tom mappe</string>
 	<string name="screen_file_browser_file_info_label_date">endret for %1$s siden</string>
@@ -112,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fil eksportert</string>
 	<string name="screen_file_browser_msg_files_exported">Filer eksportert</string>
 	<string name="screen_file_browser_nothing_to_export">Ingenting å eksportere</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Opprettelse av nedlastingsmappe feilet</string>
 	<string name="screen_file_browser_node_action_share">Del</string>
 	<string name="screen_file_browser_node_action_rename">Endre navn</string>
 	<string name="screen_file_browser_node_action_edit_text">Rediger</string>
@@ -141,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Skylagringstjeneste</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Velg en plassering</string>
-	<string name="screen_cloud_connections_no_connections">Klikk her for å legge til lokasjoner</string>
 	<string name="screen_cloud_error_webdav_not_supported">Serveren ser ikke ut til å være WebDAV-kompatibel</string>
 	<string name="screen_cloud_local_error_no_content_provider">Ingen filbehandler funnet som støtter å åpne mapper</string>
 	<!-- ## screen: webdav settings -->
@@ -208,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Last opp videoer</string>
 	<string name="screen_settings_auto_photo_upload_title">Lagre de automatisk opplastede filene til &#8230;</string>
 	<string name="screen_settings_website_label">Voidboxs nettside</string>
-	<string name="screen_settings_facebook_label">Lik oss på Facebook</string>
 	<string name="screen_settings_section_legal">Juridisk</string>
 	<string name="screen_settings_licenses_label">Lisenser</string>
 	<string name="screen_settings_license_terms_label">Lisensvilkår</string>
@@ -217,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">Feilsøkingsmodus</string>
 	<string name="screen_settings_error_report_label">Send loggfil</string>
 	<string name="screen_settings_error_report_failed">Sending feilet</string>
-	<string name="screen_settings_security_label">Sikkerhetstips</string>
 	<string name="screen_settings_section_version">Versjon</string>
 	<string name="screen_settings_advanced_settings">Avanserte innstillinger</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">En mulig løsning for å åpne Microsoft-filer</string>
@@ -238,19 +199,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s kunne ikke autentiseres.</string>
 	<string name="screen_update_pcloud_connections_title">Oppdater pCloud legitimasjoner</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianter av Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">F-Droid\'s hovedlager</string>
-	<string name="screen_cryptomator_variants_lite_description">Ekskluderte fordi de krever API-nøkler.</string>
-	<string name="screen_cryptomator_variants_lite_install">Installer</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid-lager</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Eksluderte fordi de inneholder proprietære avhengigheter.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Legg Voidbox-lageret til i F-Droid-app\'en.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Legg til</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Installer Voidbox ved hjelp av F-Droid.\nDersom en «ikke funnet»-feil blir vist, vent til F-Droid-synkroniseringen er fullført.</string>
-	<string name="screen_cryptomator_variants_website_title">Nettside</string>
-	<string name="screen_cryptomator_variants_website_description">Inneholder proprietære avhengigheter.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Bytting fra eller til F-Droid\'s hovedlager-variant krever en nyinstallasjon av app\'en.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Avbryt</string>
 	<string name="dialog_enter_password_positive_button">Lås opp</string>
@@ -264,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Hvelvet %1$s ble ikke funnet</string>
 	<string name="dialog_vault_not_found_message">Hvelvet har fått nytt navn, blitt endret eller slettet. Fjern hvelvet fra listen og legg det til igjen for å fortsette. Fjern nå?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Fjern</string>
-	<string name="dialog_existing_file_title">Filen finnes allerede</string>
-	<string name="dialog_existing_file_positive_button">Erstatt</string>
-	<string name="dialog_existing_file_message">En fil med navnet \'%1$s\' finnes allerede.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Hopp over eksisterende</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Erstatt alle</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Erstatt eksisterende</string>
@@ -345,21 +290,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dette vil slette hele mappens innhold. Er du sikker på at du vil slette mappen?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrisk autentisering deaktivert</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Fordi nøkkelen er ugyldig, er biometrisk autentisering deaktivert. For å re-aktivere, åpne innstillingene for Voidbox.</string>
-	<string name="dialog_enter_license_title">Oppgi en gyldig lisens</string>
-	<string name="dialog_enter_license_content">Vi oppdaget at du installerte Voidbox uten å bruke Google Play Store. Oppgi en gyldig lisens, som kan kjøpes på <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Den oppgitte lisensen er ikke gyldig. Kontroller at du har skrevet den inn riktig.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Denne nøkkelen er et skrivebord supporter sertifikat. Vennligst angi en gyldig lisens.</string>
-	<string name="dialog_enter_license_no_content">Ingen lisens oppgitt. Vennligst skriv inn en gyldig lisens.</string>
-	<string name="dialog_enter_license_decline_button">Avslutt</string>
-	<string name="dialog_license_confirmation_title">Lisensbekreftelse</string>
-	<string name="dialog_license_confirmation_message">Takk %1$s for at du oppgir en gyldig lisens.</string>
-	<string name="dialog_update_available_title">Oppdatering tilgjengelig</string>
-	<string name="dialog_update_available_message">Oppdater Voidbox til den nyeste versjonen. Ved å trykke OK laster vi ned appen i bakgrunnen og ber deg om å installere den.</string>
-	<string name="dialog_update_available_update">Oppdater nå</string>
-	<string name="dialog_update_available_download_site">Gå til nedlastingsside</string>
-	<string name="dialog_update_available_cancel">Senere</string>
-	<string name="dialog_download_update_title">Laster ned</string>
-	<string name="dialog_download_update_message">Laster ned siste versjon av Voidbox</string>
 	<string name="dialog_sym_link_title">Mappen er en symbolsk kobling</string>
 	<string name="dialog_sym_link_message">Du kan ikke navigere i denne symbolske lenken</string>
 	<string name="dialog_sym_link_back_button">Tilbake</string>
@@ -368,9 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Ingen flere bilder å vise&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Legitimasjonen til \'%1$s\' er oppdatert</string>
 	<string name="dialog_pcloud_credentials_updated">Dersom du akter å legge til en ny pCloud-konto, trykk på denne URL-en <a href="https://www.pcloud.com">www.pcloud.com</a>, logg ut fra den nåværende kontoen og trykk på «+» i denne app\'en for å opprette en ny nettskyforbindelse.</string>
-	<string name="dialog_restore_successful_title">Gjenoppretting vellykket</string>
-	<string name="dialog_no_full_version_title">Ingen fullversjon</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox trenger lagringstilgang for å bruke lokale hvelv</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox trenger lagringstilgang for å bruke automatisk bildeopplasting</string>
 	<string name="permission_snackbar_notifications">Voidbox trenger varseltillatelser for å for eksempel vise hvelvets status</string>
 	<!-- # error reports -->
@@ -419,20 +346,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Trykk for å oppdatere autentiseringen.</string>
 	<string name="notification_open_writable_file_title">Åpne skrivbar fil</string>
 	<string name="notification_open_writable_file_message">Hvelvet forblir opplåst til redigeringen er ferdig</string>
-	<string name="notification_update_check_finished_latest">Siste versjon er installert</string>
 	<string name="notification_authenticating">Autentiserer&#8230;</string>
 	<string name="screen_settings_lru_cache">Hurtigminne</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Hurtigminnet åpnet nylig filer som er kryptert lokalt på enheten, for senere gjenbruk når de åpnes igjen</string>
 	<string name="screen_settings_lru_cache_size">Total hurtigminnestørrelse</string>
 	<string name="screen_settings_clear_lru_cache_size">Tøm hurtigminnet</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Endringer vil bli tatt i bruk ved neste omstart av appen</string>
-	<string name="screen_settings_license_title_unlock">Lås opp fullversjonen</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Administrer abonnement</string>
-	<string name="dialog_trial_expired_unlock">Lås opp fullversjonen</string>
-	<string name="dialog_settings_update_check_interval_title">Intervall for å se etter oppdateringer</string>
-	<string name="screen_settings_check_updates">Se etter oppdateringer</string>
-	<string name="screen_settings_last_check_updates">Sist kjørt %1$s</string>
 	<string name="dialog_cache_size_title">Hurtigminnestørrelse per skytjeneste</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Med en gang</string>
@@ -453,6 +372,4 @@
 	<string name="follow_system">Automatisk (følg systemet)</string>
 	<string name="light">Lys</string>
 	<string name="dark">Mørk</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Daglig</string>
 </resources>

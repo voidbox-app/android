@@ -1,5 +1,6 @@
 package org.cryptomator.presentation.presenter
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -8,6 +9,7 @@ import org.cryptomator.data.util.LocalNetworkAccessDeniedException
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.di.PerView
+import org.cryptomator.domain.exception.CloudAlreadyExistsException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
@@ -26,6 +28,7 @@ import org.cryptomator.util.crypto.CredentialCryptor
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
@@ -62,9 +65,21 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 
 	private var flow: Disposable? = null
 
+	// the approved login whose connection is tested and stored, with its plain app password; the cloud passed through
+	// the callbacks holds the encrypted copy, which tells whether a result still belongs to this attempt
+	private var attempt: SignInAttempt? = null
+
+	private var hadAttempt = false
+
 	private class LoginFlow(val loginUrl: String, val pollEndpoint: String, val pollToken: String)
 
 	private class Credentials(val server: String, val loginName: String, val appPassword: String)
+
+	// credentials are null for an attempt taken over by a recreated screen: its app password cannot be revoked
+	private class SignInAttempt(val encryptedPassword: String, val credentials: Credentials?) {
+
+		var storeStarted = false
+	}
 
 	fun startLogin(serverInput: String) {
 		val server = normalizeServer(serverInput)
@@ -107,7 +122,10 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 			.subscribeOn(Schedulers.io()) //
 			.observeOn(AndroidSchedulers.mainThread()) //
 			.subscribe({ credentials ->
-				authenticate(toCloud(credentials))
+				val cloud = toCloud(credentials)
+				attempt = SignInAttempt(cloud.password(), credentials)
+				hadAttempt = true
+				authenticate(cloud)
 			}, { e ->
 				view?.showIdle()
 				Timber.tag("NextcloudLogin").e(e, "Login flow did not complete")
@@ -118,7 +136,38 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 	fun cancelLogin() {
 		flow?.dispose()
 		flow = null
+		abandonAttempt()
 		view?.showIdle()
+	}
+
+	// results of an abandoned attempt are ignored from here on; once its store has started, the app password may
+	// belong to a stored connection, so the attempt is left to finish
+	private fun abandonAttempt() {
+		attempt?.takeUnless { it.storeStarted }?.let {
+			attempt = null
+			it.credentials?.let { credentials -> revokeAppPassword(credentials) }
+		}
+	}
+
+	// a screen recreated while the permission dialog or the certificate screen was on top gets the result of the
+	// attempt its predecessor started; a screen that had an attempt of its own keeps ignoring results of ended ones
+	private fun adoptAttemptOf(cloud: WebDavCloud) {
+		if (attempt == null && !hadAttempt) {
+			attempt = SignInAttempt(cloud.password(), null)
+			hadAttempt = true
+		}
+	}
+
+	private fun attemptOf(cloud: Cloud): SignInAttempt? {
+		return attempt?.takeIf { cloud is WebDavCloud && it.encryptedPassword == cloud.password() }
+	}
+
+	private fun releaseIssuedPasswordOf(cloud: Cloud): Credentials? {
+		val held = attemptOf(cloud)
+		if (held != null) {
+			attempt = null
+		}
+		return held?.credentials
 	}
 
 	private fun normalizeServer(input: String): String? {
@@ -202,15 +251,22 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 			.withCloud(cloud) //
 			.run(object : DefaultResultHandler<Void?>() {
 				override fun onSuccess(void: Void?) {
-					onCloudAuthenticated(cloud)
+					attemptOf(cloud)?.let {
+						it.storeStarted = true
+						onCloudAuthenticated(cloud)
+					}
 				}
 
 				override fun onError(e: Throwable) {
+					if (attemptOf(cloud) == null) {
+						return
+					}
 					view?.showProgress(ProgressModel.COMPLETED)
 					view?.showIdle()
 					if (ExceptionUtil.contains(e, LocalNetworkPermissionMissingException::class.java)) {
 						requestLocalNetworkPermission(PermissionsResultCallbacks.nextcloudWebDavLocalNetworkPermissionResult(cloud))
-					} else if (!authenticationExceptionHandler.handleAuthenticationExceptionOfUnsavedConnection(this@NextcloudLoginPresenter, e, ActivityResultCallbacks.handledAuthenticationNextcloud())) {
+					} else if (!authenticationExceptionHandler.handleAuthenticationExceptionOfUnsavedConnection(this@NextcloudLoginPresenter, e, ActivityResultCallbacks.handledAuthenticationNextcloud(cloud))) {
+						releaseIssuedPasswordOf(cloud)
 						super.onError(e)
 					}
 				}
@@ -219,28 +275,86 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 
 	@Callback
 	fun nextcloudWebDavLocalNetworkPermissionResult(result: PermissionsResult, cloud: WebDavCloud) {
+		adoptAttemptOf(cloud)
+		if (attemptOf(cloud) == null) {
+			return
+		}
 		if (result.granted()) {
 			authenticate(cloud)
+		} else {
+			releaseIssuedPasswordOf(cloud)
 		}
 	}
 
-	@Callback
-	fun handledAuthenticationNextcloud(result: ActivityResult) {
-		if (result.intent().extras?.getBoolean(AuthenticateCloudPresenter.WEBDAV_ACCEPTED_UNTRUSTED_CERTIFICATE, false) == true) {
+	// also called when the certificate was declined, to drop the app password of that attempt
+	@Callback(dispatchResultOkOnly = false)
+	fun handledAuthenticationNextcloud(result: ActivityResult, cloud: WebDavCloud) {
+		adoptAttemptOf(cloud)
+		if (attemptOf(cloud) == null) {
+			return
+		}
+		if (result.intent()?.extras?.getBoolean(AuthenticateCloudPresenter.WEBDAV_ACCEPTED_UNTRUSTED_CERTIFICATE, false) == true) {
 			authenticate((result.singleResult as CloudModel).toCloud() as WebDavCloud)
+		} else {
+			releaseIssuedPasswordOf(cloud)
 		}
 	}
 
 	private fun onCloudAuthenticated(cloud: Cloud) {
 		addOrChangeCloudConnectionUseCase //
 			.withCloud(cloud) //
-			.run(DefaultResultHandler())
-		finishWithResult(CloudConnectionListPresenter.SELECTED_CLOUD, cloud)
+			.run(object : DefaultResultHandler<Void?>() {
+				override fun onSuccess(void: Void?) {
+					releaseIssuedPasswordOf(cloud)
+					activity().setResult(Activity.RESULT_OK)
+					finish()
+				}
+
+				override fun onError(e: Throwable) {
+					if (e is CloudAlreadyExistsException) {
+						// nothing was stored, so the app password just issued would stay unused in the account
+						releaseIssuedPasswordOf(cloud)?.let { revokeAppPassword(it) }
+						finishWithResult(LOGIN_ERROR, e)
+					} else {
+						releaseIssuedPasswordOf(cloud)
+						view?.showProgress(ProgressModel.COMPLETED)
+						view?.showIdle()
+						showError(e)
+					}
+				}
+			})
+	}
+
+	// best effort: a failed revoke changes nothing for the user
+	private fun revokeAppPassword(credentials: Credentials) {
+		// a redirect must not carry the app password to another address
+		val client = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
+		Completable.fromAction {
+			val request = Request.Builder() //
+				.url("${credentials.server}/ocs/v2.php/core/apppassword") //
+				.header("User-Agent", USER_AGENT) //
+				.header("OCS-APIRequest", "true") //
+				.header("Authorization", okhttp3.Credentials.basic(credentials.loginName, credentials.appPassword, Charsets.UTF_8)) //
+				.delete() //
+				.build()
+			client.newCall(request).execute().use { response ->
+				if (!response.isSuccessful) {
+					Timber.tag("NextcloudLogin").w("App password was not revoked: HTTP %d", response.code)
+				}
+			}
+		} //
+			.subscribeOn(Schedulers.io()) //
+			.subscribe({}, { e -> Timber.tag("NextcloudLogin").w("App password was not revoked: %s", e.javaClass.simpleName) })
 	}
 
 	override fun destroyed() {
 		flow?.dispose()
 		flow = null
+		// only a real finish ends the attempt; a screen destroyed to be recreated hands it to its successor
+		if (view?.activity()?.isFinishing == true) {
+			abandonAttempt()
+		}
+		attempt = null
 		super.destroyed()
 	}
 
@@ -249,6 +363,8 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 	}
 
 	companion object {
+
+		const val LOGIN_ERROR = "nextcloudLoginError"
 
 		private const val USER_AGENT = "Voidbox"
 		private const val POLL_INTERVAL_MS = 3000L

@@ -11,7 +11,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import static org.cryptomator.domain.CloudType.ONEDRIVE;
-import static org.cryptomator.domain.CloudType.SHAREPOINT;
 
 @Singleton
 public class MicrosoftGraphCloudContentRepositoryFactory implements CloudContentRepositoryFactory {
@@ -25,7 +24,7 @@ public class MicrosoftGraphCloudContentRepositoryFactory implements CloudContent
 
 	@Override
 	public boolean supports(Cloud cloud) {
-		return cloud.type() == ONEDRIVE || cloud.type() == SHAREPOINT;
+		return cloud.type() == ONEDRIVE;
 	}
 
 	@Override

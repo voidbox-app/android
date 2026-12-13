@@ -30,34 +30,6 @@ android {
 		buildConfig true
 	}
 
-	flavorDimensions "version"
-
-	productFlavors {
-		playstore {
-			dimension "version"
-		}
-
-		playstoreiap {
-			dimension "version"
-		}
-
-		apkstore {
-			dimension "version"
-		}
-
-		fdroid {
-			dimension "version"
-		}
-
-		lite {
-			dimension "version"
-		}
-
-		accrescent {
-			dimension "version"
-		}
-	}
-
 	lint {
 		abortOnError false
 		ignoreWarnings true
@@ -107,13 +79,4 @@ dependencies {
 
 configurations.configureEach {
 	exclude group: 'com.google.android', module: 'android'
-}
-
-// unit test coverage of the shipped lite flavor; the report is aggregated in :presentation
-kover {
-	currentProject {
-		createVariant("lite") {
-			add(["liteDebug"] as String[], false)
-		}
-	}
 }

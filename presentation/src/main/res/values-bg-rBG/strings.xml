@@ -17,24 +17,18 @@
 	<string name="error_cloud_already_exists">Облакът вече съществува.</string>
 	<string name="error_activity_not_found">Изтеглете приложение, което може да отвори този файл.</string>
 	<string name="error_server_not_found">Сървърът не е намерен.</string>
-	<string name="error_device_policy_manager_not_found">Отворете настройките на устройството и ръчно задайте заключване на екрана</string>
 	<string name="error_export_illegal_file_name">Експортирането е неуспешно. Премахнете специалните знаци от имената на файловете и опитайте отново.</string>
 	<string name="error_name_contains_invalid_characters">Не са позволени специални знаци.</string>
 	<string name="error_names_contains_invalid_characters">Имената на файловете не трябва да съдържат специални знаци.</string>
 	<string name="error_vault_name_contains_invalid_characters">Имената на хранилищата не трябва да съдържат специални знаци.</string>
-	<string name="error_general_update">Неуспешна проверка за обновяване. Обща грешка.</string>
-	<string name="error_hash_mismatch_update">Неуспешна проверка за обновяване. Изчисленият хеш не съвпада с качения файл</string>
-	<string name="error_update_no_internet">Неуспешна проверка за обновяване. Няма връзка с интернет.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Неуспешно декриптиране на паролата за WebDAV, добавете я отново от настройките</string>
 	<string name="error_play_services_not_available">Услугите на Google Play не са инсталирани</string>
-	<string name="error_biometric_auth_aborted">Биометричното удостоверяване е прекъснато</string>
 	<string name="error_vault_version_mismatch">Посочената версия в %1$s е различна от тази в %2$s</string>
 	<string name="error_vault_key_invalid">%1$s не съвпада с %2$s</string>
 	<string name="error_vault_config_loading">Обща грешка при зареждане на настройките на хранилището</string>
 	<string name="error_file_not_found_after_opening_using_3party">При връщане в Криптоматор местният файл вече не съществува. Евентуалните промени не могат да бъдат синхронизирани с облака.</string>
 	<string name="error_no_such_bucket">Не съществува такъв bucket</string>
 	<string name="error_masterkey_location_not_supported">Все още не се поддържа потребителско местоположение на главния ключ</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Грешка при комуникацията с F-Droid. Приложението инсталирано ли е?</string>
 	<!-- # read-only & purchases -->
 	<string name="next">Напред</string>
 	<string name="back">Назад</string>
@@ -43,9 +37,6 @@
 	<string name="cloud_names_local_storage">Местно хранилище</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">За да експортира файлове Криптоматор иска достъп до местното хранилище</string>
-	<string name="permission_message_upload_file">За да качва файлове Криптоматор иска достъп до местното хранилище</string>
-	<string name="permission_message_share_file">За да споделя файлове Криптоматор иска достъп до местното хранилище</string>
 	<string name="permission_revoked_re_request_permission">Криптоматор е загубил достъпа до тук. За да го възстановите изберете папката отново.</string>
 	<string name="snack_bar_action_title_settings">Настройки</string>
 	<string name="snack_bar_action_title_search">Търсене</string>
@@ -58,26 +49,18 @@
 	<string name="snack_bar_action_title_sort_oldest">Първо старите</string>
 	<string name="snack_bar_action_title_sort_biggest">Първо големите</string>
 	<string name="snack_bar_action_title_sort_smallest">Първо малките</string>
-	<string name="snack_bar_cryptomator_variants_title">Повече</string>
-	<string name="snack_bar_cryptomator_variants_hint">Облакът не е в списъка?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Добавяне в Криптоматор</string>
 	<string name="screen_vault_list_action_create_new_vault">Ново хранилище</string>
 	<string name="screen_vault_list_action_add_existing_vault">Добавяне на съществуващо хранилище</string>
 	<string name="screen_vault_list_vault_action_delete">Премахване</string>
-	<string name="screen_vault_list_vault_creation_hint">Докоснете за създаване на хранилище</string>
 	<string name="screen_vault_list_change_password_successful">Паролата е сменена</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Отхвърляне</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Хранилище</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Изберете \'masterkey\' или \'vault\' файл</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Постави тук</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Име на хранилище: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Преместване на %1$s в</item>
-		<item quantity="other">Преместване на %2$d елемента в</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Преместване</string>
 	<string name="screen_file_browser_msg_empty_folder">Празна папка</string>
 	<string name="screen_file_browser_file_info_label_date">променено преди %1$s</string>
@@ -93,7 +76,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файлът е експортиран</string>
 	<string name="screen_file_browser_msg_files_exported">Файловете са експортирани</string>
 	<string name="screen_file_browser_nothing_to_export">Няма нищо за експортиране</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Грешка при създаване на папка за изтегляне</string>
 	<string name="screen_file_browser_node_action_share">Споделяне</string>
 	<string name="screen_file_browser_node_action_rename">Преименуване</string>
 	<string name="screen_file_browser_node_action_edit_text">Редактиране</string>
@@ -122,7 +104,6 @@
 	<string name="screen_choose_cloud_service_title">Облачна услуга</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Избор на местоположение</string>
-	<string name="screen_cloud_connections_no_connections">Докоснете за добавяне на местоположения</string>
 	<string name="screen_cloud_error_webdav_not_supported">Изглежда сървърът е несъвместим с WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Не е намерено приложение за управлрние на файлове, което да отваря папки</string>
 	<!-- ## screen: webdav settings -->
@@ -189,7 +170,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Качване на видео</string>
 	<string name="screen_settings_auto_photo_upload_title">Запазване на качваните файлове в&#8230;</string>
 	<string name="screen_settings_website_label">Страница на Криптоматор</string>
-	<string name="screen_settings_facebook_label">Харесайте ни във Фейсбук</string>
 	<string name="screen_settings_section_legal">Правни въпроси</string>
 	<string name="screen_settings_licenses_label">Лицензи</string>
 	<string name="screen_settings_license_terms_label">Лицензни условия</string>
@@ -198,7 +178,6 @@
 	<string name="screen_settings_debug_mode_label">Режим за отстраняване на грешки</string>
 	<string name="screen_settings_error_report_label">Изпращане на дневника</string>
 	<string name="screen_settings_error_report_failed">Изпращането е неуспешно</string>
-	<string name="screen_settings_security_label">Съвети за сигурността</string>
 	<string name="screen_settings_section_version">Издание</string>
 	<string name="screen_settings_advanced_settings">Разширени настройки</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Заобиколен начин за отваряне на файлове на Microsoft</string>
@@ -219,16 +198,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s не може да бъде удостоветен.</string>
 	<string name="screen_update_pcloud_connections_title">Обновяване на даните за вход в pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Варианти на Криптоматор</string>
-	<string name="screen_cryptomator_variants_lite_title">Основно хранилище на F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_install">Инсталиране</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Хранилище на Криптоматор за F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Добавете хранилището на Криптоматор към F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Добавяне</string>
-	<string name="screen_cryptomator_variants_website_title">Страница в интернет</string>
-	<string name="screen_cryptomator_variants_website_description">Съдържа собственически зависимости.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Превключването от или към главното хранилище на пакети в F-Droid изисква чиста инсталация на приложението.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Отказ</string>
 	<string name="dialog_enter_password_positive_button">Отключване</string>
@@ -239,7 +208,6 @@
 	<string name="dialog_lock_vault">Заключване</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Поради дефект в приложенията на Microsoft, файлът, който трябва да бъде редактиран, трябва да бъде споделен с тези приложения в публична папка на вашето устройство. След възобновяване на работата на Voidbox, публично достъпният файл се изтрива отново, но Voidbox не може да повлияе на случващото се с файла междувременно. Преди да включите тук се уверете, че сте наясно с това поведение. Това ще се прилага само за файлове на Microsoft.\n\nСлед включване Voidbox ще се рестартира.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Затваряне</string>
-	<string name="dialog_enter_license_decline_button">Отказ</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -252,5 +220,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

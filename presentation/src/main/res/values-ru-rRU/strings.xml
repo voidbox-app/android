@@ -7,7 +7,6 @@
 	<string name="error_authentication_failed">Ошибка аутентификации</string>
 	<string name="error_authentication_failed_re_authenticate">Ошибка аутентификации, войдите с помощью %1$s</string>
 	<string name="error_no_network_connection">Нет подключения к сети</string>
-	<string name="error_purchase_not_available">Покупка недоступна. Повторите попытку позже.</string>
 	<string name="error_invalid_passphrase">Неверный пароль</string>
 	<string name="error_file_or_folder_exists">Файл или папка уже существует.</string>
 	<string name="error_vault_version_not_supported">Версия хранилища %1$s не поддерживается. Это хранилище было создано либо в устаревшей, либо в более новой версии Voidbox.</string>
@@ -18,65 +17,20 @@
 	<string name="error_cloud_already_exists">Облако уже существует.</string>
 	<string name="error_activity_not_found">Скачайте приложение, которое может открыть этот файл.</string>
 	<string name="error_server_not_found">Сервер не найден.</string>
-	<string name="error_device_policy_manager_not_found">Откройте настройки устройства и установите блокировку экрана вручную</string>
 	<string name="error_export_illegal_file_name">Ошибка экспорта. Попробуйте удалить спецсимволы из имён файлов и экспортировать снова.</string>
 	<string name="error_name_contains_invalid_characters">Не может содержать спецсимволы.</string>
 	<string name="error_names_contains_invalid_characters">В имени файла не может быть спецсимволов.</string>
 	<string name="error_vault_name_contains_invalid_characters">В имени хранилища не может быть спецсимволов.</string>
-	<string name="error_general_update">Не удалось проверить наличие обновления. Общая ошибка.</string>
-	<string name="error_hash_mismatch_update">Не удалось проверить обновление. Вычисленный хеш не соответствует отправленному файлу.</string>
-	<string name="error_update_no_internet">Ошибка проверки обновления. Нет подключения к Интернету.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Не удалось расшифровать пароль WebDAV, добавьте его заново в настройках</string>
 	<string name="error_play_services_not_available">Не установлены сервисы Google Play</string>
-	<string name="error_biometric_auth_aborted">Биометрическая аутентификация прервана</string>
 	<string name="error_vault_version_mismatch">Версия, указанная в %1$s, отличается от %2$s</string>
 	<string name="error_vault_key_invalid">%1$s не совпадает с %2$s</string>
 	<string name="error_vault_config_loading">Общая ошибка при загрузке конфигурации хранилища</string>
 	<string name="error_file_not_found_after_opening_using_3party">Локальный файл больше не существует после переключения на Voidbox. Возможные изменения не могут быть переданы обратно в облако.</string>
 	<string name="error_no_such_bucket">Нет такого бакета</string>
 	<string name="error_masterkey_location_not_supported">Произвольное расположение Masterkey пока не поддерживается</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Не удалось связаться с приложением F-Droid. Не установлено?</string>
 	<string name="error_vault_unlock_method_not_supported">Voidbox не поддерживает способ разблокировки этого хранилища</string>
 	<!-- # read-only & purchases -->
-	<string name="toast_purchase_revoked_refunded">Ваша бессрочная покупка была возвращена. Теперь у вас доступ только для чтения.</string>
-	<string name="toast_purchase_revoked_subscription_inactive">Ваша подписка больше не активна. Теперь у вас доступ только для чтения.</string>
-	<string name="screen_license_check_locked_create_vault">Разблокируйте полную версию для создания хранилищ</string>
-	<string name="screen_license_check_locked_upload_files">Разблокируйте полную версию для загрузки файлов</string>
-	<string name="screen_license_check_locked_create_folder">Разблокируйте полную версию для создания папок</string>
-	<string name="screen_license_check_locked_create_text_file">Разблокируйте полную версию для создания текстовых файлов</string>
-	<string name="screen_license_check_locked_share_node">Разблокируйте полную версию, чтобы делиться файлами и папками</string>
-	<string name="screen_license_check_locked_rename_node">Разблокируйте полную версию для переименования файлов и папок</string>
-	<string name="screen_license_check_locked_move_node">Разблокируйте полную версию для перемещения файлов и папок</string>
-	<string name="screen_license_check_locked_delete_node">Разблокируйте полную версию для удаления файлов и папок</string>
-	<string name="screen_license_check_title">Разблокировать доступ на запись</string>
-	<string name="screen_license_check_benefit_title">Ваши преимущества</string>
-	<string name="screen_license_check_benefit_family_sharing">Семейный доступ</string>
-	<string name="screen_license_check_benefit_write_access">Возможна запись в хранилища</string>
-	<string name="screen_license_check_benefit_support">Разработка ПО с открытым кодом</string>
-	<string name="screen_license_check_button_purchase">Разблокировать через Google Play</string>
-	<string name="screen_license_check_button_enter_license">Введите лицензионный ключ</string>
-	<string name="screen_license_check_enter_license_action">Введите</string>
-	<string name="screen_license_check_title_full_version">Получить полную версию</string>
-	<string name="screen_license_check_trial_title">30-дневная пробная версия</string>
-	<string name="screen_license_check_trial_price">Бесплатно</string>
-	<string name="screen_license_check_trial_subtitle">на 30 дней</string>
-	<string name="screen_license_check_subscription_title">Годовая подписка</string>
-	<string name="screen_license_check_subscription_subtitle">ежегодно</string>
-	<string name="screen_license_check_lifetime_title">Бессрочная лицензия</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 Скидка %1$d%% до %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Ограниченная продажа</string>
-	<string name="screen_license_check_lifetime_subtitle">разово</string>
-	<string name="screen_license_check_restore_purchase">Восстановить покупку</string>
-	<string name="screen_license_check_terms">Условия использования</string>
-	<string name="screen_license_check_privacy">Политика конфиденциальности</string>
-	<string name="screen_license_check_trial_expiration">Истекает: %s</string>
-	<string name="screen_license_check_trial_status_active">Активно</string>
-	<string name="screen_license_check_trial_status_expired">Истекло</string>
-	<string name="screen_license_check_trial_active_info">Пробный период истекает: %s</string>
-	<string name="screen_license_check_trial_expired_info">Пробный период истёк.</string>
-	<string name="screen_license_check_subscription_upgrade_hint">У вас есть активная подписка. Купите бессрочную лицензию и отмените свою подписку, чтобы переключиться.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Теперь у вас бессрочная лицензия. Чтобы избежать будущих платежей, отмените свою годовую подписку через опцию %1$s в настройках.</string>
-	<string name="screen_welcome_title">Добро пожаловать</string>
 	<string name="screen_welcome_notifications_title">Получать уведомления</string>
 	<string name="screen_welcome_notifications_message">Разрешить уведомления, чтобы Voidbox мог информировать вас о фоновой активности, автозагрузках или других важных событиях.</string>
 	<string name="screen_welcome_notifications_button">Показывать уведомления</string>
@@ -91,9 +45,6 @@
 	<string name="cloud_names_local_storage">Локальное хранилище</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">У Voidbox должен быть доступ к хранилищу для экспорта файлов</string>
-	<string name="permission_message_upload_file">У Voidbox должен быть доступ к хранилищу для отправки файлов</string>
-	<string name="permission_message_share_file">У Voidbox должен быть доступ к хранилищу для обмена файлами</string>
 	<string name="permission_revoked_re_request_permission">У Voidbox больше нет прав доступа к этому местоположению. Выберите эту папку ещё раз, чтобы восстановить права.</string>
 	<string name="snack_bar_action_title_settings">Настройки</string>
 	<string name="snack_bar_action_title_search">Поиск</string>
@@ -106,28 +57,28 @@
 	<string name="snack_bar_action_title_sort_oldest">Сначала старые</string>
 	<string name="snack_bar_action_title_sort_biggest">Сначала большие</string>
 	<string name="snack_bar_action_title_sort_smallest">Сначала маленькие</string>
-	<string name="snack_bar_cryptomator_variants_title">Подробнее</string>
-	<string name="snack_bar_cryptomator_variants_hint">Облака нет в списке?</string>
+	<string name="snack_bar_action_title_grid_view">Вид сеткой</string>
+	<string name="snack_bar_action_title_list_view">Вид списком</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Добавить в Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Создать новое хранилище</string>
 	<string name="screen_vault_list_action_add_existing_vault">Добавить имеющееся хранилище</string>
 	<string name="screen_vault_list_vault_action_delete">Удалить</string>
-	<string name="screen_vault_list_vault_creation_hint">Нажмите здесь, чтобы создать новое хранилище</string>
 	<string name="screen_vault_list_change_password_successful">Пароль успешно изменён</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Отклонить</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Хранилище</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Выберите файл Masterkey или хранилище</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Поместить сюда</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Имя хранилища: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Переместить %1$s в</item>
-		<item quantity="few">Переместить %2$d элем. в</item>
-		<item quantity="many">Переместить %2$d элем. в</item>
-		<item quantity="other">Переместить %2$d элем. в</item>
+	<plurals name="screen_file_browser_move_items_count">
+		<item quantity="one">%1$d элемент</item>
+		<item quantity="few">%1$d элемента</item>
+		<item quantity="many">%1$d элементов</item>
+		<item quantity="other">%1$d элемента</item>
 	</plurals>
+	<string name="screen_file_browser_up">Вверх</string>
+	<string name="screen_file_browser_up_to">Вверх: %1$s</string>
 	<string name="screen_file_browser_move_button_text">Переместить</string>
 	<string name="screen_file_browser_msg_empty_folder">Пустая папка</string>
 	<string name="screen_file_browser_file_info_label_date">изменено %1$s назад</string>
@@ -143,7 +94,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспортирован</string>
 	<string name="screen_file_browser_msg_files_exported">Файлы экспортированы</string>
 	<string name="screen_file_browser_nothing_to_export">Нечего экспортировать</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Не удалось создать папку загрузок</string>
 	<string name="screen_file_browser_node_action_share">Поделиться</string>
 	<string name="screen_file_browser_node_action_rename">Переименовать</string>
 	<string name="screen_file_browser_node_action_edit_text">Изменить</string>
@@ -176,9 +126,6 @@
 	<string name="screen_choose_cloud_service_title">Облачные сервисы</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Выберите место</string>
-	<string name="screen_cloud_connections_no_connections">Нажмите, чтобы добавить местоположения</string>
-	<string name="screen_cloud_connections_msg_no_sharepoint_drives">Нет доступных дисков.</string>
-	<string name="screen_cloud_connections_msg_sharepoint_site_not_found">Сайт SharePoint не найден. Проверьте URL-адрес.</string>
 	<string name="screen_cloud_error_webdav_not_supported">Похоже, сервер не совместим с WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Не найден файловый менеджер, поддерживающий открытие папок</string>
 	<!-- ## screen: webdav settings -->
@@ -223,10 +170,10 @@
 	<string name="screen_settings_biometric_auth">Биометрическая аутентификация</string>
 	<string name="screen_settings_activate_biometric_auth">Биометрическая аутентификация</string>
 	<string name="screen_settings_confirm_face_unlock">Разблокировка по лицу (если доступно)</string>
-	<string name="screen_settings_block_app_when_obscured">Блокировать при закрытии</string>
+	<string name="screen_settings_block_app_when_obscured">Блокировать при перекрытии</string>
 	<string name="screen_settings_block_app_when_obscured_summary">Блокировать перехват ввода, показывая ложный интерфейс</string>
 	<string name="screen_settings_secure_screen">Блокировать скриншоты</string>
-	<string name="screen_settings_secure_screen_summary">Блокировать скриншоты в списке недавних и внутри приложения</string>
+	<string name="screen_settings_secure_screen_summary">Скриншоты и запись экрана не отображают содержимое, в списке недавних приложений карточка пустая</string>
 	<string name="screen_settings_section_search">Поиск</string>
 	<string name="screen_settings_live_search">Поиск в реальном времени</string>
 	<string name="screen_settings_live_search_summary">Обновлять результаты поиска по мере ввода запроса</string>
@@ -244,9 +191,8 @@
 	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">Только по Wi-Fi</string>
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Отправка видео</string>
 	<string name="screen_settings_auto_photo_upload_title">Сохранять автозагруженные файлы в&#8230;</string>
+	<string name="screen_settings_section_social">Ссылки</string>
 	<string name="screen_settings_website_label">Voidbox на GitHub</string>
-	<string name="screen_settings_mastodon_label">Подпишитесь на нас в Mastodon</string>
-	<string name="screen_settings_facebook_label">Оцените нас в Facebook</string>
 	<string name="screen_settings_section_legal">Правовая информация</string>
 	<string name="screen_settings_licenses_label">Лицензии</string>
 	<string name="screen_settings_license_terms_label">Лицензионное соглашение</string>
@@ -255,7 +201,6 @@
 	<string name="screen_settings_debug_mode_label">Режим отладки</string>
 	<string name="screen_settings_error_report_label">Отправить файл журнала</string>
 	<string name="screen_settings_error_report_failed">Ошибка отправки</string>
-	<string name="screen_settings_security_label">Советы по безопасности</string>
 	<string name="screen_settings_source_license_label">Лицензия Voidbox (GPLv3)</string>
 	<string name="screen_settings_section_version">Версия</string>
 	<string name="screen_settings_advanced_settings">Дополнительные настройки</string>
@@ -267,7 +212,6 @@
 	<string name="screen_settings_keep_unlocked_while_editing_files_summary">Не блокировать при редактировании</string>
 	<!-- ## screen: cloud settings -->
 	<string name="screen_cloud_settings_onedrive_connections">Подключения OneDrive</string>
-	<string name="screen_cloud_settings_sharepoint_connections">Соединения с SharePoint</string>
 	<string name="screen_cloud_settings_webdav_connections">Подключения WebDAV</string>
 	<string name="screen_cloud_settings_pcloud_connections">Подключения pCloud</string>
 	<string name="screen_cloud_settings_s3_connections">Подключения S3</string>
@@ -278,19 +222,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">Аутентификация %1$s невозможна.</string>
 	<string name="screen_update_pcloud_connections_title">Обновить учётные данные pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Варианты Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Основной репозиторий F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Исключено, потому что требуются API-ключи.</string>
-	<string name="screen_cryptomator_variants_lite_install">Установить</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Репозиторий F-Droid Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Исключено, поскольку содержит собственные зависимости.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Добавить репозиторий Voidbox в приложение F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Добавить</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Установить Voidbox с помощью F-Droid.\nЕсли отображается сообщение об ошибке \"Не найдено\", дождитесь окончания синхронизации F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Сайт</string>
-	<string name="screen_cryptomator_variants_website_description">Содержит собственные зависимости.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Переключение с главного варианта репозитория F-Droid или на него требует новой настройки приложения.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Отмена</string>
 	<string name="dialog_enter_password_positive_button">Разблокировать</string>
@@ -304,9 +235,6 @@
 	<string name="dialog_vault_not_found_title">Хранилище %1$s не найдено</string>
 	<string name="dialog_vault_not_found_message">Хранилище было переименовано, перемещено или удалено. Удалите это хранилище из списка и добавьте снова, чтобы продолжить. Удалить?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Удалить</string>
-	<string name="dialog_existing_file_title">Файл уже существует</string>
-	<string name="dialog_existing_file_positive_button">Заменить</string>
-	<string name="dialog_existing_file_message">Файл с именем \'%1$s\' уже существует.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Пропустить имеющийся</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Заменить все</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Заменить имеющиеся</string>
@@ -370,17 +298,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Внимание</string>
 	<string name="dialog_debug_mode_positive_button">Вкл.</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Из-за ошибки в приложениях Microsoft, редактируемый файл должен быть передан этим приложениям в публичной папке на вашем устройстве. После возобновления работы Voidbox общедоступный файл снова удаляется, но Voidbox не может влиять на то, что случилось с этим файлом. При активации этой опции убедитесь, что вы знаете об таком поведении. Применимо только к типам файлов Microsoft.\n\nПосле активации Voidbox будет перезапущен.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">осознаёте риски</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Пока защита включена, Voidbox не реагирует на нажатия, когда другое приложение что-то показывает поверх него. Так никто не сможет подсунуть вам чужую кнопку вместо настоящей.\n\nЕсли отключить, Voidbox будет работать и под экранным фильтром или плавающим окном, но без этой защиты.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Внимание</string>
 	<string name="dialog_disable_app_obscured_positive_button">Выкл.</string>
-	<string name="dialog_app_is_obscured_info_title">Приложение скрыто</string>
-	<string name="dialog_app_is_obscured_info_hint">Другое приложение отображает что-то поверх Voidbox (например, фильтр синего цвета или приложение ночного режима). В целях безопасности Voidbox отключён.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Как включить Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_title">Приложение перекрыто</string>
+	<string name="dialog_app_is_obscured_info_hint">Поверх Voidbox отображается другое приложение: экранный фильтр, ночной режим или плавающее окно. Для защиты ввода нажатия не принимаются, пока экран перекрыт.\n\nЗакройте это приложение или отключите в нём наложение. Либо отключите «Блокировать при перекрытии» в настройках Voidbox.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Закрыть</string>
 	<string name="dialog_vaults_removed_during_migration_title">Добавьте хранилища заново для облака %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Во время переноса в эту версию приложения необходимо удалить следующие хранилища из приложения:\n%2s \n\nЭти хранилища не удаляются из облака, а только из приложения. Извините за неудобства и добавьте снова эти хранилища, чтобы продолжить работу с ними.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Хранилище — это корневая папка подключения к облаку</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Создайте новое облачное соединение, в котором вы выберете по крайней мере родительскую папку этой папки хранилища в качестве корневой папки для добавления этого хранилища.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">осознаёте риски</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Пока защита включена, Voidbox блокирует отображение своего содержимого на скриншотах и записях экрана. Рекомендуется оставить её включённой для защиты данных.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Вы действительно хотите удалить это облачное соединение?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Это действие удалит облако и все хранилища в нём.</string>
 	<string name="dialog_confirm_delete_multiple_title">Удалить %1$d элем.?</string>
@@ -389,21 +317,6 @@
 	<string name="dialog_confirm_delete_folder_message">Это удалит всё содержимое папки. Вы уверены, что хотите удалить папку?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Биометрическая аутентификация отключена</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Поскольку ключ был аннулирован, биометрическая аутентификация была отключена. Для повторной активации откройте настройки Voidbox.</string>
-	<string name="dialog_enter_license_title">Предоставьте действительную лицензию</string>
-	<string name="dialog_enter_license_content">Мы обнаружили, что вы установили Voidbox, не используя Google Play. Предоставьте действительную лицензию, которую можно приобрести на <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Лицензия недействительна. Убедитесь, что вы ввели её правильно.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Предоставленный ключ - это сертификат спонсора. Введите действительную лицензию.</string>
-	<string name="dialog_enter_license_no_content">Нет лицензии. Введите действительную лицензию.</string>
-	<string name="dialog_enter_license_decline_button">Выход</string>
-	<string name="dialog_license_confirmation_title">Подтверждение лицензии</string>
-	<string name="dialog_license_confirmation_message">Благодарим %1$s за предоставленную лицензию.</string>
-	<string name="dialog_update_available_title">Доступно обновление</string>
-	<string name="dialog_update_available_message">Обновите Voidbox до новейшей версии. Нажмите OK, чтобы загрузить приложение в фоновом режиме, затем появится запрос на установку.</string>
-	<string name="dialog_update_available_update">Обновить</string>
-	<string name="dialog_update_available_download_site">Перейти на сайт загрузки</string>
-	<string name="dialog_update_available_cancel">Позже</string>
-	<string name="dialog_download_update_title">Идёт загрузка</string>
-	<string name="dialog_download_update_message">Загрузка новейшей версии Voidbox</string>
 	<string name="dialog_sym_link_title">Эта папка - символическая ссылка</string>
 	<string name="dialog_sym_link_message">Вы не можете перейти по этой символической ссылке</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
@@ -412,22 +325,9 @@
 	<string name="dialog_no_more_images_to_display">Больше нет изображений для показа&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Учётные данные для \'%1$s\' обновлены</string>
 	<string name="dialog_pcloud_credentials_updated">Если вы намеревались добавить новую учётную запись pCloud, нажмите на этот URL <a href="https://www.pcloud.com">www.pcloud.com</a>, выйдите из текущей учётной записи и снова нажмите \'+\' в этом приложении, чтобы создать новое облачное подключение.</string>
-	<string name="dialog_enter_sharepoint_url_title">Введите URL-адрес SharePoint</string>
-	<string name="dialog_enter_sharepoint_url_hint">URL-адрес сайта SharePoint</string>
-	<string name="dialog_enter_sharepoint_url_format">Введите адрес вашего сайта SharePoint, например https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_enter_sharepoint_url_invalid">Это не адрес сайта SharePoint. Введите его как https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_choose_sharepoint_drive_title">Выбрите диск</string>
-	<string name="dialog_choose_sharepoint_drive_hint">Выберите диск SharePoint, с которым вы хотите работать.</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Требуется миграция пароля</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">В связи с повышением безопасности вам будет предложено дважды использовать биометрическую аутентификацию для каждого хранилища для повторного шифрования паролей. Это необходимо, чтобы продолжать защищать ваши пароли с помощью новейших технологий. Если вы не хотите, чтобы это произошло, сохранённые пароли будут удалены.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Миграция</string>
-	<string name="dialog_restore_successful_title">Успешно восстановлено</string>
-	<string name="dialog_restore_successful_message">Ваша покупка восстановлена и теперь активна на этом устройстве.</string>
-	<string name="dialog_no_full_version_title">Полной версии нет</string>
-	<string name="dialog_no_full_version_message">Мы не смогли\u0027t найти существующую покупку на этой учётной записи Google.</string>
-	<string name="dialog_restore_failed_title">Не удалось восстановить</string>
-	<string name="dialog_restore_failed_message">Мы не смогли\u0027t войти в Play Store. Проверьте подключение и повторите попытку.</string>
-	<string name="permission_snackbar_auth_local_vault">Для использования локальных хранилищ необходим доступ к месту хранения</string>
 	<string name="permission_snackbar_auth_auto_upload">Для автозагрузки фото у Voidbox должен быть доступ к месту хранения</string>
 	<string name="permission_snackbar_notifications">Для отображения состояния хранилища Voidbox требуется разрешение на уведомление</string>
 	<string name="permission_snackbar_local_network">Для серверов в локальной сети Voidbox нужен доступ к ней</string>
@@ -477,28 +377,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Нажмите, чтобы обновить аутентификацию.</string>
 	<string name="notification_open_writable_file_title">Открыть файл, доступный для записи</string>
 	<string name="notification_open_writable_file_message">Хранилище разблокировано до завершения редактирования</string>
-	<string name="notification_update_check_finished_latest">Установлена новейшая версия</string>
 	<string name="notification_authenticating">Аутентификация&#8230;</string>
 	<string name="screen_settings_lru_cache">Кэш</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Кэшировать файлы, зашифрованные локально на устройстве, к которым недавно был доступ, для последующего использования при повторном открытии</string>
 	<string name="screen_settings_lru_cache_size">Общий размер кэша</string>
 	<string name="screen_settings_clear_lru_cache_size">Очистить кэш</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Изменения будут применены при следующем перезапуске приложения</string>
-	<string name="screen_settings_license_title_unlock">Получить полную версию</string>
-	<string name="screen_settings_license_title_unlocked">Полная версия</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_license_summary_write_access">Доступ на запись разблокирован!</string>
-	<string name="screen_settings_license_summary_tap_to_unlock">Нажмите, чтобы разблокировать доступ на запись</string>
-	<string name="screen_settings_license_summary_write_access_mail">Доступ на запись для %1$s</string>
-	<string name="screen_settings_manage_subscription">Управление подпиской</string>
-	<string name="screen_settings_upgrade_to_lifetime">Обновить до бессрочной подписки</string>
-	<string name="dialog_trial_expired_title">Пробный период истёк</string>
-	<string name="dialog_trial_expired_message">Бесплатный период опробования завершён. Вы можете продолжить в режиме только чтения, либо разблокировать полную версию.</string>
-	<string name="dialog_trial_expired_unlock">Получить полную версию</string>
-	<string name="dialog_trial_expired_continue_read_only">Продолжить в режиме только чтения</string>
-	<string name="dialog_settings_update_check_interval_title">Интервал проверки обновлений</string>
-	<string name="screen_settings_check_updates">Проверить обновления</string>
-	<string name="screen_settings_last_check_updates">Последняя проверка %1$s</string>
 	<string name="dialog_cache_size_title">Размер кэша в облаке</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Сразу</string>
@@ -519,8 +403,6 @@
 	<string name="follow_system">Автоматически (как в системе)</string>
 	<string name="light">Светлая</string>
 	<string name="dark">Тёмная</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Раз в день</string>
 	<string name="dialog_create_folder_hint">Имя папки</string>
 	<string name="screen_vault_list_empty_title">Хранилищ пока нет</string>
 	<string name="screen_vault_list_empty_body">Хранилище держит ваши файлы зашифрованными в выбранном облаке. Создайте новое или добавьте уже существующее.</string>
@@ -529,7 +411,6 @@
 	<string name="screen_cloud_connections_empty_body">Добавьте подключение и выберите его здесь, чтобы держать в нём хранилище.</string>
 	<string name="screen_cloud_connections_add_location">Добавить локацию</string>
 	<string name="dialog_enter_password_location">%1$s · %2$s</string>
-	<string name="screen_settings_cryptomator_variants_summary">Показать варианты этого приложения</string>
 	<!-- # nextcloud sign-in -->
 	<string name="screen_nextcloud_login_title">Nextcloud</string>
 	<string name="screen_nextcloud_login_intro">Voidbox откроет ваш Nextcloud в браузере. Подтвердите вход там и вернитесь: сервер сам создаст пароль приложения для Voidbox.</string>

@@ -29,20 +29,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests and coverage
-        run: ./gradlew --no-daemon :presentation:koverXmlReportLite
+        run: ./gradlew --no-daemon :presentation:koverXmlReportDebug
 
       - name: Coverage summary
         run: |
           python3 - <<'PY'
           import json, os, xml.etree.ElementTree as ET
-          root = ET.parse("presentation/build/reports/kover/reportLite.xml").getroot()
+          root = ET.parse("presentation/build/reports/kover/reportDebug.xml").getroot()
           line = next(c for c in root.findall("counter") if c.get("type") == "LINE")
           covered, missed = int(line.get("covered")), int(line.get("missed"))
           percent = covered * 100 / (covered + missed)
           color = "brightgreen" if percent >= 80 else "yellow" if percent >= 50 else "orange" if percent >= 25 else "red"
           json.dump({"schemaVersion": 1, "label": "coverage", "message": f"{percent:.1f}%", "color": color}, open("coverage.json", "w"))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              summary.write(f"Line coverage of the lite flavor: **{percent:.1f}%** ({covered} of {covered + missed} lines)\n")
+              summary.write(f"Line coverage of the debug build: **{percent:.1f}%** ({covered} of {covered + missed} lines)\n")
           PY
 
       - name: Keep the coverage badge
@@ -53,13 +53,13 @@ jobs:
           retention-days: 1
 
       - name: Build the debug APK
-        run: ./gradlew --no-daemon :presentation:assembleLiteDebug
+        run: ./gradlew --no-daemon :presentation:assembleDebug
 
       - name: Keep the debug APK
         uses: actions/upload-artifact@v4
         with:
           name: voidbox-debug-apk
-          path: presentation/build/outputs/apk/lite/debug/*.apk
+          path: presentation/build/outputs/apk/debug/*.apk
           retention-days: 7
 
       - name: Keep the test reports

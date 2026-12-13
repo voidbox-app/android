@@ -8,15 +8,12 @@ import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.LocalStorageCloud
 import org.cryptomator.domain.OnedriveCloud
 import org.cryptomator.domain.PCloud
-import org.cryptomator.domain.SharepointCloud
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.FatalBackendException
 import org.cryptomator.domain.exception.NetworkConnectionException
-import org.cryptomator.domain.exception.NoSuchCloudFileException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
-import org.cryptomator.domain.usecases.cloud.GetSharepointDrivesUseCase
 import org.cryptomator.domain.usecases.cloud.GetUsernameUseCase
 import org.cryptomator.domain.usecases.cloud.RemoveCloudUseCase
 import org.cryptomator.domain.usecases.vault.DeleteVaultsUseCase
@@ -28,14 +25,10 @@ import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.model.CloudModel
 import org.cryptomator.presentation.model.CloudTypeModel
 import org.cryptomator.presentation.model.LocalStorageModel
-import org.cryptomator.presentation.model.ProgressModel
-import org.cryptomator.presentation.model.ProgressStateModel
 import org.cryptomator.presentation.model.S3CloudModel
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.model.mappers.CloudModelMapper
 import org.cryptomator.presentation.ui.activity.view.CloudConnectionListView
-import org.cryptomator.presentation.ui.dialog.ChooseSharepointDriveDialog
-import org.cryptomator.presentation.ui.dialog.EnterSharepointUrlDialog
 import org.cryptomator.presentation.ui.dialog.PCloudCredentialsUpdatedDialog
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.util.ExceptionUtil
@@ -49,7 +42,6 @@ import timber.log.Timber
 class CloudConnectionListPresenter @Inject constructor( //
 	private val getCloudsUseCase: GetCloudsUseCase,  //
 	private val getUsernameUseCase: GetUsernameUseCase, //
-	private val getSharepointDrivesUseCase: GetSharepointDrivesUseCase, //
 	private val removeCloudUseCase: RemoveCloudUseCase,  //
 	private val addOrChangeCloudConnectionUseCase: AddOrChangeCloudConnectionUseCase,  //
 	private val getVaultListUseCase: GetVaultListUseCase,  //
@@ -59,8 +51,6 @@ class CloudConnectionListPresenter @Inject constructor( //
 ) : Presenter<CloudConnectionListView>(exceptionMappings) {
 
 	private val selectedCloudType = AtomicReference<CloudTypeModel>()
-	private var pendingSharepointDrives: List<SharepointCloud>? = null
-
 	fun setSelectedCloudType(selectedCloudType: CloudTypeModel) {
 		this.selectedCloudType.set(selectedCloudType)
 	}
@@ -70,7 +60,9 @@ class CloudConnectionListPresenter @Inject constructor( //
 			.withCloudType(CloudTypeModel.valueOf(selectedCloudType.get())) //
 			.run(object : DefaultResultHandler<List<Cloud>>() {
 				override fun onSuccess(clouds: List<Cloud>) {
-					view?.showCloudModels(clouds.map { cloud -> cloudModelMapper.toModel(cloud) })
+					// Nextcloud connections are stored as WebDAV; the WebDAV list keeps showing them too
+					val shown = if (selectedCloudType.get() == CloudTypeModel.NEXTCLOUD) clouds.filter { CloudTypeModel.isNextcloud(it) } else clouds
+					view?.showCloudModels(shown.map { cloud -> cloudModelMapper.toModel(cloud) })
 				}
 			})
 	}
@@ -136,8 +128,8 @@ class CloudConnectionListPresenter @Inject constructor( //
 	fun onAddConnectionClicked() {
 		when (selectedCloudType.get()) {
 			CloudTypeModel.ONEDRIVE -> addOnedriveCloud()
-			CloudTypeModel.SHAREPOINT -> view?.showDialog(EnterSharepointUrlDialog.newInstance())
 			CloudTypeModel.WEBDAV -> requestActivityResult(ActivityResultCallbacks.addChangeMultiCloud(), Intents.webDavAddOrChangeIntent())
+			CloudTypeModel.NEXTCLOUD -> requestActivityResult(ActivityResultCallbacks.nextcloudLoginFinished(), Intents.nextcloudLoginIntent())
 			CloudTypeModel.PCLOUD -> requestActivityResult(ActivityResultCallbacks.pCloudAuthenticationFinished(), Intents.authenticatePCloudIntent())
 			CloudTypeModel.S3 -> requestActivityResult(ActivityResultCallbacks.addChangeMultiCloud(), Intents.s3AddOrChangeIntent())
 			CloudTypeModel.LOCAL -> openDocumentTree()
@@ -175,79 +167,6 @@ class CloudConnectionListPresenter @Inject constructor( //
 					}?.let {
 						saveCloud(OnedriveCloud.aCopyOf(it as OnedriveCloud).withAccessToken(cloud.accessToken()).build())
 						Timber.tag("CloudConnListPresenter").i("OneDrive access token updated")
-					} ?: saveCloud(cloud)
-				}
-			})
-	}
-
-	fun onSharepointUrlEntered(siteUrl: String) {
-		MicrosoftGraphAuthentication.getAuthenticatedSharepointCloud(activity(), siteUrl, { cloud ->
-			loadSharepointDrives(cloud)
-		}, ::showAuthenticationError)
-	}
-
-	internal fun loadSharepointDrives(sharepointSkeleton: SharepointCloud) {
-		showProgress(ProgressModel(ProgressStateModel.AUTHENTICATION))
-		getSharepointDrivesUseCase //
-			.withCloud(sharepointSkeleton) //
-			.run(object : DefaultResultHandler<List<SharepointCloud>>() {
-				override fun onSuccess(drives: List<SharepointCloud>) {
-					// complete before showing the picker, since showProgress replaces any dialog that isn't ProgressAware
-					view?.showProgress(ProgressModel.COMPLETED)
-					if (isPaused) {
-						pendingSharepointDrives = drives
-					} else {
-						showSharepointDrives(drives)
-					}
-				}
-
-				override fun onError(e: Throwable) {
-					view?.showProgress(ProgressModel.COMPLETED)
-					if (e is NoSuchCloudFileException) {
-						view?.showError(R.string.screen_cloud_connections_msg_sharepoint_site_not_found)
-					} else {
-						showError(e)
-					}
-				}
-			})
-	}
-
-	override fun resumed() {
-		pendingSharepointDrives?.let { drives ->
-			pendingSharepointDrives = null
-			showSharepointDrives(drives)
-		}
-	}
-
-	private fun showSharepointDrives(drives: List<SharepointCloud>) {
-		if (drives.isEmpty()) {
-			view?.showMessage(R.string.screen_cloud_connections_msg_no_sharepoint_drives)
-		} else {
-			view?.showDialog(ChooseSharepointDriveDialog.newInstance(ArrayList(drives)))
-		}
-	}
-
-	fun onSharepointDriveChosen(sharepointSkeleton: SharepointCloud) {
-		showProgress(ProgressModel(ProgressStateModel.AUTHENTICATION))
-		getUsernameUseCase //
-			.withCloud(sharepointSkeleton) //
-			.run(object : ProgressCompletingResultHandler<String>() {
-				override fun onSuccess(username: String) {
-					prepareForSavingSharepointCloud(SharepointCloud.aCopyOf(sharepointSkeleton).withUsername(username).build())
-				}
-			})
-	}
-
-	private fun prepareForSavingSharepointCloud(cloud: SharepointCloud) {
-		getCloudsUseCase //
-			.withCloudType(CloudTypeModel.valueOf(selectedCloudType.get())) //
-			.run(object : DefaultResultHandler<List<Cloud>>() {
-				override fun onSuccess(clouds: List<Cloud>) {
-					clouds.firstOrNull {
-						it.configurationMatches(cloud)
-					}?.let {
-						saveCloud(SharepointCloud.aCopyOf(it as SharepointCloud).withAccessToken(cloud.accessToken()).build())
-						Timber.tag("CloudConnListPresenter").i("SharePoint access token updated")
 					} ?: saveCloud(cloud)
 				}
 			})
@@ -291,6 +210,12 @@ class CloudConnectionListPresenter @Inject constructor( //
 	@Callback
 	fun addChangeMultiCloud(result: ActivityResult?) {
 		loadCloudList()
+	}
+
+	@Callback(dispatchResultOkOnly = false)
+	fun nextcloudLoginFinished(result: ActivityResult) {
+		loadCloudList()
+		(result.intent()?.getSerializableExtra(NextcloudLoginPresenter.LOGIN_ERROR) as? Throwable)?.let { showError(it) }
 	}
 
 	@Callback
@@ -387,6 +312,6 @@ class CloudConnectionListPresenter @Inject constructor( //
 	}
 
 	init {
-		unsubscribeOnDestroy(getCloudsUseCase, getSharepointDrivesUseCase, removeCloudUseCase, addOrChangeCloudConnectionUseCase, getVaultListUseCase, deleteVaultsUseCase)
+		unsubscribeOnDestroy(getCloudsUseCase, removeCloudUseCase, addOrChangeCloudConnectionUseCase, getVaultListUseCase, deleteVaultsUseCase)
 	}
 }

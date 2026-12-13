@@ -22,7 +22,6 @@
 	<!-- ## screen: cloud settings -->
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<!-- Vault not found -->
 	<!-- # error reports -->
@@ -34,5 +33,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

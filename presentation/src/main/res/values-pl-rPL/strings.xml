@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">Usługa już istnieje.</string>
 	<string name="error_activity_not_found">Pobierz aplikację, która może otworzyć ten plik.</string>
 	<string name="error_server_not_found">Nie znaleziono serwera.</string>
-	<string name="error_device_policy_manager_not_found">Otwórz ustawienia urządzenia i ustaw ręcznie blokadę ekranu</string>
 	<string name="error_export_illegal_file_name">Eksport nie powiódł się. Spróbuj usunąć znaki specjalne z nazw plików i spróbuj ponownie.</string>
 	<string name="error_name_contains_invalid_characters">Nie może zawierać znaków specjalnych.</string>
 	<string name="error_names_contains_invalid_characters">Nazwa pliku nie może zawierać znaków specjalnych.</string>
 	<string name="error_vault_name_contains_invalid_characters">Nazwa sejfu nie może zawierać znaków specjalnych.</string>
-	<string name="error_general_update">Błąd sprawdzania aktualizacji. Wystąpił błąd ogólny.</string>
-	<string name="error_hash_mismatch_update">Błąd sprawdzania aktualizacji. Obliczony hash nie pasuje do pobranego pliku</string>
-	<string name="error_update_no_internet">Błąd sprawdzania aktualizacji. Brak połączenia z Internetem.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Błąd odszyfrowania hasła WebDAV, proszę dodać je ponownie w ustawieniach</string>
 	<string name="error_play_services_not_available">Usługi Google Play nie są zainstalowane</string>
-	<string name="error_biometric_auth_aborted">Przerwano biometryczną autoryzację</string>
 	<string name="error_vault_version_mismatch">Wersja zapisana w %1$s różni się od tej w %2$s</string>
 	<string name="error_vault_key_invalid">%1$s nie pasuje do tego %2$s</string>
 	<string name="error_vault_config_loading">Ogólny błąd podczas ładowania konfiguracji sejfu</string>
 	<string name="error_file_not_found_after_opening_using_3party">Lokalny plik nie jest już obecny po przełączeniu się z powrotem na Voidbox. Możliwe zmiany nie mogą być przeniesione z powrotem do chmury.</string>
 	<string name="error_no_such_bucket">Nie ma takiego bucketu</string>
 	<string name="error_masterkey_location_not_supported">Niestandardowa lokalizacja klucza głównego jest jeszcze nieobsługiwana</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Nie udało się połączyć z aplikacją F-Droid. Nie ma aplikacji?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Plan rodzinny</string>
-	<string name="screen_license_check_benefit_write_access">Zapis w Twoich sejfach</string>
-	<string name="screen_license_check_benefit_support">Rozwój oprogramowania typu open-source</string>
-	<string name="screen_license_check_title_full_version">Odblokuj pełną wersję</string>
-	<string name="screen_license_check_trial_title">Okres próbny 30 dni</string>
-	<string name="screen_license_check_trial_price">Darmowe</string>
-	<string name="screen_license_check_trial_subtitle">przez 30 dni</string>
-	<string name="screen_license_check_subscription_title">Subskrypcja roczna</string>
-	<string name="screen_license_check_subscription_subtitle">rocznie</string>
-	<string name="screen_license_check_lifetime_title">Dożywotnia licencja</string>
-	<string name="screen_license_check_lifetime_subtitle">jednorazowo</string>
-	<string name="screen_license_check_restore_purchase">Przywróć zakup</string>
-	<string name="screen_license_check_terms">Warunki użytkowania</string>
-	<string name="screen_license_check_privacy">Polityka prywatności</string>
-	<string name="screen_license_check_trial_status_active">Aktywny</string>
-	<string name="screen_license_check_trial_status_expired">Wygasły</string>
-	<string name="screen_license_check_trial_expired_info">Twój okres próbny się skończył.</string>
-	<string name="screen_welcome_title">Witamy</string>
 	<string name="screen_welcome_continue_button">Kontynuuj</string>
 	<string name="screen_welcome_screen_lock_button">Ustaw blokadę ekranu</string>
 	<string name="next">Dalej</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">Pamięć wewnętrzna</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox potrzebuje dostępu do pamięci masowej do eksportu plików</string>
-	<string name="permission_message_upload_file">Voidbox potrzebuje dostępu do pamięci masowej, aby przesłać pliki</string>
-	<string name="permission_message_share_file">Voidbox potrzebuje dostępu do pamięci masowej, aby udostępniać pliki</string>
 	<string name="permission_revoked_re_request_permission">Voidbox stracił uprawnienia do dostępu do tej lokalizacji. Wybierz ten katalog ponownie, aby przywrócić uprawnienia.</string>
 	<string name="snack_bar_action_title_settings">Ustawienia</string>
 	<string name="snack_bar_action_title_search">Szukaj</string>
@@ -78,28 +51,18 @@
 	<string name="snack_bar_action_title_sort_oldest">Najstarsze na początku</string>
 	<string name="snack_bar_action_title_sort_biggest">Największe na początku</string>
 	<string name="snack_bar_action_title_sort_smallest">Najmniejsze na początku</string>
-	<string name="snack_bar_cryptomator_variants_title">Zobacz więcej</string>
-	<string name="snack_bar_cryptomator_variants_hint">Brak chmury na liście?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Dodaj do aplikacji Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Utwórz nowy sejf</string>
 	<string name="screen_vault_list_action_add_existing_vault">Dodaj istniejący sejf</string>
 	<string name="screen_vault_list_vault_action_delete">Usuń</string>
-	<string name="screen_vault_list_vault_creation_hint">Kliknij tutaj, aby dodać nowy sejf</string>
 	<string name="screen_vault_list_change_password_successful">Hasło zostało pomyślnie zmienione</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Odrzuć</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Sejf</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Wybierz klucz główny lub plik sejfu</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Umieść tutaj</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Nazwa sejfu: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Przenieś %1$s do</item>
-		<item quantity="few">Przenieś %2$d elementów do</item>
-		<item quantity="many">Przenieś %2$d elementów do</item>
-		<item quantity="other">Przenieś %2$d elementów do</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Przenieś</string>
 	<string name="screen_file_browser_msg_empty_folder">Pusty folder</string>
 	<string name="screen_file_browser_file_info_label_date">zmodyfikowano %1$s temu</string>
@@ -115,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Plik został wyeksportowany</string>
 	<string name="screen_file_browser_msg_files_exported">Pliki zostały wyeksportowane</string>
 	<string name="screen_file_browser_nothing_to_export">Nie ma nic do wyeksportowania</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Tworzenie katalogu pobierania nie powiodło się</string>
 	<string name="screen_file_browser_node_action_share">Udostępnij</string>
 	<string name="screen_file_browser_node_action_rename">Zmień nazwę</string>
 	<string name="screen_file_browser_node_action_edit_text">Edytuj</string>
@@ -144,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Usługi chmury</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Wybierz lokalizację</string>
-	<string name="screen_cloud_connections_no_connections">Kliknij tutaj, aby dodać nową lokalizację</string>
 	<string name="screen_cloud_error_webdav_not_supported">Serwer wydaje się być niekompatybilny z WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Brak menedżera plików z obsługą otwierania katalogów</string>
 	<!-- ## screen: webdav settings -->
@@ -211,8 +172,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Prześlij filmy</string>
 	<string name="screen_settings_auto_photo_upload_title">Zapisz automatycznie przesyłane pliki w&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox w Internecie</string>
-	<string name="screen_settings_mastodon_label">Obserwuj nas na Mastodonie</string>
-	<string name="screen_settings_facebook_label">Polub nas na Facebooku</string>
 	<string name="screen_settings_section_legal">Informacje prawne</string>
 	<string name="screen_settings_licenses_label">Licencje</string>
 	<string name="screen_settings_license_terms_label">Warunki licencji</string>
@@ -221,7 +180,6 @@
 	<string name="screen_settings_debug_mode_label">Tryb debugowania</string>
 	<string name="screen_settings_error_report_label">Wyślij plik dziennika</string>
 	<string name="screen_settings_error_report_failed">Próba wysłania raportu nie powiodła się</string>
-	<string name="screen_settings_security_label">Wskazówki bezpieczeństwa</string>
 	<string name="screen_settings_section_version">Wersja</string>
 	<string name="screen_settings_advanced_settings">Ustawienia zaawansowane</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Otwieranie plików Microsoft</string>
@@ -242,19 +200,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">Nie można uwierzytelnić %1$s.</string>
 	<string name="screen_update_pcloud_connections_title">Aktualizuj dane logowania pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Warianty Voidboxa</string>
-	<string name="screen_cryptomator_variants_lite_title">Główne repozytorium F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Wykluczone, ponieważ wymagają kluczy API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Instaluj</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Repozytorium Voidbox F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Wykluczone, ponieważ zawiera zastrzeżone zależności.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Dodaj repozytorium Voidbox do aplikacji F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Dodaj</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Zainstaluj Voidbox za pomocą F-Droid.\nJeśli pojawi się błąd braku aplikacji, poczekaj do zakończenia synchronizacji F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Strona WWW</string>
-	<string name="screen_cryptomator_variants_website_description">Zawiera zastrzeżone zależności.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Przełączenie z lub na główny wariant repozytorium F-Droid wymaga nowej konfiguracji aplikacji.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Anuluj</string>
 	<string name="dialog_enter_password_positive_button">Odblokuj</string>
@@ -268,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Sejfu %1$s nie odnaleziono</string>
 	<string name="dialog_vault_not_found_message">Sejf został przeniesiony, usunięty albo zmieniono jego nazwę. Usuń ten sejf z listy i dodaj go ponownie. Usunąć teraz?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Usuń</string>
-	<string name="dialog_existing_file_title">Plik już istnieje</string>
-	<string name="dialog_existing_file_positive_button">Zastąp</string>
-	<string name="dialog_existing_file_message">Plik \'%1$s\' już istnieje.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Pomiń istniejące</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Zastąp wszystko</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Zastąp istniejące</string>
@@ -333,17 +275,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Uwaga</string>
 	<string name="dialog_debug_mode_positive_button">Włącz</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Z powodu błędu w aplikacjach firmy Microsoft, plik do edycji musi być udostępniony tym aplikacjom w folderze mediów publicznych na Twoim urządzeniu. Po wznowieniu działania Voidbox ponownie usuwa publicznie dostępny plik, ale Voidbox nie może wpływać na to, co w międzyczasie stało się z tym plikiem. Upewnij się, że jesteś świadomy tego zachowania podczas aktywowania tej opcji. To będzie dotyczyć tylko typów plików firmy Microsoft.\n\nVoidbox uruchomi się ponownie po aktywacji.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">To zabezpieczenie uniemożliwia innym aplikacjom nakłonienie użytkowników do wykonania niezamierzonych działań.\n\nWyłączając je potwierdzasz, że jesteś <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">świadomy ryzyka</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">To zabezpieczenie uniemożliwia innym aplikacjom nakłonienie użytkowników do wykonania niezamierzonych działań.\n\nWyłączając je potwierdzasz, że jesteś świadomy ryzyka.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Uwaga</string>
 	<string name="dialog_disable_app_obscured_positive_button">Wyłącz</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikacja jest zasłonięta inną</string>
-	<string name="dialog_app_is_obscured_info_hint">Inna aplikacja jest wyświetlana nad Voidboxem (na przykład filtr niebieskiego światła, tryb nocny). Ze względów bezpieczeństwa Voidbox jest wyłączony.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Jak włączyć Voidbox. </a></string>
+	<string name="dialog_app_is_obscured_info_hint">Inna aplikacja jest wyświetlana nad Voidboxem (na przykład filtr niebieskiego światła, tryb nocny). Ze względów bezpieczeństwa Voidbox jest wyłączony.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zamknij</string>
 	<string name="dialog_vaults_removed_during_migration_title">Proszę ponownie dodać sejfy dla chmury %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Podczas migracji do tej wersji aplikacji musimy usunąć następujące sejfy z aplikacji:\n%2s \n\nTe sejfy nie są usuwane z chmury, ale tylko z tej aplikacji. Przepraszamy za niedogodności. Dodaj ponownie te sejfy, aby dalej z nich korzystać.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Sejf jest głównym folderem w połączonej chmurze</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Utwórz nowe połączenie z chmurą, gdzie wybierzesz przynajmniej folder nadrzędny tego sejfu jako główny katalog, aby dodać ten sejf.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">To zabezpieczenie uniemożliwia innym aplikacjom nakłonienie użytkowników podstępem do wykonania niechcianych przez nich działań.\n\nWyłączając je potwierdzasz, że jesteś <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">świadomy ryzyka</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">To zabezpieczenie uniemożliwia innym aplikacjom nakłonienie użytkowników podstępem do wykonania niechcianych przez nich działań.\n\nWyłączając je potwierdzasz, że jesteś świadomy ryzyka.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Czy na pewno chcesz usunąć to połączenie z serwerem chmury?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Ta akcja usunie połączenie z usługą chmury i wszystkimi sejfami w tej chmurze.</string>
 	<string name="dialog_confirm_delete_multiple_title">Usunąć %1$d elementów?</string>
@@ -352,21 +294,6 @@
 	<string name="dialog_confirm_delete_folder_message">Spowoduje to usunięcie całej zawartości folderu. Czy na pewno chcesz usunąć ten folder?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Funkcja uwierzytelniania biometrycznego jest wyłączona</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Ponieważ klucz został unieważniony, funkcja uwierzytelniania biometrycznego została dezaktywowana. Aby ponownie włączyć, otwórz ustawienia Voidbox.</string>
-	<string name="dialog_enter_license_title">Podaj poprawną licencję</string>
-	<string name="dialog_enter_license_content">Wykryliśmy, że zainstalowałeś Voidbox bez korzystania ze sklepu Google Play. Podaj poprawną licencję, którą można kupić na <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Podana licencja jest nieprawidłowa. Upewnij się, że została wprowadzona poprawnie.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Podany klucz jest certyfikatem darczyńcy. Wprowadź prawidłową licencję.</string>
-	<string name="dialog_enter_license_no_content">Nie udzielono licencji. Wprowadź prawidłową licencję.</string>
-	<string name="dialog_enter_license_decline_button">Wyjdź</string>
-	<string name="dialog_license_confirmation_title">Informacje o licencji</string>
-	<string name="dialog_license_confirmation_message">Dziękujemy %1$s za korzystanie z ważnej licencji.</string>
-	<string name="dialog_update_available_title">Aktualizacja jest dostępna</string>
-	<string name="dialog_update_available_message">Zaktualizuj Voidbox do najnowszej wersji. Aby pobrać aktualizację potwierdź przyciskiem OK. Następnie zostaniesz poproszony o instalację pobranej aktualizacji.</string>
-	<string name="dialog_update_available_update">Aktualizuj teraz</string>
-	<string name="dialog_update_available_download_site">Otwórz stronę pobierania</string>
-	<string name="dialog_update_available_cancel">Później</string>
-	<string name="dialog_download_update_title">Trwa pobieranie</string>
-	<string name="dialog_download_update_message">Pobieranie najnowszej wersji Voidbox</string>
 	<string name="dialog_sym_link_title">Folder jest linkiem symbolicznym</string>
 	<string name="dialog_sym_link_message">Nie możesz przejść do tego linku symbolicznego</string>
 	<string name="dialog_sym_link_back_button">Powrót</string>
@@ -375,13 +302,9 @@
 	<string name="dialog_no_more_images_to_display">Brak obrazów do wyświetlenia&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Zaktualizowano dane logowania \'%1$s\'</string>
 	<string name="dialog_pcloud_credentials_updated">Jeśli chcesz dodać nowe konto pCloud, przejdź na podany adres <a href="https://www.pcloud.com">www.pcloud.com</a>, wyloguj się z aktualnie zalogowanego konta i ponownie kliknij na \'+\' aby utworzyć nowe połączenie z chmurą.</string>
-	<string name="dialog_enter_sharepoint_url_title">Wprowadź adres URL witryny SharePoint</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Wymagana migracja hasła sejfu</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Z powodu ulepszenia zabezpieczeń, dla każdego sejfu zostaniesz dwukrotnie poproszony o weryfikację biometryczną celem ponownego zaszyfrowania haseł. Jest to konieczne, aby nadal chronić hasła za pomocą najnowszej technologii. Jeśli sobie tego nie życzysz, przechowywane hasła zostaną usunięte.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migruj</string>
-	<string name="dialog_restore_successful_title">Przywrócono pomyślnie</string>
-	<string name="dialog_no_full_version_title">Brak pełnej wersji</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox potrzebuje dostępu do pamięci lokalnej, aby uzyskać dostęp do sejfu</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox potrzebuje dostępu do pamięci lokalnej, aby automatycznie przesyłać zdjęcia</string>
 	<string name="permission_snackbar_notifications">Voidbox potrzebuje uprawnień do powiadomień, aby wyświetlić np. status sejfu</string>
 	<!-- # error reports -->
@@ -430,20 +353,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Dotknij, aby odświeżyć uwierzytelnianie.</string>
 	<string name="notification_open_writable_file_title">Otwórz plik zapisywalny</string>
 	<string name="notification_open_writable_file_message">Sejf pozostaje odblokowany do czasu zakończenia edycji</string>
-	<string name="notification_update_check_finished_latest">Zainstalowano najnowszą wersję</string>
 	<string name="notification_authenticating">Uwierzytelnianie&#8230;</string>
 	<string name="screen_settings_lru_cache">Pamięć podręczna</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Pamięć podręczna ostatnio uruchomionych plików zaszyfrowanych lokalnie na urządzeniu w celu ponownego użycia po ponownym otwarciu</string>
 	<string name="screen_settings_lru_cache_size">Rozmiar całkowity pamięci podręcznej</string>
 	<string name="screen_settings_clear_lru_cache_size">Wyczyść pamięć podręczną</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Zmiany zostaną zastosowane po ponownym uruchomieniu</string>
-	<string name="screen_settings_license_title_unlock">Odblokuj pełną wersję</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Zarządzaj subskrypcją</string>
-	<string name="dialog_trial_expired_unlock">Odblokuj pełną wersję</string>
-	<string name="dialog_settings_update_check_interval_title">Częstotliwość sprawdzania aktualizacji</string>
-	<string name="screen_settings_check_updates">Sprawdź dostępne aktualizacje</string>
-	<string name="screen_settings_last_check_updates">Ostatnio uruchomiono %1$s</string>
 	<string name="dialog_cache_size_title">Rozmiar pamięci podręcznej na usługę</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Natychmiast</string>
@@ -464,6 +379,4 @@
 	<string name="follow_system">Automatyczny (motyw systemu)</string>
 	<string name="light">Jasny</string>
 	<string name="dark">Ciemny</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Raz dziennie</string>
 </resources>

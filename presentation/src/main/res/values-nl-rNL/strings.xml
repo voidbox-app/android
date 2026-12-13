@@ -7,7 +7,6 @@
 	<string name="error_authentication_failed">Authenticatie mislukt</string>
 	<string name="error_authentication_failed_re_authenticate">Authenticatie mislukt, log in met %1$s</string>
 	<string name="error_no_network_connection">Geen netwerkverbinding</string>
-	<string name="error_purchase_not_available">Aankoop niet beschikbaar. Probeer het later opnieuw.</string>
 	<string name="error_invalid_passphrase">Fout wachtwoord</string>
 	<string name="error_file_or_folder_exists">Een bestand of map bestaat reeds.</string>
 	<string name="error_vault_version_not_supported">Kluisversie %1$s wordt niet ondersteund. Deze kluis is gemaakt met een oudere of nieuwere versie van Voidbox.</string>
@@ -18,64 +17,19 @@
 	<string name="error_cloud_already_exists">Cloud bestaat reeds.</string>
 	<string name="error_activity_not_found">Download een app die dit bestand kan openen.</string>
 	<string name="error_server_not_found">Server niet gevonden.</string>
-	<string name="error_device_policy_manager_not_found">Open de instellingen van uw apparaat en stel de schermvergrendeling met de hand in</string>
 	<string name="error_export_illegal_file_name">Exporteren is mislukt. Verwijder speciale tekens uit de bestandsnamen en probeer opnieuw.</string>
 	<string name="error_name_contains_invalid_characters">Kan geen speciale tekens bevatten.</string>
 	<string name="error_names_contains_invalid_characters">Bestandsnamen mogen geen speciale tekens bevatten.</string>
 	<string name="error_vault_name_contains_invalid_characters">Kluisnaam mag geen speciale tekens bevatten.</string>
-	<string name="error_general_update">Update controle mislukt. Algemene fout opgetreden.</string>
-	<string name="error_hash_mismatch_update">Update controle mislukt. Berekende hash komt niet overeen met het geüploade bestand</string>
-	<string name="error_update_no_internet">Update controle mislukt. Geen internetverbinding.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Fout bij het decoderen van WebDAV wachtwoord, voeg dit opnieuw toe in de instellingen</string>
 	<string name="error_play_services_not_available">Google Play Services niet geïnstalleerd</string>
-	<string name="error_biometric_auth_aborted">Biometrische authenticatie geannuleerd</string>
 	<string name="error_vault_version_mismatch">Versie gespecificeerd in %1$s is anders dan %2$s</string>
 	<string name="error_vault_key_invalid">%1$s komt niet overeen met deze %2$s</string>
 	<string name="error_vault_config_loading">Algemene fout tijdens het laden van de kluisconfiguratie</string>
 	<string name="error_file_not_found_after_opening_using_3party">Lokaal bestand is niet meer aanwezig na het terugschakelen naar Voidbox. Mogelijke wijzigingen kunnen niet worden verzonden naar de cloud.</string>
 	<string name="error_no_such_bucket">Deze bucket is niet gevonden</string>
 	<string name="error_masterkey_location_not_supported">Aangepaste Masterkey locatie nog niet ondersteund</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Kan niet communiceren met de F-Droid app. Niet geïnstalleerd?</string>
 	<!-- # read-only & purchases -->
-	<string name="toast_purchase_revoked_refunded">Je aankoop voor het leven is terugbetaald. Je hebt nu alleen-lezen toegang.</string>
-	<string name="toast_purchase_revoked_subscription_inactive">Je abonnement is niet langer actief. Je hebt nu alleen-lezen toegang.</string>
-	<string name="screen_license_check_locked_create_vault">Ontgrendel volledige versie om kluizen te maken</string>
-	<string name="screen_license_check_locked_upload_files">Ontgrendel volledige versie om bestanden te uploaden</string>
-	<string name="screen_license_check_locked_create_folder">Ontgrendel volledige versie om mappen te maken</string>
-	<string name="screen_license_check_locked_create_text_file">Ontgrendel volledige versie om tekstbestanden te maken</string>
-	<string name="screen_license_check_locked_share_node">Ontgrendel volledige versie om bestanden of mappen te delen</string>
-	<string name="screen_license_check_locked_rename_node">Ontgrendel volledige versie om bestanden of mappen te hernoemen</string>
-	<string name="screen_license_check_locked_move_node">Ontgrendel volledige versie om bestanden of mappen te verplaatsen</string>
-	<string name="screen_license_check_locked_delete_node">Ontgrendel volledige versie om bestanden of mappen te verwijderen</string>
-	<string name="screen_license_check_title">Schrijftoegang ontgrendelen</string>
-	<string name="screen_license_check_benefit_title">Je voordelen</string>
-	<string name="screen_license_check_benefit_family_sharing">Delen met familie</string>
-	<string name="screen_license_check_benefit_write_access">Schrijftoegang tot je kluizen</string>
-	<string name="screen_license_check_benefit_support">Opensource ontwikkeling</string>
-	<string name="screen_license_check_button_purchase">Ontgrendel via Google Play</string>
-	<string name="screen_license_check_button_enter_license">Voer licentiesleutel in</string>
-	<string name="screen_license_check_enter_license_action">Invoeren</string>
-	<string name="screen_license_check_title_full_version">Volledige versie ontgrendelen</string>
-	<string name="screen_license_check_trial_title">30 dagen proefperiode</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">voor 30 dagen</string>
-	<string name="screen_license_check_subscription_title">Jaarabonnement</string>
-	<string name="screen_license_check_subscription_subtitle">jaarlijks</string>
-	<string name="screen_license_check_lifetime_title">Levenslange licentie</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% korting tot %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">Tijdelijke aanbieding</string>
-	<string name="screen_license_check_lifetime_subtitle">eenmalig</string>
-	<string name="screen_license_check_restore_purchase">Aankoop herstellen</string>
-	<string name="screen_license_check_terms">Gebruiksvoorwaarden</string>
-	<string name="screen_license_check_privacy">Privacybeleid</string>
-	<string name="screen_license_check_trial_expiration">Vervaldatum: %s</string>
-	<string name="screen_license_check_trial_status_active">Actief</string>
-	<string name="screen_license_check_trial_status_expired">Verlopen</string>
-	<string name="screen_license_check_trial_active_info">Proefperiode verloopt: %s</string>
-	<string name="screen_license_check_trial_expired_info">Je proefperiode is verlopen.</string>
-	<string name="screen_license_check_subscription_upgrade_hint">Je hebt een actief abonnement. Koop de levenslange licentie en annuleer je abonnement om te wisselen.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Je hebt nu een levenslange licentie. Om toekomstige kosten te voorkomen, moet je je jaarlijkse abonnement annuleren via de %1$s optie in Instellingen.</string>
-	<string name="screen_welcome_title">Welkom</string>
 	<string name="screen_welcome_notifications_title">Blijf op de hoogte</string>
 	<string name="screen_welcome_notifications_message">Sta meldingen toe, zodat Voidbox je kan informeren over activiteiten op de achtergrond, automatische uploads f andere belangrijke gebeurtenissen.</string>
 	<string name="screen_welcome_notifications_button">Sta meldingen toe</string>
@@ -90,9 +44,6 @@
 	<string name="cloud_names_local_storage">Lokale opslag</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox heeft toegang tot opslag nodig om bestanden te exporteren</string>
-	<string name="permission_message_upload_file">Voidbox heeft toegang tot opslag nodig om bestanden te uploaden</string>
-	<string name="permission_message_share_file">Voidbox heeft toegang tot opslag nodig om bestanden te delen</string>
 	<string name="permission_revoked_re_request_permission">Voidbox heeft geen toegang meer tot deze locatie. Selecteer de map opnieuw om de toegangsrechten te herstellen.</string>
 	<string name="snack_bar_action_title_settings">Instellingen</string>
 	<string name="snack_bar_action_title_search">Zoeken</string>
@@ -105,27 +56,18 @@
 	<string name="snack_bar_action_title_sort_oldest">Oudste eerst</string>
 	<string name="snack_bar_action_title_sort_biggest">Grootste eerst</string>
 	<string name="snack_bar_action_title_sort_smallest">Kleinste eerst</string>
-	<string name="snack_bar_cryptomator_variants_title">Lees meer</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud niet in de lijst?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Toevoegen aan Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Nieuwe kluis aanmaken</string>
 	<string name="screen_vault_list_action_add_existing_vault">Bestaande kluis toevoegen</string>
 	<string name="screen_vault_list_vault_action_delete">Verwijderen</string>
-	<string name="screen_vault_list_vault_creation_hint">Klik hier om een nieuwe kluis aan te maken</string>
 	<string name="screen_vault_list_change_password_successful">Wachtwoord succesvol gewijzigd</string>
-	<string name="screen_vault_list_sale_promo_banner">🔥 Levenslange licentie geeft nu %1$d%% korting tot %2$s</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Wijs af</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Kluis</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Selecteer de hoofdsleutel of het kluisbestand</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Plaats hier</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Kluis naam: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Verplaats %1$s naar</item>
-		<item quantity="other">%2$d items verplaatsen naar</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Verplaatsen</string>
 	<string name="screen_file_browser_msg_empty_folder">Lege map</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s geleden gewijzigd</string>
@@ -141,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Bestand geëxporteerd</string>
 	<string name="screen_file_browser_msg_files_exported">Geëxporteerde bestanden</string>
 	<string name="screen_file_browser_nothing_to_export">Niets te exporteren</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Aanmaken download map mislukt</string>
 	<string name="screen_file_browser_node_action_share">Delen</string>
 	<string name="screen_file_browser_node_action_rename">Wijzig naam</string>
 	<string name="screen_file_browser_node_action_edit_text">Bewerken</string>
@@ -170,9 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Cloud service</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Kies een locatie</string>
-	<string name="screen_cloud_connections_no_connections">Klik hier om locaties toe te voegen</string>
-	<string name="screen_cloud_connections_msg_no_sharepoint_drives">Geen schijven beschikbaar.</string>
-	<string name="screen_cloud_connections_msg_sharepoint_site_not_found">De SharePoint site kon niet worden gevonden. Controleer de URL.</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server lijkt niet WebDAV compatibel te zijn</string>
 	<string name="screen_cloud_local_error_no_content_provider">Geen bestandsbeheerder gevonden die het openen van mappen ondersteunt</string>
 	<!-- ## screen: webdav settings -->
@@ -239,8 +177,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Video\'s uploaden</string>
 	<string name="screen_settings_auto_photo_upload_title">Automatisch te uploaden bestanden opslaan in&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox website</string>
-	<string name="screen_settings_mastodon_label">Volg ons op Mastodon</string>
-	<string name="screen_settings_facebook_label">Vind ons leuk op Facebook</string>
 	<string name="screen_settings_section_legal">Juridisch</string>
 	<string name="screen_settings_licenses_label">Licenties</string>
 	<string name="screen_settings_license_terms_label">Licentievoorwaarden</string>
@@ -249,7 +185,6 @@
 	<string name="screen_settings_debug_mode_label">Foutopsporingsmodus</string>
 	<string name="screen_settings_error_report_label">Logbestand versturen</string>
 	<string name="screen_settings_error_report_failed">Verzenden mislukt</string>
-	<string name="screen_settings_security_label">Beveiligingstips</string>
 	<string name="screen_settings_section_version">Versie</string>
 	<string name="screen_settings_advanced_settings">Geavanceerde opties</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Workaround voor het openen van Microsoft-bestanden</string>
@@ -260,7 +195,6 @@
 	<string name="screen_settings_keep_unlocked_while_editing_files_summary">Houd kluizen ontgrendeld tijdens het bewerken van bestanden</string>
 	<!-- ## screen: cloud settings -->
 	<string name="screen_cloud_settings_onedrive_connections">OneDrive verbindingen</string>
-	<string name="screen_cloud_settings_sharepoint_connections">SharePoint Verbindingen</string>
 	<string name="screen_cloud_settings_webdav_connections">WebDAV verbindingen</string>
 	<string name="screen_cloud_settings_pcloud_connections">pCloud verbindingen</string>
 	<string name="screen_cloud_settings_s3_connections">S3 verbindingen</string>
@@ -271,19 +205,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s kon niet worden geverifieerd.</string>
 	<string name="screen_update_pcloud_connections_title">PCloud inloggegevens bijwerken</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varianten van Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Ga naar de F-Droid opslagplek</string>
-	<string name="screen_cryptomator_variants_lite_description">Uitgesloten omdat deze API-sleutels vereisen.</string>
-	<string name="screen_cryptomator_variants_lite_install">Installeren</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Uitgesloten omdat het private afhankelijkheden bevat.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Voeg Voidbox-repository toe aan de F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Toevoegen</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Installeer Voidbox met behulp van F-Droid.\nAls een niet gevonden fout wordt weergegeven, wacht dan tot de F-Droid synchronisatie is voltooid.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Bevat private afhankelijkheden.</string>
-	<string name="screen_cryptomator_variants_installation_hint">De overgang van of naar de hoofdvariant F-Droid repository vereist een nieuwe installatie van de app.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Annuleren</string>
 	<string name="dialog_enter_password_positive_button">Ontgrendel</string>
@@ -297,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Kluis %1$s niet gevonden</string>
 	<string name="dialog_vault_not_found_message">De kluis is hernoemd, verplaatst of verwijderd. Verwijder deze kluis uit de lijst en voeg opnieuw toe om verder te gaan. Nu verwijderen?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Verwijderen</string>
-	<string name="dialog_existing_file_title">Bestand bestaat al</string>
-	<string name="dialog_existing_file_positive_button">Vervangen</string>
-	<string name="dialog_existing_file_message">Een bestand met de naam \'%1$s\' bestaat al.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Bestaande overslaan</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Vervang alles</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Vervang bestaande</string>
@@ -362,17 +280,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Aandacht</string>
 	<string name="dialog_debug_mode_positive_button">Inschakelen</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Door een bug in Microsoft apps moet het te bewerken bestand gedeeld worden met deze apps in een publieke mediamap op je apparaat. Nadat Voidbox is hervat, wordt het publiek toegankelijke bestand weer verwijderd, maar Voidbox kan niet controleren wat er in de tussentijd met dit bestand is gebeurd. Zorg ervoor dat u zich bewust bent van dit effect wanneer u deze optie activeert. Dit geldt alleen voor Microsoft bestandstypen.\n\nVoidbox zal herstarten na activering.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Deze instelling is een beveiligingsfunctie en voorkomt dat andere apps gebruikers misleiden en hen dingen laten doen die ze niet willen doen.\n\nDoor deze instelling uit te schakelen, bevestigt u dat u <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">op de hoogte bent van de risico\'s</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Deze instelling is een beveiligingsfunctie en voorkomt dat andere apps gebruikers misleiden en hen dingen laten doen die ze niet willen doen.\n\nDoor deze instelling uit te schakelen, bevestigt u dat u op de hoogte bent van de risico\'s.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Aandacht</string>
 	<string name="dialog_disable_app_obscured_positive_button">Uitschakelen</string>
 	<string name="dialog_app_is_obscured_info_title">App is naar de achtergrond gewezen</string>
-	<string name="dialog_app_is_obscured_info_hint">Een andere app geeft iets weer boven Voidbox (bijvoorbeeld een blauwlichtfilter of nachtmodus app). Om veiligheidsredenen is Voidbox uitgeschakeld.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Hoe Voidbox in te schakelen</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Een andere app geeft iets weer boven Voidbox (bijvoorbeeld een blauwlichtfilter of nachtmodus app). Om veiligheidsredenen is Voidbox uitgeschakeld.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Sluiten</string>
 	<string name="dialog_vaults_removed_during_migration_title">Voeg de kluis voor %1\'s cloud opnieuw toe</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Tijdens het migreren naar deze app versie moeten we de volgende kluizen verwijderen uit de app:\n%2s \n\nDe kluizen worden niet uit de cloud verwijderd, maar alleen uit deze app. Sorry voor het ongemak, voeg deze kluizen opnieuw toe om deze te blijven gebruiken.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Kluis is hoofdmap van de cloud-verbinding</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Maak een nieuwe cloud-verbinding waarbij je ten minste de bovenliggende map van deze kluis selecteert als hoofdmap om deze kluis toe te voegen.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Deze instelling is een beveiligingsfunctie en voorkomt dat andere apps gebruikers misleiden en hen dingen laten doen die ze niet willen doen.\n\nDoor deze instelling uit te schakelen, bevestigt u dat u <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">op de hoogte bent van de risico\'s</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Deze instelling is een beveiligingsfunctie en voorkomt dat andere apps gebruikers misleiden en hen dingen laten doen die ze niet willen doen.\n\nDoor deze instelling uit te schakelen, bevestigt u dat u op de hoogte bent van de risico\'s.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Weet je zeker dat je deze cloud verbinding wilt verwijderen?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Deze actie zal de cloud-verbinding en alle kluizen van deze cloud verwijderen.</string>
 	<string name="dialog_confirm_delete_multiple_title">Verwijder %1$d items?</string>
@@ -381,21 +299,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dit zal alle inhoud van de map verwijderen. Weet u zeker dat u deze map wilt verwijderen?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrische authenticatie functie gedeactiveerd</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Omdat de sleutel niet geldig is, is de biometrische authenticatie functie gedeactiveerd. Open de Voidbox instellingen om deze opnieuw in te schakelen.</string>
-	<string name="dialog_enter_license_title">Geef een geldige licentie op</string>
-	<string name="dialog_enter_license_content">U heeft Voidbox gedownload zonder Google Play Store te gebruiken. Geef een geldige licentie in. Een geldige licentie kan worden gekocht op <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">De opgegeven licentie is niet geldig. Zorg ervoor dat u deze correct hebt ingevoerd.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">De verstrekte sleutel is een desktop supportercertificaat. Voer een geldige licentie in.</string>
-	<string name="dialog_enter_license_no_content">Geen licentie ingegeven. Voer een geldige licentie in.</string>
-	<string name="dialog_enter_license_decline_button">Afsluiten</string>
-	<string name="dialog_license_confirmation_title">Licentie bevestiging</string>
-	<string name="dialog_license_confirmation_message">Bedankt %1$s voor het ingeven van uw geldige licentie.</string>
-	<string name="dialog_update_available_title">Update beschikbaar</string>
-	<string name="dialog_update_available_message">Werk Voidbox bij naar de laatste versie. Door op OK te drukken, downloaden we de app op de achtergrond en vragen we je om deze te installeren.</string>
-	<string name="dialog_update_available_update">Nu bijwerken</string>
-	<string name="dialog_update_available_download_site">Ga naar Download pagina</string>
-	<string name="dialog_update_available_cancel">Later</string>
-	<string name="dialog_download_update_title">Bezig met downloaden</string>
-	<string name="dialog_download_update_message">Laatste versie van Voidbox downloaden</string>
 	<string name="dialog_sym_link_title">Map is een symbolische link</string>
 	<string name="dialog_sym_link_message">U kunt niet naar deze symbolische link navigeren</string>
 	<string name="dialog_sym_link_back_button">Terug</string>
@@ -404,22 +307,9 @@
 	<string name="dialog_no_more_images_to_display">Geen afbeeldingen meer om weer te geven&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Gebruiksgegevens van \'%1$s\' bijgewerkt</string>
 	<string name="dialog_pcloud_credentials_updated">Als je een nieuwe pCloud account probeerde toe te voegen, klik dan op deze url <a href="https://www.pcloud.com">www.pcloud. om</a>, log de huidige account uit en klik opnieuw op de \'+\' in deze app om een nieuwe cloud verbinding te maken.</string>
-	<string name="dialog_enter_sharepoint_url_title">Voer SharePoint URL in</string>
-	<string name="dialog_enter_sharepoint_url_hint">URL SharePoint site</string>
-	<string name="dialog_enter_sharepoint_url_format">Vul het adres in van je SharePoint site, bijvoorbeeld https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_enter_sharepoint_url_invalid">Dit is niet het adres van een SharePoint site. Voer er een in zoals https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_choose_sharepoint_drive_title">Selecteer schijf</string>
-	<string name="dialog_choose_sharepoint_drive_hint">Selecteer de SharePoint schijf waarmee u wilt werken.</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Migratie van kluis wachtwoord is vereist</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Als gevolg van verbeteringen in veiligheid vragen we u per kluis tweemaal om uw biometrische authenticatie om deze te versleutelen. Dit is nodig om je wachtwoorden met de nieuwste technologie te blijven beschermen. Indien je dit niet wilt, worden de opgeslagen wachtwoorden verwijderd.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migreren</string>
-	<string name="dialog_restore_successful_title">Herstellen geslaagd</string>
-	<string name="dialog_restore_successful_message">Uw aankoop is hersteld en is nu actief op dit apparaat.</string>
-	<string name="dialog_no_full_version_title">Geen volledige versie</string>
-	<string name="dialog_no_full_version_message">We konden geen bestaande aankoop op dit Google-account vinden.</string>
-	<string name="dialog_restore_failed_title">Herstel mislukt</string>
-	<string name="dialog_restore_failed_message">We konden de Play Store niet bereiken. Controleer de verbinding en probeer opnieuw.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox heeft toegang tot opslag nodig om lokale kluizen te kunnen gebruiken</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox heeft toegang tot opslag nodig om automatisch uploaden van foto\'s te kunnen gebruiken</string>
 	<string name="permission_snackbar_notifications">Voidbox heeft notificatie toegang nodig om een voorbeeld van de kluis status weer te geven</string>
 	<!-- # error reports -->
@@ -468,28 +358,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Aantikken om de authenticatie te vernieuwen.</string>
 	<string name="notification_open_writable_file_title">Open schrijfbaar bestand</string>
 	<string name="notification_open_writable_file_message">Kluis blijft ontgrendeld tot het bewerken voltooid is</string>
-	<string name="notification_update_check_finished_latest">Laatste versie geïnstalleerd</string>
 	<string name="notification_authenticating">Verifiëren&#8230;</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Bewaar recent geopende bestanden versleuteld en lokaal op het apparaat voor later hergebruik</string>
 	<string name="screen_settings_lru_cache_size">Totale cache grootte</string>
 	<string name="screen_settings_clear_lru_cache_size">Cache leegmaken</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Wijzigingen worden toegepast bij het opnieuw opstarten van de app</string>
-	<string name="screen_settings_license_title_unlock">Volledige versie ontgrendelen</string>
-	<string name="screen_settings_license_title_unlocked">Volledige Versie</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_license_summary_write_access">Schrijftoegang ontgrendeld!</string>
-	<string name="screen_settings_license_summary_tap_to_unlock">Tik om schrijftoegang te ontgrendelen</string>
-	<string name="screen_settings_license_summary_write_access_mail">Schrijf toegang voor %1$s</string>
-	<string name="screen_settings_manage_subscription">Abonnement beheren</string>
-	<string name="screen_settings_upgrade_to_lifetime">Upgrade naar Levenslang</string>
-	<string name="dialog_trial_expired_title">Proefperiode verlopen</string>
-	<string name="dialog_trial_expired_message">Je gratis proefperiode is beëindigd. Je kunt doorgaan in alleen-lezen modus of de volledige versie ontgrendelen.</string>
-	<string name="dialog_trial_expired_unlock">Volledige versie ontgrendelen</string>
-	<string name="dialog_trial_expired_continue_read_only">Ga verder in alleen-lezen modus</string>
-	<string name="dialog_settings_update_check_interval_title">Update interval</string>
-	<string name="screen_settings_check_updates">Controleren op updates</string>
-	<string name="screen_settings_last_check_updates">Laatst uitgevoerd %1$s</string>
 	<string name="dialog_cache_size_title">Cachegrootte per Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Onmiddellijk</string>
@@ -510,6 +384,4 @@
 	<string name="follow_system">Automatisch (systeemthema)</string>
 	<string name="light">Licht</string>
 	<string name="dark">Donker</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Een keer per dag</string>
 </resources>

@@ -6,9 +6,11 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.ViewGroup
+import androidx.viewbinding.ViewBinding
 import com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView
 import org.cryptomator.domain.CloudNode
 import org.cryptomator.presentation.R
+import org.cryptomator.presentation.databinding.ItemBrowseFilesGridBinding
 import org.cryptomator.presentation.databinding.ItemBrowseFilesNodeBinding
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings.NavigationMode.BROWSE_FILES
@@ -23,7 +25,7 @@ import org.cryptomator.presentation.model.comparator.CloudNodeModelDateOldestFir
 import org.cryptomator.presentation.model.comparator.CloudNodeModelNameAZComparator
 import org.cryptomator.presentation.model.comparator.CloudNodeModelSizeBiggestFirstComparator
 import org.cryptomator.presentation.model.comparator.CloudNodeModelSizeSmallestFirstComparator
-import org.cryptomator.presentation.ui.adapter.BrowseFilesAdapter.VaultContentViewHolder
+import org.cryptomator.presentation.ui.adapter.BrowseFilesAdapter.NodeViewHolder
 import org.cryptomator.presentation.util.DateHelper
 import org.cryptomator.presentation.util.FileIcon
 import org.cryptomator.presentation.util.FileSizeHelper
@@ -35,6 +37,9 @@ import android.graphics.Bitmap
 import android.widget.ImageView
 import org.cryptomator.presentation.util.OfflineFiles
 import org.cryptomator.presentation.util.ThumbnailCache
+import org.cryptomator.presentation.util.ThumbnailSize
+import java.util.Collections
+import java.util.WeakHashMap
 
 class BrowseFilesAdapter @Inject
 constructor(
@@ -44,7 +49,7 @@ constructor(
 	private val sharedPreferencesHandler: SharedPreferencesHandler, //
 	private val thumbnailCache: ThumbnailCache, //
 	private val offlineFiles: OfflineFiles
-) : RecyclerViewBaseAdapter<CloudNodeModel<*>, BrowseFilesAdapter.ItemClickListener, VaultContentViewHolder, ItemBrowseFilesNodeBinding>(CloudNodeModelNameAZComparator()), FastScrollRecyclerView.SectionedAdapter {
+) : RecyclerViewBaseAdapter<CloudNodeModel<*>, BrowseFilesAdapter.ItemClickListener, NodeViewHolder, ViewBinding>(CloudNodeModelNameAZComparator()), FastScrollRecyclerView.SectionedAdapter {
 
 	private var chooseCloudNodeSettings: ChooseCloudNodeSettings? = null
 	private var navigationMode: ChooseCloudNodeSettings.NavigationMode? = null
@@ -52,12 +57,29 @@ constructor(
 	private val isInSelectionMode: Boolean
 		get() = chooseCloudNodeSettings != null
 
-	override fun createViewHolder(binding: ItemBrowseFilesNodeBinding, viewType: Int): VaultContentViewHolder {
-		return VaultContentViewHolder(binding)
+	/** Cells of the grid instead of rows of the list; see BrowseFilesLayout. */
+	var showsGrid: Boolean = false
+		set(value) {
+			if (field != value) {
+				field = value
+				notifyDataSetChanged()
+			}
+		}
+
+	override fun getItemViewType(position: Int): Int = if (showsGrid) VIEW_TYPE_GRID else VIEW_TYPE_LIST
+
+	override fun createViewHolder(binding: ViewBinding, viewType: Int): NodeViewHolder {
+		return when (binding) {
+			is ItemBrowseFilesGridBinding -> GridViewHolder(binding)
+			else -> VaultContentViewHolder(binding as ItemBrowseFilesNodeBinding)
+		}
 	}
 
-	override fun getItemBinding(inflater: LayoutInflater, parent: ViewGroup?, viewType: Int): ItemBrowseFilesNodeBinding {
-		return ItemBrowseFilesNodeBinding.inflate(inflater, parent, false)
+	override fun getItemBinding(inflater: LayoutInflater, parent: ViewGroup?, viewType: Int): ViewBinding {
+		return when (viewType) {
+			VIEW_TYPE_GRID -> ItemBrowseFilesGridBinding.inflate(inflater, parent, false)
+			else -> ItemBrowseFilesNodeBinding.inflate(inflater, parent, false)
+		}
 	}
 
 	fun addOrReplaceCloudNode(cloudNodeModel: CloudNodeModel<*>) {
@@ -120,7 +142,91 @@ constructor(
 		}
 	}
 
-	inner class VaultContentViewHolder internal constructor(private val binding: ItemBrowseFilesNodeBinding) : RecyclerViewBaseAdapter<CloudNodeModel<*>, BrowseFilesAdapter.ItemClickListener, VaultContentViewHolder, ItemBrowseFilesNodeBinding>.ItemViewHolder(binding.root) {
+	// holders bound to a node: on screen, or kept aside by the recycler view (just scrolled off, or bound ahead of a
+	// scroll), which comes back without binding them again; weak, as the recycler view may drop one unannounced
+	private val boundHolders = Collections.newSetFromMap(WeakHashMap<NodeViewHolder, Boolean>())
+
+	override fun onBindViewHolder(holder: NodeViewHolder, position: Int) {
+		super.onBindViewHolder(holder, position)
+		boundHolders.add(holder)
+	}
+
+	override fun onViewRecycled(holder: NodeViewHolder) {
+		boundHolders.remove(holder)
+	}
+
+	/** The holders bound to [node], also those not on screen, so that a thumbnail arriving for one is there when it returns. */
+	fun boundHoldersOf(node: CloudNodeModel<*>): List<NodeViewHolder> {
+		val position = positionOf(node)
+		return if (position < 0) emptyList() else boundHolders.filter { it.bindingAdapterPosition == position }
+	}
+
+	// the details line of a file row (size • date); a grid cell gives it to screen readers
+	private fun fileDetails(cloudFile: CloudFileModel): String {
+		val formattedFileSize = fileSizeHelper.getFormattedFileSize(cloudFile.size)
+		val formattedModifiedDate = dateHelper.getFormattedModifiedDate(cloudFile.modified)
+
+		return if (formattedFileSize != null) {
+			if (formattedModifiedDate != null) {
+				"$formattedFileSize • $formattedModifiedDate"
+			} else {
+				formattedFileSize
+			}
+		} else formattedModifiedDate ?: ""
+	}
+
+	/** A row of the list or a cell of the grid. */
+	abstract inner class NodeViewHolder(itemView: View) : RecyclerViewBaseAdapter<CloudNodeModel<*>, BrowseFilesAdapter.ItemClickListener, NodeViewHolder, ViewBinding>.ItemViewHolder(itemView) {
+
+		abstract fun showProgress(progress: ProgressModel?)
+
+		abstract fun hideProgress()
+
+		abstract fun showThumbnail(thumbnail: Bitmap, size: ThumbnailSize)
+
+		abstract fun selectNode(checked: Boolean)
+	}
+
+	inner class GridViewHolder internal constructor(binding: ItemBrowseFilesGridBinding) : NodeViewHolder(binding.root) {
+
+		private val cell = BrowseFilesGridCell(binding, gridCellHost)
+
+		override fun bind(position: Int) {
+			cell.bind(getItem(position))
+		}
+
+		override fun showProgress(progress: ProgressModel?) = cell.showProgress(progress)
+
+		override fun hideProgress() = cell.hideProgress()
+
+		override fun showThumbnail(thumbnail: Bitmap, size: ThumbnailSize) = cell.showThumbnail(thumbnail, size)
+
+		override fun selectNode(checked: Boolean) = cell.selectNode(checked)
+	}
+
+	private val gridCellHost = object : BrowseFilesGridCell.Host {
+
+		override val listener: ItemClickListener
+			get() = callback
+
+		override val selecting: Boolean
+			get() = isNavigationMode(SELECT_ITEMS)
+
+		override fun selectedCount(): Int = selectedCloudNodes().size
+
+		override fun peekThumbnail(file: CloudFileModel, size: ThumbnailSize): Bitmap? = thumbnailCache.peek(file, size)
+
+		override fun isOffline(file: CloudFileModel): Boolean = offlineFiles.isOffline(file)
+
+		override fun detailsOf(file: CloudFileModel): String = fileDetails(file)
+
+		override fun iconFor(node: CloudNodeModel<*>): Int = when (node) {
+			is CloudFileModel -> FileIcon.fileIconFor(node.name, fileUtil).iconResource
+			else -> R.drawable.ic_folder_filled
+		}
+	}
+
+	inner class VaultContentViewHolder internal constructor(private val binding: ItemBrowseFilesNodeBinding) : NodeViewHolder(binding.root) {
 
 		private var uiState: UiStateTest? = null
 
@@ -143,11 +249,11 @@ constructor(
 
 		private fun bindNodeImage(node: CloudNodeModel<*>) {
 			if (node is CloudFileModel && (node.icon == FileIcon.IMAGE || node.icon == FileIcon.MOVIE)) {
-				thumbnailCache.peek(node)?.let {
-					showThumbnail(it)
+				thumbnailCache.peek(node, ThumbnailSize.LIST)?.let {
+					showThumbnail(it, ThumbnailSize.LIST)
 					return
 				}
-				callback.onThumbnailRequested(node)
+				callback.onThumbnailRequested(node, ThumbnailSize.LIST)
 			}
 			showIcon(bindCloudNodeImage(node))
 		}
@@ -158,7 +264,10 @@ constructor(
 			binding.cloudNodeImage.setImageResource(icon)
 		}
 
-		fun showThumbnail(thumbnail: Bitmap) {
+		override fun showThumbnail(thumbnail: Bitmap, size: ThumbnailSize) {
+			if (size != ThumbnailSize.LIST) {
+				return
+			}
 			binding.cloudNodeImage.scaleType = ImageView.ScaleType.CENTER_CROP
 			binding.cloudNodeImage.setImageBitmap(thumbnail)
 		}
@@ -275,20 +384,7 @@ constructor(
 			itemView.isActivated = cloudNodeModel.isSelected
 		}
 
-		private fun fileDetails(cloudFile: CloudFileModel): String {
-			val formattedFileSize = fileSizeHelper.getFormattedFileSize(cloudFile.size)
-			val formattedModifiedDate = dateHelper.getFormattedModifiedDate(cloudFile.modified)
-
-			return if (formattedFileSize != null) {
-				if (formattedModifiedDate != null) {
-					"$formattedFileSize • $formattedModifiedDate"
-				} else {
-					formattedFileSize
-				}
-			} else formattedModifiedDate ?: ""
-		}
-
-		fun showProgress(progress: ProgressModel?) {
+		override fun showProgress(progress: ProgressModel?) {
 			bound?.progress = progress
 			when {
 				progress?.state() === COMPLETED -> hideProgress()
@@ -342,7 +438,7 @@ constructor(
 			}
 		}
 
-		fun hideProgress() {
+		override fun hideProgress() {
 			uiState?.let { switchTo(it.details()) }
 			bound?.progress = null
 		}
@@ -354,7 +450,7 @@ constructor(
 			}
 		}
 
-		fun selectNode(checked: Boolean) {
+		override fun selectNode(checked: Boolean) {
 			binding.itemCheckBox.isChecked = checked
 			itemView.isActivated = checked
 		}
@@ -499,7 +595,7 @@ constructor(
 
 		fun onSelectedNodesChanged(selectedNodes: Int)
 
-		fun onThumbnailRequested(file: CloudFileModel)
+		fun onThumbnailRequested(file: CloudFileModel, size: ThumbnailSize)
 	}
 
 	override fun getSectionName(position: Int): String {
@@ -517,5 +613,11 @@ constructor(
 			is CloudNodeModelSizeBiggestFirstComparator, is CloudNodeModelSizeSmallestFirstComparator -> formattedFileSize ?: node.name.first().toString()
 			else -> all[position].name.first().toString()
 		}
+	}
+
+	private companion object {
+
+		const val VIEW_TYPE_LIST = 0
+		const val VIEW_TYPE_GRID = 1
 	}
 }

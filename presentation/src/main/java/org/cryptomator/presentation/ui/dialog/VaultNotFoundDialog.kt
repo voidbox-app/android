@@ -35,6 +35,7 @@ class VaultNotFoundDialog private constructor(private val context: Context) {
 				}
 			}
 			.create()
+			.let { DialogWindowProtection.protect(it, context) }
 			.show()
 	}
 

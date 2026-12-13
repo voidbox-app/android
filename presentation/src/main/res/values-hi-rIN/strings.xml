@@ -17,26 +17,19 @@
 	<string name="error_cloud_already_exists">क्लाउड पहले से ही मौजूद है।</string>
 	<string name="error_activity_not_found">कृपया एक ऐप डाउनलोड करें जो इस फाइल को खोल सकता है।</string>
 	<string name="error_server_not_found">सर्वर नहीं मिला।</string>
-	<string name="error_device_policy_manager_not_found">कृपया अपने डिवाइस की सेटिंग्स खोलें और स्क्रीन लॉक को सेट करें।</string>
 	<string name="error_export_illegal_file_name">फाइल का निर्यात नहीं हो पाया है। फाइल के नाम से विशेष पात्रों को निकाल कर निर्यात करने की कोशिश करें।</string>
 	<string name="error_name_contains_invalid_characters">नाम में विशेष वर्ण नहीं हो सकते।</string>
 	<string name="error_names_contains_invalid_characters">फ़ाइल नामों में विशेष वर्ण नहीं हो सकते हैं।</string>
 	<string name="error_vault_name_contains_invalid_characters">वॉल्ट के नाम में विशेष वर्ण नहीं हो सकते हैं।</string>
-	<string name="error_general_update">अपडेट की जांच नहीं कर पाए। साधारण गलती हुई है।</string>
-	<string name="error_hash_mismatch_update">अपडेट की जांच नहीं कर पाए। परिकलित हैश अपलोड की गई फ़ाइल से मेल नहीं खाती।</string>
-	<string name="error_update_no_internet">अपडेट की जांच सफल। कोई इंटरनेट कनेक्शन नहीं है।</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV पासवर्ड को डिक्रिप्ट करने में विफल, कृपया सेटिंग्स में फिर से जोड़ें</string>
 	<string name="error_play_services_not_available">Google Play सेवाएं स्थापित नहीं हैं</string>
-	<string name="error_biometric_auth_aborted">बायोमेट्रिक प्रमाणीकरण निरस्त</string>
 	<string name="error_vault_version_mismatch">%1$s में निर्दिष्ट किया हुआ अनुवाद संख्या %2$s से भिन्न है |</string>
 	<string name="error_vault_key_invalid">%1$s इस %2$s से मेल नहीं खाता |</string>
 	<string name="error_vault_config_loading">वॉल्ट कॉन्फ़िगरेशन लोड करते समय सामान्य त्रुटि</string>
 	<string name="error_file_not_found_after_opening_using_3party">Voidbox पर वापस जाने के बाद स्थानीय फ़ाइल अब मौजूद नहीं है। संभावित परिवर्तनों को वापस क्लाउड पर प्रचारित नहीं किया जा सकता है।</string>
 	<string name="error_no_such_bucket">ऐसी कोई बकेट नहीं है।</string>
 	<string name="error_masterkey_location_not_supported">व्यक्तिगत मास्टरकी स्थान का सपोर्ट अभीतक उपलब्ध नहीं हैं |</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid एप्लिकेशन के साथ संचार करने में विफल। स्थापित नहीं है?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">स्वागत है</string>
 	<string name="screen_welcome_continue_button">जारी रखें</string>
 	<string name="next">अगला</string>
 	<string name="back">पीछे जाएं</string>
@@ -45,9 +38,6 @@
 	<string name="cloud_names_local_storage">स्थानीय भंडार</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox को निर्यात फ़ाइलों के लिए भंडारण पहुंच की आवश्यकता है</string>
-	<string name="permission_message_upload_file">Voidbox को फाइल अपलोड करने के लिए स्टोरेज एक्सेस की आवश्यकता होती है</string>
-	<string name="permission_message_share_file">Voidbox को फाइलों को साझा करने के लिए स्टोरेज एक्सेस की आवश्यकता होती है</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ने इस स्थान तक पहुँचने की अनुमति खो दी है। अनुमति को पुनर्स्थापित करने के लिए कृपया इस फ़ोल्डर को फिर से चुनें।</string>
 	<string name="snack_bar_action_title_settings">सेटिंग्स</string>
 	<string name="snack_bar_action_title_search">खोज करें</string>
@@ -60,25 +50,17 @@
 	<string name="snack_bar_action_title_sort_oldest">सबसे पुराना पहले</string>
 	<string name="snack_bar_action_title_sort_biggest">सबसे बड़ा पहले</string>
 	<string name="snack_bar_action_title_sort_smallest">सबसे छोटा पहले</string>
-	<string name="snack_bar_cryptomator_variants_title">अधिक जानकारी के लिए पढ़ें ।</string>
-	<string name="snack_bar_cryptomator_variants_hint">क्लॉउड सूची में नहीं हैं |</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">क्रिप्टोमेटर में जोड़ें</string>
 	<string name="screen_vault_list_action_create_new_vault">नयी वॉल्ट बनाए</string>
 	<string name="screen_vault_list_action_add_existing_vault">मौजूदा वॉल्ट ऐड करें</string>
 	<string name="screen_vault_list_vault_action_delete">हटाएँ</string>
-	<string name="screen_vault_list_vault_creation_hint">नया तिजोरी बनाने के लिए यहां टैप करें।</string>
 	<string name="screen_vault_list_change_password_successful">पासवर्ड सफलतापूर्वक बदला गया।</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">खारिज करें</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">गुप्त तिजोरी</string>
 	<string name="screen_file_browser_create_new_vault_button_text">यहाँ रखें</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">वॉल्ट का नाम: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">फ़ाइल को %1$s यहां ले जाएं</item>
-		<item quantity="other">%2$d दस्तावेज को यहां ले जाएं |</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">मूव करें</string>
 	<string name="screen_file_browser_msg_empty_folder">खाली फ़ोल्डर</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s पहले बदला गया</string>
@@ -94,7 +76,6 @@
 	<string name="screen_file_browser_msg_file_exported">दस्तावेज निर्यात हुआ</string>
 	<string name="screen_file_browser_msg_files_exported">दस्तावेज निर्यात हुए</string>
 	<string name="screen_file_browser_nothing_to_export">निर्यात करने के लिए कुछ भी नहीं</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">डाउनलोड डिरेक्टररी बनाना विफल हुआ |</string>
 	<string name="screen_file_browser_node_action_share">साझा करें</string>
 	<string name="screen_file_browser_node_action_rename">नाम बदलें</string>
 	<string name="screen_file_browser_node_action_edit_text">संपादित करें</string>
@@ -123,7 +104,6 @@
 	<string name="screen_choose_cloud_service_title">क्लाउड सेवा</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">स्थान चुनें |</string>
-	<string name="screen_cloud_connections_no_connections">खाता खोलने के लिए यहाँ दबाएँ |</string>
 	<string name="screen_cloud_error_webdav_not_supported">सर्वर वेबडेव (WebDAV) के साथ अनुरूप नहीं है |</string>
 	<string name="screen_cloud_local_error_no_content_provider">ऐसा कोई फ़ाइल प्रबंधक नहीं मिला जो निर्देशिका खोलने का समर्थन करता हो</string>
 	<!-- ## screen: webdav settings -->
@@ -190,7 +170,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">वीडियो अपलोड करें</string>
 	<string name="screen_settings_auto_photo_upload_title">अपने आप अपलोड हुए फ़ाइलें को &#8230; में जमा करे</string>
 	<string name="screen_settings_website_label">क्रिप्टोमेटर वेबसाइट</string>
-	<string name="screen_settings_facebook_label">हमें फ़ेसबुक पर लाइक करें</string>
 	<string name="screen_settings_section_legal">कानूनी</string>
 	<string name="screen_settings_licenses_label">लाइसेंस</string>
 	<string name="screen_settings_license_terms_label">लाइसेंस की शर्तें</string>
@@ -199,7 +178,6 @@
 	<string name="screen_settings_debug_mode_label">डीबग मोड</string>
 	<string name="screen_settings_error_report_label">लॉग फ़ाइल भेजें</string>
 	<string name="screen_settings_error_report_failed">भेजने में विफल हुआ हैं |</string>
-	<string name="screen_settings_security_label">सुरक्षा के संकेत |</string>
 	<string name="screen_settings_section_version">संस्करण</string>
 	<string name="screen_settings_advanced_settings">एडवांस्ड सेटिंग्स</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">माइक्रोसॉफ्ट फ़ाइल खुलनेका वैकल्पिक हल |</string>
@@ -220,18 +198,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s को प्रमाणित नहीं किया जा सका |</string>
 	<string name="screen_update_pcloud_connections_title">pCloud क्रेडेंशियल अपडेट करें</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">क्रिप्टोमेटर के प्रकार</string>
-	<string name="screen_cryptomator_variants_lite_title">मुख्य F-Droid संग्रह</string>
-	<string name="screen_cryptomator_variants_lite_description">एपीआई की (API key) की आवश्यकता के कारण छोड़ा गया है |</string>
-	<string name="screen_cryptomator_variants_lite_install">इंस्टॉल करें</string>
-	<string name="screen_cryptomator_variants_fdroid_title">क्रिप्टोमेटर एफ-ड्रॉयड (F-Droid) संग्रह</string>
-	<string name="screen_cryptomator_variants_fdroid_description">मालिकाना निर्भरता के वजेसे छोड़ा गया हैं |</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">क्रिप्टोमेटर संग्रह F-Droid ऐप में जोड़ें |</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">जोड़िये</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">F-Droid का उपयोग करके क्रिप्टोमेटर स्थापित करें।\nयदि कोई त्रुटि नहीं मिली, तो F-Droid सिंक्रनाइज़ेशन समाप्त होने तक प्रतीक्षा करें।</string>
-	<string name="screen_cryptomator_variants_website_title">वेबसाइट</string>
-	<string name="screen_cryptomator_variants_website_description">मालिकाना निर्भरताएँ शामिल हैं।</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">रद्द करें</string>
 	<string name="dialog_enter_password_positive_button">अनलॉक करें</string>
@@ -245,9 +211,6 @@
 	<string name="dialog_vault_not_found_title">तिजोरी %1$s नहीं मिली |</string>
 	<string name="dialog_vault_not_found_message">तिजोरी का नाम बदल दिया गया है, स्थानांतरित कर दिया गया है या हटा दिया गया है। इस वॉल्ट को सूची से हटाएं और आगे बढ़ने के लिए इसे फिर से जोड़ें। अभी हटाएं?</string>
 	<string name="dialog_vault_not_found_positive_button_text">हटाएँ</string>
-	<string name="dialog_existing_file_title">फ़ाइल पहले से ही मौजूद है</string>
-	<string name="dialog_existing_file_positive_button">फ़ाइलो को बदलें</string>
-	<string name="dialog_existing_file_message">\'%1$s\' नाम की फ़ाइल पहले से मौजूद है।</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">मौजूदा फ़ाइलो को छोड़ें</string>
 	<string name="dialog_replace_positive_button_all_files_exist">सभी फ़ाइलो को बदलें</string>
 	<string name="dialog_replace_positive_button_some_files_exist">मौजूदा फ़ाइलें बदलें</string>
@@ -289,10 +252,6 @@
 	<string name="dialog_http_security_checkbox">HTTPS में बदलें</string>
 	<string name="dialog_http_security_title">HTTPS का उपयोग करें?</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">बंद करें</string>
-	<string name="dialog_enter_license_decline_button">रद्द करें</string>
-	<string name="dialog_update_available_cancel">बाद में</string>
-	<string name="dialog_download_update_title">डाउनलोड चल रहा है।</string>
-	<string name="dialog_download_update_message">क्रिप्टोमेटर का नवीनतम संस्करण डाउनलोड हो रहा है।</string>
 	<string name="dialog_sym_link_back_button">पीछे जाएं</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -312,9 +271,7 @@
 	<string name="notification_auto_upload_finished_title">ऑटो फोटो अपलोड समाप्त</string>
 	<string name="notification_auto_upload_finished_message">%1$d इमेजेस वॉल्ट में अपलोड की गयी</string>
 	<string name="notification_auto_upload_failed_title">ऑटो फोटो अपलोड असफल</string>
-	<string name="notification_update_check_finished_latest">नवीनतम संस्करण इनस्टॉल किया गया</string>
 	<string name="screen_settings_lru_cache">कैशे</string>
-	<string name="screen_settings_last_check_updates">%1$s को चलाया गया है</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_1m">1 मिनट</string>
 	<string name="lock_timeout_2m">2 मिनट</string>
@@ -333,6 +290,4 @@
 	<string name="follow_system">ऑटोमैटिक (सिस्टम को फॉलो करें)</string>
 	<string name="light">लाइट</string>
 	<string name="dark">डार्क</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">दिन में एक बार</string>
 </resources>

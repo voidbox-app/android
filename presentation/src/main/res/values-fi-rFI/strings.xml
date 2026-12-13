@@ -17,23 +17,17 @@
 	<string name="error_cloud_already_exists">Pilvi on jo olemassa.</string>
 	<string name="error_activity_not_found">Lataa sovellus, joka voi avata tämän tiedoston.</string>
 	<string name="error_server_not_found">Palvelinta ei löytynyt.</string>
-	<string name="error_device_policy_manager_not_found">Avaa laitteesi asetukset ja aseta näytön lukitus manuaalisesti</string>
 	<string name="error_export_illegal_file_name">Vienti epäonnistui. Yritä poistaa erikoismerkit tiedostojen nimistä ja yritä vientiä uudelleen.</string>
 	<string name="error_name_contains_invalid_characters">Ei saa sisältää erikoismerkkejä.</string>
 	<string name="error_names_contains_invalid_characters">Tiedostonimet eivät saa sisältää erikoismerkkejä.</string>
 	<string name="error_vault_name_contains_invalid_characters">Holvin nimi ei saa sisältää erikoismerkkejä.</string>
-	<string name="error_general_update">Päivityksen tarkistus epäonnistui. Tapahtui virhe.</string>
-	<string name="error_hash_mismatch_update">Päivityksen tarkistus epäonnistui. Laskettu tiiviste ei täsmää ladattuun tiedostoon</string>
-	<string name="error_update_no_internet">Päivityksen tarkistus epäonnistui. Ei internet-yhteyttä.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV salasanan purku epäonnistui, lisää uudelleen asetuksissa</string>
 	<string name="error_play_services_not_available">Google Play -palveluita ei ole asennettu</string>
-	<string name="error_biometric_auth_aborted">Biometrinen tunnistautuminen keskeytetty</string>
 	<string name="error_vault_version_mismatch">%1$s versio poikkeaa %2$s versiosta</string>
 	<string name="error_vault_key_invalid">%1$s ei täsmää %2$s kanssa</string>
 	<string name="error_vault_config_loading">Holvin asetuksia ladatessa tapahtui virhe</string>
 	<string name="error_file_not_found_after_opening_using_3party">Tiedosto ei ole enää saatavilla Voidboxiin palaamisen jälkeen. Mahdollisia muutoksia ei voida siirtää pilveen.</string>
 	<string name="error_masterkey_location_not_supported">Mukautettua pääavaimen sijaintia ei vielä tueta</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid -sovellukseen yhdistäminen epäonnistui. Onko se asennettu?</string>
 	<!-- # read-only & purchases -->
 	<string name="next">Seuraava</string>
 	<string name="back">Takaisin</string>
@@ -42,9 +36,6 @@
 	<string name="cloud_names_local_storage">Paikallinen tallennustila</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox tarvitsee tallennustilan käyttöoikeuden tiedostojen vientiin</string>
-	<string name="permission_message_upload_file">Voidbox tarvitsee tallennustilan käyttöoikeuden tiedostojen lataamiseen</string>
-	<string name="permission_message_share_file">Cryptomtarot tarvitsee tallennustilan käyttöoikeuden tiedostojen jakamiseen</string>
 	<string name="permission_revoked_re_request_permission">Voidboxilla ei ole enää käyttöikeutta tähän sijaintiin. Valitse tämä hakemisto uudelleen palauttaaksesi käyttöoikeuden.</string>
 	<string name="snack_bar_action_title_settings">Asetukset</string>
 	<string name="snack_bar_action_title_search">Hae</string>
@@ -57,26 +48,18 @@
 	<string name="snack_bar_action_title_sort_oldest">Vanhin ensin</string>
 	<string name="snack_bar_action_title_sort_biggest">Suurin ensin</string>
 	<string name="snack_bar_action_title_sort_smallest">Pienin ensin</string>
-	<string name="snack_bar_cryptomator_variants_title">Lue lisää</string>
-	<string name="snack_bar_cryptomator_variants_hint">Pilvi ei ole luettelossa?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Lisää Voidboxiin</string>
 	<string name="screen_vault_list_action_create_new_vault">Luo uusi holvi</string>
 	<string name="screen_vault_list_action_add_existing_vault">Lisää olemassa oleva holvi</string>
 	<string name="screen_vault_list_vault_action_delete">Poista</string>
-	<string name="screen_vault_list_vault_creation_hint">Napauta tätä luodaksesi uuden holvin</string>
 	<string name="screen_vault_list_change_password_successful">Salasanan vaihto onnistui</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Ohita</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Holvi</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Valitse pääavain tai holvitiedosto</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Aseta tänne</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Holvin nimi: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Siirrä %1$s</item>
-		<item quantity="other">Siirrä %2$d tiedostoa</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Siirrä</string>
 	<string name="screen_file_browser_msg_empty_folder">Tyhjää kansio</string>
 	<string name="screen_file_browser_file_info_label_date">muokattu %1$s sitten</string>
@@ -92,7 +75,6 @@
 	<string name="screen_file_browser_msg_file_exported">Tiedosto viety</string>
 	<string name="screen_file_browser_msg_files_exported">Tiedostot viety</string>
 	<string name="screen_file_browser_nothing_to_export">Ei mitään vietävää</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Latauskansion luonti epäonnistui</string>
 	<string name="screen_file_browser_node_action_share">Jaa</string>
 	<string name="screen_file_browser_node_action_rename">Nimeä uudelleen</string>
 	<string name="screen_file_browser_node_action_edit_text">Muokkaa</string>
@@ -121,7 +103,6 @@
 	<string name="screen_choose_cloud_service_title">Pilvipalvelu</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Valitse sijainti</string>
-	<string name="screen_cloud_connections_no_connections">Napauta tästä lisätäksesi sijainteja</string>
 	<string name="screen_cloud_error_webdav_not_supported">Palvelin ei näytä olevat WebDAV yhteensopiva</string>
 	<string name="screen_cloud_local_error_no_content_provider">Ei löytynyt tiedostonhallintaohjelmaa, joka tukee hakemistojen avaamista</string>
 	<!-- ## screen: webdav settings -->
@@ -146,7 +127,6 @@
 	<!-- ## screen: settings -->
 	<string name="screen_settings_section_general">Yleiset</string>
 	<string name="screen_settings_section_search">Hae</string>
-	<string name="screen_settings_facebook_label">Tykkää meistä Facebookissa</string>
 	<string name="screen_settings_licenses_label">Käyttöoikeudet</string>
 	<string name="screen_settings_license_terms_label">Käyttöehdot</string>
 	<string name="screen_settings_section_support">Tuki</string>
@@ -154,7 +134,6 @@
 	<string name="screen_settings_debug_mode_label">Vianmääritystila</string>
 	<string name="screen_settings_error_report_label">Lähetä lokitiedosto</string>
 	<string name="screen_settings_error_report_failed">Lähettäminen epäonnistui</string>
-	<string name="screen_settings_security_label">Turvallisuusvihjeet</string>
 	<string name="screen_settings_section_version">Veriso</string>
 	<string name="screen_settings_advanced_settings">Edistyneet asetukset</string>
 	<string name="screen_settings_microsoft_apps_workaround_summary">Avaa tiedostot Microsoftin ohjelmissa kirjoitusoikeuksilla</string>
@@ -174,18 +153,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s ei voitu todentaa.</string>
 	<string name="screen_update_pcloud_connections_title">Päivitä pCloud käyttäjätiedot</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidboxin muunnokset</string>
-	<string name="screen_cryptomator_variants_lite_title">Pää F-Droid -pakettivarasto</string>
-	<string name="screen_cryptomator_variants_lite_description">Poissuljettuja koska ne vaativat API-avaimet.</string>
-	<string name="screen_cryptomator_variants_lite_install">Asenna</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidboxin F-Droid -pakettivarasto</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Poissuljettuja koska ne sisältävät suljettuja riippuvuuksia.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Lisää Voidbox pakettivarasto F-Droid -sovellukseen.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Lisää</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Asenna Voidbox F-Droidista.\nJos sitä ei löydy, odota kunnes F-Droidin synkronointi on valmis.</string>
-	<string name="screen_cryptomator_variants_website_title">Verkkosivusto</string>
-	<string name="screen_cryptomator_variants_website_description">Sisältää suljettuja riippuvuuksia.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Peruuta</string>
 	<string name="dialog_enter_password_positive_button">Avaa</string>
@@ -193,7 +160,6 @@
 	<string name="dialog_vault_not_found_positive_button_text">Poista</string>
 	<string name="dialog_lock_vault">Lukitse</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Sulje</string>
-	<string name="dialog_enter_license_decline_button">Peruuta</string>
 	<string name="dialog_sym_link_back_button">Takaisin</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -205,5 +171,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

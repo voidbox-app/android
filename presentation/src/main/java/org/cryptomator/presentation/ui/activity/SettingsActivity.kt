@@ -1,12 +1,9 @@
 package org.cryptomator.presentation.ui.activity
 
-import android.content.Intent
-import android.net.Uri
 import android.view.View
 import org.cryptomator.generator.Activity
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivitySettingsBinding
-import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.presenter.SettingsPresenter
 import org.cryptomator.presentation.ui.activity.view.SettingsView
 import org.cryptomator.presentation.ui.dialog.AskIgnoreBatteryOptimizationsDialog
@@ -14,8 +11,6 @@ import org.cryptomator.presentation.ui.dialog.DebugModeDisclaimerDialog
 import org.cryptomator.presentation.ui.dialog.DisableAppWhenObscuredDisclaimerDialog
 import org.cryptomator.presentation.ui.dialog.DisableSecureScreenDisclaimerDialog
 import org.cryptomator.presentation.ui.dialog.MicrosoftWorkaroundDisclaimerDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
-import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.ui.fragment.SettingsFragment
 import javax.inject.Inject
 
@@ -26,8 +21,6 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 	DebugModeDisclaimerDialog.Callback,
 	DisableAppWhenObscuredDisclaimerDialog.Callback,
 	DisableSecureScreenDisclaimerDialog.Callback,
-	UpdateAppAvailableDialog.Callback,
-	UpdateAppDialog.Callback,
 	MicrosoftWorkaroundDisclaimerDialog.Callback {
 
 	@Inject
@@ -86,34 +79,11 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 		presenter.grantLocalStoragePermissionForAutoUpload()
 	}
 
-	override fun refreshUpdateTimeView() {
-		settingsFragment().setupUpdateCheck()
-	}
-
 	override fun disableAutoUpload() {
 		settingsFragment().disableAutoUpload()
 	}
 
 	override fun snackbarView(): View = settingsFragment().rootView()
-
-	override fun cancelUpdateClicked() {
-		// Do nothing
-	}
-
-	override fun showUpdateWebsite() {
-		val url = "https://cryptomator.org/android/"
-		val intent = Intent(Intent.ACTION_VIEW)
-		intent.data = Uri.parse(url)
-		startActivity(intent)
-	}
-
-	override fun installUpdate() {
-		presenter().installUpdate()
-	}
-
-	override fun onUpdateAppDialogLoaded() {
-		showProgress(ProgressModel.GENERIC)
-	}
 
 	override fun onMicrosoftDisclaimerAccepted() {
 		presenter.restartApp()

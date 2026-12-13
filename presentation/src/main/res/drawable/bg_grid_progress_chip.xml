@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The progress chip at the bottom of a grid tile: surface, fully round. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+	<solid android:color="?attr/colorSurface" />
+	<corners android:radius="@dimen/browse_files_grid_chip_corner" />
+</shape>

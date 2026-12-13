@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">אחסון ענן זה כבר בשימוש.</string>
 	<string name="error_activity_not_found">אנא הורד אפליקציה שתומכת בפתיחה של קובץ זה.</string>
 	<string name="error_server_not_found">שרת לא נמצא.</string>
-	<string name="error_device_policy_manager_not_found">אנא הפעל מסך נעילה בהגדרות המכשיר</string>
 	<string name="error_export_illegal_file_name">הייצוא נכשל. מחק תווים מיוחדים משמות הקבצים ונסה שוב.</string>
 	<string name="error_name_contains_invalid_characters">הקלט לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_names_contains_invalid_characters">שם קובץ לא יכול להכיל תווים מיוחדים.</string>
 	<string name="error_vault_name_contains_invalid_characters">שם הכספת לא יכול להכיל תווים מיוחדים.</string>
-	<string name="error_general_update">עדכון גרסה נכשל. התרחשה שגיאה כללית.</string>
-	<string name="error_hash_mismatch_update">עדכון גרסה נכשל. אין תאימות בין הקובץ שהועלה לערך ה hash שחושב</string>
-	<string name="error_update_no_internet">עדכון גרסה נכשל. אין חיבור לאינטרנט.</string>
 	<string name="error_failed_to_decrypt_webdav_password">פענוח סיסמת WebDAV נכשל, וודא בהגדרות האפליקצייה שהסיסמה שהוכנסה נכונה</string>
 	<string name="error_play_services_not_available">שירותי Google Play אינם מותקנים</string>
-	<string name="error_biometric_auth_aborted">אימות ביומטרי הופסק</string>
 	<string name="error_vault_version_mismatch">הגרסה ב %1$s שונה מזו שב %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ו %2$s אינם תואמים</string>
 	<string name="error_vault_config_loading">שגיאה כללית בזמן טעינת הגדרות הכספת</string>
 	<string name="error_file_not_found_after_opening_using_3party">קובץ מקומי לא יופיע לאחר מעבר חזרה ל Voidbox. שינויים שנעשו עלולים לא להתעדכן בחזרה לענן.</string>
 	<string name="error_no_such_bucket">דלי לא נמצא</string>
 	<string name="error_masterkey_location_not_supported">שינוי מיקום ה Masterkey עדיין לא נתמך</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">כשלון בתקשורת מול ישום F-Droid. האם הוא מותקן?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">שיתוף משפחתי</string>
-	<string name="screen_license_check_benefit_write_access">גישה כתיבה לכספות שלך</string>
-	<string name="screen_license_check_benefit_support">פיתוח קוד-פתוח</string>
-	<string name="screen_license_check_title_full_version">שחרור גרסה מלאה</string>
-	<string name="screen_license_check_trial_title">30 ימי ניסיון</string>
-	<string name="screen_license_check_trial_price">חינם</string>
-	<string name="screen_license_check_trial_subtitle">ל- 30 ימים</string>
-	<string name="screen_license_check_subscription_title">מנוי שנתי</string>
-	<string name="screen_license_check_subscription_subtitle">שנתי</string>
-	<string name="screen_license_check_lifetime_title">רשיון לכל החיים</string>
-	<string name="screen_license_check_lifetime_subtitle">חד פעמי</string>
-	<string name="screen_license_check_restore_purchase">שחזר רכישה</string>
-	<string name="screen_license_check_terms">תנאי שימוש</string>
-	<string name="screen_license_check_privacy">מדיניות פרטיות</string>
-	<string name="screen_license_check_trial_status_active">פעיל</string>
-	<string name="screen_license_check_trial_status_expired">פג תוקף</string>
-	<string name="screen_license_check_trial_expired_info">תקופת הניסיון פגה.</string>
-	<string name="screen_welcome_title">ברוך הבא</string>
 	<string name="screen_welcome_continue_button">המשך</string>
 	<string name="screen_welcome_screen_lock_button">הגדר נעילת מסך</string>
 	<string name="next">הבא</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">אחסון מקומי</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לייצא קבצים</string>
-	<string name="permission_message_upload_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי להעלות קבצים</string>
-	<string name="permission_message_share_file">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לשתף קבצים</string>
 	<string name="permission_revoked_re_request_permission">Voidbox איבד את הרשאות הגישה לתיקייה זו. אנא בחר תיקייה זו בשנית כדי להחזיר את הרשאה.</string>
 	<string name="snack_bar_action_title_settings">הגדרות</string>
 	<string name="snack_bar_action_title_search">חיפוש</string>
@@ -78,26 +51,17 @@
 	<string name="snack_bar_action_title_sort_oldest">הישן ביותר</string>
 	<string name="snack_bar_action_title_sort_biggest">הגדול ביותר</string>
 	<string name="snack_bar_action_title_sort_smallest">הקטן ביותר</string>
-	<string name="snack_bar_cryptomator_variants_title">למידע נוסף</string>
-	<string name="snack_bar_cryptomator_variants_hint">ענן לא ברשימה?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">הוסף ל-Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">צור כספת חדשה</string>
 	<string name="screen_vault_list_action_add_existing_vault">הוסף כספת קיימת</string>
 	<string name="screen_vault_list_vault_action_delete">הסר</string>
-	<string name="screen_vault_list_vault_creation_hint">לחץ כאן ליצירת כספת חדשה</string>
 	<string name="screen_vault_list_change_password_successful">הסיסמא שונתה בהצלחה</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">שחרור</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">כספת</string>
 	<string name="screen_file_browser_create_new_vault_button_text">מקם כאן</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">שם הכספת: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">העברת %1$s אל</item>
-		<item quantity="two">העברת %2$d פריטים אל</item>
-		<item quantity="other">העבר %2$d פריטים אל</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">שנה מיקום</string>
 	<string name="screen_file_browser_msg_empty_folder">תיקיה ריקה</string>
 	<string name="screen_file_browser_file_info_label_date">שונה לפני %1$s</string>
@@ -113,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">הקובץ יוצא</string>
 	<string name="screen_file_browser_msg_files_exported">הקבצים יוצאו</string>
 	<string name="screen_file_browser_nothing_to_export">אין מה לייצא</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">יצירת תיקיית הורדות נכשלה</string>
 	<string name="screen_file_browser_node_action_share">שתף</string>
 	<string name="screen_file_browser_node_action_rename">שנה שם</string>
 	<string name="screen_file_browser_node_action_edit_text">ערוך</string>
@@ -142,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">שירותי אחסון בענן</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">בחר מיקום</string>
-	<string name="screen_cloud_connections_no_connections">לחץ כאן להוספת מיקומים</string>
 	<string name="screen_cloud_error_webdav_not_supported">נראה שהשרת אינו תומך ב WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">לא נמצא סייר קבצים שתומך בפתיחה של תיקיות</string>
 	<!-- ## screen: webdav settings -->
@@ -209,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">העלה סרטוני וידאו</string>
 	<string name="screen_settings_auto_photo_upload_title">שמור קבצים מועלים אוטומטית ל&#8230;</string>
 	<string name="screen_settings_website_label">לאתר Voidbox</string>
-	<string name="screen_settings_facebook_label">תנו לנו לייק ב-Facebook</string>
 	<string name="screen_settings_section_legal">היבטים משפטיים</string>
 	<string name="screen_settings_licenses_label">רישיונות</string>
 	<string name="screen_settings_license_terms_label">תנאי שימוש</string>
@@ -218,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">מצב ניפוי תקלות</string>
 	<string name="screen_settings_error_report_label">שלח יומן אירועים</string>
 	<string name="screen_settings_error_report_failed">השליחה נכשלה</string>
-	<string name="screen_settings_security_label">טיפים לאבטחה</string>
 	<string name="screen_settings_section_version">גרסה</string>
 	<string name="screen_settings_advanced_settings">הגדרות מתקדמות</string>
 	<string name="screen_settings_background_unlock_preparation_label">האץ פתיחה ברקע</string>
@@ -237,19 +197,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">האימות מול \'%1$s\' נכשל.</string>
 	<string name="screen_update_pcloud_connections_title">עדכן את פרטי ההתחברות אל pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">מהדורות שונות של Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">מאגר F-Droid ראשי</string>
-	<string name="screen_cryptomator_variants_lite_description">הוסרו כיוון שהם דורשים מפתחות API.</string>
-	<string name="screen_cryptomator_variants_lite_install">התקנה</string>
-	<string name="screen_cryptomator_variants_fdroid_title">מאגר Voidbox ב-F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_description">לא זמין בגלל שהוא כולל רכיבים קנייניים.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">הוספת מאגר Voidbox לישום F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">הוספה</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">התקנת Voidbox באמצעות F-Droid.\nאם שגיאה של לא נמצא מוצגת, המתן עד שתהליך הסנכרון של F-Droid יסתיים.</string>
-	<string name="screen_cryptomator_variants_website_title">אתר</string>
-	<string name="screen_cryptomator_variants_website_description">מכיל דרישות קדם קנייניות.</string>
-	<string name="screen_cryptomator_variants_installation_hint">החלפה מ/אל המהדורה של מאגר F-Droid דורשת התקנה נקיה של הישום.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ביטול</string>
 	<string name="dialog_enter_password_positive_button">בטל נעילה</string>
@@ -263,9 +210,6 @@
 	<string name="dialog_vault_not_found_title">הכספת %1$s לא נמצאה</string>
 	<string name="dialog_vault_not_found_message">ה Vault הנבחר נמחק, הועבר או השם השתנה. נא להסיר את ה Vault מהרשימה ולהוסיף מחדש בכדי להמשיך. להסיר עכשיו?</string>
 	<string name="dialog_vault_not_found_positive_button_text">הסר</string>
-	<string name="dialog_existing_file_title">הקובץ כבר קיים</string>
-	<string name="dialog_existing_file_positive_button">החלף</string>
-	<string name="dialog_existing_file_message">כבר קיים קובץ בשם %1$s.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">דלג על קיימים</string>
 	<string name="dialog_replace_positive_button_all_files_exist">החלף הכל</string>
 	<string name="dialog_replace_positive_button_some_files_exist">החלף קיימים</string>
@@ -343,21 +287,6 @@
 	<string name="dialog_confirm_delete_folder_message">אתה בטוח שברצונך למחוק תיקייה זו? הפעולה תמחק גם את כל הקבצים שנמצאים בתוך התיקייה.</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">האימות הביומטרי בוטל</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">בגלל שמפתח זה כבר לא חוקי, הזיהו הביומטרי הופסק. להפעלה מחדש יש לפתוח את מסך ההגדרות של Voidbox.</string>
-	<string name="dialog_enter_license_title">שימוש במפתח רישיון</string>
-	<string name="dialog_enter_license_content">זיהינו שהתקנת את Voidbox לא דרך ה-Google Play Store. להפעלת האפליקציה, יש להכניס מפתח רישיון. ניתן לרכוש מפתח ב-<a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">המפתח לא אומת. וודא כי הזנת אותו כהלכה.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">המפתח שהוזן הוא תעודת תומך. יש להזין מפתח חוקי.</string>
-	<string name="dialog_enter_license_no_content">לא הוזן מפתח, אנא הזן מפתח רישיון תקין.</string>
-	<string name="dialog_enter_license_decline_button">יציאה</string>
-	<string name="dialog_license_confirmation_title">מפתח הרישיון אומת</string>
-	<string name="dialog_license_confirmation_message">תודה %1$s, על כך שהזנת מפתח רישיון תקין.</string>
-	<string name="dialog_update_available_title">עדכון זמין</string>
-	<string name="dialog_update_available_message">עדכן לגרסה החדשה ביותר של Voidbox. לאחר שתסכים, העדכון ירד ברקע וכשההורדה תסתיים, תתבקש לבצע את ההתקנה.</string>
-	<string name="dialog_update_available_update">עדכן עכשיו</string>
-	<string name="dialog_update_available_download_site">למעבר לאתר הההורדות</string>
-	<string name="dialog_update_available_cancel">מאוחר יותר</string>
-	<string name="dialog_download_update_title">מוריד</string>
-	<string name="dialog_download_update_message">מוריד את הגרסה העדכנית ביותר של Voidbox</string>
 	<string name="dialog_sym_link_title">התיקייה היא קישור סימבולי</string>
 	<string name="dialog_sym_link_message">לא ניתן לנווט אל תוך קישור סימבולי זה</string>
 	<string name="dialog_sym_link_back_button">חזור</string>
@@ -366,9 +295,6 @@
 	<string name="dialog_no_more_images_to_display">אין עוד תמונות להציג&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">פרטי ההתחברות של \'%1$s\' עודכנו</string>
 	<string name="dialog_pcloud_credentials_updated">אם ברצונך להוסיף חשבון pCloud חדש, לחץ על הקישור <a href="https://www.pcloud.com">www.pcloud.com</a>, התנתק מהחשבון הנוכחי ולחץ על ה \'+\' בישום זה ליצירת חיבור ענן חדש.</string>
-	<string name="dialog_restore_successful_title">שוחזר בהצלחה</string>
-	<string name="dialog_no_full_version_title">אין גרסה מלאה</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי להשתמש בכספת מקומית</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox זקוק להרשאת גישה לזיכרון המכשיר כדי לבצע העלאה אוטומטית של תמונות</string>
 	<string name="permission_snackbar_notifications">Voidbox צריך הרשאה לשליחת התראות על מנת, לדוגמה, להציג לכם את מצב הכספת</string>
 	<!-- # error reports -->
@@ -416,20 +342,12 @@
 	<string name="notification_auto_upload_failed_due_to_vault_not_found">הכספת המוגדרת להעלאה אוטומטית של קבצים לא קיימת יותר.</string>
 	<string name="notification_open_writable_file_title">קובץ פתוח לעריכה</string>
 	<string name="notification_open_writable_file_message">ה vault יישאר פתוח עד לסיום העריכה</string>
-	<string name="notification_update_check_finished_latest">הגרסה העדכנית ביותר מותקנת</string>
 	<string name="notification_authenticating">אימות&#8230;</string>
 	<string name="screen_settings_lru_cache">מטמון</string>
 	<string name="screen_settings_lru_cache_toggle_summary">קבצים שהיו בשימוש לאחרונה יוצפנו באופן מקומי לשימוש נוסף בעתיד</string>
 	<string name="screen_settings_lru_cache_size">נפח מטמון</string>
 	<string name="screen_settings_clear_lru_cache_size">נקה מטמון</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">השינויים יכנסו לתוקף בהפעלה מחדש הבאה של הישום</string>
-	<string name="screen_settings_license_title_unlock">שחרור גרסה מלאה</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">ניהול מנוי</string>
-	<string name="dialog_trial_expired_unlock">שחרור גרסה מלאה</string>
-	<string name="dialog_settings_update_check_interval_title">בדוק עדכונים אוטומטית</string>
-	<string name="screen_settings_check_updates">חפש עדכונים</string>
-	<string name="screen_settings_last_check_updates">בדיקה אחרונה %1$s</string>
 	<string name="dialog_cache_size_title">גודל המטמון עבור כל שירות ענן</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">מיידי</string>
@@ -450,6 +368,4 @@
 	<string name="follow_system">אוטומטי (לפי מערכת הפעלה)</string>
 	<string name="light">בהיר</string>
 	<string name="dark">כהה</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">פעם ביום</string>
 </resources>

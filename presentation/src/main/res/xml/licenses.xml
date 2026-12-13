@@ -2,25 +2,36 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 	<PreferenceCategory android:title="@string/screen_settings_licenses_label">
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="Android Open Source Project (Google, Inc.)">
+			android:title="AndroidX, incl. Room and Media3 (The Android Open Source Project)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://source.android.com/" />
+				android:data="https://developer.android.com/jetpack/androidx" />
 		</Preference>
 		<Preference
-			android:summary="Creative Commons 3.0 Attribution License"
-			android:title="Android Robot">
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. Apache Commons Codec, Copyright 2002-2026 The Apache Software Foundation. Apache Commons IO, Copyright 2002-2025 The Apache Software Foundation. Apache Commons Compress, Copyright 2002-2025 The Apache Software Foundation. Apache Commons Lang, Copyright 2001-2025 The Apache Software Foundation. This product includes software developed at The Apache Software Foundation (https://www.apache.org/)."
+			android:title="Apache Commons (The Apache Software Foundation)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://developer.android.com/distribute/tools/promote/brand.html" />
+				android:data="https://commons.apache.org/" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
-			android:title="Butter Knife (Jake Wharton)">
+			android:layout="@layout/preference_license_text"
+			android:summary="BSD 2-Clause License"
+			android:title="bigint, part of Jackson (Tim Buktu)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/JakeWharton/butterknife" />
+				android:data="https://github.com/tbuktu/bigint" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License"
+			android:title="Bouncy Castle (The Legion of the Bouncy Castle Inc.)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.bouncycastle.org/" />
 		</Preference>
 		<Preference
 			android:summary="AGPLv3"
@@ -37,6 +48,7 @@
 				android:data="https://github.com/cryptomator/android" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
 			android:title="Dagger 2 (Google, Inc.)">
 			<intent
@@ -44,48 +56,55 @@
 				android:data="https://google.github.io/dagger/" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright (c) 2021 Igor Solkin."
 			android:title="Disk LRU Cache (Igor Solkin)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/solkin/disk-lru-cache" />
 		</Preference>
 		<Preference
-			android:summary="MIT License"
-			android:title="Dropbox SDK for Android (Dropbox, Inc.)">
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache-style licence (Apache Software License 1.1 terms). This product includes software developed by Mark Wutka (http://www.wutka.com/)."
+			android:title="DTD Parser, part of StAX (Mark Wutka)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://www.dropbox.com/developers/documentation/java" />
+				android:data="https://repo1.maven.org/maven2/stax/stax/1.2.0/" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. Copyright (c) 2016, Tim Malseed. Copyright (C) 2010 The Android Open Source Project."
 			android:title="RecyclerView-FastScroll (Tim Malseed)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/timusus/RecyclerView-FastScroll" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
-			android:title="Google Play Services (Google, Inc.)">
+			android:layout="@layout/preference_license_text"
+			android:summary="Boost Software License 1.0"
+			android:title="fast_double_parser, part of Jackson (Daniel Lemire)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://developers.google.com/android/guides/overview" />
+				android:data="https://github.com/lemire/fast_double_parser" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
-			android:title="Google APIs Client Library for Java (Google, Inc.)">
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License"
+			android:title="fast_float, part of Jackson (The fast_float authors)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/google/google-api-java-client" />
+				android:data="https://github.com/fastfloat/fast_float" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
-			android:title="greenDAO (greenrobot)">
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright © 2023 Werner Randelshofer, Switzerland."
+			android:title="FastDoubleParser, part of Jackson (Werner Randelshofer)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="http://greenrobot.org/greendao/" />
+				android:data="https://github.com/wrandelshofer/FastDoubleParser" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
 			android:title="Gson (Google, Inc.)">
 			<intent
@@ -93,81 +112,220 @@
 				android:data="https://github.com/google/gson" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="Java JWT (Les Hazlewood)">
+			android:title="Guava">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/jwtk/jjwt" />
+				android:data="https://github.com/google/guava" />
 		</Preference>
 		<Preference
-			android:summary="MIT License"
-			android:title="Microsoft Graph for Android (Microsoft Corporation)">
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)."
+			android:title="Jackson (Tatu Saloranta)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/microsoftgraph/msgraph-sdk-android" />
+				android:data="https://github.com/FasterXML/jackson" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright (c) 2015 Auth0, Inc."
+			android:title="java-jwt (Auth0, Inc.)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/auth0/java-jwt" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. Copyright 2010-2024 JetBrains s.r.o and respective authors and developers. Includes code derived from ThreeTen-BP, Copyright (c) 2007-present, Stephen Colebourne &amp; Michael Nascimento Santos (BSD 3-Clause License)."
+			android:title="Kotlin (JetBrains)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://kotlinlang.org/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. kotlinx.coroutines library. Copyright 2016-2024 JetBrains s.r.o and contributors."
+			android:title="kotlinx.coroutines (JetBrains)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/Kotlin/kotlinx.coroutines" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. kotlinx.serialization library. Copyright 2017-2019 JetBrains s.r.o and respective authors and developers."
+			android:title="kotlinx.serialization (JetBrains)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/Kotlin/kotlinx.serialization" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="MinIO Client SDK for Java">
+			android:title="Material Components for Android (The Android Open Source Project)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/material-components/material-components-android" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2"
+			android:title="MinIO Client SDK for Java (MinIO Inc.)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/minio/minio-java" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Indiana University Extreme! Lab Software License 1.1.1. Copyright (c) 2002 Extreme! Lab, Indiana University. All rights reserved. This product includes software developed by the Indiana University Extreme! Lab (http://www.extreme.indiana.edu/)."
+			android:title="MXParser, part of StAX (Extreme! Lab, Indiana University)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://repo1.maven.org/maven2/stax/stax/1.2.0/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
 			android:title="OkHttp (Square, Inc.)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://square.github.io/okhttp/" />
+				android:data="https://lysine.dev/okhttp/" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. Apache HttpComponents HttpClient, Copyright 1999-2011 The Apache Software Foundation."
 			android:title="okhttp-digest (Rainer Burgstaller)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/rburgst/okhttp-digest/" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="pCloud Java SDK (pCloud, Inc.)">
+			android:title="Okio (Square, Inc.)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/pCloud/pcloud-sdk-java/" />
+				android:data="https://github.com/lysine-dev/okio/" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Mozilla Public License 2.0"
+			android:title="Public Suffix List, part of OkHttp and Guava">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://publicsuffix.org/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="CC0 1.0 Universal"
+			android:title="Reactive Streams (Reactive Streams SIG)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.reactive-streams.org/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="RxAndroid (Netflix, Inc.)">
+			android:title="RxAndroid (The RxAndroid authors)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/ReactiveX/RxAndroid" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="RxJava (Netflix, Inc.)">
+			android:title="RxBinding (Jake Wharton)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/JakeWharton/RxBinding" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2"
+			android:title="RxJava (RxJava Contributors)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/ReactiveX/RxJava" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright 2018-2020 Raffaello Giulietti."
+			android:title="Schubfach, part of Jackson (Raffaello Giulietti)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/c4f7fcce9cb06515/Schubfach" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="Timber">
+			android:title="Simple XML (safe) (Niall Gallagher)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/dweiss/simplexml" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright (c) 2015-2017 Cryptomator."
+			android:title="SIV Mode (Cryptomator)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/cryptomator/siv-mode" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright (c) 2004-2022 QOS.ch Sarl."
+			android:title="SLF4J (QOS.ch Sarl)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.slf4j.org/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2. This product includes software developed by Google Snappy: http://code.google.com/p/snappy/ (New BSD License), Copyright 2011, Google Inc. All rights reserved. This product includes software developed by Apache PureJavaCrc32C from apache-hadoop-common http://hadoop.apache.org/ (Apache 2.0 license)."
+			android:title="snappy-java (Taro L. Saito)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/xerial/snappy-java" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2"
+			android:title="StAX API and reference implementation (BEA Systems, Inc.)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://repo1.maven.org/maven2/stax/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2"
+			android:title="Timber (Jake Wharton)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/JakeWharton/timber" />
 		</Preference>
 		<Preference
-			android:summary="Apache License v2"
-			android:title="Velocity (The Apache Software Foundation)">
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License 1.1. Copyright (c) 2000 The Apache Software Foundation. All rights reserved. This product includes software developed by the Apache Software Foundation (http://www.apache.org/)."
+			android:title="XmlReader and XmlChars, part of StAX (The Apache Software Foundation)">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:data="https://velocity.apache.org/" />
+				android:data="https://repo1.maven.org/maven2/stax/stax/1.2.0/" />
 		</Preference>
 		<Preference
+			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="ZoomImage">
+			android:title="ZoomImage (panpf)">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://github.com/panpf/zoomimage" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="MIT License. Copyright (c) 2014 Nulab Inc. Copyright (c) 2012-2016 Dan Wheeler and Dropbox, Inc."
+			android:title="zxcvbn4j (Nulab Inc), a port of zxcvbn (Dan Wheeler and Dropbox, Inc.)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/nulab/zxcvbn4j" />
 		</Preference>
 	</PreferenceCategory>
 	<PreferenceCategory android:title="@string/screen_settings_license_terms_label">
@@ -180,10 +338,62 @@
 		</Preference>
 		<Preference
 			android:summary="Apache Software Foundation"
+			android:title="Apache License 1.1">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.apache.org/licenses/LICENSE-1.1" />
+		</Preference>
+		<Preference
+			android:summary="Apache Software Foundation"
 			android:title="Apache License v2">
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://www.apache.org/licenses/LICENSE-2.0" />
+		</Preference>
+		<Preference
+			android:summary="Boost.org"
+			android:title="Boost Software License 1.0">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.boost.org/LICENSE_1_0.txt" />
+		</Preference>
+		<Preference
+			android:summary="Open Source Initiative"
+			android:title="BSD 2-Clause License">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://opensource.org/licenses/BSD-2-Clause" />
+		</Preference>
+		<Preference
+			android:summary="Open Source Initiative"
+			android:title="BSD 3-Clause License">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://opensource.org/licenses/BSD-3-Clause" />
+		</Preference>
+		<Preference
+			android:summary="Creative Commons"
+			android:title="CC0 1.0 Universal">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://creativecommons.org/publicdomain/zero/1.0/legalcode" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:selectable="false"
+			android:summary="Apache Software License\n\nVersion 1.1\n\nCopyright (c) 2000 The Apache Software Foundation. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. The end-user documentation included with the redistribution, if any, must include the following acknowledgment:\n&quot;This product includes software developed by Mark Wutka (http://www.wutka.com/).&quot;\nAlternately, this acknowledgment may appear in the software itself, if and wherever such third-party acknowledgments normally appear.\n\n4. The names &quot;Wutka&quot; and &quot;Mark Wutka&quot; must not be used to endorse or promote products derived from this software without prior written permission. For written permission, please contact mark@wutka.com.\n\nTHIS SOFTWARE IS PROVIDED &quot;AS IS&quot; AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE APACHE SOFTWARE FOUNDATION OR ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+			android:title="DTD Parser Apache-Style License" />
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:selectable="false"
+			android:summary="Indiana University Extreme! Lab Software License, Version 1.1.1\n\nCopyright (c) 2002 Extreme! Lab, Indiana University. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. The end-user documentation included with the redistribution, if any, must include the following acknowledgment:\n&quot;This product includes software developed by the Indiana University Extreme! Lab (http://www.extreme.indiana.edu/).&quot;\nAlternately, this acknowledgment may appear in the software itself, if and wherever such third-party acknowledgments normally appear.\n\n4. The names &quot;Indiana University&quot; and &quot;Indiana University Extreme! Lab&quot; must not be used to endorse or promote products derived from this software without prior written permission. For written permission, please contact http://www.extreme.indiana.edu/.\n\n5. Products derived from this software may not use &quot;Indiana University&quot; name nor may &quot;Indiana University&quot; appear in their name, without prior written permission of the Indiana University.\n\nTHIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE APACHE SOFTWARE FOUNDATION OR ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+			android:title="Indiana University Extreme! Lab Software License 1.1.1" />
+		<Preference
+			android:summary="Mozilla Foundation"
+			android:title="Mozilla Public License 2.0">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://www.mozilla.org/MPL/2.0/" />
 		</Preference>
 		<Preference
 			android:summary="Massachusetts Institute of Technology"

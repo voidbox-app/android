@@ -17,28 +17,19 @@
 	<string name="error_cloud_already_exists">ক্লাউড ইতিমধ্যে বিদ্যমান.</string>
 	<string name="error_activity_not_found">ফাইলটি খুলতে পারে এমন একটি আ্যপ ডাউনলোড করুন।</string>
 	<string name="error_server_not_found">সার্ভার খুজে পাওয়া যায়নি।</string>
-	<string name="error_device_policy_manager_not_found">অনুগ্রহ করে ডিভাইস সেটিংস খুলে নিজে স্ক্রিন লক লাগিয়ে নিন। </string>
 	<string name="error_export_illegal_file_name">এক্সপোর্ট ব্যর্থ হয়েছে। ফাইলের নাম থেকে বিশেষ অক্ষরগুলো সরিয়ে আবার এক্সপোর্ট করুন।</string>
 	<string name="error_name_contains_invalid_characters">বিশেষ অক্ষর থাকা যাবে।</string>
 	<string name="error_names_contains_invalid_characters">ফাইলের নামে বিশেষ অক্ষর থাকা যাবে না।</string>
 	<string name="error_vault_name_contains_invalid_characters">ভোল্ট নামে বিশেষ অক্ষর থাকা যাবে না।</string>
-	<string name="error_general_update">সাধারণ ত্রুটি, হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে।</string>
-	<string name="error_hash_mismatch_update">হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে। গণনা করা হ্যাশ আপলোড করা ফাইলের সাথে মেলে না</string>
-	<string name="error_update_no_internet">ইন্টারনেট সংযোগ নেই। হালনাগাদ পরীক্ষায় ব্যর্থ হয়েছে।</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDev পাসওয়ার্ড ডিক্রিপশন ব্যর্থ হয়েছে, অনুগ্রহ করে সেটিংসে পুনরায় যোগ করুন</string>
 	<string name="error_play_services_not_available">গুগল প্লে সার্ভিস ইন্সটল করা নয়।</string>
-	<string name="error_biometric_auth_aborted">বায়োমেট্রিক সনাক্তকরণ ব্যর্থ হয়েছে</string>
 	<string name="error_vault_version_mismatch">%1$s এ ভার্সনটি %2$s এর ভার্সন থেকে ভিন্ন</string>
 	<string name="error_vault_key_invalid">%1$s এই %2$s এর সাথে মেলে না</string>
 	<string name="error_vault_config_loading">ভোল্ট কোনফিগারেশন লোডিংএ সাধারণ ত্রুটি দেখা দিয়েছে</string>
 	<string name="error_file_not_found_after_opening_using_3party">ক্রিপ্টোমেটরে ফিরে যাওয়ার পর লোকাল ফাইলটি বিদ্যমান নয়। তাই সম্ভাব্য পরিবর্তনগুলো আবার ক্লাউডে স্থানান্তর করা হবে না।</string>
 	<string name="error_no_such_bucket">এরকম কোন bucket নেই</string>
 	<string name="error_masterkey_location_not_supported">কাস্টম মাস্টারকি অবস্থান এখনও সমর্থিত নয়</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid অ্যাপের সাথে যোগাযোগ করতে ব্যর্থ হয়েছে৷ ইনস্টল করা হয়নি?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_terms">ব্যবহারের শর্তাবলী</string>
-	<string name="screen_license_check_privacy">গোপনীয়তার নীতি</string>
-	<string name="screen_welcome_title">স্বাগতম</string>
 	<string name="next">পরবর্তী</string>
 	<string name="back">পিছনে</string>
 	<!-- # clouds -->
@@ -46,9 +37,6 @@
 	<string name="cloud_names_local_storage">সিস্টেম স্টোরেজ</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">ক্রিপ্টোমেটরের ফাইল এক্সপোর্ট করতে স্টোরেজ অনুমতি প্রয়োজন</string>
-	<string name="permission_message_upload_file">ক্রিপ্টোমেটরের ফাইল আপলোড করতে স্টোরেজ অনুমতি প্রয়োজন</string>
-	<string name="permission_message_share_file">ক্রিপ্টোমেটরের ফাইল শেয়ার করতে স্টোরেজ এক্সেস প্রয়োজন</string>
 	<string name="permission_revoked_re_request_permission">Voidbox এই অবস্থানে প্রবেশের অনুমতি হারিয়েছে। অনুগ্রহ করে পুনরায় অনুমতি পুনরুদ্ধার করতে এই ফোল্ডারটি আবার নির্বাচন করুন</string>
 	<string name="snack_bar_action_title_settings">সেটিংস</string>
 	<string name="snack_bar_action_title_search">খুঁজুন</string>
@@ -61,24 +49,17 @@
 	<string name="snack_bar_action_title_sort_oldest">পুরনো থেকে</string>
 	<string name="snack_bar_action_title_sort_biggest">বড় আকারের থেকে</string>
 	<string name="snack_bar_action_title_sort_smallest">ছোট আকারের থেকে</string>
-	<string name="snack_bar_cryptomator_variants_title">আরও পড়ুন</string>
-	<string name="snack_bar_cryptomator_variants_hint">ক্লাউড তালিকায় নেই?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">ক্রিপ্টোমেটরে যুক্ত করুন</string>
 	<string name="screen_vault_list_action_create_new_vault">নতুন ভোল্ট তৈরি করুন</string>
 	<string name="screen_vault_list_action_add_existing_vault">বিদ্যমান কোনো ভোল্ট যুক্ত করুন</string>
 	<string name="screen_vault_list_vault_action_delete">বাতিল</string>
-	<string name="screen_vault_list_vault_creation_hint">নতুন ভল্ট তৈরি করতে এখানে ট্যাপ করুন</string>
 	<string name="screen_vault_list_change_password_successful">পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">ভোল্ট</string>
 	<string name="screen_file_browser_create_new_vault_button_text">এখানে রাখুন</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">ভোল্টের নাম: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s স্থানান্তর করুন</item>
-		<item quantity="other">%2$d আইটেম স্থানান্তর করুন</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">স্থানান্তর করুন</string>
 	<string name="screen_file_browser_msg_empty_folder">খালি ফোল্ডার</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s আগে পরিবর্তিত হয়েছে</string>
@@ -94,7 +75,6 @@
 	<string name="screen_file_browser_msg_file_exported">ফাইল এক্সপোর্ট হয়েছে</string>
 	<string name="screen_file_browser_msg_files_exported">ফাইলগুলো এক্সপোর্ট হয়েছে</string>
 	<string name="screen_file_browser_nothing_to_export">এক্সপোর্ট করার মত কিছু নেই</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">ডাউনলোড ডিরেক্টরি তৈরিতে ব্যর্থ হয়েছে</string>
 	<string name="screen_file_browser_node_action_share">শেয়ার</string>
 	<string name="screen_file_browser_node_action_rename">নাম পরিবর্তন করুন</string>
 	<string name="screen_file_browser_node_action_edit_text">এডিট</string>
@@ -123,7 +103,6 @@
 	<string name="screen_choose_cloud_service_title">ক্লাউড পরিষেবা</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">একটি ঠিকানা বাছাই করুন</string>
-	<string name="screen_cloud_connections_no_connections">অবস্থান যোগ করতে এখানে ট্যাপ করুন</string>
 	<string name="screen_cloud_error_webdav_not_supported">সার্ভারটি WebDAV সামঞ্জস্যপূর্ণ বলে মনে হচ্ছে না।</string>
 	<string name="screen_cloud_local_error_no_content_provider">কোনও ফাইল ম্যানেজার পাওয়া যায়নি যা ডিরেক্টরি খোলার সমর্থন করে</string>
 	<!-- ## screen: webdav settings -->
@@ -182,7 +161,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">ভিডিও আপলোড করুন</string>
 	<string name="screen_settings_auto_photo_upload_title">&#8230; তে অটো আপলোড ফাইলগুলি সংরক্ষণ করুন</string>
 	<string name="screen_settings_website_label">ক্রিপ্টোমেটরের ওয়েবসাইট</string>
-	<string name="screen_settings_facebook_label">ফেসবুকে আমাদের লাইক দিন</string>
 	<string name="screen_settings_section_legal">আইনি</string>
 	<string name="screen_settings_licenses_label">লাইসেন্স</string>
 	<string name="screen_settings_license_terms_label">লাইসেন্স এর শর্তাবলি</string>
@@ -205,7 +183,6 @@
 	<string name="screen_cloud_settings_sign_out_from_cloud">সাইন আউট</string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">বাতিল করুন</string>
 	<string name="dialog_enter_password_positive_button">আনলক করুন</string>
@@ -219,9 +196,6 @@
 	<string name="dialog_vault_not_found_title">%1$s ভোল্টটি পাওয়া যায়নি</string>
 	<string name="dialog_vault_not_found_message">ভোল্টটির হয়তো নাম পরিবর্তন, স্থানান্তর বা মুছে ফেলা হয়েছে। তালিকা থেকে ভোল্টটি সরান এবং চালিয়ে যেতে পুনরায় যোগ করুন। ভোল্টটি সরাবেন?</string>
 	<string name="dialog_vault_not_found_positive_button_text">বাতিল</string>
-	<string name="dialog_existing_file_title">ফাইলটি ইতিমধ্যে রয়েছে</string>
-	<string name="dialog_existing_file_positive_button">প্রতিস্থাপন করুন</string>
-	<string name="dialog_existing_file_message">%1$s নামে একটি ফাইল ইতিমধ্যে রয়েছে.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">বিদ্যমান ফাইলটি এড়িয়ে যান</string>
 	<string name="dialog_replace_positive_button_all_files_exist">সবগুলো প্রতিস্থাপন করুন</string>
 	<string name="dialog_replace_positive_button_some_files_exist">বিদ্যমানটি প্রতিস্থাপন করুন</string>
@@ -252,7 +226,6 @@
 	<string name="dialog_progress_upload_file">আপলোড হচ্ছে&#8230;</string>
 	<string name="dialog_lock_vault">লক করুন</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">বন্ধ করুন</string>
-	<string name="dialog_enter_license_decline_button">বাতিল করুন</string>
 	<string name="dialog_sym_link_back_button">পিছনে</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -263,5 +236,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

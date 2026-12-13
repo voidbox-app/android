@@ -24,7 +24,9 @@ class UnsavedChangesDialog private constructor(private val context: Context) {
 			.setMessage(R.string.dialog_unsaved_changes_message) //
 			.setPositiveButton(R.string.dialog_unsaved_changes_save) { _: DialogInterface?, _: Int -> callback.onSaveChangesClicked() } //
 			.setNegativeButton(R.string.dialog_unsaved_changes_discard) { _: DialogInterface?, _: Int -> callback.onDiscardChangesClicked() } //
-			.create().also { it.show() }
+			.create()
+			.also { DialogWindowProtection.protect(it, context) }
+			.also { it.show() }
 	}
 
 	companion object {

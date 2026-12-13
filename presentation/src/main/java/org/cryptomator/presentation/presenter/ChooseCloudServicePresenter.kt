@@ -7,7 +7,6 @@ import org.cryptomator.domain.exception.FatalBackendException
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
 import org.cryptomator.generator.Callback
 import org.cryptomator.presentation.R
-import org.cryptomator.util.FlavorConfig
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.model.CloudTypeModel
@@ -37,38 +36,19 @@ class ChooseCloudServicePresenter @Inject constructor( //
 		val cloudTypeModels: MutableList<CloudTypeModel> = ArrayList(listOf(*CloudTypeModel.values()))
 		cloudTypeModels.remove(CloudTypeModel.CRYPTO)
 
-		if (FlavorConfig.excludesGoogleDrive) {
-			cloudTypeModels.remove(CloudTypeModel.GOOGLE_DRIVE)
-		} else if (FlavorConfig.isLiteFlavor) {
-			cloudTypeModels.remove(CloudTypeModel.GOOGLE_DRIVE)
-			cloudTypeModels.remove(CloudTypeModel.DROPBOX)
-			cloudTypeModels.remove(CloudTypeModel.ONEDRIVE)
-			cloudTypeModels.remove(CloudTypeModel.SHAREPOINT)
-			cloudTypeModels.remove(CloudTypeModel.PCLOUD)
-		}
+		cloudTypeModels.remove(CloudTypeModel.GOOGLE_DRIVE)
+		cloudTypeModels.remove(CloudTypeModel.DROPBOX)
+		cloudTypeModels.remove(CloudTypeModel.ONEDRIVE)
+		cloudTypeModels.remove(CloudTypeModel.PCLOUD)
 
 		view?.render(cloudTypeModels)
 	}
 
 	fun cloudPicked(cloudTypeModel: CloudTypeModel) {
 		when {
-			cloudTypeModel == CloudTypeModel.NEXTCLOUD -> startNextcloudLogin()
 			cloudTypeModel.isMultiInstance -> handleMultiInstanceClouds(cloudTypeModel)
 			else -> handleSingleInstanceClouds(cloudTypeModel)
 		}
-	}
-
-	private fun startNextcloudLogin() {
-		requestActivityResult( //
-			ActivityResultCallbacks.nextcloudLoginFinished(),  //
-			Intents.nextcloudLoginIntent()
-		)
-	}
-
-	@Callback
-	fun nextcloudLoginFinished(result: ActivityResult) {
-		val cloud = result.intent().getSerializableExtra(CloudConnectionListPresenter.SELECTED_CLOUD) as Cloud
-		onCloudSelected(cloud)
 	}
 
 	private fun handleMultiInstanceClouds(cloudTypeModel: CloudTypeModel) {
@@ -106,10 +86,6 @@ class ChooseCloudServicePresenter @Inject constructor( //
 
 	private fun onCloudSelected(cloud: Cloud) {
 		finishWithResult(cloudModelMapper.toModel(cloud))
-	}
-
-	fun showCloudMissingSnackbarHintInLiteVariant() {
-		// Voidbox ships WebDAV, S3 and local storage only; there are no other variants to offer.
 	}
 
 	init {

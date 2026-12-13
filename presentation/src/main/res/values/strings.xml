@@ -5,7 +5,6 @@
 
 	<!-- # app -->
 	<string name="app_name" translatable="false">Voidbox</string>
-	<string name="download_subdirectory_name" translatable="false">@string/app_name</string>
 	<string name="vault_cryptomator" translatable="false">vault.cryptomator</string>
 	<string name="masterkey_cryptomator" translatable="false">masterkey.cryptomator</string>
 	<string name="share_with_label">Encrypt</string>
@@ -15,7 +14,6 @@
 	<string name="error_authentication_failed">Authentication failed</string>
 	<string name="error_authentication_failed_re_authenticate">Authentication failed, please login using %1$s</string>
 	<string name="error_no_network_connection">No network connection</string>
-	<string name="error_purchase_not_available">Purchase not available. Please try again later.</string>
 	<string name="error_invalid_passphrase">Wrong password</string>
 	<string name="error_file_or_folder_exists">A file or folder already exists.</string>
 	<string name="error_vault_version_not_supported">Vault version %1$s is unsupported. This vault has been created with an older or newer version of Voidbox.</string>
@@ -26,67 +24,22 @@
 	<string name="error_cloud_already_exists">Cloud already exists.</string>
 	<string name="error_activity_not_found">Please download an app that can open this file.</string>
 	<string name="error_server_not_found">Server not found.</string>
-	<string name="error_device_policy_manager_not_found">Please open your device settings and set the screen lock by hand</string>
 	<string name="error_export_illegal_file_name">Export failed. Try to remove special characters from file names and export again.</string>
 	<string name="error_name_contains_invalid_characters">Can\'t contain special characters.</string>
 	<string name="error_names_contains_invalid_characters">File names can\'t contain special characters.</string>
 	<string name="error_vault_name_contains_invalid_characters">Vault name can\'t contain special characters.</string>
-	<string name="error_general_update">Update check failed. General error occurred.</string>
-	<string name="error_hash_mismatch_update">Update check failed. Calculated hash doesn\'t match the uploaded file</string>
-	<string name="error_update_no_internet">Update check failed. No internet connection.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Failed to decrypt WebDAV password, please re-add in settings</string>
 	<string name="error_play_services_not_available">Google Play Services not installed</string>
-	<string name="error_biometric_auth_aborted">Biometric authentication aborted</string>
 	<string name="error_vault_version_mismatch">Version specified in %1$s is different to %2$s</string>
 	<string name="error_vault_key_invalid">%1$s does not match with this %2$s</string>
 	<string name="error_vault_config_loading">General error while loading the vault config</string>
 	<string name="error_file_not_found_after_opening_using_3party">Local file isn\'t present anymore after switching back to Voidbox. Possible changes cannot be propagated back to the cloud.</string>
 	<string name="error_no_such_bucket">No such bucket</string>
 	<string name="error_masterkey_location_not_supported">Custom Masterkey location not supported yet</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Failed to communicate with the F-Droid app. Not installed?</string>
 
 	<string name="error_vault_unlock_method_not_supported">Voidbox does not support the way this vault is unlocked</string>
 
 	<!-- # read-only & purchases -->
-	<string name="toast_purchase_revoked_refunded">Your lifetime purchase was refunded. You now have read-only access.</string>
-	<string name="toast_purchase_revoked_subscription_inactive">Your subscription is no longer active. You now have read-only access.</string>
-	<string name="screen_license_check_locked_create_vault">Unlock full version to create vaults</string>
-	<string name="screen_license_check_locked_upload_files">Unlock full version to upload files</string>
-	<string name="screen_license_check_locked_create_folder">Unlock full version to create folders</string>
-	<string name="screen_license_check_locked_create_text_file">Unlock full version to create text files</string>
-	<string name="screen_license_check_locked_share_node">Unlock full version to share files or folders</string>
-	<string name="screen_license_check_locked_rename_node">Unlock full version to rename files or folders</string>
-	<string name="screen_license_check_locked_move_node">Unlock full version to move files or folders</string>
-	<string name="screen_license_check_locked_delete_node">Unlock full version to delete files or folders</string>
-	<string name="screen_license_check_title">Unlock write access</string>
-	<string name="screen_license_check_benefit_title">Your benefits</string>
-	<string name="screen_license_check_benefit_family_sharing">Family sharing</string>
-	<string name="screen_license_check_benefit_write_access">Write access to your vaults</string>
-	<string name="screen_license_check_benefit_support">Open-source development</string>
-	<string name="screen_license_check_button_purchase">Unlock via Google Play</string>
-	<string name="screen_license_check_button_enter_license">Enter license key</string>
-	<string name="screen_license_check_enter_license_action">Enter</string>
-	<string name="screen_license_check_title_full_version">Unlock Full Version</string>
-	<string name="screen_license_check_trial_title">30-Day Trial</string>
-	<string name="screen_license_check_trial_price">Free</string>
-	<string name="screen_license_check_trial_subtitle">for 30 days</string>
-	<string name="screen_license_check_subscription_title">Yearly Subscription</string>
-	<string name="screen_license_check_subscription_subtitle">yearly</string>
-	<string name="screen_license_check_lifetime_title">Lifetime License</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% off until %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Limited time sale</string>
-	<string name="screen_license_check_lifetime_subtitle">one-time</string>
-	<string name="screen_license_check_restore_purchase">Restore Purchase</string>
-	<string name="screen_license_check_terms">Terms of Use</string>
-	<string name="screen_license_check_privacy">Privacy Policy</string>
-	<string name="screen_license_check_trial_expiration">Expiration Date: %s</string>
-	<string name="screen_license_check_trial_status_active">Active</string>
-	<string name="screen_license_check_trial_status_expired">Expired</string>
-	<string name="screen_license_check_trial_active_info">Trial expires: %s</string>
-	<string name="screen_license_check_trial_expired_info">Your trial has expired.</string>
-	<string name="screen_license_check_subscription_upgrade_hint">You have an active subscription. Buy the lifetime license and cancel your subscription to switch.</string>
-	<string name="screen_license_check_cancel_subscription_hint">You now have a lifetime license. To avoid future charges, cancel your yearly subscription via the %1$s option in Settings.</string>
-	<string name="screen_welcome_title">Welcome</string>
 	<string name="screen_welcome_notifications_title">Stay notified</string>
 	<string name="screen_welcome_notifications_message">Allow notifications so Voidbox can inform you about background activity, auto uploads, or other important events.</string>
 	<string name="screen_welcome_notifications_button">Allow notifications</string>
@@ -98,7 +51,6 @@
 	<string name="screen_welcome_intro_thanks">Thanks for choosing Voidbox to protect your files.</string>
 	<string name="screen_welcome_intro_feature_key">With Voidbox, the key to your data is in your hands.</string>
 	<string name="screen_welcome_intro_feature_encrypt">Voidbox encrypts your data quickly and easily.</string>
-	<string name="screen_welcome_trial_button" translatable="false">@string/screen_license_check_trial_price</string>
 	<string name="next">Next</string>
 	<string name="back">Back</string>
 
@@ -109,7 +61,6 @@
 	<string name="cloud_names_dropbox" translatable="false">Dropbox</string>
 	<string name="cloud_names_google_drive" translatable="false">Google Drive</string>
 	<string name="cloud_names_onedrive" translatable="false">OneDrive</string>
-	<string name="cloud_names_sharepoint" translatable="false">SharePoint</string>
 	<string name="cloud_names_pcloud" translatable="false">pCloud</string>
 	<string name="cloud_names_webdav" translatable="false">WebDAV</string>
 	<string name="cloud_names_nextcloud" translatable="false">Nextcloud</string>
@@ -119,9 +70,6 @@
 	<!-- # permission -->
 
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox needs storage access to export files</string>
-	<string name="permission_message_upload_file">Voidbox needs storage access to upload files</string>
-	<string name="permission_message_share_file">Voidbox needs storage access to share files</string>
 
 	<string name="permission_revoked_re_request_permission">Voidbox has lost permission to access this location. Please select this folder again to restore the permission.</string>
 
@@ -137,11 +85,10 @@
 	<string name="snack_bar_action_title_sort_oldest">Oldest first</string>
 	<string name="snack_bar_action_title_sort_biggest">Biggest first</string>
 	<string name="snack_bar_action_title_sort_smallest">Smallest first</string>
+	<string name="snack_bar_action_title_grid_view">Grid view</string>
+	<string name="snack_bar_action_title_list_view">List view</string>
 
 	<string name="snack_bar_action_title_save" translatable="false">@string/screen_share_files_save_button_text</string>
-
-	<string name="snack_bar_cryptomator_variants_title">Read more</string>
-	<string name="snack_bar_cryptomator_variants_hint">Cloud not in the list?</string>
 
 	<!-- # screens -->
 
@@ -151,13 +98,10 @@
 	<string name="screen_vault_list_action_add_existing_vault">Add existing vault</string>
 	<string name="screen_vault_list_vault_action_rename" translatable="false">@string/screen_file_browser_node_action_rename</string>
 	<string name="screen_vault_list_vault_action_delete">Remove</string>
-	<string name="screen_vault_list_vault_creation_hint">Tap here to create a new vault</string>
 	<string name="screen_vault_list_empty_title">No vaults yet</string>
 	<string name="screen_vault_list_empty_body">A vault keeps your files encrypted in a cloud you choose. Create a new one or add a vault you already have.</string>
 	<string name="screen_vault_list_add_vault">Add vault</string>
 	<string name="screen_vault_list_change_password_successful">Password successfully changed</string>
-	<string name="screen_vault_list_sale_promo_banner">🔥 Lifetime License is %1$d%% off until %2$s</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Dismiss</string>
 
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
@@ -168,10 +112,12 @@
 	<string name="screen_file_browser_create_new_vault_button_text">Place here</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Vault name: %1$s</string>
 
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Move %1$s to</item>
-		<item quantity="other">Move %2$d items to</item>
+	<plurals name="screen_file_browser_move_items_count">
+		<item quantity="one">%1$d item</item>
+		<item quantity="other">%1$d items</item>
 	</plurals>
+	<string name="screen_file_browser_up">Up</string>
+	<string name="screen_file_browser_up_to">Up to %1$s</string>
 
 	<string name="screen_file_browser_move_button_text">Move</string>
 
@@ -207,7 +153,6 @@
 	<string name="screen_file_browser_msg_files_exported">Files exported</string>
 	<string name="screen_file_browser_nothing_to_export">Nothing to export</string>
 
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Creating download directory failed</string>
 
 	<string name="screen_file_browser_node_action_share">Share</string>
 	<string name="screen_file_browser_node_action_rename">Rename</string>
@@ -255,12 +200,9 @@
 	<string name="screen_cloud_connections_title">Choose a location</string>
 	<string name="screen_cloud_settings_option_edit" translatable="false">@string/screen_file_browser_node_action_edit_text</string>
 	<string name="screen_cloud_settings_option_delete" translatable="false">@string/screen_vault_list_vault_action_delete</string>
-	<string name="screen_cloud_connections_no_connections">Tap here to add locations</string>
 	<string name="screen_cloud_connections_empty_title">No locations yet</string>
 	<string name="screen_cloud_connections_empty_body">Add a connection, then pick it here to keep the vault on it.</string>
 	<string name="screen_cloud_connections_add_location">Add location</string>
-	<string name="screen_cloud_connections_msg_no_sharepoint_drives">No drives available.</string>
-	<string name="screen_cloud_connections_msg_sharepoint_site_not_found">The SharePoint site could not be found. Please check the URL.</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server doesn\'t seem to be WebDAV compatible</string>
 	<string name="screen_cloud_local_error_no_content_provider">No file manager found that supports opening directories</string>
 
@@ -283,7 +225,6 @@
 	<string name="screen_s3_settings_bucket_label">Existing Bucket</string>
 	<string name="screen_s3_settings_endpoint_label">Endpoint</string>
 	<string name="screen_s3_settings_region_label">Region</string>
-	<string name="screen_s3_settings_amazon_s3_text" translatable="false">Amazon S3</string>
 
 	<string name="screen_s3_settings_msg_display_name_not_empty">Display Name can\'t be empty</string>
 	<string name="screen_s3_settings_msg_access_key_not_empty">Access Key can\'t be empty</string>
@@ -323,7 +264,7 @@
 	<string name="screen_settings_block_app_when_obscured">Block app when obscured</string>
 	<string name="screen_settings_block_app_when_obscured_summary">Block intercepting the input and displaying a false user interface</string>
 	<string name="screen_settings_secure_screen">Block screenshots</string>
-	<string name="screen_settings_secure_screen_summary">Block screenshots in the recents list and inside the app</string>
+	<string name="screen_settings_secure_screen_summary">Screenshots and screen recordings do not show the contents; the card in the list of recent apps is blank</string>
 	<string name="screen_settings_section_search">Search</string>
 	<string name="screen_settings_live_search">Live search</string>
 	<string name="screen_settings_live_search_summary">Update search results while entering the query</string>
@@ -340,18 +281,14 @@
 	<string name="screen_settings_section_auto_photo_upload_toggle_summary">Capture images in the background and once the selected vault is unlocked, start upload</string>
 	<string name="screen_settings_section_auto_photo_upload_toggle_instant_upload">Upload instant</string>
 	<string name="screen_settings_section_auto_photo_upload_toggle_instant_upload_summary">Upload directly if the vault is unlocked</string>
-	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">Upload only using WIFI</string>
+	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">Upload only using Wi-Fi</string>
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Upload videos</string>
 
 	<string name="screen_settings_auto_photo_upload_title">Save auto upload files to&#8230;</string>
 
-	<string name="screen_settings_section_social" translatable="false">@string/screen_webdav_settings_done_button_text</string>
+	<string name="screen_settings_section_social">Links</string>
 	<string name="screen_settings_website_label">Voidbox on GitHub</string>
-	<string name="screen_settings_mastodon_label">Follow us on Mastodon</string>
-	<string name="screen_settings_facebook_label">Like us on Facebook</string>
 	<string name="screen_settings_website_uri" translatable="false">https://github.com/voidbox-app/android</string>
-	<string name="screen_settings_facebook_uri" translatable="false">https://facebook.com/Voidbox</string>
-	<string name="screen_settings_mastodon_uri" translatable="false">https://mastodon.online/@cryptomator</string>
 
 	<string name="screen_settings_section_legal">Legal</string>
 	<string name="screen_settings_licenses_label">Licenses</string>
@@ -363,8 +300,6 @@
 	<string name="screen_settings_debug_mode_label">Debug mode</string>
 	<string name="screen_settings_error_report_label">Send log file</string>
 	<string name="screen_settings_error_report_failed">Sending failed</string>
-	<string name="screen_settings_security_label">Security hints</string>
-	<string name="screen_settings_security_url" translatable="false">https://docs.cryptomator.org/en/latest/security/best-practices/</string>
 	<string name="screen_settings_source_license_label">Voidbox license (GPLv3)</string>
 	<string name="screen_settings_source_license_uri" translatable="false">https://github.com/voidbox-app/android/blob/master/LICENSE.txt</string>
 
@@ -378,13 +313,9 @@
 	<string name="screen_settings_keep_unlocked_while_editing_files">Keep unlocked</string>
 	<string name="screen_settings_keep_unlocked_while_editing_files_summary">Keep vaults unlocked while editing files</string>
 
-	<string name="screen_settings_cryptomator_variants_label" translatable="false">@string/screen_cryptomator_variants_title</string>
-	<string name="screen_settings_cryptomator_variants_summary">Show variants of this app</string>
-
 	<!-- ## screen: cloud settings -->
 	<string name="screen_cloud_settings_title" translatable="false">@string/screen_settings_cloud_settings_label</string>
 	<string name="screen_cloud_settings_onedrive_connections">OneDrive connections</string>
-	<string name="screen_cloud_settings_sharepoint_connections">SharePoint connections</string>
 	<string name="screen_cloud_settings_webdav_connections">WebDAV connections</string>
 	<string name="screen_cloud_settings_pcloud_connections">pCloud connections</string>
 	<string name="screen_cloud_settings_s3_connections">S3 connections</string>
@@ -398,22 +329,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s could not be authenticated.</string>
 	<string name="screen_update_pcloud_connections_title">Update pCloud credentials</string>
-
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Variants of Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Main F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_lite_description">Excluded because they require API keys.</string>
-	<string name="screen_cryptomator_variants_lite_install">Install</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Excluded because it contains proprietary dependencies.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Add Voidbox repository to the F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Add</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Install Voidbox using F-Droid.\nIf a not found error is displayed, wait until the F-Droid synchronisation is finished.</string>
-	<string name="screen_cryptomator_variants_fdroid_install" translatable="false">@string/screen_cryptomator_variants_lite_install</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Contains proprietary dependencies.</string>
-	<string name="screen_cryptomator_variants_website_install" translatable="false">@string/screen_cryptomator_variants_lite_install</string>
-	<string name="screen_cryptomator_variants_installation_hint">Switching from or to the main F-Droid repository variant requires a fresh setup of the app.</string>
 
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Cancel</string>
@@ -439,9 +354,6 @@
 	<string name="dialog_vault_not_found_message">The vault has been renamed, moved or deleted. Remove this vault from the list and add it again to proceed. Remove now?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Remove</string>
 
-	<string name="dialog_existing_file_title">File already exists</string>
-	<string name="dialog_existing_file_positive_button">Replace</string>
-	<string name="dialog_existing_file_message">A file named \'%1$s\' already exists.</string>
 
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Skip existing</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Replace all</string>
@@ -540,13 +452,13 @@
 	<string name="dialog_microsoft_workaround_positive_button" translatable="false">@string/screen_settings_section_auto_photo_upload_toggle</string>
 	<string name="dialog_microsoft_workaround_negative_button" translatable="false">@string/dialog_button_cancel</string>
 
-	<string name="dialog_disable_app_obscured_disclaimer_hint">This setting is a security feature and prevents other apps from tricking users into doing things they do not wan\'t to do.\n\nBy disabling, you confirm that you are <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">aware of the risks</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">While this protection is on, Voidbox does not react to taps when another app shows something on top of it. This way no one can slip you a fake button in place of the real one.\n\nIf you turn it off, Voidbox will also work under a screen filter or a floating window, but without this protection.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Attention</string>
 	<string name="dialog_disable_app_obscured_positive_button">Disable</string>
 	<string name="dialog_disable_app_obscured_negative_button" translatable="false">@string/dialog_button_cancel</string>
 
 	<string name="dialog_app_is_obscured_info_title">App is obscured</string>
-	<string name="dialog_app_is_obscured_info_hint">Another app is displaying something on top of Voidbox (e.g., a blue light filter or night mode app). For security reasons, Voidbox is disabled.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">How to enable Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Another app is drawing over Voidbox: a screen filter, a night mode app or a floating window. To protect your input, touches are ignored while the screen is covered.\n\nClose that app or turn off its overlay. Or turn off \"Block app when obscured\" in Voidbox settings.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Close</string>
 
 	<string name="dialog_vaults_removed_during_migration_title">Please re-add vaults for %1s cloud</string>
@@ -557,7 +469,7 @@
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Create a new cloud connection where you select at least the parent folder of this vault folder as the root directory to add this vault.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
-	<string name="dialog_disable_secure_screen_disclaimer_hint">This setting is a security feature and prevents other apps from tricking users into doing things they do not wan\'t to do.\n\nBy disabling, you confirm that you are <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">aware of the risks</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">While this protection is on, Voidbox keeps its contents out of screenshots and screen recordings. We recommend keeping it on to protect your data.</string>
 
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Are you sure you want to remove this cloud connection?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">This action will remove the cloud connection and all vaults of this cloud.</string>
@@ -575,26 +487,7 @@
 	<string name="dialog_biometric_auth_key_invalidated_message">Because the key has been invalidated, the biometric authentication feature has been deactivated. To re-enable, open the Voidbox settings.</string>
 	<string name="dialog_biometric_auth_key_invalidated_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
-	<string name="dialog_enter_license_title">Provide a valid license</string>
-	<string name="dialog_enter_license_content">Purchase a license at <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a> or enter your existing Android license key.</string>
-	<string name="dialog_enter_license_not_valid_content">The provided license isn\'t valid. Make sure you entered it correctly.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">The provided key is a desktop supporter certificate. Please enter a valid license.</string>
-	<string name="dialog_enter_license_no_content">No license provided. Please enter a valid license.</string>
-	<string name="dialog_enter_license_ok_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-	<string name="dialog_enter_license_decline_button">Cancel</string>
 
-	<string name="dialog_license_confirmation_title">License confirmation</string>
-	<string name="dialog_license_confirmation_message">Thanks %1$s for providing your valid license.</string>
-	<string name="dialog_license_confirmation_ok_btn" translatable="false">@string/dialog_unable_to_share_positive_button</string>
-
-	<string name="dialog_update_available_title">Update available</string>
-	<string name="dialog_update_available_message">Update Voidbox to the latest version. By pressing OK we will download the app in the background and will ask you to install it.</string>
-	<string name="dialog_update_available_update">Update now</string>
-	<string name="dialog_update_available_download_site">Go to downloads site</string>
-	<string name="dialog_update_available_cancel">Later</string>
-
-	<string name="dialog_download_update_title">Download running</string>
-	<string name="dialog_download_update_message">Downloading latest version of Voidbox</string>
 
 	<string name="dialog_sym_link_title">Folder is a symbolic link</string>
 	<string name="dialog_sym_link_message">You can not navigate into this symbolic link</string>
@@ -604,44 +497,20 @@
 	<string name="dialog_no_dir_file_message">Cloud folder \'%1$s\' doesn\'t have a valid directory file. It could be that the folder was created on another device and has not yet been fully synchronized to the cloud. Please check in your cloud if the following file exists and is not empty:\n%2$s</string>
 	<string name="dialog_no_dir_file_back_button" translatable="false">@string/dialog_sym_link_back_button</string>
 
-	<string name="dialog_beta_confirmation_title" translatable="false">Beta release</string>
-	<string name="dialog_beta_confirmation" translatable="false">This is a beta release which introduces the support of vault format 8. Please make sure that you don\'t use your production vault for testing or have a good backup strategy.</string>
 
 	<string name="dialog_no_more_images_to_display">No more images to display&#8230;</string>
 
 	<string name="dialog_pcloud_credentials_updated_title">Credentials of \'%1$s\' updated</string>
 	<string name="dialog_pcloud_credentials_updated">If you intended to add a new pCloud account, tap on this url <a href="https://www.pcloud.com">www.pcloud.com</a>, log out from the current account and tap again on the \'+\' in this app to create a new cloud connection.</string>
 
-	<string name="dialog_enter_sharepoint_url_title">Enter SharePoint URL</string>
-	<string name="dialog_enter_sharepoint_url_hint">SharePoint site URL</string>
-	<string name="dialog_enter_sharepoint_url_prefill" translatable="false">https://</string>
-	<string name="dialog_enter_sharepoint_url_format">Enter the address of your SharePoint site, e.g. https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_enter_sharepoint_url_invalid">This is not the address of a SharePoint site. Please enter one like https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_enter_sharepoint_url_positive_button" translatable="false">@string/next</string>
-	<string name="dialog_enter_sharepoint_url_negative_button" translatable="false">@string/dialog_button_cancel</string>
-
-	<string name="dialog_choose_sharepoint_drive_title">Select drive</string>
-	<string name="dialog_choose_sharepoint_drive_hint">Select the SharePoint drive you want to work with.</string>
-	<string name="dialog_choose_sharepoint_drive_negative_button" translatable="false">@string/dialog_button_cancel</string>
-
 	<string name="dialog_cbc_password_vaults_migration_title">Vault password migration required</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Due to security enhancements, you will be asked for your biometric authentication twice for each vault to re-encrypt your vault passwords. This is necessary to continue to protect your vault passwords with the latest technology. If you do not wish this to happen, the stored passwords will be removed.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrate</string>
 	<string name="dialog_cbc_password_vaults_migration_cancel" translatable="false">@string/screen_vault_list_vault_action_delete</string>
 
-	<string name="dialog_restore_successful_title">Restore Successful</string>
-	<string name="dialog_restore_successful_message">Your purchase has been restored and is now active on this device.</string>
-	<string name="dialog_restore_successful_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
-	<string name="dialog_no_full_version_title">No Full Version</string>
-	<string name="dialog_no_full_version_message">We couldn\u0027t find an existing purchase on this Google account.</string>
-	<string name="dialog_no_full_version_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
-	<string name="dialog_restore_failed_title">Restore Failed</string>
-	<string name="dialog_restore_failed_message">We couldn\u0027t reach the Play Store. Please check your connection and try again.</string>
-	<string name="dialog_restore_failed_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
-	<string name="permission_snackbar_auth_local_vault">Voidbox needs storage access to use local vaults</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox needs storage access to use auto photo upload</string>
 	<string name="permission_snackbar_notifications">Voidbox needs notification permissions to display vault status for example</string>
 	<string name="permission_snackbar_local_network">Voidbox needs local network access to connect to servers in your local network</string>
@@ -713,8 +582,6 @@
 	<string name="notification_open_writable_file_title">Open writable file</string>
 	<string name="notification_open_writable_file_message">Vault stays unlocked until finished editing</string>
 
-	<string name="notification_update_check_finished_latest">Latest version installed</string>
-
 	<string name="notification_authenticating">Authenticating&#8230;</string>
 
 	<string name="screen_settings_lru_cache">Cache</string>
@@ -732,24 +599,6 @@
 	<string name="screen_settings_clear_lru_cache_size">Clear Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Changes will be applied on next app restart</string>
 
-	<string name="screen_settings_license_title_unlock">Unlock Full Version</string>
-	<string name="screen_settings_license_title_unlocked">Full Version</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_license_summary_write_access">Write access unlocked!</string>
-	<string name="screen_settings_license_summary_tap_to_unlock">Tap to unlock write access</string>
-	<string name="screen_settings_license_summary_write_access_mail">Write access for %1$s</string>
-	<string name="screen_settings_license_summary_trial_expires" translatable="false">@string/screen_license_check_trial_active_info</string>
-	<string name="screen_settings_manage_subscription">Manage Subscription</string>
-	<string name="screen_settings_upgrade_to_lifetime">Upgrade to Lifetime</string>
-	<string name="dialog_trial_expired_title">Trial Expired</string>
-	<string name="dialog_trial_expired_message">Your free trial has ended. You can continue in read-only mode or unlock the full version.</string>
-	<string name="dialog_trial_expired_unlock">Unlock Full Version</string>
-	<string name="dialog_trial_expired_continue_read_only">Continue in Read-Only Mode</string>
-
-	<string name="dialog_settings_update_check_interval_title">Update check interval</string>
-	<string name="screen_settings_check_updates">Check for updates</string>
-	<string name="screen_settings_last_check_updates">Last run %1$s</string>
-	<string name="screen_settings_last_check_updates_never" translatable="false">@string/lock_timeout_never</string>
 
 	<string name="dialog_cache_size_title">Cache size per Cloud</string>
 
@@ -774,10 +623,6 @@
 	<string name="follow_system">Automatic (follow system)</string>
 	<string name="light">Light</string>
 	<string name="dark">Dark</string>
-
-	<!-- update interval names -->
-	<string name="update_interval_1d">Once a day</string>
-	<string name="update_interval_never" translatable="false">@string/lock_timeout_never</string>
 
 
 	<!-- # nextcloud sign-in -->

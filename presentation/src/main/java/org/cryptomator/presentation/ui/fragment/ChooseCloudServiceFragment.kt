@@ -26,7 +26,6 @@ class ChooseCloudServiceFragment : BaseFragment<FragmentChooseCloudServiceBindin
 
 	override fun setupView() {
 		setupRecyclerView()
-		chooseCloudServicePresenter.showCloudMissingSnackbarHintInLiteVariant()
 	}
 
 	fun render(cloudModels: List<CloudTypeModel>?) {

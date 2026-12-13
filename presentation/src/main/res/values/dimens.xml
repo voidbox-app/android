@@ -8,6 +8,45 @@
 	<dimen name="list_group_corner">20dp</dimen>
 	<dimen name="list_group_inner_corner">4dp</dimen>
 
+	<!-- file browser: room below the last row or cell for the floating button -->
+	<dimen name="browse_files_bottom_padding">88dp</dimen>
+
+	<!-- file browser grid: columns = floor((width − 2·margin + column gap) / (min cell + column gap)) -->
+	<dimen name="browse_files_grid_margin">16dp</dimen>
+	<dimen name="browse_files_grid_margin_wide">64dp</dimen>
+	<dimen name="browse_files_grid_wide_from">820dp</dimen>
+	<dimen name="browse_files_grid_column_gap">8dp</dimen>
+	<dimen name="browse_files_grid_row_gap">4dp</dimen>
+	<dimen name="browse_files_grid_top_padding">8dp</dimen>
+	<dimen name="browse_files_grid_min_cell">104dp</dimen>
+	<dimen name="browse_files_grid_tile_corner">12dp</dimen>
+	<dimen name="browse_files_grid_selected_corner">16dp</dimen>
+	<dimen name="browse_files_grid_icon">40dp</dimen>
+	<dimen name="browse_files_grid_caption_height">40dp</dimen>
+	<dimen name="browse_files_grid_caption_padding">4dp</dimen>
+	<dimen name="browse_files_grid_offline_icon">14dp</dimen>
+	<dimen name="browse_files_grid_offline_gap">4dp</dimen>
+	<!-- "⋮" and the checkbox: a 32dp disc in a 48dp target, 20dp icon -->
+	<dimen name="browse_files_grid_target">48dp</dimen>
+	<dimen name="browse_files_grid_disc_inset">8dp</dimen>
+	<dimen name="browse_files_grid_more_padding">14dp</dimen>
+	<!-- video: a 24dp disc with a 16dp play icon, as far from the corner as the "⋮" disc -->
+	<dimen name="browse_files_grid_badge">24dp</dimen>
+	<dimen name="browse_files_grid_badge_padding">4dp</dimen>
+	<dimen name="browse_files_grid_badge_inset">8dp</dimen>
+	<!-- progress chip: 28dp, fully round, 6dp from the tile's edges; taller when its text takes more lines -->
+	<dimen name="browse_files_grid_chip_height">28dp</dimen>
+	<dimen name="browse_files_grid_chip_corner">14dp</dimen>
+	<dimen name="browse_files_grid_chip_inset">6dp</dimen>
+	<dimen name="browse_files_grid_chip_padding">8dp</dimen>
+	<dimen name="browse_files_grid_chip_padding_vertical">4dp</dimen>
+	<dimen name="browse_files_grid_chip_icon">16dp</dimen>
+	<dimen name="browse_files_grid_chip_bar">4dp</dimen>
+
 	<dimen name="landscape_bottom_sheet_width">420dp</dimen>
 	<dimen name="landscape_bottom_sheet_peek_height">130dp</dimen>
+
+	<!-- folder chooser toolbar: cross and Up as two 48dp targets, 4dp from the start edge -->
+	<dimen name="folder_chooser_toolbar_target">48dp</dimen>
+	<dimen name="folder_chooser_toolbar_start_padding">4dp</dimen>
 </resources>

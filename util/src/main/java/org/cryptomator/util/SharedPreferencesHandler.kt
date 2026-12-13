@@ -8,13 +8,9 @@ import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
 import androidx.preference.PreferenceManager
 import com.google.common.base.Optional
 import org.cryptomator.util.LockTimeout.ONE_MINUTE
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.WeakHashMap
 import java.util.function.Consumer
 import javax.inject.Inject
-import kotlin.math.abs
 
 class SharedPreferencesHandler @Inject
 constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListener {
@@ -22,7 +18,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 	private val defaultSharedPreferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
 	private val lockTimeoutChangedListeners = WeakHashMap<Consumer<LockTimeout>, Void>()
-	private val licenseChangedListeners = WeakHashMap<Consumer<String>, Void>()
 
 	init {
 		defaultSharedPreferences.registerOnSharedPreferenceChangeListener(this)
@@ -48,9 +43,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 	fun setScreenStyleMode(newValue: String) {
 		defaultSharedPreferences.setValue(SCREEN_STYLE_MODE, newValue)
 	}
-
-	val isScreenLockDialogAlreadyShown: Boolean
-		get() = defaultSharedPreferences.contains(SCREEN_LOCK_DIALOG_SHOWN)
 
 	fun addLockTimeoutChangedListener(listener: Consumer<LockTimeout>) {
 		lockTimeoutChangedListeners[listener] = null
@@ -86,11 +78,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 
 	fun lockOnScreenOff(): Boolean {
 		return defaultSharedPreferences.getValue(LOCK_ON_SCREEN_OFF, true)
-	}
-
-	fun setScreenLockDialogAlreadyShown() {
-		defaultSharedPreferences //
-			.setValue(SCREEN_LOCK_DIALOG_SHOWN, true)
 	}
 
 	fun isBetaModeAlreadyShown(): Boolean {
@@ -171,21 +158,21 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		return defaultSharedPreferences.getValue(VIDEO_THUMBNAILS, false)
 	}
 
+	/** Whether the file browser shows a grid instead of the list; one setting for the whole app, choosers always list. */
+	fun browseFilesAsGrid(): Boolean {
+		return defaultSharedPreferences.getValue(BROWSE_FILES_AS_GRID, false)
+	}
+
+	fun setBrowseFilesAsGrid(grid: Boolean) {
+		defaultSharedPreferences.setValue(BROWSE_FILES_AS_GRID, grid)
+	}
+
 	fun streamMedia(): Boolean {
 		return defaultSharedPreferences.getValue(STREAM_MEDIA, true)
 	}
 
 	fun useLruCache(): Boolean {
 		return defaultSharedPreferences.getValue(USE_LRU_CACHE, false)
-	}
-
-	fun addLicenseChangedListeners(listener: Consumer<String>) {
-		licenseChangedListeners[listener] = null
-		listener.accept(licenseToken())
-	}
-
-	fun removeLicenseChangedListeners(listener: Consumer<String>) {
-		licenseChangedListeners.remove(listener)
 	}
 
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
@@ -196,11 +183,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 					listener.accept(lockTimeout)
 				}
 			}
-			LICENSE_TOKEN, TRIAL_EXPIRATION_DATE, HAS_RUNNING_SUBSCRIPTION -> {
-				licenseChangedListeners.keys.forEach { listener ->
-					listener.accept(licenseToken())
-				}
-			}
 		}
 	}
 
@@ -208,71 +190,11 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		return defaultSharedPreferences.getValue(LRU_CACHE_SIZE, "100").toInt() * 1024 * 1024
 	}
 
-	fun mail(): String {
-		return defaultSharedPreferences.getValue(MAIL, "")
-	}
-
-	fun setMail(mail: String) {
-		defaultSharedPreferences.setValue(MAIL, mail)
-	}
-
-	fun licenseToken(): String {
-		return defaultSharedPreferences.getValue(LICENSE_TOKEN, "")
-	}
-
-	fun setLicenseToken(licenseToken: String) {
-		defaultSharedPreferences.setValue(LICENSE_TOKEN, licenseToken)
-	}
-
-	fun trialExpirationDate(): Long {
-		return defaultSharedPreferences.getValue(TRIAL_EXPIRATION_DATE, 0L)
-	}
-
-	fun setTrialExpirationDate(date: Long) {
-		defaultSharedPreferences.setValue(TRIAL_EXPIRATION_DATE, date)
-	}
-
-	fun isTrialExpired(): Boolean {
-		return defaultSharedPreferences.getValue(TRIAL_EXPIRED, false)
-	}
-
-	fun setTrialExpired(value: Boolean) {
-		defaultSharedPreferences.setValue(TRIAL_EXPIRED, value)
-	}
-
-	fun purchaseRevokedPending(): Boolean {
-		return defaultSharedPreferences.getValue(PURCHASE_REVOKED_PENDING, false)
-	}
-
-	fun purchaseRevokedReason(): String {
-		return defaultSharedPreferences.getValue(PURCHASE_REVOKED_REASON, "")
-	}
-
-	fun setPurchaseRevokedState(pending: Boolean, reason: String) {
-		defaultSharedPreferences.edit { editor ->
-			editor.putBoolean(PURCHASE_REVOKED_PENDING, pending)
-			editor.putString(PURCHASE_REVOKED_REASON, reason)
-		}
-	}
-
-	fun clearPurchaseRevokedState() {
-		setPurchaseRevokedState(pending = false, reason = "")
-	}
-
-	fun hasRunningSubscription(): Boolean {
-		return defaultSharedPreferences.getValue(HAS_RUNNING_SUBSCRIPTION, false)
-	}
-
-	fun setHasRunningSubscription(value: Boolean) {
-		defaultSharedPreferences.setValue(HAS_RUNNING_SUBSCRIPTION, value)
-	}
-
-	fun salePromoDismissedUntil(): Long {
-		return defaultSharedPreferences.getValue(SALE_PROMO_DISMISSED_UNTIL, 0L)
-	}
-
-	fun setSalePromoDismissedUntil(date: Long) {
-		defaultSharedPreferences.setValue(SALE_PROMO_DISMISSED_UNTIL, date)
+	fun removeLicenseData() {
+		val editor = defaultSharedPreferences.edit()
+		editor.remove(MAIL)
+		editor.remove(LICENSE_TOKEN)
+		editor.commit()
 	}
 
 	fun keepUnlockedWhileEditing(): Boolean {
@@ -293,38 +215,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		defaultSharedPreferences.setValue(UPDATE_INTERVAL, days.get().toString())
 	} else {
 		defaultSharedPreferences.setValue(UPDATE_INTERVAL, "Never")
-	}
-
-	fun lastUpdateCheck(): Date? {
-		val date = defaultSharedPreferences.getString(LAST_UPDATE_CHECK, "")
-		if (date.isNullOrEmpty()) {
-			return null
-		}
-		return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).parse(date)
-	}
-
-	fun updateExecuted() {
-		val formatted = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).format(Date())
-		defaultSharedPreferences.setValue(LAST_UPDATE_CHECK, formatted)
-	}
-
-	fun doUpdate(): Boolean {
-		val updateIntervalInDays = updateIntervalInDays()
-		if (!updateIntervalInDays.isPresent) {
-			return false
-		}
-
-		val lastUpdateCheck = lastUpdateCheck() ?: return true
-
-		val currentDate = Date()
-		val different = abs(currentDate.time - lastUpdateCheck.time)
-
-		val secondsInMilli = 1000
-		val minutesInMilli = secondsInMilli * 60
-		val hoursInMilli = minutesInMilli * 60
-		val daysInMilli = hoursInMilli * 24
-
-		return different / daysInMilli >= updateIntervalInDays.get()
 	}
 
 	fun backgroundUnlockPreparation(): Boolean {
@@ -382,7 +272,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 
 	companion object {
 
-		private const val SCREEN_LOCK_DIALOG_SHOWN = "askForScreenLockDialogShown"
 		private const val ASK_IGNORE_BATTERY_OPTIMIZATIONS_DIALOG_DISABLED = "askIgnoreBatteryOptimizationsDialogDisabled"
 		private const val SCREEN_BETA_DIALOG_SHOWN = "askForBetaConfirmationDialogShown"
 		private const val USE_BIOMETRIC_AUTHENTICATION = "useFingerprint"
@@ -390,19 +279,13 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		private const val LOCK_TIMEOUT = "lockTimeout"
 		private const val LOCK_ON_SCREEN_OFF = "lockOnScreenOff"
 		private const val LIVE_SEARCH = "liveSearch"
+		private const val BROWSE_FILES_AS_GRID = "browseFilesAsGrid"
 		private const val GLOB_SEARCH = "globSearch"
 		private const val KEEP_UNLOCKED_WHILE_EDITING = "keepUnlockedWhileEditing"
 		private const val BACKGROUND_UNLOCK_PREPARATION = "backgroundUnlockPreparation"
 		private const val VAULTS_REMOVED_DURING_MIGRATION = "vaultsRemovedDuringMigration"
 		private const val VAULTS_REMOVED_DURING_MIGRATION_TYPE = "vaultsRemovedDuringMigrationType"
-		private const val LAST_UPDATE_CHECK = "lastUpdateCheck"
 		private const val WELCOME_FLOW_COMPLETED = "welcomeFlowCompleted"
-		private const val TRIAL_EXPIRATION_DATE = "trialExpirationDate"
-		private const val TRIAL_EXPIRED = "trialExpired"
-		private const val HAS_RUNNING_SUBSCRIPTION = "hasRunningSubscription"
-		private const val SALE_PROMO_DISMISSED_UNTIL = "salePromoDismissedUntil"
-		private const val PURCHASE_REVOKED_PENDING = "purchaseRevokedPending"
-		private const val PURCHASE_REVOKED_REASON = "purchaseRevokedReason"
 		const val DEBUG_MODE = "debugMode"
 		const val DISABLE_APP_WHEN_OBSCURED = "disableAppWhenObscured"
 		const val SECURE_SCREEN = "secureScreen"
@@ -424,7 +307,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		const val UPDATE_INTERVAL = "updateInterval"
 		const val CLOUD_SETTINGS = "cloudSettings"
 		const val BIOMETRIC_AUTHENTICATION = "biometricAuthentication"
-		const val CRYPTOMATOR_VARIANTS = "cryptomatorVariants"
 		const val LICENSES_ACTIVITY = "licensesActivity"
 	}
 

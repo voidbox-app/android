@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">Болот бар инде.</string>
 	<string name="error_activity_not_found">Был файлды аса алған ҡушымтаны күсереп алығыҙ.</string>
 	<string name="error_server_not_found">Сервер табылманы.</string>
-	<string name="error_device_policy_manager_not_found">Йыһаз көйләүҙәрен асығыҙ һәм экран биген ҡул менән көйләгеҙ</string>
 	<string name="error_export_illegal_file_name">Экспортлау уңышһыҙ булды. Файл исемдәренән махсус билдәләрҙе алып ташлағыҙ һәм яңынан экспортлап ҡарағыҙ.</string>
 	<string name="error_name_contains_invalid_characters">Махсус билдәләр булырға тейеш түгел.</string>
 	<string name="error_names_contains_invalid_characters">Файл исемдәрендә махсус билдәләр була алмай.</string>
 	<string name="error_vault_name_contains_invalid_characters">Һаҡлағыс исемендә махсус билдәләр була алмай.</string>
-	<string name="error_general_update">Яңыртыу тикшереүе уңышһыҙ булды. Дөйөм хата килеп сыҡты.</string>
-	<string name="error_hash_mismatch_update">Яңыртыу тикшереүе уңышһыҙ булды. Иҫәпләнгән хеш тейәлгән файл менән тап килмәй</string>
-	<string name="error_update_no_internet">Яңыртыу тикшереүе уңышһыҙ булды. Интернет бәйләнеше юҡ.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV серһүҙ шифрын асып булманы. Зинһар, көйләүҙәрҙә ҡабаттан өҫтәгеҙ</string>
 	<string name="error_play_services_not_available">Google Play сервистары ҡуйылмаған</string>
-	<string name="error_biometric_auth_aborted">Биометрик аутентиклау өҙөлдө</string>
 	<string name="error_vault_version_mismatch">Тәғәйенләнгән %1$s версияһы %2$s версияһынан айырала</string>
 	<string name="error_vault_key_invalid">%1$s менән %2$s тап килмәй</string>
 	<string name="error_vault_config_loading">Һаҡлағыс конфигурацияһын йөкләгәндә дөйөм хата</string>
 	<string name="error_file_not_found_after_opening_using_3party">Voidbox программаһына кире күскәндән һуң урындағы файл юҡ инде. Буласаҡ үҙгәрештәр кире болотҡа күсерелә алмай.</string>
 	<string name="error_no_such_bucket">Бындай bucket юҡ</string>
 	<string name="error_masterkey_location_not_supported">Ирекле Masterkey урыны терәкләнмәй</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid ҡушымтаһы менән бәйләнешкә инеп булманы. Ҡуйылмағанмы?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Ғаилә менән уртаҡлашыу</string>
-	<string name="screen_license_check_benefit_write_access">Һаҡлағыстарға яҙыу рөхсәте</string>
-	<string name="screen_license_check_benefit_support">Open-source эшләү</string>
-	<string name="screen_license_check_title_full_version">Тулы версияны асыу</string>
-	<string name="screen_license_check_trial_title">30 көнлөк һынау</string>
-	<string name="screen_license_check_trial_price">Түләүһеҙ</string>
-	<string name="screen_license_check_trial_subtitle">30 көн</string>
-	<string name="screen_license_check_subscription_title">Йыллыҡ яҙылыу</string>
-	<string name="screen_license_check_subscription_subtitle">йыл һайын</string>
-	<string name="screen_license_check_lifetime_title">Ғүмерлек рөхсәтнамә</string>
-	<string name="screen_license_check_lifetime_subtitle">бер тапҡыр</string>
-	<string name="screen_license_check_restore_purchase">Һатып алыуҙы тергеҙеү</string>
-	<string name="screen_license_check_terms">Ҡулланыу шарттары</string>
-	<string name="screen_license_check_privacy">Хосусилыҡ сәйәсәте</string>
-	<string name="screen_license_check_trial_status_active">Ғәмәлдә</string>
-	<string name="screen_license_check_trial_status_expired">Ваҡыты үткән</string>
-	<string name="screen_license_check_trial_expired_info">Һынау вакыты бөттө.</string>
-	<string name="screen_welcome_title">Рәхим итегеҙ</string>
 	<string name="screen_welcome_continue_button">Дауам ит</string>
 	<string name="screen_welcome_screen_lock_button">Экран биге ҡуйыу</string>
 	<string name="next">Киләһе</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">Урындағы һаҡлағыс</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Файлдарҙы экспортлау өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
-	<string name="permission_message_upload_file">Файлдарҙы тейәү өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
-	<string name="permission_message_share_file">Файлдарҙы уртаҡлашыу өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_revoked_re_request_permission">Voidbox был урынға инеү рөхсәтен юғалтҡан. Рөхсәтте тергеҙеү өсөн был папканы ҡабаттан һайлағыҙ.</string>
 	<string name="snack_bar_action_title_settings">Көйләүҙәр</string>
 	<string name="snack_bar_action_title_search">Эҙлә</string>
@@ -78,24 +51,17 @@
 	<string name="snack_bar_action_title_sort_oldest">Иҫкеләр тәүҙә</string>
 	<string name="snack_bar_action_title_sort_biggest">Ҙурҙар тәүҙә</string>
 	<string name="snack_bar_action_title_sort_smallest">Бәләкәйҙәр тәүҙә</string>
-	<string name="snack_bar_cryptomator_variants_title">Артабан уҡыу</string>
-	<string name="snack_bar_cryptomator_variants_hint">Болот исемлектә юҡмы?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Voidbox-ға өҫтә</string>
 	<string name="screen_vault_list_action_create_new_vault">Яңы һаҡлағыс яһау</string>
 	<string name="screen_vault_list_action_add_existing_vault">Булған һаҡлағыс өҫтәү</string>
 	<string name="screen_vault_list_vault_action_delete">Алып ташлау</string>
-	<string name="screen_vault_list_vault_creation_hint">Яңы һаҡлағыс яһау өсөн бында баҫығыҙ</string>
 	<string name="screen_vault_list_change_password_successful">Серһүҙ уңышлы үҙгәртелде</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Кире ҡаҡ</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Һаҡлағыс</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Бында ҡуйығыҙ</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Һаҡлағыс исеме: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">%2$d күсереләсәк урын</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Күсер</string>
 	<string name="screen_file_browser_msg_empty_folder">Буш папка</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s элек үҙгәртелгән</string>
@@ -111,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспортланды</string>
 	<string name="screen_file_browser_msg_files_exported">Файлдар экспортланды</string>
 	<string name="screen_file_browser_nothing_to_export">Экспортланасаҡ бер нәмә лә юҡ</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Күсереп алыу каталогын яһау булманы</string>
 	<string name="screen_file_browser_node_action_share">Уртаҡлаш</string>
 	<string name="screen_file_browser_node_action_rename">Исемен үҙгәрт</string>
 	<string name="screen_file_browser_node_action_edit_text">Төҙәт</string>
@@ -140,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Болот хеҙмәте</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Урын һайлағыҙ</string>
-	<string name="screen_cloud_connections_no_connections">Урын өҫтәү өсөн бында баҫығыҙ</string>
 	<string name="screen_cloud_error_webdav_not_supported">Сервер WebDAV менән яраҡлы түгел</string>
 	<string name="screen_cloud_local_error_no_content_provider">Каталогтарҙы асыу терәге булған файл менеджеры табылманы</string>
 	<!-- ## screen: webdav settings -->
@@ -207,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Видео тейәү</string>
 	<string name="screen_settings_auto_photo_upload_title">Автоматик тейәлгән файлдар урыны&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox сайты</string>
-	<string name="screen_settings_facebook_label">Facebook селтәрендә</string>
 	<string name="screen_settings_section_legal">Хоҡуҡи мәғлүмәт</string>
 	<string name="screen_settings_licenses_label">Рөхсәтнамәләр</string>
 	<string name="screen_settings_license_terms_label">Рөхсәтнамә шарттары</string>
@@ -216,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">Төҙөкләндереү режимы</string>
 	<string name="screen_settings_error_report_label">Журнал файлын ебәр</string>
 	<string name="screen_settings_error_report_failed">Ебәреү уңышһыҙ булды</string>
-	<string name="screen_settings_security_label">Хәүефһеҙлек кәңәштәре</string>
 	<string name="screen_settings_section_version">Версия</string>
 	<string name="screen_settings_advanced_settings">Өҫтәмә көйләүҙәр</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft файлдарын асыуҙың урау юлдары</string>
@@ -237,19 +199,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s аутентикланманы.</string>
 	<string name="screen_update_pcloud_connections_title">pCloud иҫәп яҙыуы мәғлүмәттәрен яңыртыу</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidbox варианттары</string>
-	<string name="screen_cryptomator_variants_lite_title">Төп F-Droid репозиторийы</string>
-	<string name="screen_cryptomator_variants_lite_description">API асҡыстары кәрәк булғанлыҡтан төшөрөп ҡалдырылды.</string>
-	<string name="screen_cryptomator_variants_lite_install">Ҡор</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid репозиторийы</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Проприетар бәйлелек булғанлыҡтан төшөрөп ҡалдырылды.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">F-Droid ҡушымтаһына Voidbox репозиторийы өҫтәү.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Өҫтәү</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">F-Droid аша Voidbox ҡуйыу.\n\"Табылманы\" хатаһы күренгән ваҡытта F-Droid синхронлашыуының тамамланғанын көтөгөҙ.</string>
-	<string name="screen_cryptomator_variants_website_title">Сайт</string>
-	<string name="screen_cryptomator_variants_website_description">Эсендә проприетар бәйлелектәр бар.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Төп F-Droid репозиторийы вариантындан йәки вариантына күсер өсөн ҡушымтаны яңынан ҡуйыу кәрәк.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Кире ал</string>
 	<string name="dialog_enter_password_positive_button">Биген ас</string>
@@ -263,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">%1$s һаҡлағысы табылманы</string>
 	<string name="dialog_vault_not_found_message">Һаҡлағыстың исеме үҙгәртелгән, күсерелгән йәки юйылған. Дауам итер өсөн уны исемлектән алып ташлағыҙ һәм яңынан өҫтәгеҙ. Хәҙер алып ташларғамы?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Алып ташлау</string>
-	<string name="dialog_existing_file_title">Файл бар инде</string>
-	<string name="dialog_existing_file_positive_button">Алмаштыр</string>
-	<string name="dialog_existing_file_message">\'%1$s\' исемле файл бар инде.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Булғандарҙы үт</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Барыһын да алмаштыр</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Булғандарҙы алмаштыр</string>
@@ -344,21 +290,6 @@
 	<string name="dialog_confirm_delete_folder_message">Был папканың бөтә эстәлеген юясаҡ. Был папканы ысындан да юйырға теләйһегеҙме?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Биометрик аутентиклау үҙенсәлеге ябылған</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Асҡыс ғәмәлдән сығарылғанға күрә, биометрик аутентиклау һүндерелгән. Яңынан активлаштырыу өсөн Voidbox көйләүҙәрен асығыҙ.</string>
-	<string name="dialog_enter_license_title">Ғәмәлдә булған рөхсәтнамә яҙығыҙ</string>
-	<string name="dialog_enter_license_content">Google Play Store ҡулланмайынса Voidbox ҡуйыуығыҙҙы асыҡланыҡ. <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a> сайтында һатып алып булған һәм ғәмәлдәге рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_not_valid_content">Бирелгән рөхсәтнамә ғәмәлдә түгел. Уны дөрөҫ яҙғанығыҙҙы тикшерегеҙ.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Бирелгән асҡыс — ярҙамсы сертификаты. Ғәмәлдә булған рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_no_content">Рөхсәтнамә яҙылмаған. Ғәмәлдә булған рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_decline_button">Сыҡ</string>
-	<string name="dialog_license_confirmation_title">Рөхсәтнамә раҫлау</string>
-	<string name="dialog_license_confirmation_message">Ғәмәлдәге рөхсәтнамә биргәнегеҙ өсөн рәхмәт %1$s.</string>
-	<string name="dialog_update_available_title">Яңыртыу бар</string>
-	<string name="dialog_update_available_message">Voidbox-ҙы һуңғы версияға яңыртыу. ОК төймәһенә баҫҡандан һәм ҡушымта артҡы планда күсереп алынғандан һуң уны ҡуйыуығыҙҙы һораясаҡбыҙ.</string>
-	<string name="dialog_update_available_update">Хәҙер яңырт</string>
-	<string name="dialog_update_available_download_site">Күсереп алыу битен ас</string>
-	<string name="dialog_update_available_cancel">Аҙаҡтан</string>
-	<string name="dialog_download_update_title">Күсереп алыу бара</string>
-	<string name="dialog_download_update_message">Voidbox-ҙың һуңғы версияһын күсереп алыу бара</string>
 	<string name="dialog_sym_link_title">Был папка символик һылтанма</string>
 	<string name="dialog_sym_link_message">Был символик һылтанма аша күсә алмайһығыҙ</string>
 	<string name="dialog_sym_link_back_button">Артҡа</string>
@@ -367,9 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Күрһәтерлек һүрәттәр юҡ&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">\'%1$s\' иҫәп яҙыуы мәғлүмәттәре яңыртылды</string>
 	<string name="dialog_pcloud_credentials_updated">Әгәр ҙә һеҙ яңы pCloud иҫәп яҙмаһы өҫтәргә ниәтләһәгеҙ, ошо url <a href="https://www.pcloud.com">www.pcloud.com</a> аша күсегеҙ, ағымдағы иҫәп яҙмаһынан сығығыҙ һәм яңы болот бәйләнеше булдырыу өсөн был ҡушымталағы \'+\' төймәһенә баҫығыҙ.</string>
-	<string name="dialog_restore_successful_title">Тергеҙеү уңышлы булды</string>
-	<string name="dialog_no_full_version_title">Тулы версия табылманы</string>
-	<string name="permission_snackbar_auth_local_vault">Урындағы һаҡлағыстарҙы ҡулланыу өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_auth_auto_upload">Автоматик фото тейәү өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_notifications">Voidbox-ға белдереү ебәреү хоҡуҡтары кәрәк. Мәҫәлән, һаҡлағыс торошо тураһында.</string>
 	<!-- # error reports -->
@@ -418,20 +346,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Аутентиклауҙы яңыртыу өсөн баҫығыҙ.</string>
 	<string name="notification_open_writable_file_title">Яҙып булған файл асыу</string>
 	<string name="notification_open_writable_file_message">Төҙәтеү тамамланғансы һаҡлаҡыс бикләнмәй ҡала</string>
-	<string name="notification_update_check_finished_latest">Һуңғы версия ҡуйылған</string>
 	<string name="notification_authenticating">Аутентиклау&#8230;</string>
 	<string name="screen_settings_lru_cache">Кэш</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Йыһазда шифрланған, һуңғы ваҡытта ҡулланылған файлдарҙы аҙаҡтан кире асҡанда ҡулланыр өсөн кэшларға</string>
 	<string name="screen_settings_lru_cache_size">Дөйөм кэш күләме</string>
 	<string name="screen_settings_clear_lru_cache_size">Кэшты таҙартыу</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Үҙгәрештәр ҡушымтаны ҡайтанан эшләтеп ебәргәндә ҡулланыласаҡ</string>
-	<string name="screen_settings_license_title_unlock">Тулы версияны асыу</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Яҙылыуҙар менән идара итеү</string>
-	<string name="dialog_trial_expired_unlock">Тулы версияны асыу</string>
-	<string name="dialog_settings_update_check_interval_title">Яңыртыу тикшереү интервалы</string>
-	<string name="screen_settings_check_updates">Яңыртыуҙарҙы тикшереү</string>
-	<string name="screen_settings_last_check_updates">Һуңғы тикшереү %1$s</string>
 	<string name="dialog_cache_size_title">Болот башына кэш күләме</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Шунда уҡ</string>
@@ -452,6 +372,4 @@
 	<string name="follow_system">Автоматик (систамалағы һымаҡ)</string>
 	<string name="light">Яҡты</string>
 	<string name="dark">Ҡараңғы</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Көндә бер тапҡыр</string>
 </resources>
