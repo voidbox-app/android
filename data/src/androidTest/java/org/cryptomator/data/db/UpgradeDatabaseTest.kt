@@ -1093,7 +1093,7 @@ class UpgradeDatabaseTest {
 
 		Sql.insertInto("CLOUD_ENTITY") //
 			.integer("_id", 16) //
-			.text("TYPE", CloudType.SHAREPOINT.name) //
+			.text("TYPE", "SHAREPOINT") //
 			.text("USERNAME", "username") //
 			.text("ACCESS_TOKEN", "accessToken") //
 			.text("URL", "https://example.sharepoint.com/sites/site") //
@@ -1139,13 +1139,87 @@ class UpgradeDatabaseTest {
 		Upgrade13To14(sharedPreferencesHandler).migrate(db)
 		Upgrade14To15().migrate(db)
 
+		Sql.insertInto("CLOUD_ENTITY") //
+			.integer("_id", 15) //
+			.text("TYPE", CloudType.S3.name) //
+			.text("ACCESS_TOKEN", "accessToken") //
+			.text("ACCESS_TOKEN_CRYPTO_MODE", CryptoMode.GCM.name) //
+			.text("URL", "url") //
+			.text("USERNAME", "username") //
+			.text("WEBDAV_CERTIFICATE", "certificate") //
+			.text("S3_BUCKET", "s3Bucket") //
+			.text("S3_REGION", "s3Region") //
+			.text("S3_SECRET_KEY", "s3SecretKey") //
+			.text("S3_SECRET_KEY_CRYPTO_MODE", CryptoMode.GCM.name) //
+			.text("SHAREPOINT_DRIVE_ID", "driveId") //
+			.text("SHAREPOINT_DRIVE_NAME", "driveName") //
+			.executeOn(db)
+
+		Sql.insertInto("VAULT_ENTITY") //
+			.integer("_id", 1) //
+			.integer("FOLDER_CLOUD_ID", 15) //
+			.text("FOLDER_PATH", "path") //
+			.text("FOLDER_NAME", "name") //
+			.text("CLOUD_TYPE", CloudType.S3.name) //
+			.text("PASSWORD", "password") //
+			.text("PASSWORD_CRYPTO_MODE", CryptoMode.GCM.name) //
+			.integer("POSITION", 1) //
+			.integer("FORMAT", 8) //
+			.integer("SHORTENING_THRESHOLD", 220) //
+			.executeOn(db)
+
 		Upgrade15To16().migrate(db)
 
 		db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'UPDATE_CHECK_ENTITY'").use {
 			Assert.assertThat(it.count, CoreMatchers.`is`(0))
 		}
+		db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE '%_OLD'").use {
+			Assert.assertThat(it.count, CoreMatchers.`is`(0))
+		}
 		Sql.query("CLOUD_ENTITY").executeOn(db).use {
-			Assert.assertThat(it.count, CoreMatchers.`is`(2))
+			Assert.assertThat(it.count, CoreMatchers.`is`(3))
+		}
+
+		Sql.query("CLOUD_ENTITY") //
+			.where("_id", Sql.eq(15L)) //
+			.executeOn(db).use {
+				it.moveToFirst()
+				Assert.assertThat(it.columnNames.toList(), CoreMatchers.`is`(listOf("_id", "TYPE", "ACCESS_TOKEN", "ACCESS_TOKEN_CRYPTO_MODE", "URL", "USERNAME", "WEBDAV_CERTIFICATE", "S3_BUCKET", "S3_REGION", "S3_SECRET_KEY", "S3_SECRET_KEY_CRYPTO_MODE")))
+				Assert.assertThat(it.getString(it.getColumnIndex("TYPE")), CoreMatchers.`is`(CloudType.S3.name))
+				Assert.assertThat(it.getString(it.getColumnIndex("ACCESS_TOKEN")), CoreMatchers.`is`("accessToken"))
+				Assert.assertThat(it.getString(it.getColumnIndex("ACCESS_TOKEN_CRYPTO_MODE")), CoreMatchers.`is`(CryptoMode.GCM.name))
+				Assert.assertThat(it.getString(it.getColumnIndex("URL")), CoreMatchers.`is`("url"))
+				Assert.assertThat(it.getString(it.getColumnIndex("USERNAME")), CoreMatchers.`is`("username"))
+				Assert.assertThat(it.getString(it.getColumnIndex("WEBDAV_CERTIFICATE")), CoreMatchers.`is`("certificate"))
+				Assert.assertThat(it.getString(it.getColumnIndex("S3_BUCKET")), CoreMatchers.`is`("s3Bucket"))
+				Assert.assertThat(it.getString(it.getColumnIndex("S3_REGION")), CoreMatchers.`is`("s3Region"))
+				Assert.assertThat(it.getString(it.getColumnIndex("S3_SECRET_KEY")), CoreMatchers.`is`("s3SecretKey"))
+				Assert.assertThat(it.getString(it.getColumnIndex("S3_SECRET_KEY_CRYPTO_MODE")), CoreMatchers.`is`(CryptoMode.GCM.name))
+			}
+
+		Sql.query("VAULT_ENTITY") //
+			.where("_id", Sql.eq(1L)) //
+			.executeOn(db).use {
+				it.moveToFirst()
+				Assert.assertThat(it.getLong(it.getColumnIndex("FOLDER_CLOUD_ID")), CoreMatchers.`is`(15L))
+				Assert.assertThat(it.getString(it.getColumnIndex("FOLDER_PATH")), CoreMatchers.`is`("path"))
+				Assert.assertThat(it.getString(it.getColumnIndex("FOLDER_NAME")), CoreMatchers.`is`("name"))
+				Assert.assertThat(it.getString(it.getColumnIndex("CLOUD_TYPE")), CoreMatchers.`is`(CloudType.S3.name))
+				Assert.assertThat(it.getString(it.getColumnIndex("PASSWORD")), CoreMatchers.`is`("password"))
+				Assert.assertThat(it.getString(it.getColumnIndex("PASSWORD_CRYPTO_MODE")), CoreMatchers.`is`(CryptoMode.GCM.name))
+				Assert.assertThat(it.getInt(it.getColumnIndex("POSITION")), CoreMatchers.`is`(1))
+				Assert.assertThat(it.getInt(it.getColumnIndex("FORMAT")), CoreMatchers.`is`(8))
+				Assert.assertThat(it.getInt(it.getColumnIndex("SHORTENING_THRESHOLD")), CoreMatchers.`is`(220))
+			}
+
+		db.query("PRAGMA foreign_key_list(VAULT_ENTITY)").use {
+			Assert.assertThat(it.count, CoreMatchers.`is`(1))
+			it.moveToFirst()
+			Assert.assertThat(it.getString(it.getColumnIndex("table")), CoreMatchers.`is`("CLOUD_ENTITY"))
+			Assert.assertThat(it.getString(it.getColumnIndex("on_delete")), CoreMatchers.`is`("SET NULL"))
+		}
+		db.query("SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'VAULT_ENTITY' AND name = 'IDX_VAULT_ENTITY_FOLDER_PATH_FOLDER_CLOUD_ID'").use {
+			Assert.assertThat(it.count, CoreMatchers.`is`(1))
 		}
 	}
 }
