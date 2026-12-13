@@ -61,6 +61,20 @@
 		<item name="preferenceTheme">@style/PreferenceTheme</item>
 		<item name="bottomSheetDialogTheme">@style/ModalBottomSheetDialog</item>
 		<item name="materialAlertDialogTheme">@style/AppTheme.Dialog</item>
+
+		<!-- the always-dark viewer's primary pair: the fixed Voidbox dark values, replaced by AppTheme.DynamicColors
+		     whenever DynamicColors applies its overlay to the activity -->
+		<item name="viewerColorPrimary">@color/voidbox_dark_primary</item>
+		<item name="viewerColorOnPrimary">@color/voidbox_dark_on_primary</item>
+		<item name="dynamicColorThemeOverlay">@style/AppTheme.DynamicColors</item>
+	</style>
+
+	<!-- the overlay DynamicColors.applyToActivitiesIfAvailable puts on each activity: Material's own dynamic overlay
+	     for the current light or dark mode, plus the dark scheme's dynamic primary pair for the viewer. Applied by the
+	     same call, the viewer follows the wallpaper exactly where the rest of the app does -->
+	<style name="AppTheme.DynamicColors" parent="ThemeOverlay.Material3.DynamicColors.DayNight">
+		<item name="viewerColorPrimary">@color/voidbox_dynamic_dark_primary</item>
+		<item name="viewerColorOnPrimary">@color/voidbox_dynamic_dark_on_primary</item>
 	</style>
 
 	<style name="AppTheme.Starting" parent="Theme.SplashScreen.IconBackground">
@@ -143,9 +157,15 @@
 		<item name="backgroundTint">@color/voidbox_sheet</item>
 	</style>
 
-	<!-- Views on the always-black viewer: the dark theme with Voidbox's dark on-surface value -->
+	<!-- the viewer's texts and the buttons of its placeholder (filled: container colorPrimary, label colorOnPrimary;
+	     text: label colorPrimary). The primary pair is the dark scheme's one as the activity resolved it (see
+	     viewerColorPrimary in AppTheme.Base and AppTheme.DynamicColors), so the buttons match the rest of the app in
+	     dark theme, also while the app itself is light -->
 	<style name="AppTheme.ViewerOverlay" parent="ThemeOverlay.Material3.Dark">
+		<item name="colorPrimary">?attr/viewerColorPrimary</item>
+		<item name="colorOnPrimary">?attr/viewerColorOnPrimary</item>
 		<item name="colorOnSurface">@color/voidbox_dark_on_surface</item>
+		<item name="colorOnSurfaceVariant">@color/voidbox_dark_on_surface_variant</item>
 	</style>
 
 	<style name="AppTheme.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">

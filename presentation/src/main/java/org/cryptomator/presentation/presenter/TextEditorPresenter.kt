@@ -1,5 +1,6 @@
 package org.cryptomator.presentation.presenter
 
+import android.net.Uri
 import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.ParentFolderIsNullException
@@ -31,6 +32,10 @@ class TextEditorPresenter @Inject constructor( //
 
 	private val textFile = AtomicReference<CloudFileModel>()
 
+	// the plaintext files written for saving, which the upload reads from; deleted when the vault is locked
+	private val saveFiles = mutableListOf<Uri>()
+	private var closedByLock = false
+
 	@JvmField
 	@InstanceState
 	var existingTextFileContent = AtomicReference("")
@@ -60,7 +65,7 @@ class TextEditorPresenter @Inject constructor( //
 	}
 
 	fun saveChanges() {
-		if (!hasUnsavedChanges()) {
+		if (closedByLock || !hasUnsavedChanges()) {
 			return
 		}
 		view?.let {
@@ -68,6 +73,7 @@ class TextEditorPresenter @Inject constructor( //
 			val uri = fileCacheUtils.tmpFile() //
 				.withContent(it.textFileContent) //
 				.create()
+			saveFiles += uri
 			uploadFile(textFile.get().name, UriBasedDataSource.from(uri))
 		}
 	}
@@ -101,7 +107,7 @@ class TextEditorPresenter @Inject constructor( //
 
 	fun loadFileContent() {
 		// only load file content once since EditText retains its own instance state
-		if (didLoadFileContent) {
+		if (didLoadFileContent || closedByLock) {
 			return
 		}
 		val textFileUri = fileUtil.contentUriFor(textFile.get())
@@ -119,6 +125,24 @@ class TextEditorPresenter @Inject constructor( //
 
 	fun setTextFile(textFile: CloudFileModel) {
 		this.textFile.set(textFile)
+	}
+
+	/**
+	 * The vault of the edited file is locked: its key is gone, so the text cannot be saved any more, and unsaved edits
+	 * are dropped without asking. A save still running is stopped and the plaintext files written for saving are
+	 * deleted, as is the decrypted copy the text was read from (the app empties the decrypted folder only when the last
+	 * vault is locked). The original text kept for the unsaved-changes check and the search state are cleared, so the
+	 * fields saved as instance state hold nothing of the file. Afterwards the file is neither read nor saved.
+	 */
+	fun discardAfterLock() {
+		closedByLock = true
+		uploadFilesUseCase.unsubscribe()
+		saveFiles.forEach { fileCacheUtils.deleteTmpFile(it) }
+		saveFiles.clear()
+		textFile.get()?.let { fileUtil.fileFor(it).delete() }
+		existingTextFileContent.set("")
+		query = null
+		lastFilterLocation = 0
 	}
 
 	init {

@@ -154,8 +154,10 @@ internal class VaultImageSource(private val open: () -> InputStream, val heifOri
 				cut = true
 				takeClose(reading == 0)
 			}
+			// silent: ZoomImage closes decoders on a coroutine without a handler and rethrows unchecked exceptions
+			// of a close, so one from the provider's stream would end the process
 			if (closeNow) {
-				raw.close()
+				raw.closeSilently()
 			}
 		}
 

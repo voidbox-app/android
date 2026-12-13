@@ -113,6 +113,24 @@ class VaultImageViewTest {
 		assertEquals(1, opened.single().closed)
 	}
 
+	/** ZoomImage rethrows an unchecked exception of a close on a coroutine without a handler: it must not get one. */
+	@Test
+	fun `an unchecked exception of the provider's close does not leave the stream`() {
+		val raw = object : ContentStream(byteArrayOf(1)) {
+			override fun close() {
+				super.close()
+				throw IllegalStateException()
+			}
+		}
+		val source = VaultImageSource({ raw }, heifOrientation = null)
+
+		val stream = source.openSource()
+		stream.close()
+		stream.close()
+
+		assertEquals(1, raw.closed)
+	}
+
 	/** Behaves like a content stream on a file: reads fail once it is closed. */
 	private open class ContentStream(bytes: ByteArray) : ByteArrayInputStream(bytes) {
 

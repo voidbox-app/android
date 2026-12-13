@@ -104,6 +104,7 @@ import java.util.Optional
 import org.cryptomator.domain.CloudType
 import org.cryptomator.presentation.util.FileIcon
 import org.cryptomator.presentation.util.FolderListingCache
+import org.cryptomator.presentation.util.ImagePreviewLists
 import org.cryptomator.presentation.util.ThumbnailCache
 import org.cryptomator.presentation.util.RandomAccessMediaDataSource
 import org.cryptomator.presentation.util.VaultMedia
@@ -150,6 +151,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	private val vaultMedia: VaultMedia, //
 	private val offlineFiles: OfflineFiles, //
 	private val folderListingCache: FolderListingCache, //
+	private val imagePreviewLists: ImagePreviewLists, //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<BrowseFilesView>(exceptionMappings) {
 
@@ -590,16 +592,10 @@ class BrowseFilesPresenter @Inject constructor( //
 			startIntent(Intents.pdfPreviewIntent().withPdfFile(cloudFile).build(this))
 		} else if (isMediaType(cloudFile.name, "video") || isMediaType(cloudFile.name, "audio")) {
 			startIntent(Intents.mediaPreviewIntent().withMediaFile(cloudFile).build(this))
-		} else if (!lowerFileName.endsWith(".gif") && isImageMediaType(cloudFile.name)) {
+		} else if (isImageMediaType(cloudFile.name)) {
 			val cloudFileNodes = previewCloudFileNodes
-			val imagePreviewStore = ImagePreviewFilesStore( //
-				cloudFileNodes,  //
-				cloudFileNodes.indexOf(cloudFile)
-			)
-			startIntent(
-				Intents.imagePreviewIntent() //
-					.withWithImagePreviewFiles(fileUtil.storeImagePreviewFiles(imagePreviewStore))
-			)
+			val imageListKey = imagePreviewLists.put(ImagePreviewFilesStore(cloudFileNodes, cloudFileNodes.indexOf(cloudFile)))
+			startIntent(Intents.imagePreviewIntent().withImageListKey(imageListKey))
 		} else {
 			viewExternalFile(cloudFile)
 		}
@@ -877,7 +873,7 @@ class BrowseFilesPresenter @Inject constructor( //
 			view?.renderedCloudNodes()
 				?.filterIsInstance<CloudFileModel>()
 				?.filterTo(previewCloudFiles) {
-					!it.name.endsWith(".gif") && isImageMediaType(it.name)
+					isImageMediaType(it.name)
 				}
 			return previewCloudFiles
 		}

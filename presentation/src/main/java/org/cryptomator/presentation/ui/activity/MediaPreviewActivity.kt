@@ -23,6 +23,8 @@ import org.cryptomator.presentation.presenter.MediaPreviewPresenter
 import org.cryptomator.presentation.ui.activity.view.MediaPreviewView
 import org.cryptomator.presentation.ui.layout.applySystemBarsPadding
 import org.cryptomator.presentation.util.RandomAccessDataSource
+import org.cryptomator.presentation.util.VaultLockWatcher
+import org.cryptomator.presentation.util.requestCollectionAfterLock
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -38,6 +40,10 @@ class MediaPreviewActivity : BaseActivity<ActivityMediaPreviewBinding>(ActivityM
 	@InjectIntent
 	lateinit var mediaPreviewIntent: MediaPreviewIntent
 
+	@Inject
+	lateinit var vaultLockWatcher: VaultLockWatcher
+
+	private var closedByLock = false
 	private var player: ExoPlayer? = null
 	private var sourceFactory: RandomAccessDataSource.Factory? = null
 	private var resumePosition = 0L
@@ -59,10 +65,16 @@ class MediaPreviewActivity : BaseActivity<ActivityMediaPreviewBinding>(ActivityM
 		// the toolbar comes and goes with the player's own controls
 		binding.playerView.setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { visibility -> binding.toolbar.visibility = visibility })
 		setupTouches()
+		vaultLockWatcher.start(mediaPreviewIntent.mediaFile()) { closeAfterLock() }
 	}
 
 	override fun onStart() {
 		super.onStart()
+		// coming back after a lock the watcher could not report (BaseActivity.onResume would close only after this)
+		if (vaultLockWatcher.isVaultLocked(mediaPreviewIntent.mediaFile())) {
+			closeAfterLock()
+			return
+		}
 		startPlayer()
 	}
 
@@ -71,11 +83,36 @@ class MediaPreviewActivity : BaseActivity<ActivityMediaPreviewBinding>(ActivityM
 		releasePlayer()
 	}
 
+	override fun vaultExpectedToBeUnlocked() {
+		closeAfterLock()
+	}
+
+	/**
+	 * The vault of the played file is locked. Playback stops now: releasing the player stops audio and video and
+	 * closes what it reads, the decrypted copy or the stream from the vault, instead of in onStop after the finish.
+	 * The decrypted copy is deleted in onDestroy as on every close.
+	 */
+	private fun closeAfterLock() {
+		if (closedByLock) {
+			return
+		}
+		closedByLock = true
+		vaultLockWatcher.stop()
+		// the file's name does not stay visible while the player closes
+		binding.toolbar.title = null
+		releasePlayer()
+		finish()
+	}
+
 	override fun onDestroy() {
+		vaultLockWatcher.stop()
 		if (isFinishing) {
 			presenter.deleteDecryptedCopy(mediaPreviewIntent.mediaFile())
 		}
 		super.onDestroy()
+		if (closedByLock) {
+			requestCollectionAfterLock()
+		}
 	}
 
 	override fun onMenuItemSelected(itemId: Int): Boolean = when (itemId) {

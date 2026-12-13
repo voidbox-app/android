@@ -4,6 +4,7 @@ import android.content.Context;
 
 import org.cryptomator.data.cloud.crypto.CryptorsModule;
 import org.cryptomator.data.db.DatabaseModule;
+import org.cryptomator.data.repository.DispatchingCloudContentRepository;
 import org.cryptomator.data.repository.RepositoryModule;
 import org.cryptomator.data.util.NetworkConnectionCheck;
 import org.cryptomator.domain.executor.PostExecutionThread;
@@ -19,6 +20,7 @@ import org.cryptomator.presentation.service.ProductPricesCache;
 import org.cryptomator.presentation.util.ContentResolverUtil;
 import org.cryptomator.presentation.util.FileUtil;
 import org.cryptomator.presentation.util.FolderListingCache;
+import org.cryptomator.presentation.util.ImagePreviewLists;
 import org.cryptomator.presentation.util.ThumbnailCache;
 import org.cryptomator.presentation.util.VaultMedia;
 import org.cryptomator.presentation.util.OfflineFiles;
@@ -41,6 +43,8 @@ public interface ApplicationComponent {
 
 	CloudContentRepository cloudContentRepository();
 
+	DispatchingCloudContentRepository dispatchingCloudContentRepository();
+
 	CloudRepository cloudRepository();
 
 	SharepointRepository sharepointRepository();
@@ -56,6 +60,8 @@ public interface ApplicationComponent {
 	OfflineFiles offlineFiles();
 
 	FolderListingCache folderListingCache();
+
+	ImagePreviewLists imagePreviewLists();
 
 	ContentResolverUtil contentResolverUtil();
 

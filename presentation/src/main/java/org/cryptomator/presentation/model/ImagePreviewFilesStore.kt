@@ -1,8 +1,7 @@
 package org.cryptomator.presentation.model
 
-import java.io.Serializable
-
+/** The images of the file browser's list, in its order, and the one the viewer opens on. */
 data class ImagePreviewFilesStore(
-	val cloudFileModels: ArrayList<CloudFileModel>,
-	var index: Int
-) : Serializable
+	val cloudFileModels: List<CloudFileModel>,
+	val index: Int
+)

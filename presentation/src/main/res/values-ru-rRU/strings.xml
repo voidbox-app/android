@@ -549,6 +549,13 @@
 	<string name="screen_media_preview_seek_back">\u221210 с</string>
 	<string name="screen_media_preview_error">Voidbox не может воспроизвести этот файл.</string>
 	<string name="screen_image_preview_error">Voidbox не может показать это изображение.</string>
+	<string name="screen_image_preview_heavy">Изображение очень большое.</string>
+	<string name="screen_image_preview_too_heavy">Изображение слишком большое для устройства.</string>
+	<string name="screen_image_preview_heavy_pixels">%1$d × %2$d пикселей</string>
+	<string name="screen_image_preview_heavy_pixels_and_size">%1$d × %2$d пикселей, %3$s</string>
+	<string name="screen_image_preview_heavy_compressed">Показать сжатую версию</string>
+	<string name="screen_image_preview_heavy_original">Показать оригинал</string>
+	<string name="screen_image_preview_heavy_open_elsewhere">Открыть в другом приложении</string>
 	<string name="screen_pdf_preview_error">Voidbox не может открыть этот PDF. Если он защищён паролем, экспортируйте его и откройте в другом приложении.</string>
 	<string name="screen_settings_thumbnails">Миниатюры</string>
 	<string name="screen_settings_thumbnails_never">Никогда</string>

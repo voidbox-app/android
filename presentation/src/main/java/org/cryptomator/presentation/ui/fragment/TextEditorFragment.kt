@@ -42,6 +42,21 @@ class TextEditorFragment : BaseFragment<FragmentTextEditorBinding>(FragmentTextE
 		binding.textEditor.setText(textFileContent)
 	}
 
+	/**
+	 * The vault is locked and the editor closes: the keyboard goes away and the text leaves the field before the close
+	 * animation. On an editable field setText also forgets the undo history, which holds the text of each edit. The
+	 * field no longer saves its state (text, selection, undo history). Without a view, as when the editor closes while
+	 * it is being created, nothing is shown.
+	 */
+	fun clearAfterLock() {
+		if (view == null) {
+			return
+		}
+		binding.textEditor.isSaveEnabled = false
+		hideKeyboard(binding.textEditor)
+		binding.textEditor.setText("")
+	}
+
 	fun setReadOnly() {
 		binding.textEditor.isFocusable = false
 		binding.textEditor.isFocusableInTouchMode = false

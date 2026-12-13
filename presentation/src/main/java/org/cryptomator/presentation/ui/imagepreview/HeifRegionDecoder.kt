@@ -27,11 +27,14 @@ import java.io.InputStream
  * the platform HEIF decoder that draws the preview turns by the container rotation alone.
  *
  * This decoder is ZoomImage's own sequence (the same stream into the platform `BitmapRegionDecoder`, `inSampleSize`
- * only, no bitmap pool, ZoomImage's orientation helper for regions and bitmaps) with one difference: it turns by the
- * container rotation the preview decode has read ([VaultImageSource.heifOrientation]). Without it there are no tiles.
+ * only, no bitmap pool, ZoomImage's orientation helper for regions) with two differences: it turns by the container
+ * rotation the preview decode has read ([VaultImageSource.heifOrientation]), without which there are no tiles; and it
+ * turns a tile with the platform's matrix-based bitmap creation ([turnBitmap]), which keeps the tile's gain map and
+ * colour space as the preview keeps them, where the helper's own turn loses both.
  *
  * It can be removed, together with its factory registration in [VaultImageView], once ZoomImage's own decoder turns
- * HEIF tiles by the container rotation read from the whole file, or takes the orientation from the app.
+ * HEIF tiles by the container rotation read from the whole file, or takes the orientation from the app, and keeps a
+ * tile's gain map and colour space through the turn; [OutputModeRule.tileTurn] then changes with it.
  */
 internal class HeifRegionDecoder(private val source: VaultImageSource, imageInfo: ImageInfo? = null) : RegionDecoder {
 
@@ -80,7 +83,13 @@ internal class HeifRegionDecoder(private val source: VaultImageSource, imageInfo
 		val stored = helper.applyToRect(region, imageInfo.size, reverse = true)
 		val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
 		val bitmap = checkNotNull(regionDecoder).decodeRegion(Rect(stored.left, stored.top, stored.right, stored.bottom), options) ?: throw IOException()
-		helper.applyToBitmap(bitmap)
+		// the same turn as the helper's, keeping the tile's gain map and colour space, as the preview keeps them
+		val turned = turnBitmap(helper, bitmap)
+		// the turn draws into a new bitmap; the stored one is freed now rather than left to the garbage collector
+		if (turned !== bitmap) {
+			bitmap.recycle()
+		}
+		turned
 	} catch (e: Throwable) {
 		close()
 		throw e

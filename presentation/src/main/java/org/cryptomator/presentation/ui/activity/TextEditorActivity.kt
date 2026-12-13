@@ -3,6 +3,7 @@ package org.cryptomator.presentation.ui.activity
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import org.cryptomator.generator.Activity
@@ -15,6 +16,8 @@ import org.cryptomator.presentation.presenter.TextEditorPresenter
 import org.cryptomator.presentation.ui.activity.view.TextEditorView
 import org.cryptomator.presentation.ui.dialog.UnsavedChangesDialog
 import org.cryptomator.presentation.ui.fragment.TextEditorFragment
+import org.cryptomator.presentation.util.VaultLockWatcher
+import org.cryptomator.presentation.util.requestCollectionAfterLock
 import javax.inject.Inject
 
 @Activity
@@ -32,6 +35,12 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	@InjectIntent
 	lateinit var textEditorIntent: TextEditorIntent
 
+	@Inject
+	lateinit var vaultLockWatcher: VaultLockWatcher
+
+	private var closedByLock = false
+	private var unsavedChangesDialog: AlertDialog? = null
+
 	private fun hasWriteAccess(): Boolean {
 		return licenseEnforcer.hasWriteAccess()
 	}
@@ -40,12 +49,19 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 		get() = textEditorFragment().textFileContent
 
 	override fun setupView() {
-		textEditorPresenter.setTextFile(textEditorIntent.textFile())
+		val file = textEditorIntent.textFile()
+		textEditorPresenter.setTextFile(file)
 		setupToolbar()
 		setupBackPressedCallback()
+		vaultLockWatcher.start(file) { closeAfterLock() }
+		// no announcement comes for a lock that happened before, e.g. an editor restored after process death while
+		// another vault is unlocked; checked before the editor's fragment is added and reads the file
+		if (vaultLockWatcher.isVaultLocked(file)) {
+			closeAfterLock()
+		}
 	}
 
-	override fun createFragment(): Fragment = TextEditorFragment()
+	override fun createFragment(): Fragment? = if (closedByLock) null else TextEditorFragment()
 
 	private val backPressedCallback = object : OnBackPressedCallback(true) {
 		override fun handleOnBackPressed() {
@@ -132,7 +148,7 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	}
 
 	override fun showUnsavedChangesDialog() {
-		UnsavedChangesDialog.withContext(this).show()
+		unsavedChangesDialog = UnsavedChangesDialog.withContext(this).show()
 	}
 
 	override fun displayTextFileContent(textFileContent: String) {
@@ -151,7 +167,39 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	}
 
 	override fun vaultExpectedToBeUnlocked() {
+		closeAfterLock()
+	}
+
+	/**
+	 * The vault of the edited file is locked. Its key is gone, so the text cannot be saved: unsaved edits are dropped
+	 * without asking, an open dialog (unsaved changes, save progress, an error) is dismissed and the keyboard is hidden.
+	 * The text and the file name leave the screen before the close animation; the presenter stops a running save,
+	 * deletes the plaintext files and clears what it kept of the text. Finishing means no instance state is saved.
+	 * Once the editor is destroyed, a garbage collection is requested for the strings that held the text.
+	 */
+	private fun closeAfterLock() {
+		if (closedByLock) {
+			return
+		}
+		closedByLock = true
+		vaultLockWatcher.stop()
+		// nothing that names the file or shows its text stays visible while the editor closes
+		binding.mtToolbar.toolbar.title = null
+		binding.mtToolbar.toolbar.collapseActionView()
+		unsavedChangesDialog?.dismiss()
+		unsavedChangesDialog = null
+		closeDialog()
+		(getCurrentFragment(R.id.fragment_container) as? TextEditorFragment)?.clearAfterLock()
+		textEditorPresenter.discardAfterLock()
 		finish()
+	}
+
+	override fun onDestroy() {
+		vaultLockWatcher.stop()
+		super.onDestroy()
+		if (closedByLock) {
+			requestCollectionAfterLock()
+		}
 	}
 
 	private fun textEditorFragment(): TextEditorFragment = getCurrentFragment(R.id.fragment_container) as TextEditorFragment

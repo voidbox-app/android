@@ -131,6 +131,13 @@
 	<string name="screen_file_browser_move_button_text">Перемістити</string>
 	<string name="screen_file_browser_msg_empty_folder">Порожня папка</string>
 	<string name="screen_image_preview_error">Voidbox не може показати це зображення.</string>
+	<string name="screen_image_preview_heavy">Зображення дуже велике.</string>
+	<string name="screen_image_preview_too_heavy">Зображення завелике для пристрою.</string>
+	<string name="screen_image_preview_heavy_pixels">%1$d × %2$d пікселів</string>
+	<string name="screen_image_preview_heavy_pixels_and_size">%1$d × %2$d пікселів, %3$s</string>
+	<string name="screen_image_preview_heavy_compressed">Показати стиснуту версію</string>
+	<string name="screen_image_preview_heavy_original">Показати оригінал</string>
+	<string name="screen_image_preview_heavy_open_elsewhere">Відкрити в іншій програмі</string>
 	<string name="screen_file_browser_file_info_label_date">змінено %1$s тому</string>
 	<string name="screen_file_browser_share_intent_chooser_title">Поділитися через</string>
 	<string name="screen_file_browser_share_destination_title">Оберіть призначення</string>

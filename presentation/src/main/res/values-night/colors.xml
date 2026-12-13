@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<!-- Material 3 color roles, dark scheme. -->
-	<color name="voidbox_primary">#8AB4F8</color>
-	<color name="voidbox_on_primary">#062E6F</color>
+	<color name="voidbox_primary">@color/voidbox_dark_primary</color>
+	<color name="voidbox_on_primary">@color/voidbox_dark_on_primary</color>
 	<color name="voidbox_primary_container">#174EA6</color>
 	<color name="voidbox_on_primary_container">#D3E3FD</color>
 	<color name="voidbox_primary_inverse">#1A73E8</color>
@@ -25,7 +25,7 @@
 	<color name="voidbox_surface">#131314</color>
 	<color name="voidbox_on_surface">@color/voidbox_dark_on_surface</color>
 	<color name="voidbox_surface_variant">#333537</color>
-	<color name="voidbox_on_surface_variant">#C4C7C5</color>
+	<color name="voidbox_on_surface_variant">@color/voidbox_dark_on_surface_variant</color>
 	<color name="voidbox_surface_inverse">#E3E3E3</color>
 	<color name="voidbox_on_surface_inverse">#303030</color>
 	<color name="voidbox_surface_dim">#131314</color>

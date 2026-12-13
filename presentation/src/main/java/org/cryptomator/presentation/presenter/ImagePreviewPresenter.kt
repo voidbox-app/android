@@ -2,18 +2,24 @@ package org.cryptomator.presentation.presenter
 
 import android.content.Intent
 import android.net.Uri
+import org.cryptomator.data.repository.DispatchingCloudContentRepository
 import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.CloudNode
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.FatalBackendException
+import org.cryptomator.domain.executor.PostExecutionThread
+import org.cryptomator.domain.executor.ThreadExecutor
+import org.cryptomator.domain.usecases.DownloadFile
 import org.cryptomator.domain.usecases.CopyDataUseCase
 import org.cryptomator.domain.usecases.cloud.DeleteNodesUseCase
 import org.cryptomator.domain.usecases.cloud.DownloadFilesUseCase
 import org.cryptomator.domain.usecases.cloud.DownloadState
 import org.cryptomator.generator.Callback
 import org.cryptomator.generator.InstanceState
+import org.cryptomator.generator.Unsubscribable
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
+import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.ImagePreviewFile
 import org.cryptomator.presentation.model.ImagePreviewFilesStore
 import org.cryptomator.presentation.model.ProgressModel
@@ -21,8 +27,8 @@ import org.cryptomator.presentation.model.mappers.CloudFileModelMapper
 import org.cryptomator.presentation.ui.activity.view.ImagePreviewView
 import org.cryptomator.presentation.ui.dialog.ConfirmDeleteCloudNodeDialog
 import org.cryptomator.presentation.util.ContentResolverUtil
-import org.cryptomator.presentation.util.DownloadFileUtil
 import org.cryptomator.presentation.util.FileUtil
+import org.cryptomator.presentation.util.OpenOnFirstWrite
 import org.cryptomator.presentation.util.ShareFileHelper
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.util.ExceptionUtil
@@ -39,17 +45,30 @@ class ImagePreviewPresenter @Inject constructor( //
 	private val shareFileHelper: ShareFileHelper,  //
 	private val contentResolverUtil: ContentResolverUtil,  //
 	private val copyDataUseCase: CopyDataUseCase,  //
-	private val downloadFilesUseCase: DownloadFilesUseCase,  //
+	private val threadExecutor: ThreadExecutor,  //
+	private val postExecutionThread: PostExecutionThread,  //
+	private val cloudContentRepository: DispatchingCloudContentRepository,  //
 	private val deleteNodesUseCase: DeleteNodesUseCase,  //
-	private val downloadFileUtil: DownloadFileUtil,  //
 	private val fileUtil: FileUtil,  //
 	private val cloudFileModelMapper: CloudFileModelMapper
 ) : Presenter<ImagePreviewView>(exceptionMappings) {
 
 	private var isSystemUiVisible = true
 
+	// the page downloads still running; each ended when its page goes, all when the viewer closes
+	private val runningDownloads = HashSet<DownloadFilesUseCase>()
+
+	/**
+	 * The images deleted in this viewer, as indexes into its list. Saved instead of the pages, so the saved state grows
+	 * with the deletions, not with the size of the folder.
+	 */
+	@JvmField
 	@InstanceState
-	lateinit var pageIndexes: ArrayList<Int>
+	var deletedImageIndexes = ArrayList<Int>()
+
+	/** One entry per page: the index of its image in the viewer's list. */
+	var pageIndexes = ArrayList<Int>()
+		private set
 
 	fun exportImageToUserSelectedLocation(uri: Uri) {
 		val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
@@ -111,14 +130,24 @@ class ImagePreviewPresenter @Inject constructor( //
 	}
 
 	/**
-	 * One page per image. Pages restored after a screen rotation or process death stay as they were, so images
-	 * deleted in the viewer do not come back and the page count matches what the pager restores.
+	 * One page per image not deleted. Deletions restored after a screen rotation stay, so images deleted in the viewer
+	 * do not come back and the page count matches what the pager restores. Restored deletions that do not fit the
+	 * images, or would leave no page, are dropped.
 	 */
 	fun initPageIndexes(imageCount: Int) {
-		if (::pageIndexes.isInitialized && pageIndexes.isNotEmpty() && pageIndexes.all { it in 0 until imageCount }) {
-			return
+		val deleted = deletedImageIndexes.toHashSet()
+		val pages = (0 until imageCount).filterNotTo(ArrayList()) { it in deleted }
+		if (pages.isEmpty() || deleted.any { it !in 0 until imageCount }) {
+			deletedImageIndexes = ArrayList()
+			pageIndexes = (0 until imageCount).toCollection(ArrayList())
+		} else {
+			pageIndexes = pages
 		}
-		pageIndexes = (0 until imageCount).toCollection(ArrayList())
+	}
+
+	/** Removes the page at [position] and remembers its image as deleted. */
+	fun deletePage(position: Int) {
+		deletedImageIndexes.add(pageIndexes.removeAt(position))
 	}
 
 	fun onImagePreviewClicked() {
@@ -130,13 +159,50 @@ class ImagePreviewPresenter @Inject constructor( //
 		isSystemUiVisible = !isSystemUiVisible
 	}
 
-	fun onMissingImagePreviewFile(imagePreviewFile: ImagePreviewFile) {
-		downloadFilesUseCase //
-			.withDownloadFiles(downloadFileUtil.createDownloadFilesFor(this, listOf(imagePreviewFile.cloudFileModel))) //
+	/**
+	 * The decrypted copy is opened only when the download starts writing it ([OpenOnFirstWrite]). `DownloadFiles`
+	 * closes its sink only when it runs, and not every sink is run: downloads still waiting for a thread when their page
+	 * goes or the viewer closes execute none. A sink that is never run must hold nothing open, and a run that fails (the
+	 * vault was locked meanwhile) must not create the copy after the lock's cleanup. Nor may the success handler, which
+	 * can run after that cleanup too: it creates the copy only for a download known to be empty.
+	 *
+	 * Workaround: every page download gets its own use case, created here from the dependencies the injected one would
+	 * have. One instance per screen is what injection gives, and a generated use case keeps the parameters of its latest
+	 * run in one field that its background thread reads only when the run starts. Downloads that overlap (the pages next
+	 * to the visible one, the three pages built again after a deletion, downloads waiting for a busy thread) would then
+	 * all download the latest page, and the earlier pages would be given that page's copy: a page would show another
+	 * image under its own name.
+	 *
+	 * Returns what ends this download, for the page to call when it no longer needs it: a download still waiting for a
+	 * thread then never runs, so it does not hold up the visible page; one already running is not stopped, but its
+	 * result reaches no page. Calling it after the download finished does nothing.
+	 */
+	fun onMissingImagePreviewFile(imagePreviewFile: ImagePreviewFile): Unsubscribable {
+		val cloudFileModel = imagePreviewFile.cloudFileModel
+		val downloadFile = DownloadFile.Builder() //
+			.setDownloadFile(cloudFileModel.toCloudNode()) //
+			.setDataSink(OpenOnFirstWrite { fileUtil.newDecryptedData(cloudFileModel) }) //
+			.build()
+		val download = DownloadFilesUseCase(threadExecutor, postExecutionThread, cloudContentRepository)
+		runningDownloads.add(download)
+		download //
+			.withDownloadFiles(listOf(downloadFile)) //
 			.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, DownloadState>() {
 				override fun onSuccess(result: List<CloudFile>) {
-					cloudFileModelMapper.toModel(result[0])
-					imagePreviewFile.uri = fileUtil.contentUriFor(cloudFileModelMapper.toModel(result[0]))
+					val downloaded = cloudFileModelMapper.toModel(result[0])
+					val copy = fileUtil.fileFor(downloaded)
+					if (!copy.exists()) {
+						// a downloaded empty file wrote nothing, so its copy is created here. A copy missing for any other
+						// reason was removed after the download (the cleanup when the vault is locked, the system clearing
+						// the cache), or the listed size was unknown or out of date: nothing is created, and the page is
+						// told with the URI left empty so it shows its error text instead of loading forever
+						if (downloaded.size != 0L) {
+							view?.showImagePreview(imagePreviewFile)
+							return
+						}
+						copy.createNewFile()
+					}
+					imagePreviewFile.uri = fileUtil.contentUriFor(downloaded)
 					view?.showImagePreview(imagePreviewFile)
 				}
 
@@ -148,11 +214,26 @@ class ImagePreviewPresenter @Inject constructor( //
 						super.onError(e)
 					}
 				}
+
+				override fun onFinished() {
+					runningDownloads.remove(download)
+				}
 			})
+		return Unsubscribable {
+			if (runningDownloads.remove(download)) {
+				download.unsubscribe()
+			}
+		}
 	}
 
-	fun getImagePreviewFileStore(path: String): ImagePreviewFilesStore {
-		return fileUtil.getImagePreviewFiles(path)
+	/**
+	 * The URI that Share and Export act on: the copy of [namedFile], the file the title names, as a page of [pageFiles]
+	 * has it. Pages restored after the viewer was recreated hold their own copy of their file, with the URI they were
+	 * saved with or got from their own download, while the rebuilt list has a URI only for the opened image. Null while
+	 * no page has a copy of that file (still downloading, or the download left none); another file's page never counts.
+	 */
+	fun shownImageUri(namedFile: CloudFileModel, pageFiles: List<ImagePreviewFile?>): Uri? {
+		return pageFiles.filter { it?.cloudFileModel == namedFile }.firstNotNullOfOrNull { it?.uri }
 	}
 
 	fun getImagePreviewFiles(imagePreviewFileStore: ImagePreviewFilesStore, index: Int): ArrayList<ImagePreviewFile> {
@@ -165,6 +246,9 @@ class ImagePreviewPresenter @Inject constructor( //
 	}
 
 	init {
-		unsubscribeOnDestroy(copyDataUseCase, downloadFilesUseCase, deleteNodesUseCase)
+		unsubscribeOnDestroy(copyDataUseCase, deleteNodesUseCase, Unsubscribable {
+			runningDownloads.forEach { it.unsubscribe() }
+			runningDownloads.clear()
+		})
 	}
 }
