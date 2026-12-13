@@ -40,7 +40,6 @@ class ImagePreviewFragment : Fragment() {
 
 	private var decodeTask: SerialDecodeQueue.Task<ImagePreviewDecoder.Preview>? = null
 	private var shownBitmap: Bitmap? = null
-	private var tileInput: ImageInput? = null
 	private var tileSource: VaultImageSource? = null
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -95,13 +94,6 @@ class ImagePreviewFragment : Fragment() {
 		}
 	}
 
-	fun hideProgressBar() {
-		// a decode that is still running keeps the progress in the page
-		if (decodeTask == null) {
-			binding?.progressBar?.visibility = View.GONE
-		}
-	}
-
 	private fun showImage(uri: Uri) {
 		val binding = binding ?: return
 		releaseImage()
@@ -109,6 +101,8 @@ class ImagePreviewFragment : Fragment() {
 		binding.progressBar.visibility = View.VISIBLE
 
 		val input = ImageInput(requireContext().applicationContext.contentResolver, uri)
+		// the window's size, close enough to the page's: tiles cover a small difference, the larger box of formats
+		// without tiles too
 		val metrics = resources.displayMetrics
 		val screen = PixelSize(metrics.widthPixels, metrics.heightPixels)
 		val decoder = ImagePreviewDecoder()
@@ -131,13 +125,16 @@ class ImagePreviewFragment : Fragment() {
 			preview.bitmap.recycle()
 			return
 		}
-		// one bitmap pixel = one intrinsic pixel of the drawable, which is what ZoomImage measures the preview in
-		preview.bitmap.density = resources.displayMetrics.densityDpi
 		binding.imageView.zoomable.setScalesCalculator(ViewerScalesCalculator(preview.original.width, preview.original.height))
-		binding.imageView.setImageDrawable(BitmapDrawable(resources, preview.bitmap))
+		// one bitmap pixel = one intrinsic pixel of the drawable, which is what ZoomImage measures the preview in
+		binding.imageView.setImageDrawable(BitmapDrawable(resources, preview.bitmap).apply { setTargetDensity(preview.bitmap.density) })
 		shownBitmap = preview.bitmap
-		tileInput = if (preview.tiles) input else null
-		updateTiles()
+		if (preview.tiles) {
+			val source = VaultImageSource(input::openStream, preview.heifOrientation)
+			tileSource = source
+			updateTiles()
+			binding.imageView.setSubsamplingImage(source)
+		}
 		binding.progressBar.visibility = View.GONE
 	}
 
@@ -148,33 +145,27 @@ class ImagePreviewFragment : Fragment() {
 	}
 
 	/**
-	 * Only the visible page holds region decoders (each keeps a copy of the encoded image in native memory). Each
-	 * time the page becomes visible it gets a new tile source; leaving releases it.
+	 * Only the visible page holds region decoders (each keeps a copy of the encoded image in native memory).
+	 * Disabling subsampling drops them and keeps the tile source for the next visit; the source is ended while the
+	 * page is not visible.
 	 */
 	private fun updateTiles() {
-		val input = if (visiblePage) tileInput else null
-		if (input == null) {
-			endTiles()
-		} else if (tileSource == null) {
-			val imageView = binding?.imageView ?: return
-			val source = VaultImageSource(input::openStream, input::openDescriptor)
-			tileSource = source
-			imageView.setSubsamplingImage(source)
+		val subsampling = binding?.imageView?.subsampling
+		if (visiblePage) {
+			tileSource?.resume()
+			subsampling?.setDisabled(false)
+		} else {
+			subsampling?.setDisabled(true)
+			tileSource?.end()
 		}
-	}
-
-	private fun endTiles() {
-		val source = tileSource ?: return
-		tileSource = null
-		binding?.imageView?.setSubsamplingImage(null as ImageSource?)
-		source.release()
 	}
 
 	private fun releaseImage() {
 		decodeTask?.cancel()
 		decodeTask = null
-		tileInput = null
-		endTiles()
+		binding?.imageView?.setSubsamplingImage(null as ImageSource?)
+		tileSource?.end()
+		tileSource = null
 		binding?.imageView?.setImageDrawable(null)
 		shownBitmap?.recycle()
 		shownBitmap = null

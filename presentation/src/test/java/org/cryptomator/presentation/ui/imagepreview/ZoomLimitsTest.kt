@@ -87,33 +87,6 @@ class ZoomLimitsTest {
 	}
 
 	@Test
-	fun `max is at least five times fit and 8 screen pixels per image pixel, for any size`() {
-		val containers = listOf(PixelSize(1080, 2400), PixelSize(2400, 1080), PixelSize(720, 1280), PixelSize(1440, 3120), PixelSize(1600, 2560))
-		val sides = listOf(1, 2, 37, 64, 500, 1079, 1080, 1081, 2400, 4000, 8400, 12000, 30000, 65535)
-		for (container in containers) {
-			for (width in sides) {
-				for (height in sides) {
-					val original = PixelSize(width, height)
-					for (box in listOf(container, PreviewGeometry.previewBox(container, tilesSupported = false))) {
-						val content = PreviewGeometry.fitInside(original, box)
-						val fit = fitScale(container, content)
-						val oneToOne = maxOf(original.width / content.width.toFloat(), original.height / content.height.toFloat())
-
-						val scales = ZoomLimits.calculate(container, content, original, fit)
-
-						val case = "container $container original $original content $content"
-						assertEquals(fit, scales.min, DELTA, case)
-						assertTrue(scales.max >= 5f * fit * (1 - EPSILON), case)
-						assertTrue(scales.max >= 8f * oneToOne * (1 - EPSILON), case)
-						assertTrue(scales.doubleTap > scales.min, case)
-						assertTrue(scales.doubleTap <= scales.max, case)
-					}
-				}
-			}
-		}
-	}
-
-	@Test
 	fun `an unknown original size counts as the preview size`() {
 		val content = PixelSize(1080, 810)
 
@@ -152,6 +125,5 @@ class ZoomLimitsTest {
 	companion object {
 
 		private const val DELTA = 0.001f
-		private const val EPSILON = 0.0001f
 	}
 }

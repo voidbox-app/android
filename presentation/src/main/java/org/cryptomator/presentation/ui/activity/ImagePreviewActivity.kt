@@ -181,10 +181,6 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 			.firstOrNull { it.imagePreviewFile() == imagePreviewFile }
 	}
 
-	override fun hideProgressBar(imagePreviewFile: ImagePreviewFile) {
-		fragmentFor(imagePreviewFile)?.hideProgressBar()
-	}
-
 	override fun vaultExpectedToBeUnlocked() {
 		finish()
 	}

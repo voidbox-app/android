@@ -2,6 +2,7 @@ package org.cryptomator.presentation.ui.imagepreview
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -52,83 +53,60 @@ class PreviewGeometryTest {
 
 	@ParameterizedTest
 	@CsvSource(
-		"image/jpeg, false, 26, true",
-		"image/png, false, 28, true",
-		"image/webp, false, 28, true",
-		"image/webp, true, 28, false",
-		"image/gif, false, 28, false",
-		"image/gif, true, 28, false",
-		"image/bmp, false, 34, false",
-		"image/heif, false, 28, true",
-		"image/heic, false, 26, false",
-		"image/avif, false, 36, false",
-		"image/avif, false, 37, false",
-		"image/x-adobe-dng, false, 34, false",
-		"image/x-ico, false, 34, false",
-		"IMAGE/JPEG, false, 34, true"
+		"image/jpeg, false, , true",
+		"image/png, false, , true",
+		"image/webp, false, , true",
+		"image/webp, true, , false",
+		"image/gif, false, , false",
+		"image/gif, true, , false",
+		"image/bmp, false, , false",
+		"image/heif, false, 6, true",
+		"image/heic, false, 1, true",
+		"image/heif, false, , false",
+		"image/heic, false, , false",
+		"image/heic, true, 6, false",
+		"image/avif, false, , false",
+		"image/avif, false, 6, false",
+		"image/x-adobe-dng, false, , false",
+		"IMAGE/JPEG, false, , true"
 	)
-	fun `tilesSupported follows the platform region decoder`(mimeType: String, animated: Boolean, sdkInt: Int, expected: Boolean) {
-		assertEquals(expected, PreviewGeometry.tilesSupported(mimeType, animated, sdkInt))
+	fun `tiles need a supported format and for HEIF its container rotation`(mimeType: String, animated: Boolean, heifOrientation: Int?, expected: Boolean) {
+		assertEquals(expected, PreviewGeometry.tilesSupported(mimeType, animated, heifOrientation))
 	}
 
 	@Test
 	fun `tilesSupported is false without a type`() {
-		assertFalse(PreviewGeometry.tilesSupported(null, animated = false, sdkInt = 37))
+		assertFalse(PreviewGeometry.tilesSupported(null, animated = false, heifOrientation = 1))
 	}
 
 	@ParameterizedTest
-	@ValueSource(ints = [5, 6, 7, 8])
-	fun `orientations 5 to 8 swap width and height`(orientation: Int) {
-		assertEquals(PixelSize(3000, 4000), PreviewGeometry.orientedSize(PixelSize(4000, 3000), orientation))
+	@CsvSource("0, 1", "90, 6", "180, 3", "270, 8", "' 90', 6")
+	fun `the platform's rotation maps to the orientation its HEIF decoder turns by`(rotation: String, orientation: Int) {
+		assertEquals(orientation, PreviewGeometry.orientationForRotation(rotation))
 	}
 
 	@ParameterizedTest
-	@ValueSource(ints = [0, 1, 2, 3, 4, 9, -1])
-	fun `other orientations keep width and height`(orientation: Int) {
-		assertEquals(PixelSize(4000, 3000), PreviewGeometry.orientedSize(PixelSize(4000, 3000), orientation))
-	}
-
-	/**
-	 * A stored image 4 x 2 pixels. Where do the centres of its top left and top right pixels land on screen?
-	 * Expected values follow the EXIF definition of the orientation tag ("the 0th row is the visual ...").
-	 */
-	@ParameterizedTest
-	@CsvSource(
-		"1, 4, 2, 0.5, 0.5, 3.5, 0.5", // as stored
-		"2, 4, 2, 3.5, 0.5, 0.5, 0.5", // mirrored left to right
-		"3, 4, 2, 3.5, 1.5, 0.5, 1.5", // turned 180 degrees
-		"4, 4, 2, 0.5, 1.5, 3.5, 1.5", // mirrored top to bottom
-		"5, 2, 4, 0.5, 0.5, 0.5, 3.5", // top row becomes the left column, read downwards
-		"6, 2, 4, 1.5, 0.5, 1.5, 3.5", // top row becomes the right column, read downwards (turned 90 clockwise)
-		"7, 2, 4, 1.5, 3.5, 1.5, 0.5", // top row becomes the right column, read upwards
-		"8, 2, 4, 0.5, 3.5, 0.5, 0.5", // top row becomes the left column, read upwards (turned 90 counter-clockwise)
-		"0, 4, 2, 0.5, 0.5, 3.5, 0.5" // undefined: as stored
-	)
-	fun `previewMatrix turns and mirrors like the EXIF orientation says`(orientation: Int, outWidth: Int, outHeight: Int, topLeftX: Float, topLeftY: Float, topRightX: Float, topRightY: Float) {
-		val values = PreviewGeometry.previewMatrix(PixelSize(4, 2), orientation, 1f, 1f)
-
-		assertPoint(topLeftX, topLeftY, map(values, 0.5f, 0.5f))
-		assertPoint(topRightX, topRightY, map(values, 3.5f, 0.5f))
-		assertBounds(values, PixelSize(4, 2), PixelSize(outWidth, outHeight))
-		assertEquals(PixelSize(outWidth, outHeight), PreviewGeometry.orientedSize(PixelSize(4, 2), orientation))
-	}
-
-	@ParameterizedTest
-	@ValueSource(ints = [1, 2, 3, 4, 5, 6, 7, 8])
-	fun `previewMatrix scales before it turns`(orientation: Int) {
-		val raw = PixelSize(4000, 3000)
-		val rawTarget = PixelSize(1000, 750)
-
-		val values = PreviewGeometry.previewMatrix(raw, orientation, rawTarget.width / raw.width.toFloat(), rawTarget.height / raw.height.toFloat())
-
-		assertBounds(values, raw, PreviewGeometry.orientedSize(rawTarget, orientation))
+	@ValueSource(strings = ["", "45", "-90", "360", "1", "90.0", "abc"])
+	fun `a malformed rotation gives no orientation`(rotation: String) {
+		assertNull(PreviewGeometry.orientationForRotation(rotation))
 	}
 
 	@Test
-	fun `changesPixels is false only for the stored orientation`() {
-		assertFalse(PreviewGeometry.changesPixels(0))
-		assertFalse(PreviewGeometry.changesPixels(1))
-		(2..8).forEach { assertTrue(PreviewGeometry.changesPixels(it)) }
+	fun `an absent rotation gives no orientation`() {
+		assertNull(PreviewGeometry.orientationForRotation(null))
+	}
+
+	/**
+	 * `irot` is counter-clockwise in units of 90 degrees; the platform reports `360 - 90 * irot` clockwise, 0 when
+	 * unset (AOSP `ItemTable`, `StagefrightMetadataRetriever`). The rotated iPhone photo has `irot` 3 and EXIF 6: a
+	 * quarter turn clockwise.
+	 */
+	@ParameterizedTest
+	@CsvSource("0, 1", "1, 8", "2, 3", "3, 6")
+	fun `every irot angle comes out as the turn the platform HEIF decoder makes`(irot: Int, orientation: Int) {
+		val reported = if (irot == 0) "0" else (360 - 90 * irot).toString()
+
+		assertEquals(orientation, PreviewGeometry.orientationForRotation(reported))
 	}
 
 	@ParameterizedTest
@@ -160,26 +138,5 @@ class PreviewGeometryTest {
 		assertTrue(PixelSize(1080, 810).isSmallerThan(PixelSize(4000, 3000)))
 		assertFalse(PixelSize(1080, 500).isSmallerThan(PixelSize(1081, 500)))
 		assertFalse(PixelSize(64, 64).isSmallerThan(PixelSize(64, 64)))
-	}
-
-	private fun map(values: FloatArray, x: Float, y: Float): Pair<Float, Float> = (values[0] * x + values[1] * y + values[2]) to (values[3] * x + values[4] * y + values[5])
-
-	private fun assertPoint(expectedX: Float, expectedY: Float, actual: Pair<Float, Float>) {
-		assertEquals(expectedX, actual.first, DELTA)
-		assertEquals(expectedY, actual.second, DELTA)
-	}
-
-	/** The stored image lands exactly on 0, 0 to [out]. */
-	private fun assertBounds(values: FloatArray, raw: PixelSize, out: PixelSize) {
-		val corners = listOf(0f to 0f, raw.width.toFloat() to 0f, 0f to raw.height.toFloat(), raw.width.toFloat() to raw.height.toFloat()).map { (x, y) -> map(values, x, y) }
-		assertEquals(0f, corners.minOf { it.first }, DELTA)
-		assertEquals(0f, corners.minOf { it.second }, DELTA)
-		assertEquals(out.width.toFloat(), corners.maxOf { it.first }, DELTA)
-		assertEquals(out.height.toFloat(), corners.maxOf { it.second }, DELTA)
-	}
-
-	companion object {
-
-		private const val DELTA = 0.001f
 	}
 }

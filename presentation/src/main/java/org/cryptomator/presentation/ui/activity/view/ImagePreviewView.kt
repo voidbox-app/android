@@ -7,7 +7,6 @@ interface ImagePreviewView : View {
 	fun hideSystemUi()
 	fun showSystemUi()
 	fun showImagePreview(imagePreviewFile: ImagePreviewFile)
-	fun hideProgressBar(imagePreviewFile: ImagePreviewFile)
 	fun onImageDeleted(index: Int)
 
 }

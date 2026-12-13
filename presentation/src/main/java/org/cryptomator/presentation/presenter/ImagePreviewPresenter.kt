@@ -138,7 +138,6 @@ class ImagePreviewPresenter @Inject constructor( //
 					cloudFileModelMapper.toModel(result[0])
 					imagePreviewFile.uri = fileUtil.contentUriFor(cloudFileModelMapper.toModel(result[0]))
 					view?.showImagePreview(imagePreviewFile)
-					view?.hideProgressBar(imagePreviewFile)
 				}
 
 				override fun onError(e: Throwable) {

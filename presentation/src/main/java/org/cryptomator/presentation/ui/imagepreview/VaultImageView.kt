@@ -1,24 +1,21 @@
 package org.cryptomator.presentation.ui.imagepreview
 
 import android.content.Context
-import android.os.ParcelFileDescriptor
 import android.util.AttributeSet
 import com.github.panpf.zoomimage.ZoomImageView
 import com.github.panpf.zoomimage.subsampling.ImageSource
 import com.github.panpf.zoomimage.util.Logger
 import okio.Source
 import okio.source
+import java.io.IOException
 import java.io.InputStream
-import java.util.concurrent.Executor
-import java.util.concurrent.LinkedBlockingQueue
-import java.util.concurrent.ThreadPoolExecutor
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * The zoomable image of one viewer page. ZoomImage logs to logcat by default, with the image source's key in its
  * messages; here its logger is silent from construction on. No scroll bars (the old viewer had none) and no tile
- * cache. HEIF-family images get tiles from [HeifRegionDecoder], all others from ZoomImage's own decoder.
+ * cache. HEIF images get tiles from [HeifRegionDecoder], all others from ZoomImage's own decoder. The PDF
+ * viewer shows its page bitmaps in it without tiles: with no subsampling image set, the tile setup stays unused.
  */
 class VaultImageView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyle: Int = 0) : ZoomImageView(context, attrs, defStyle) {
 
@@ -49,74 +46,133 @@ internal object SilentLogPipeline : Logger.Pipeline {
  * The only way a vault image reaches ZoomImage's tiles. ZoomImage's own sources put the URI or path into `key` and
  * `toString()`, which end up in its log lines and exception texts; this one names a counter only.
  *
- * One source serves one stretch of a page being visible. [release] ends it: whatever [HeifRegionDecoder]s are still
- * open for it (also one ZoomImage dropped while building it) are closed off the main thread, and any decoder that
- * starts after that closes at once.
+ * Workaround for one gap in ZoomImage 1.7.0: when tiles are switched off while a region decoder is still being built,
+ * ZoomImage cancels the job and drops the finished decoder without closing it, with its open stream on the decrypted
+ * file. So the page [end]s the source when it is left: every content stream still open is closed, and opening fails
+ * until the page [resume]s it. A stream in the middle of a read is not closed from outside: its reader gets the end of
+ * the stream and the stream is closed on the reader's thread when that read returns. No exception reaches a reader
+ * on this path, the raw stream is never closed under a running read, and the okio buffers above it are only ever
+ * touched by their reader.
  */
-internal class VaultImageSource(
-	private val open: () -> InputStream,
-	private val descriptor: () -> ParcelFileDescriptor = { throw UnsupportedOperationException() },
-	private val closer: Executor = releaseExecutor,
-) : ImageSource {
+internal class VaultImageSource(private val open: () -> InputStream, val heifOrientation: Int?) : ImageSource {
 
 	override val key: String = "image-${counter.incrementAndGet()}"
 
-	val openDecoders = OpenDecoders()
+	private val lock = Any()
+	private val openStreams = HashSet<TrackedStream>()
+	private var ended = false
 
-	override fun openSource(): Source = open().source()
+	override fun openSource(): Source {
+		synchronized(lock) {
+			if (ended) {
+				throw IOException()
+			}
+		}
+		val stream = TrackedStream(open())
+		val refused = synchronized(lock) {
+			if (!ended) {
+				openStreams.add(stream)
+			}
+			ended
+		}
+		if (refused) {
+			stream.cut()
+			throw IOException()
+		}
+		return stream.source()
+	}
 
-	fun openDescriptor(): ParcelFileDescriptor = descriptor()
+	/**
+	 * The page is left: open streams end, new ones are refused.
+	 * Call it only after ZoomImage has let go of this source (the fragment switches the tiles off first): a stream
+	 * cut in the middle of a read gives its reader the end of the stream, which a decoder still in use would take as
+	 * the end of the file.
+	 */
+	fun end() {
+		val streams = synchronized(lock) {
+			ended = true
+			openStreams.toList().also { openStreams.clear() }
+		}
+		streams.forEach { it.cut() }
+	}
 
-	fun release() {
-		val left = openDecoders.end()
-		if (left.isNotEmpty()) {
-			closer.execute { left.forEach { it.closeSilently() } }
+	/** The page is visible again. */
+	fun resume() {
+		synchronized(lock) {
+			ended = false
 		}
 	}
 
 	override fun toString(): String = "VaultImageSource($key)"
 
+	/** One content stream; [reading], [cut] and [closed] are guarded by the source's lock. */
+	private inner class TrackedStream(private val raw: InputStream) : InputStream() {
+
+		private var reading = 0
+		private var cut = false
+		private var closed = false
+
+		override fun read(): Int {
+			val byte = ByteArray(1)
+			return if (read(byte, 0, 1) == 1) byte[0].toInt() and 0xFF else -1
+		}
+
+		override fun read(b: ByteArray, off: Int, len: Int): Int {
+			synchronized(lock) {
+				if (cut || closed) {
+					return -1
+				}
+				reading++
+			}
+			try {
+				return raw.read(b, off, len)
+			} finally {
+				val closeNow = synchronized(lock) {
+					reading--
+					takeClose(cut && reading == 0)
+				}
+				if (closeNow) {
+					raw.closeSilently()
+				}
+			}
+		}
+
+		/** Ends the stream; it is closed now if no read is running, else by the reader when its read returns. */
+		fun cut() {
+			val closeNow = synchronized(lock) {
+				cut = true
+				takeClose(reading == 0)
+			}
+			if (closeNow) {
+				raw.closeSilently()
+			}
+		}
+
+		override fun close() {
+			val closeNow = synchronized(lock) {
+				openStreams.remove(this)
+				cut = true
+				takeClose(reading == 0)
+			}
+			if (closeNow) {
+				raw.close()
+			}
+		}
+
+		/** Called under the lock: true for exactly one caller, the one that closes the raw stream. */
+		private fun takeClose(allowed: Boolean): Boolean {
+			if (!allowed || closed) {
+				return false
+			}
+			closed = true
+			return true
+		}
+	}
+
 	private companion object {
 
 		val counter = AtomicInteger()
-
-		val releaseExecutor: Executor by lazy {
-			ThreadPoolExecutor(1, 1, 10, TimeUnit.SECONDS, LinkedBlockingQueue()) { runnable -> Thread(runnable, "image-tiles-release") }.apply {
-				allowCoreThreadTimeOut(true)
-			}
-		}
 	}
-}
-
-/** The decoders open for one [VaultImageSource]. After [end] nothing can be added. */
-internal class OpenDecoders {
-
-	private val lock = Any()
-	private var ended = false
-	private val open = LinkedHashSet<AutoCloseable>()
-
-	/** False when the source has been released; the caller then must not open anything. */
-	fun add(decoder: AutoCloseable): Boolean = synchronized(lock) {
-		if (!ended) {
-			open.add(decoder)
-		}
-		!ended
-	}
-
-	fun remove(decoder: AutoCloseable) {
-		synchronized(lock) {
-			open.remove(decoder)
-		}
-	}
-
-	/** Ends the source and hands back what is still open, for the caller to close. */
-	fun end(): List<AutoCloseable> = synchronized(lock) {
-		ended = true
-		open.toList().also { open.clear() }
-	}
-
-	val size: Int
-		get() = synchronized(lock) { open.size }
 }
 
 internal fun AutoCloseable.closeSilently() {

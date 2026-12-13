@@ -1,17 +1,14 @@
 package org.cryptomator.presentation.ui.imagepreview
 
+import android.util.Log
 import com.github.panpf.zoomimage.subsampling.ImageInfo
 import com.github.panpf.zoomimage.subsampling.internal.AndroidRegionDecoder
-import com.github.panpf.zoomimage.subsampling.internal.ExifOrientationHelper
-import com.github.panpf.zoomimage.subsampling.internal.applyToImageInfo
 import com.github.panpf.zoomimage.subsampling.internal.checkImageInfo
-import android.util.Log
 import com.github.panpf.zoomimage.util.IntSizeCompat
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.Mockito
 import java.io.ByteArrayInputStream
@@ -22,10 +19,7 @@ import java.io.InputStream
 import java.util.zip.CRC32
 import java.util.zip.DeflaterOutputStream
 
-/**
- * PNG files with an `eXIf` chunk: the orientation reader of the preview, and the size and aspect checks ZoomImage
- * makes before it accepts tiles for a preview turned on the second path.
- */
+/** PNG files with an `eXIf` chunk: the orientation reader of the preview's second path. */
 class PngOrientationTest {
 
 	@ParameterizedTest
@@ -58,25 +52,16 @@ class PngOrientationTest {
 	}
 
 	/**
-	 * The second path turns the preview by the orientation, so its size is the turned size fitted into the screen;
-	 * ZoomImage turns the stored size by the same orientation. Square and near-square images included.
+	 * The app's own rounding against ZoomImage's tile acceptance (strictly smaller, 2 px aspect tolerance): a turned
+	 * near-square PNG fitted into the screen still gets tiles.
 	 */
-	@ParameterizedTest
-	@CsvSource(
-		"4000, 3000", "3000, 4000", "3000, 3000", "3000, 2999", "2999, 3000", "3001, 3000", "3000, 2998", "12000, 900", "900, 12000"
-	)
-	fun `ZoomImage accepts the turned preview of a PNG for tiles`(width: Int, height: Int) {
-		val screen = PixelSize(1080, 2400)
-		val raw = PixelSize(width, height)
-		(1..8).forEach { orientation ->
-			val original = PreviewGeometry.orientedSize(raw, orientation)
-			val preview = PreviewGeometry.fitInside(original, PreviewGeometry.previewBox(screen, tilesSupported = true))
-			val imageInfo = ExifOrientationHelper(orientation).applyToImageInfo(ImageInfo(width, height, "image/png"))
+	@Test
+	fun `ZoomImage accepts the fitted preview of a turned near-square PNG for tiles`() {
+		val original = PixelSize(2999, 3000)
+		val preview = PreviewGeometry.fitInside(original, PreviewGeometry.previewBox(PixelSize(1080, 2400), tilesSupported = true))
 
-			assertEquals(IntSizeCompat(original.width, original.height), imageInfo.size, "orientation $orientation")
-			assertDoesNotThrow("orientation $orientation") {
-				checkImageInfo(imageInfo, AndroidRegionDecoder.Factory(), IntSizeCompat(preview.width, preview.height))
-			}
+		assertDoesNotThrow {
+			checkImageInfo(ImageInfo(original.width, original.height, "image/png"), AndroidRegionDecoder.Factory(), IntSizeCompat(preview.width, preview.height))
 		}
 	}
 

@@ -9,8 +9,8 @@ internal data class PixelSize(val width: Int, val height: Int) {
 }
 
 /**
- * Sizes and transformations of the preview bitmap, kept free of Android types so that they can be unit tested.
- * Orientation values are the eight EXIF orientations; anything else means "as stored".
+ * Sizes of the preview bitmap and the decisions about tiles, kept free of Android types so that they can be unit
+ * tested. Orientation values are the eight EXIF orientations.
  */
 internal object PreviewGeometry {
 
@@ -47,62 +47,43 @@ internal object PreviewGeometry {
 	}
 
 	/**
-	 * Whether the platform region decoder behind the sharp tiles reads this format: the rule of ZoomImage's
-	 * `AndroidRegionDecoder.Factory`, narrowed to the formats `BitmapRegionDecoder` documents. Animated images get
-	 * no tiles: they show their first frame as a still preview. AVIF gets no tiles on any API level, because its
-	 * preview can be mirrored by the container and tiles could not be made to agree with it (see [HeifTiles]).
+	 * Whether the page gets sharp tiles: the platform region decoder must read the format (the rule of ZoomImage's
+	 * `AndroidRegionDecoder.Factory`, narrowed to the formats `BitmapRegionDecoder` documents), and a HEIF needs its
+	 * container rotation ([heifOrientation]), which its tiles are turned by. Animated images get no tiles: they show
+	 * their first frame as a still preview. AVIF gets no tiles, because its preview can be mirrored by the container
+	 * and no platform read reports that mirror.
 	 */
-	fun tilesSupported(mimeType: String?, animated: Boolean, sdkInt: Int): Boolean {
+	fun tilesSupported(mimeType: String?, animated: Boolean, heifOrientation: Int?): Boolean {
 		if (animated) {
 			return false
 		}
 		return when (mimeType?.lowercase()) {
 			"image/jpeg", "image/png", "image/webp" -> true
-			"image/heic", "image/heif" -> sdkInt >= 27
+			"image/heic", "image/heif" -> heifOrientation != null
 			else -> false
 		}
 	}
 
+	fun isHeif(mimeType: String?): Boolean = mimeType?.lowercase().let { it == "image/heic" || it == "image/heif" }
+
+	/**
+	 * The EXIF orientation for the platform's image rotation of a HEIF (clockwise degrees, which the platform derives
+	 * from the counter-clockwise `irot` angle), or null when it is absent or not one of the four turns. The same
+	 * mapping as the platform HEIF decoder (`SkHeifCodec`: 90 -> right-top = 6, 180 -> 3, 270 -> 8).
+	 */
+	fun orientationForRotation(rotation: String?): Int? = when (rotation?.trim()) {
+		"0" -> 1
+		"90" -> 6
+		"180" -> 3
+		"270" -> 8
+		else -> null
+	}
+
 	/**
 	 * Whether a file has to skip the first preview path (`ImageDecoder`) so that its preview is turned the way the
-	 * sharp tiles are. The tiles always follow the EXIF orientation read by androidx `ExifInterface`. `ImageDecoder`
-	 * applies that orientation itself to JPEG and WebP, but draws a PNG as stored, also when the PNG has an `eXIf`
-	 * chunk. Such a PNG goes to the second path, which turns the preview with the same reader the tiles use.
-	 * HEIC and AVIF stay on the first path. [orientation] is read only for PNG.
+	 * sharp tiles are. `ImageDecoder` applies the EXIF orientation itself to JPEG and WebP, but draws a PNG as stored,
+	 * also when the PNG has an `eXIf` chunk, while ZoomImage turns the PNG's tiles. Such a PNG goes to the second
+	 * path. [orientation] is read only for PNG.
 	 */
-	fun leaveToSecondPath(mimeType: String?, orientation: () -> Int): Boolean = mimeType?.lowercase() == "image/png" && changesPixels(orientation())
-
-	fun swapsSides(orientation: Int): Boolean = orientation in 5..8
-
-	fun changesPixels(orientation: Int): Boolean = orientation in 2..8
-
-	/** The size of the image as displayed, for an image stored with [raw] size and the EXIF [orientation]. */
-	fun orientedSize(raw: PixelSize, orientation: Int): PixelSize = if (swapsSides(orientation)) PixelSize(raw.height, raw.width) else raw
-
-	/**
-	 * The affine transform from a stored bitmap of size [raw] to the displayed preview: first scaled by
-	 * [scaleX] / [scaleY], then turned and mirrored as the EXIF [orientation] says, then moved so that the result
-	 * starts at 0, 0. Returned as the nine values of `android.graphics.Matrix.setValues`.
-	 */
-	fun previewMatrix(raw: PixelSize, orientation: Int, scaleX: Float, scaleY: Float): FloatArray {
-		// (x, y) -> (a * x + b * y, c * x + d * y) in stored pixels, y pointing down
-		val (a, b, c, d) = when (orientation) {
-			2 -> listOf(-1, 0, 0, 1) // mirror horizontally
-			3 -> listOf(-1, 0, 0, -1) // turn 180
-			4 -> listOf(1, 0, 0, -1) // mirror vertically
-			5 -> listOf(0, 1, 1, 0) // transpose
-			6 -> listOf(0, -1, 1, 0) // turn 90 clockwise
-			7 -> listOf(0, -1, -1, 0) // transverse
-			8 -> listOf(0, 1, -1, 0) // turn 90 counter-clockwise
-			else -> listOf(1, 0, 0, 1)
-		}
-		val scaleX0 = a * scaleX
-		val skewX = b * scaleY
-		val skewY = c * scaleX
-		val scaleY0 = d * scaleY
-		val corners = listOf(0f to 0f, raw.width.toFloat() to 0f, 0f to raw.height.toFloat(), raw.width.toFloat() to raw.height.toFloat())
-		val minX = corners.minOf { (x, y) -> scaleX0 * x + skewX * y }
-		val minY = corners.minOf { (x, y) -> skewY * x + scaleY0 * y }
-		return floatArrayOf(scaleX0, skewX, -minX, skewY, scaleY0, -minY, 0f, 0f, 1f)
-	}
+	fun leaveToSecondPath(mimeType: String?, orientation: () -> Int): Boolean = mimeType?.lowercase() == "image/png" && orientation() in 2..8
 }
