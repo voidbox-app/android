@@ -73,10 +73,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Valitse pääavain tai holvitiedosto</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Aseta tänne</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Holvin nimi: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Siirrä %1$s</item>
-		<item quantity="other">Siirrä %2$d tiedostoa</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Siirrä</string>
 	<string name="screen_file_browser_msg_empty_folder">Tyhjää kansio</string>
 	<string name="screen_file_browser_file_info_label_date">muokattu %1$s sitten</string>

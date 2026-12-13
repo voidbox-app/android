@@ -94,9 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">請選擇主金鑰或加密檔案庫。</string>
 	<string name="screen_file_browser_create_new_vault_button_text">放在此</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">加密檔案庫名稱：%1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">移動 %2$d 至</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">移動</string>
 	<string name="screen_file_browser_msg_empty_folder">無檔案</string>
 	<string name="screen_file_browser_file_info_label_date">於%1$s前修改</string>

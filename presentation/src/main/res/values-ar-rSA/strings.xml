@@ -121,14 +121,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">حدد ملف المفتاح الرئيسي أو ملف الخزنة</string>
 	<string name="screen_file_browser_create_new_vault_button_text">ضع هنا</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">اسم المخزن: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="zero">نقل %1$s إلى</item>
-		<item quantity="one">نقل %1$s إلى</item>
-		<item quantity="two">نقل عنصري %2$d إلى</item>
-		<item quantity="few">نقل عناصر %2$d إلى</item>
-		<item quantity="many">نقل عناصر %2$d إلى</item>
-		<item quantity="other">نقل عناصر %2$d إلى</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">نقل</string>
 	<string name="screen_file_browser_msg_empty_folder">مجلد فارغ</string>
 	<string name="screen_file_browser_file_info_label_date">تم التعديل منذ %1$s</string>

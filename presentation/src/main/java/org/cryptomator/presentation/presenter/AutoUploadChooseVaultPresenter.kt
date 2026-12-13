@@ -145,7 +145,7 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 				.withTitle(vaultModel.name) //
 				.withChooseCloudNodeSettings( //
 					ChooseCloudNodeSettings.chooseCloudNodeSettings() //
-						.withExtraTitle(context().getString(R.string.screen_file_browser_share_destination_title)) //
+						.withExtraText(context().getString(R.string.screen_file_browser_share_destination_title)) //
 						.withExtraToolbarIcon(R.drawable.ic_clear) //
 						.withButtonText(context().getString(R.string.screen_file_browser_share_button_text)) //
 						.selectingFolders() //

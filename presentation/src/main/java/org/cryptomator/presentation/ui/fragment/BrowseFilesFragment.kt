@@ -2,6 +2,7 @@ package org.cryptomator.presentation.ui.fragment
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.View
 import android.view.View.GONE
@@ -26,6 +27,8 @@ import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.presenter.BrowseFilesPresenter
 import org.cryptomator.presentation.ui.adapter.BrowseFilesAdapter
+import org.cryptomator.presentation.ui.layout.FittedText
+import org.cryptomator.presentation.util.FittingText
 import org.cryptomator.presentation.util.ResourceHelper.Companion.getPixelOffset
 import java.util.Optional
 import javax.inject.Inject
@@ -43,6 +46,9 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	private var navigationMode: ChooseCloudNodeSettings.NavigationMode? = null
 
 	private var filterText: String = ""
+
+	// one per fragment: setupView runs again on every return from the back stack, on the same kept binding
+	private val moveTextFit by lazy { FittedText(binding.chooseLocationLayout.extraText) }
 
 	var folder: CloudFolderModel
 		get() = requireArguments().getSerializable(ARG_FOLDER) as CloudFolderModel
@@ -158,9 +164,43 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 		binding.chooseLocationLayout.extraTextAndButtonLayout.visibility = VISIBLE
 		binding.chooseLocationLayout.chooseLocationButton.visibility = VISIBLE
 		binding.chooseLocationLayout.chooseLocationButton.text = chooseCloudNodeSettings?.buttonText()
-		binding.chooseLocationLayout.extraText.text = chooseCloudNodeSettings?.extraText()
 		binding.chooseLocationLayout.extraText.setPadding(getPixelOffset(global_padding), 0, 0, 0)
+		val settings = chooseCloudNodeSettings
+		val movingNodeName = settings?.movingNodeName()
+		if (settings != null && movingNodeName != null && settings.movingNodeCount() > 0) {
+			showMoveText(movingNodeName, settings.movingNodeCount())
+		} else {
+			binding.chooseLocationLayout.extraText.text = settings?.extraText()
+		}
 		disableSwipeRefresh()
+	}
+
+	// one item by its name, shortened in the middle in code when it does not fit on the line; several items by their number
+	private fun showMoveText(movingNodeName: String, movingNodeCount: Int) {
+		val extraText = binding.chooseLocationLayout.extraText
+		// never TextView's middle ellipsis (with letter spacing it leaves a gap); the view cuts at the end only as a last resort
+		extraText.ellipsize = TextUtils.TruncateAt.END
+		// the whole room up to the button, the text at its start edge in both directions; the fit is measured against that room
+		extraText.layoutParams = (extraText.layoutParams as RelativeLayout.LayoutParams).apply { width = RelativeLayout.LayoutParams.MATCH_PARENT }
+		extraText.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+		if (movingNodeCount > 1) {
+			extraText.text = resources.getQuantityString(R.plurals.screen_file_browser_move_items_count, movingNodeCount, movingNodeCount)
+			return
+		}
+		// the platform's middle cut: measured with the view's paint, no filler characters, clusters kept whole; the result is measured
+		// again, since shaping after the cut can make it wider; "" means not even "…" and one character fit, then the view cuts the full name at the end
+		moveTextFit.set { paint, width ->
+			FittingText.cutToFit(
+				width,
+				{ available -> TextUtils.ellipsize(movingNodeName, paint, available, TextUtils.TruncateAt.MIDDLE) },
+				{ text -> paint.measureText(text, 0, text.length) }
+			).ifEmpty { movingNodeName }
+		}
+	}
+
+	/** Moves the keyboard focus to the file list. */
+	fun focusList() {
+		binding.recyclerViewLayout.recyclerView.requestFocus()
 	}
 
 	@SuppressLint("RestrictedApi") // Due to bug https://stackoverflow.com/questions/50343634/android-p-visibilityawareimagebutton-setvisibility-can-only-be-called-from-the-s

@@ -92,9 +92,6 @@
 	<string name="screen_file_browser_default_title">Vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Đặt ở đây</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Tên vault: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">Di chuyển %2$d mục tới</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Di chuyển</string>
 	<string name="screen_file_browser_msg_empty_folder">Thư mục trống</string>
 	<string name="screen_file_browser_file_info_label_date">đã sửa đổi %1$s trước</string>

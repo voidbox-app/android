@@ -94,10 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Vælg masterkey eller boksfil</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Placér her</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Boks-navn: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">Flyt %1$s til</item>
-		<item quantity="other">Flyt %2$d elementer til</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Flyt</string>
 	<string name="screen_file_browser_msg_empty_folder">Tom mappe</string>
 	<string name="screen_file_browser_file_info_label_date">ændret for %1$s siden</string>

@@ -94,9 +94,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">マスターキーまたは金庫のファイルを選択</string>
 	<string name="screen_file_browser_create_new_vault_button_text">ここにおく</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">金庫の名前: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="other">%2$d 件のアイテムを移動</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">移動</string>
 	<string name="screen_file_browser_msg_empty_folder">空のフォルダー</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s前に編集</string>

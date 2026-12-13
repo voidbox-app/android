@@ -96,10 +96,6 @@
 	<string name="screen_file_browser_add_existing_vault_extra_text">Ana anahtar veya kasa dosyasını seç</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Buraya yerleştir</string>
 	<string name="screen_file_browser_create_new_vault_extra_text">Kasa adı: %1$s</string>
-	<plurals name="screen_file_browser_subtitle_move">
-		<item quantity="one">%1$s öğesini şuraya taşı</item>
-		<item quantity="other">%2$d öğeyi şuraya taşı</item>
-	</plurals>
 	<string name="screen_file_browser_move_button_text">Taşı</string>
 	<string name="screen_file_browser_msg_empty_folder">Klasör boş</string>
 	<string name="screen_file_browser_file_info_label_date">%1$s önce değiştirildi</string>
