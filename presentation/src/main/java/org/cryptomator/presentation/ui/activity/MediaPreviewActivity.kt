@@ -70,7 +70,9 @@ class MediaPreviewActivity : BaseActivity<ActivityMediaPreviewBinding>(ActivityM
 
 	override fun onStart() {
 		super.onStart()
-		// coming back after a lock the watcher could not report (BaseActivity.onResume would close only after this)
+		// no announcement comes for a lock that happened before, e.g. a player restored after process death while
+		// another vault is unlocked; checked here because the player starts here. A later lock reaches the watcher
+		// also while the player is stopped
 		if (vaultLockWatcher.isVaultLocked(mediaPreviewIntent.mediaFile())) {
 			closeAfterLock()
 			return

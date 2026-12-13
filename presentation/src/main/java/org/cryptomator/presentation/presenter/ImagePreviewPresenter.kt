@@ -7,6 +7,7 @@ import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.CloudNode
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.FatalBackendException
+import org.cryptomator.domain.exception.MissingCryptorException
 import org.cryptomator.domain.executor.PostExecutionThread
 import org.cryptomator.domain.executor.ThreadExecutor
 import org.cryptomator.domain.usecases.DownloadFile
@@ -131,18 +132,11 @@ class ImagePreviewPresenter @Inject constructor( //
 
 	/**
 	 * One page per image not deleted. Deletions restored after a screen rotation stay, so images deleted in the viewer
-	 * do not come back and the page count matches what the pager restores. Restored deletions that do not fit the
-	 * images, or would leave no page, are dropped.
+	 * do not come back and the page count matches what the pager restores.
 	 */
 	fun initPageIndexes(imageCount: Int) {
 		val deleted = deletedImageIndexes.toHashSet()
-		val pages = (0 until imageCount).filterNotTo(ArrayList()) { it in deleted }
-		if (pages.isEmpty() || deleted.any { it !in 0 until imageCount }) {
-			deletedImageIndexes = ArrayList()
-			pageIndexes = (0 until imageCount).toCollection(ArrayList())
-		} else {
-			pageIndexes = pages
-		}
+		pageIndexes = (0 until imageCount).filterNotTo(ArrayList()) { it in deleted }
 	}
 
 	/** Removes the page at [position] and remembers its image as deleted. */
@@ -171,7 +165,8 @@ class ImagePreviewPresenter @Inject constructor( //
 	 * run in one field that its background thread reads only when the run starts. Downloads that overlap (the pages next
 	 * to the visible one, the three pages built again after a deletion, downloads waiting for a busy thread) would then
 	 * all download the latest page, and the earlier pages would be given that page's copy: a page would show another
-	 * image under its own name.
+	 * image under its own name. The workaround can be removed, and the injected use case used again, once the generated
+	 * use-case template runs each request on its own.
 	 *
 	 * Returns what ends this download, for the page to call when it no longer needs it: a download still waiting for a
 	 * thread then never runs, so it does not hold up the visible page; one already running is not stopped, but its
@@ -212,6 +207,12 @@ class ImagePreviewPresenter @Inject constructor( //
 						Timber.tag("ImagePreviewPresenter").d("User swiped to quickly and close the stream before finishing the download.")
 					} else {
 						super.onError(e)
+						// the page is told with the URI left empty, as for a missing copy, so it shows its error text
+						// instead of loading forever. Not for a vault locked meanwhile: the lock closes the viewer with
+						// its pages. A download ended on purpose (page left, viewer closed) reports nothing here at all
+						if (!ExceptionUtil.contains(e, MissingCryptorException::class.java)) {
+							view?.showImagePreview(imagePreviewFile)
+						}
 					}
 				}
 

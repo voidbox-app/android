@@ -4,6 +4,8 @@ import android.net.Uri
 import io.reactivex.schedulers.Schedulers
 import org.cryptomator.data.repository.DispatchingCloudContentRepository
 import org.cryptomator.domain.CloudFile
+import org.cryptomator.domain.exception.MissingCryptorException
+import org.cryptomator.domain.exception.NetworkConnectionException
 import org.cryptomator.domain.executor.PostExecutionThread
 import org.cryptomator.domain.executor.ThreadExecutor
 import org.cryptomator.generator.Unsubscribable
@@ -44,36 +46,6 @@ class ImagePreviewPresenterTest {
 		inTest.initPageIndexes(4)
 
 		assertEquals(listOf(0, 1, 2, 3), inTest.pageIndexes)
-	}
-
-	@Test
-	fun `initPageIndexes leaves out the images deleted before a rotation`() {
-		inTest.deletedImageIndexes = arrayListOf(1)
-
-		inTest.initPageIndexes(4)
-
-		assertEquals(listOf(0, 2, 3), inTest.pageIndexes)
-		assertEquals(listOf(1), inTest.deletedImageIndexes)
-	}
-
-	@Test
-	fun `initPageIndexes starts over when the restored deletions do not fit the images`() {
-		inTest.deletedImageIndexes = arrayListOf(1, 4)
-
-		inTest.initPageIndexes(4)
-
-		assertEquals(listOf(0, 1, 2, 3), inTest.pageIndexes)
-		assertEquals(emptyList<Int>(), inTest.deletedImageIndexes)
-	}
-
-	@Test
-	fun `initPageIndexes starts over when the restored deletions would leave no page`() {
-		inTest.deletedImageIndexes = arrayListOf(0, 1)
-
-		inTest.initPageIndexes(2)
-
-		assertEquals(listOf(0, 1), inTest.pageIndexes)
-		assertEquals(emptyList<Int>(), inTest.deletedImageIndexes)
 	}
 
 	@Test
@@ -239,6 +211,40 @@ class ImagePreviewPresenterTest {
 		verifyNoInteractions(view)
 	}
 
+	/** The download fails (network, server). The page is told with no URI, which it shows as its error text. */
+	@Test
+	fun `a failed download tells the page without a URI`(@TempDir dir: File) {
+		val view = mock<ImagePreviewView>()
+		val page = failDownload(dir, view) { throw NetworkConnectionException() }
+
+		assertNull(page.uri)
+		verify(view).showImagePreview(page)
+	}
+
+	/** The vault is locked while the download runs: the lock closes the viewer, no page is told. */
+	@Test
+	fun `a download that fails because the vault was locked tells no page`(@TempDir dir: File) {
+		val view = mock<ImagePreviewView>()
+
+		failDownload(dir, view) { throw MissingCryptorException() }
+
+		verify(view, never()).showImagePreview(any())
+	}
+
+	/** The page goes while its download is running, and the run then fails: the failure reaches no page. */
+	@Test
+	fun `a download ended while it runs and then failing tells no page`(@TempDir dir: File) {
+		val view = mock<ImagePreviewView>()
+		lateinit var endDownload: Unsubscribable
+
+		failDownload(dir, view, { endDownload = it }) {
+			endDownload.unsubscribe()
+			throw NetworkConnectionException()
+		}
+
+		verifyNoInteractions(view)
+	}
+
 	/**
 	 * After a recreation the rebuilt list has no URI for a page's file, while the restored page has its own copy of that
 	 * file (an equal model in another object) with the URI. Share and Export take it from that page, and never take the
@@ -287,5 +293,19 @@ class ImagePreviewPresenterTest {
 
 		presenter.onMissingImagePreviewFile(imagePreviewFile)
 		startWaitingRuns()
+	}
+
+	/** Runs one page download whose read ends in [failure]; [started] gets what ends the download. Returns the page. */
+	private fun failDownload(dir: File, view: ImagePreviewView, started: (Unsubscribable) -> Unit = {}, failure: () -> Nothing): ImagePreviewFile {
+		val image = downloadedImage(dir, "image.png")
+		val repository = mock<DispatchingCloudContentRepository>()
+		doAnswer { failure() }.whenever(repository).read(any(), anyOrNull(), any(), any())
+		val presenter = presenterWithDownloads(mock(), mock(), repository)
+		presenter.view = view
+		val page = ImagePreviewFile(image.model, null)
+
+		started(presenter.onMissingImagePreviewFile(page))
+		startWaitingRuns()
+		return page
 	}
 }

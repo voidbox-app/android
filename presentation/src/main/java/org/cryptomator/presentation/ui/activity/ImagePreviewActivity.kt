@@ -126,7 +126,7 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 	 */
 	private fun setupViewPager(index: Int): Int {
 		imagePreviewSliderAdapter = ImagePreviewSliderAdapter(supportFragmentManager)
-		val position = presenter.pageIndexes.indexOfFirst { it >= index }.let { if (it < 0) presenter.pageIndexes.lastIndex else it }.coerceAtLeast(0)
+		val position = presenter.pageIndexes.indexOfFirst { it >= index }.let { if (it < 0) presenter.pageIndexes.lastIndex else it }
 		binding.viewPager.adapter = imagePreviewSliderAdapter
 		binding.viewPager.currentItem = position
 		binding.viewPager.addOnPageChangeListener(pageChangeListener)
@@ -233,7 +233,9 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 	 * of when the finished activity is destroyed. Detaching the adapter removes the pages the pager holds and keeps it
 	 * from creating new ones; pages restored after process death that the pager has not taken up yet are removed
 	 * directly. The viewer then deletes the decrypted copies of its list and finishes; once it is destroyed, a garbage
-	 * collection is requested for what only a collection frees.
+	 * collection is requested for what only a collection frees. It also closes a viewer that finds no list in
+	 * [setupView] (after process death): pages the system restored are removed before any starts, and with no list
+	 * there are no copies to delete.
 	 */
 	private fun closeAfterLock() {
 		if (closedByLock) {

@@ -46,13 +46,13 @@ internal object SilentLogPipeline : Logger.Pipeline {
  * The only way a vault image reaches ZoomImage's tiles. ZoomImage's own sources put the URI or path into `key` and
  * `toString()`, which end up in its log lines and exception texts; this one names a counter only.
  *
- * Workaround for one gap in ZoomImage 1.7.0: when tiles are switched off while a region decoder is still being built,
- * ZoomImage cancels the job and drops the finished decoder without closing it, with its open stream on the decrypted
- * file. So the page [end]s the source when it is left: every content stream still open is closed, and opening fails
- * until the page [resume]s it. A stream in the middle of a read is not closed from outside: its reader gets the end of
- * the stream and the stream is closed on the reader's thread when that read returns. No exception reaches a reader
- * on this path, the raw stream is never closed under a running read, and the okio buffers above it are only ever
- * touched by their reader.
+ * Workaround for one gap in ZoomImage 1.7.0 (panpf/zoomimage#130): when tiles are switched off while a region decoder
+ * is still being built, ZoomImage cancels the job and drops the finished decoder without closing it, with its open
+ * stream on the decrypted file. So the page [end]s the source when it is left: every content stream still open is
+ * closed, and opening fails until the page [resume]s it. A stream in the middle of a read is not closed from outside:
+ * its reader gets the end of the stream and the stream is closed on the reader's thread when that read returns. No
+ * exception reaches a reader on this path, the raw stream is never closed under a running read, and the okio buffers
+ * above it are only ever touched by their reader.
  */
 internal class VaultImageSource(private val open: () -> InputStream, val heifOrientation: Int?) : ImageSource {
 

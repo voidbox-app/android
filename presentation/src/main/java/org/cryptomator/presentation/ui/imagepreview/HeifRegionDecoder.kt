@@ -19,12 +19,12 @@ import java.io.InputStream
 /**
  * Workaround: tiles of a HEIF vault image, in place of ZoomImage's own `AndroidRegionDecoder`.
  *
- * The defect it works around: ZoomImage 1.7.0 reads a tile orientation with androidx `ExifInterface` from
- * `openSource().buffer().inputStream()`. For HEIF, `ExifInterface` hands the platform metadata retriever a data source
- * that never reads past `available()`, and okio's `available()` counts only the bytes already buffered (one 8 KiB
- * segment). A HEIF whose metadata is larger than that gets "undefined": a turned photo then gets no tiles, or tiles
- * upside down. Besides, from Android 10 `ExifInterface` lets the EXIF tag override the container rotation, while
- * the platform HEIF decoder that draws the preview turns by the container rotation alone.
+ * The defect it works around (panpf/zoomimage#129): ZoomImage 1.7.0 reads a tile orientation with androidx
+ * `ExifInterface` from `openSource().buffer().inputStream()`. For HEIF, `ExifInterface` hands the platform metadata
+ * retriever a data source that never reads past `available()`, and okio's `available()` counts only the bytes already
+ * buffered (one 8 KiB segment). A HEIF whose metadata is larger than that gets "undefined": a turned photo then gets no
+ * tiles, or tiles upside down. Besides, from API 29 `ExifInterface` lets the EXIF tag override the container
+ * rotation, while the platform HEIF decoder that draws the preview turns by the container rotation alone.
  *
  * This decoder is ZoomImage's own sequence (the same stream into the platform `BitmapRegionDecoder`, `inSampleSize`
  * only, no bitmap pool, ZoomImage's orientation helper for regions) with two differences: it turns by the container

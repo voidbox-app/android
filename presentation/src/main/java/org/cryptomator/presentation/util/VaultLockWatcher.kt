@@ -65,13 +65,15 @@ class VaultLockWatcher @Inject constructor(private val context: Context, private
 }
 
 /**
- * For a screen that let go of decrypted content because its vault was locked. Bitmaps the app cannot recycle itself
- * (ZoomImage's tiles), the native copies of dropped region decoders and an animation's buffers are only freed by a
- * garbage collection. This asks for two, on a background thread, after the current main-thread message, in which a
- * finishing activity's window is removed: the first finds the objects unreachable, cleaners then free their native
- * memory and drop the references that keep further Java objects (an animation's file bytes) alive, and the second
- * collects those. Best effort: the runtime may postpone or skip an explicit collection, nothing tells when a cleaner
- * has run, and freed memory is not overwritten.
+ * For a screen that let go of decrypted content because its vault was locked. Some of it is only freed by a garbage
+ * collection: in the image viewer, bitmaps the app cannot recycle itself (ZoomImage's tiles), the native copies of
+ * dropped region decoders and an animation's buffers; in the PDF viewer, the page bitmaps dropped from its cache
+ * earlier, which it leaves to the collector since a view may still show them (PdfPages); in the media player, the
+ * buffers it allocated on the Java heap; in the text editor, the strings that held the text. This asks for two, on a
+ * background thread, after the current main-thread message, in which a finishing activity's window is removed: the
+ * first finds the objects unreachable, cleaners then free their native memory and drop the references that keep
+ * further Java objects (an animation's file bytes) alive, and the second collects those. Best effort: the runtime may
+ * postpone or skip an explicit collection, nothing tells when a cleaner has run, and freed memory is not overwritten.
  */
 fun requestCollectionAfterLock() {
 	Handler(Looper.getMainLooper()).post {

@@ -58,7 +58,7 @@ internal class ImageInput(private val contentResolver: ContentResolver, private 
 
 	/**
 	 * `ImageDecoder` puts its source's `toString()` into `DecodeException` and, while a system trace records,
-	 * into the trace. The source made from a URI prints the URI; from Android 12 on the decoder gets a source
+	 * into the trace. The source made from a URI prints the URI; from API 31 on the decoder gets a source
 	 * that prints nothing about the file.
 	 */
 	@RequiresApi(Build.VERSION_CODES.P)
@@ -92,8 +92,8 @@ internal fun readIntoDirectBuffer(channel: ReadableByteChannel, size: Int): Byte
 }
 
 /**
- * Decodes the preview a page shows at fit: `ImageDecoder` first (Android 9 and later), `BitmapFactory` when that
- * refuses (some large progressive JPEGs), on Android 8, and for a PNG with an EXIF orientation (see
+ * Decodes the preview a page shows at fit: `ImageDecoder` first (API 28 and later), `BitmapFactory` when that
+ * refuses (some large progressive JPEGs), below API 28, and for a PNG with an EXIF orientation (see
  * [PreviewGeometry.leaveToSecondPath]). Never RGB_565; the EXIF orientation is applied (for HEIF the container
  * rotation alone, as the platform applies it); a cut-off file shows the part that decoded. An image the platform
  * reports as animated is decoded as a [Preview.Animation] on the first path; the second path shows its first frame.
@@ -399,6 +399,9 @@ internal fun readExifOrientation(open: () -> InputStream): Int = try {
  * `transformGainmap`). ZoomImage's own `applyToBitmap` draws into a new sRGB bitmap and loses both. Quarter turns and
  * mirrors move whole pixels, so the result is the same picture as the helper's. Returns [bitmap] itself when the
  * orientation needs no turn; otherwise a new bitmap, and [bitmap] stays the caller's to free.
+ *
+ * The matrix order is a copy of ZoomImage 1.7.0's own turn (`ExifOrientationHelper.applyToBitmap`) and has to be
+ * checked again on every ZoomImage upgrade.
  */
 internal fun turnBitmap(helper: ExifOrientationHelper, bitmap: Bitmap): Bitmap {
 	val rotated = helper.rotationDegrees % 360 != 0

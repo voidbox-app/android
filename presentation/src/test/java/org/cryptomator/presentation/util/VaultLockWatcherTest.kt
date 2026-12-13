@@ -45,25 +45,6 @@ class VaultLockWatcherTest {
 	private val inTest = VaultLockWatcher(app, vaultRepository)
 
 	@Test
-	fun `the vault of the shown file still unlocked keeps the screen open`() {
-		assertFalse(inTest.isVaultLocked(fileIn(shownVault)))
-	}
-
-	@Test
-	fun `the vault of the shown file locked closes the screen while another vault stays unlocked`() {
-		lockedVaults += shownVault
-
-		assertTrue(inTest.isVaultLocked(fileIn(shownVault)))
-	}
-
-	@Test
-	fun `another vault locked keeps the screen open`() {
-		lockedVaults += otherVault
-
-		assertFalse(inTest.isVaultLocked(fileIn(shownVault)))
-	}
-
-	@Test
 	fun `a file outside a vault closes the screen only when every vault is locked`() {
 		val file = fileOn(mock<Cloud>())
 

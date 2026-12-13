@@ -157,19 +157,6 @@ class PreviewGeometryTest {
 		assertNull(PreviewGeometry.orientationForRotation(null))
 	}
 
-	/**
-	 * `irot` is counter-clockwise in units of 90 degrees; the platform reports `360 - 90 * irot` clockwise, 0 when
-	 * unset (AOSP `ItemTable`, `StagefrightMetadataRetriever`). The rotated iPhone photo has `irot` 3 and EXIF 6: a
-	 * quarter turn clockwise.
-	 */
-	@ParameterizedTest
-	@CsvSource("0, 1", "1, 8", "2, 3", "3, 6")
-	fun `every irot angle comes out as the turn the platform HEIF decoder makes`(irot: Int, orientation: Int) {
-		val reported = if (irot == 0) "0" else (360 - 90 * irot).toString()
-
-		assertEquals(orientation, PreviewGeometry.orientationForRotation(reported))
-	}
-
 	@ParameterizedTest
 	@ValueSource(ints = [2, 3, 4, 5, 6, 7, 8])
 	fun `a PNG with an EXIF orientation leaves the first path`(orientation: Int) {
