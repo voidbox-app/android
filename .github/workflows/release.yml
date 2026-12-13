@@ -1,7 +1,8 @@
 name: Release
 
 # Publishes master as release v<VERSION> with the signed APK and its checksum; an existing
-# release is not rebuilt. See RELEASING.md.
+# release is not rebuilt. A regular release then moves the issues waiting in the Release column of
+# the project board to Done under the milestone <VERSION>. See RELEASING.md.
 
 on:
   workflow_dispatch:
@@ -16,6 +17,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      released: ${{ steps.version.outputs.skip != 'true' && steps.version.outputs.prerelease == 'false' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,3 +80,46 @@ jobs:
           gh release create "v$version" "voidbox-$version.apk" "voidbox-$version.apk.sha256" --repo "$GITHUB_REPOSITORY" $prerelease \
             --title "Voidbox $version" \
             --notes "Voidbox $version, built on Cryptomator $upstream: https://github.com/cryptomator/android/releases/tag/$upstream"
+
+  board:
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+      PROJECT_OWNER: voidbox-app
+      PROJECT_NUMBER: 1
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Move released issues to Done
+        run: |
+          if [ -z "$PROJECT_TOKEN" ]; then
+            echo "::warning::PROJECT_TOKEN is not set, the board was not updated"
+            exit 0
+          fi
+          items=$(GH_TOKEN="$PROJECT_TOKEN" gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --limit 1000 \
+            --format json --jq '[.items[] | select(.status == "Release")]')
+          if [ "$(jq length <<<"$items")" -eq 0 ]; then
+            echo "nothing in the Release column"
+            exit 0
+          fi
+          milestone=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" --paginate \
+            --jq ".[] | select(.title == \"$VERSION\") | .number")
+          if [ -z "$milestone" ]; then
+            milestone=$(gh api "repos/$GITHUB_REPOSITORY/milestones" -f title="$VERSION" --jq .number)
+          fi
+          jq -r --arg repo "$GITHUB_REPOSITORY" '.[] | select(.content.repository == $repo and .content.number != null) | .content.number' <<<"$items" |
+            while read -r number; do
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$number" -F milestone="$milestone" >/dev/null
+            done
+          GH_TOKEN="$PROJECT_TOKEN" .github/scripts/board-status.sh Done $(jq -r '.[].id' <<<"$items")
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/milestones/$milestone" -f state=closed >/dev/null
