@@ -92,13 +92,13 @@ trademark.
 Build the app with JDK 21 and the Android SDK; no API keys are needed:
 
 ```bash
-./gradlew :presentation:assembleLiteDebug
+./gradlew :presentation:assembleDebug
 ```
 
 Run the unit tests of all modules with coverage:
 
 ```bash
-./gradlew :presentation:koverXmlReportLite
+./gradlew :presentation:koverXmlReportDebug
 ```
 
 Releases are signed with a certificate whose SHA-256 fingerprint is

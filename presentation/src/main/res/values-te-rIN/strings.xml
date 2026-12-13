@@ -15,7 +15,6 @@
 	<string name="error_name_contains_invalid_characters">ప్రత్యేక అక్షరాలు ఉండకూడదు.</string>
 	<string name="error_names_contains_invalid_characters">ఫైల్ పేర్లలో ప్రత్యేక అక్షరాలు ఉండకూడదు.</string>
 	<string name="error_vault_name_contains_invalid_characters">వాల్ట్ పేరులో ప్రత్యేక అక్షరాలు ఉండకూడదు.</string>
-	<string name="error_general_update">నవీకరణ తనిఖీ విఫలమైంది. సాధారణ లోపం సంభవించింది.</string>
 	<string name="error_play_services_not_available">Google Play సేవలు ఇన్‌స్టాల్ చేయబడలేదు</string>
 	<string name="error_no_such_bucket">అలాంటి బకెట్ లేదు</string>
 	<!-- # read-only & purchases -->
@@ -128,7 +127,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s Pramāṇīkarin̄cabaḍalēdu.</string>
 	<string name="screen_update_pcloud_connections_title">pCloud ఆధారాలను నవీకరించండి</string>
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ఆపండి</string>
 	<string name="dialog_enter_password_positive_button">తాళం తెరవండి</string>
@@ -142,9 +140,6 @@
 	<string name="dialog_vault_not_found_title">వాల్ట్ %1$s కనుగొనబడలేదు</string>
 	<string name="dialog_vault_not_found_message">ఖజానా పేరు మార్చబడింది, తరలించబడింది లేదా తొలగించబడింది. జాబితా నుండి ఈ ఖజానాను తీసివేసి, కొనసాగించడానికి దాన్ని మళ్లీ జోడించండి. ఇప్పుడు తీసివేయాలా?</string>
 	<string name="dialog_vault_not_found_positive_button_text">తొలగించు</string>
-	<string name="dialog_existing_file_title">ఫైల్ ఇప్పటికే ఉంది</string>
-	<string name="dialog_existing_file_positive_button">భర్తీ చేయండి</string>
-	<string name="dialog_existing_file_message">\'%1$s\' పేరుతో ఫైల్ ఇప్పటికే ఉంది.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">ఉనికిని దాటవేయి</string>
 	<string name="dialog_replace_positive_button_all_files_exist">అన్నింటినీ భర్తీ చేయండి</string>
 	<string name="dialog_replace_positive_button_some_files_exist">ఇప్పటికే ఉన్న వాటిని భర్తీ చేయండి</string>
@@ -204,18 +199,6 @@
 	<string name="dialog_confirm_delete_folder_message">ఇది ఫోల్డర్‌లోని అన్ని కంటెంట్‌లను తొలగిస్తుంది. మీరు ఖచ్చితంగా ఈ ఫోల్డర్‌ని తొలగించాలనుకుంటున్నారా?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">బయోమెట్రిక్ ప్రమాణీకరణ ఫీచర్ డియాక్టివేట్ చేయబడింది</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">కీ చెల్లుబాటు కాని కారణంగా, బయోమెట్రిక్ ప్రమాణీకరణ ఫీచర్ నిష్క్రియం చేయబడింది. మళ్లీ ఎనేబుల్ చేయడానికి, క్రిప్టోమేటర్ సెట్టింగ్‌లను తెరవండి.</string>
-	<string name="dialog_enter_license_title">చెల్లుబాటు అయ్యే లైసెన్స్‌ను అందించండి</string>
-	<string name="dialog_enter_license_not_valid_content">అందించిన లైసెన్స్ చెల్లదు. మీరు దాన్ని సరిగ్గా నమోదు చేశారని నిర్ధారించుకోండి.</string>
-	<string name="dialog_enter_license_no_content">లైసెన్స్ అందించబడలేదు. దయచేసి చెల్లుబాటు అయ్యే లైసెన్స్‌ను నమోదు చేయండి.</string>
-	<string name="dialog_enter_license_decline_button">బయటకి దారి</string>
-	<string name="dialog_license_confirmation_title">లైసెన్స్ నిర్ధారణ</string>
-	<string name="dialog_license_confirmation_message">మీ చెల్లుబాటు అయ్యే లైసెన్స్‌ని అందించినందుకు %1$sకి ధన్యవాదాలు.</string>
-	<string name="dialog_update_available_title">అందుబాటులో నవీకరణ</string>
-	<string name="dialog_update_available_update">ఇప్పుడే నవీకరించండి</string>
-	<string name="dialog_update_available_download_site">డౌన్‌లోడ్‌ల సైట్‌కి వెళ్లండి</string>
-	<string name="dialog_update_available_cancel">తరువాత</string>
-	<string name="dialog_download_update_title">డౌన్‌లోడ్ అమలవుతోంది</string>
-	<string name="dialog_download_update_message">క్రిప్టోమేటర్ యొక్క తాజా సంస్కరణను డౌన్‌లోడ్ చేస్తోంది</string>
 	<string name="dialog_sym_link_title">ఫోల్డర్ అనేది సింబాలిక్ లింక్</string>
 	<string name="dialog_sym_link_back_button">వెనుకకు</string>
 	<!-- # error reports -->
@@ -250,16 +233,11 @@
 	<string name="notification_lock_all">అన్నింటినీ లాక్ చేయండి</string>
 	<string name="notification_cancel_auto_upload">అప్‌లోడ్‌ని రద్దు చేయండి</string>
 	<string name="notification_auto_upload_failed_due_to_vault_locked">అప్‌లోడ్ సమయంలో వాల్ట్ లాక్ చేయబడింది, దయచేసి కొనసాగించడానికి వాల్ట్‌ని మళ్లీ తెరవండి</string>
-	<string name="notification_update_check_finished_latest">తాజా వెర్షన్ ఇన్‌స్టాల్ చేయబడింది</string>
 	<string name="screen_settings_lru_cache">కాష్</string>
 	<string name="screen_settings_lru_cache_toggle_summary">మళ్లీ తెరిచినప్పుడు మళ్లీ ఉపయోగించడం కోసం పరికరంలో స్థానికంగా గుప్తీకరించిన ఫైల్‌లను కాష్ ఇటీవల యాక్సెస్ చేసింది</string>
 	<string name="screen_settings_lru_cache_size">మొత్తం కాష్ పరిమాణం</string>
 	<string name="screen_settings_clear_lru_cache_size">కాష్ తొలగించండి</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">తదుపరి యాప్ పునఃప్రారంభించినప్పుడు మార్పులు వర్తింపజేయబడతాయి</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="dialog_settings_update_check_interval_title">చెక్ విరామాన్ని నవీకరించండి</string>
-	<string name="screen_settings_check_updates">తాజాకరణలకోసం ప్రయత్నించండి</string>
-	<string name="screen_settings_last_check_updates">మునుపటి పని %1$s</string>
 	<string name="dialog_cache_size_title">ప్రతి క్లౌడ్‌కు కాష్ పరిమాణం</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">తక్షణ</string>
@@ -280,6 +258,4 @@
 	<string name="follow_system">స్వయంచాలక (సిస్టమ్‌ను అనుసరించండి)</string>
 	<string name="light">కాంతి</string>
 	<string name="dark">నలుపు</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">రోజుకి ఒక్కసారి</string>
 </resources>

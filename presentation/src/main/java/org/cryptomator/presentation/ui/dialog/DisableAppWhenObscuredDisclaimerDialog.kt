@@ -1,7 +1,6 @@
 package org.cryptomator.presentation.ui.dialog
 
 import android.content.DialogInterface
-import android.text.method.LinkMovementMethod
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import org.cryptomator.generator.Dialog
@@ -25,9 +24,7 @@ class DisableAppWhenObscuredDisclaimerDialog : BaseDialog<DisableAppWhenObscured
 		return builder.create()
 	}
 
-	public override fun setupView() {
-		binding.tvDisableAppObscuredDisclaimer.movementMethod = LinkMovementMethod.getInstance()
-	}
+	public override fun setupView() {}
 
 	override fun onCancel(dialog: DialogInterface) {
 		super.onCancel(dialog)

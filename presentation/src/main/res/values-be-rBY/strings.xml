@@ -23,9 +23,6 @@
 	<string name="cloud_names_local_storage">Мясцовае сховішча</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox патрэбны доступ да сховішча, каб экспартаваць файлы</string>
-	<string name="permission_message_upload_file">Voidbox патрэбны доступ да сховішча, каб запампаваць файлы</string>
-	<string name="permission_message_share_file">Voidbox патрэбны доступ да сховішча, каб абагуліць файлы</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ня мае дазволу на доступ да гэтай мясцовасьці. Калі ласка, абяры гэту тэчку яшчэ раз, каб аднавіць дазвол.</string>
 	<string name="snack_bar_action_title_settings">Налады</string>
 	<string name="snack_bar_action_title_search">Шукаць</string>
@@ -38,17 +35,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Найстарэйшыя спачатку</string>
 	<string name="snack_bar_action_title_sort_biggest">Найбуйнейшыя спачатку</string>
 	<string name="snack_bar_action_title_sort_smallest">Найменшыя спачатку</string>
-	<string name="snack_bar_cryptomator_variants_title">Чытаць далей</string>
-	<string name="snack_bar_cryptomator_variants_hint">Воблаку ня мае ў сьпісе?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Дадаць да Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Стварыць новую скарбніцу</string>
 	<string name="screen_vault_list_action_add_existing_vault">Дадаць існуючую скрабніцу</string>
 	<string name="screen_vault_list_vault_action_delete">Выдаліць</string>
-	<string name="screen_vault_list_vault_creation_hint">Націсні тут, каб стварыць новую скрабніцу</string>
 	<string name="screen_vault_list_change_password_successful">Пароль паспяхова зменены</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Адхіліць</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Скарбніца</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Размясціць тут</string>
@@ -68,7 +61,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспартаваны</string>
 	<string name="screen_file_browser_msg_files_exported">Файлы экспартаваныя</string>
 	<string name="screen_file_browser_nothing_to_export">Няма чаго экспартаваць</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Не атрымалася стварыць тэчку для спамповак</string>
 	<string name="screen_file_browser_node_action_share">Абагуліць</string>
 	<string name="screen_file_browser_node_action_rename">Пераназваць</string>
 	<string name="screen_file_browser_node_action_edit_text">Рэдагаваць</string>
@@ -96,7 +88,6 @@
 	<string name="screen_choose_cloud_service_title">Воблачны сэрвіс</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Абяры месцазнаходжанне</string>
-	<string name="screen_cloud_connections_no_connections">Пстрыкні тут, каб дадаць месцазнаходжанні</string>
 	<!-- ## screen: webdav settings -->
 	<string name="screen_webdav_settings_url_port_label">URL</string>
 	<string name="screen_webdav_settings_username_label">Імя карыстальніка</string>
@@ -131,11 +122,6 @@
 	<!-- ## screen: cloud settings -->
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_lite_install">Усталяваць</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Рэпазыторый Voidbox F-Droid</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Дадаць</string>
-	<string name="screen_cryptomator_variants_website_title">Ўэбсайт</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Скасаваць</string>
 	<string name="dialog_enter_password_positive_button">Адамкнуць</string>
@@ -151,7 +137,6 @@
 	<string name="dialog_file_name_placeholder">text.txt</string>
 	<string name="dialog_lock_vault">Замкнуць</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Зачыніць</string>
-	<string name="dialog_enter_license_decline_button">Скасаваць</string>
 	<string name="dialog_sym_link_back_button">Назад</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -164,5 +149,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

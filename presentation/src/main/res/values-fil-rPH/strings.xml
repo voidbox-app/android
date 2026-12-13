@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">Umiiral na ang cloud na ito.</string>
 	<string name="error_activity_not_found">Magdownload ng app na kayang buksan ang file na ito.</string>
 	<string name="error_server_not_found">Hindi mahanap ang server.</string>
-	<string name="error_device_policy_manager_not_found">Maaaring buksan ang device settings at sariling itakda ang screen lock</string>
 	<string name="error_export_illegal_file_name">Hindi nagtagumpay ang pag export. Subukang alisin ang mga special characters mula sa pangalan nang files at i-export muli.</string>
 	<string name="error_name_contains_invalid_characters">Hindi maaring maglagay ng espesyal na mga karakter.</string>
 	<string name="error_names_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
 	<string name="error_vault_name_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
-	<string name="error_general_update">Hindi nagtagumpay ang pag update. Karaniwang kamalian ay naganap.</string>
-	<string name="error_hash_mismatch_update">Hindi nagtagumpay ang pag update. Hindi nag tutugma ang calculated hash nang inupload na file</string>
-	<string name="error_update_no_internet">Hindi nagtagumpay ang pag update. Walang internet connection.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Hindi ma decrypt ang WebDAV password, subukang i-dagdag multi ito sa settings</string>
 	<string name="error_play_services_not_available">Hindi naka-install ang Google Play Services</string>
-	<string name="error_biometric_auth_aborted">Kinansela ang biometric authentication</string>
 	<string name="error_vault_version_mismatch">Ang bersyon na nakasulat sa %1$s ay naiiba sa %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ay naiiba sa %2$s</string>
 	<string name="error_vault_config_loading">Karaniwang kamalian habang nag lo-load ang vault config</string>
 	<string name="error_file_not_found_after_opening_using_3party">Ang lokal na file ay hindi na matagpuan pagkatapos lumipat sa Voidbox. Maaaring hindi na ma-i upload pabalik sa cloud.</string>
 	<string name="error_no_such_bucket">Hindi matagpuan ang bucket na ito</string>
 	<string name="error_masterkey_location_not_supported">Hindi pa suportado ang custom Masterkey location</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Nabigong makipag-ugnayan sa F-Droid app. Hindi naka-install?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Pagbabahaginan ng pamilya</string>
-	<string name="screen_license_check_benefit_write_access">Magsulat ng access sa iyong mga vault</string>
-	<string name="screen_license_check_benefit_support">Pag-unlad ng open-source</string>
-	<string name="screen_license_check_title_full_version">I-unlock ang Buong Bersyon</string>
-	<string name="screen_license_check_trial_title">30-Araw na Pagsubok</string>
-	<string name="screen_license_check_trial_price">Libre</string>
-	<string name="screen_license_check_trial_subtitle">sa loob ng 30 araw</string>
-	<string name="screen_license_check_subscription_title">Taunang Subskripsyon</string>
-	<string name="screen_license_check_subscription_subtitle">taun-taon</string>
-	<string name="screen_license_check_lifetime_title">Panghabambuhay na Lisensya</string>
-	<string name="screen_license_check_lifetime_subtitle">isang beses</string>
-	<string name="screen_license_check_restore_purchase">Ibalik ang Pagbili</string>
-	<string name="screen_license_check_terms">Mga Tuntunin ng Paggamit</string>
-	<string name="screen_license_check_privacy">Patakaran sa Privacy</string>
-	<string name="screen_license_check_trial_status_active">Aktibo</string>
-	<string name="screen_license_check_trial_status_expired">Nag-expire na</string>
-	<string name="screen_license_check_trial_expired_info">Ang iyong pagsubok ay nag-expire na.</string>
-	<string name="screen_welcome_title">Maligayang pagdating</string>
 	<string name="screen_welcome_continue_button">Magpatuloy</string>
 	<string name="screen_welcome_screen_lock_button">Itakda ang lock ng screen</string>
 	<string name="next">Sunod</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">Local storage</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Kailangan ng Voidbox ng access sa storage para mag-export ng mga file</string>
-	<string name="permission_message_upload_file">Kailangan ng Voidbox ng access sa storage para mag-upload ng mga file</string>
-	<string name="permission_message_share_file">Kailangan ng Voidbox ng access sa storage para makapagbahagi ng mga file</string>
 	<string name="permission_revoked_re_request_permission">Nawalan ng pahintulot ang Voidbox na i-access ang lokasyong ito. Mangyaring piliin muli ang folder na ito upang maibalik ang pahintulot.</string>
 	<string name="snack_bar_action_title_settings">Settings</string>
 	<string name="snack_bar_action_title_search">Hanapin</string>
@@ -78,17 +51,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Luma muna</string>
 	<string name="snack_bar_action_title_sort_biggest">Pinakamalaki muna</string>
 	<string name="snack_bar_action_title_sort_smallest">Pinakamaliit muna</string>
-	<string name="snack_bar_cryptomator_variants_title">Magbasa pa</string>
-	<string name="snack_bar_cryptomator_variants_hint">Wala si Cloud sa listahan?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Idagdag sa Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Gumawa ng bagong vault</string>
 	<string name="screen_vault_list_action_add_existing_vault">Magdagdag ng umiiral na vault</string>
 	<string name="screen_vault_list_vault_action_delete">Tanggalin</string>
-	<string name="screen_vault_list_vault_creation_hint">Mag-tap dito para gumawa ng bagong vault</string>
 	<string name="screen_vault_list_change_password_successful">Matagumpay na napalitan ang password</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">I-dismiss</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Ilagay dito</string>
@@ -108,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Na-export na ang file</string>
 	<string name="screen_file_browser_msg_files_exported">Na-export na ang mga files</string>
 	<string name="screen_file_browser_nothing_to_export">Walang mai-export</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Nabigo ang paggawa ng direktoryo sa pag-download</string>
 	<string name="screen_file_browser_node_action_share">Ibahagi</string>
 	<string name="screen_file_browser_node_action_rename">Baguhin ang pangalan</string>
 	<string name="screen_file_browser_node_action_edit_text">I-edit</string>
@@ -137,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Cloud service</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Piliin ang location</string>
-	<string name="screen_cloud_connections_no_connections">Mag-tap dito para magdagdag ng mga lokasyon</string>
 	<string name="screen_cloud_error_webdav_not_supported">Ang server na ito ay mukhang hindi tugma sa WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Walang nakitang file manager na sumusuporta sa pagbubukas ng mga direktoryo</string>
 	<!-- ## screen: webdav settings -->
@@ -204,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Mag-upload ng mga video</string>
 	<string name="screen_settings_auto_photo_upload_title">I-save ang awtomatikong pag-upload ng mga file sa&#8230;</string>
 	<string name="screen_settings_website_label">Website ng Voidbox</string>
-	<string name="screen_settings_facebook_label">I-like kami sa Facebook</string>
 	<string name="screen_settings_section_legal">Ligal</string>
 	<string name="screen_settings_licenses_label">Mga Lisensya</string>
 	<string name="screen_settings_license_terms_label">Mga tuntunin sa lisensya</string>
@@ -213,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">Debug mode</string>
 	<string name="screen_settings_error_report_label">Ipadala ang log file</string>
 	<string name="screen_settings_error_report_failed">Hindi naipadala</string>
-	<string name="screen_settings_security_label">Mga pahiwatig ng seguridad</string>
 	<string name="screen_settings_section_version">Bersyon</string>
 	<string name="screen_settings_advanced_settings">Mga advanced na setting</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Workaround sa pagbubukas ng mga file ng Microsoft</string>
@@ -234,19 +199,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">Hindi ma-authenticate ang %1$s.</string>
 	<string name="screen_update_pcloud_connections_title">I-update ang mga kredensyal ng pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Mga variant ng Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Pangunahing F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_lite_description">Hindi kasama dahil nangangailangan sila ng mga API key.</string>
-	<string name="screen_cryptomator_variants_lite_install">I-install</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid Repository</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Hindi kasama dahil naglalaman ito ng mga pinagmamay-ariang dependency.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Magdagdag ng Voidbox repository sa F-Droid app.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Idagdag</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">I-install ang Voidbox gamit ang F-Droid.\nKung may ipinapakitang not found error, maghintay hanggang matapos ang F-Droid synchronization.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Naglalaman ng pagmamay-ari na dependencies.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Ang paglipat mula sa o sa pangunahing variant ng repository ng F-Droid ay nangangailangan ng bagong setup ng app.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Kanselahin</string>
 	<string name="dialog_enter_password_positive_button">I-unlock</string>
@@ -260,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Hindi nahanap ang Vault %1$s</string>
 	<string name="dialog_vault_not_found_message">Ang vault ay pinalitan ng pangalan, inilipat o tinanggal. Alisin ang vault na ito sa listahan at idagdag itong muli upang magpatuloy. Alisin ngayon?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Tanggalin</string>
-	<string name="dialog_existing_file_title">Mayroon na ng file na ito</string>
-	<string name="dialog_existing_file_positive_button">Palitan</string>
-	<string name="dialog_existing_file_message">Umiiral na ang file na may pangalang \'%1$s\'.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Laktawan ang umiiral</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Palitan lahat</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Palitan ang umiiral</string>
@@ -325,17 +274,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Atensyon</string>
 	<string name="dialog_debug_mode_positive_button">I-enable</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Dahil sa isang bug sa mga Microsoft app, ang file na ie-edit ay dapat na ibahagi sa mga app na ito sa isang pampublikong media folder sa iyong device. Pagkatapos maipagpatuloy ang Voidbox, ang file na naa-access ng publiko ay tatanggalin muli, ngunit hindi maimpluwensyahan ng Voidbox kung ano ang nangyari sa file na ito pansamantala. Tiyaking alam mo ang gawi na ito kapag ina-activate ang opsyong ito. Malalapat lang ito sa mga uri ng file ng Microsoft.\n\nMagre-restart ang Voidbox pagkatapos ma-activate.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Ang setting na ito ay isang feature na panseguridad at pinipigilan ang iba pang app na linlangin ang mga user sa paggawa ng mga bagay na hindi nila gustong gawin.\n\nSa pamamagitan ng hindi pagpapagana, kinukumpirma mo na ikaw ay <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured"> alam sa mga panganib</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Ang setting na ito ay isang feature na panseguridad at pinipigilan ang iba pang app na linlangin ang mga user sa paggawa ng mga bagay na hindi nila gustong gawin.\n\nSa pamamagitan ng hindi pagpapagana, kinukumpirma mo na ikaw ay  alam sa mga panganib.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Atensyon</string>
 	<string name="dialog_disable_app_obscured_positive_button">Huwag paganahin</string>
 	<string name="dialog_app_is_obscured_info_title">Nakakubli ang app</string>
-	<string name="dialog_app_is_obscured_info_hint">Ang isa pang app ay nagpapakita ng isang bagay sa ibabaw ng Voidbox (hal., isang asul na light filter o night mode app). Para sa mga kadahilanang pangseguridad, naka-disable ang Voidbox.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Paano i-enable ang Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Ang isa pang app ay nagpapakita ng isang bagay sa ibabaw ng Voidbox (hal., isang asul na light filter o night mode app). Para sa mga kadahilanang pangseguridad, naka-disable ang Voidbox.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Isara</string>
 	<string name="dialog_vaults_removed_during_migration_title">Mangyaring muling magdagdag ng mga vault para sa %1s cloud</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Habang lumilipat sa bersyon ng app na ito kailangan naming alisin ang mga sumusunod na vault sa app:\n%2s \n\nAng mga vault na iyon ay hindi inaalis sa cloud ngunit sa app na ito lang. Paumanhin para sa abala at mangyaring muling idagdag ang mga vault na ito upang magpatuloy sa pagtatrabaho sa kanila.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Ang Vault ay root folder ng koneksyon sa cloud</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Gumawa ng bagong koneksyon sa cloud kung saan pipiliin mo ang hindi bababa sa parent folder ng vault folder na ito bilang root directory para idagdag ang vault na ito.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Ang setting na ito ay isang feature na panseguridad at pinipigilan ang iba pang app na linlangin ang mga user sa paggawa ng mga bagay na hindi nila gustong gawin.\n\nSa pamamagitan ng hindi pagpapagana, kinukumpirma mo na ikaw ay <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">alam sa mga panganib</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Ang setting na ito ay isang feature na panseguridad at pinipigilan ang iba pang app na linlangin ang mga user sa paggawa ng mga bagay na hindi nila gustong gawin.\n\nSa pamamagitan ng hindi pagpapagana, kinukumpirma mo na ikaw ay alam sa mga panganib.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Sigurado ka bang gusto mong tanggalin itong cloud connection?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Aalisin ng pagkilos na ito ang koneksyon sa cloud at lahat ng vault ng cloud na ito.</string>
 	<string name="dialog_confirm_delete_multiple_title">Tanggalin ang %1$d item?</string>
@@ -344,21 +293,6 @@
 	<string name="dialog_confirm_delete_folder_message">Buburahin nito ang lahat ng laman ng folder. Sigurado ka ba na gusto mong burahin ang folder na ito?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Ang biometric authentication feature ay na deactivate na</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Dahil wala nang bisa ang susi na ito, deactivated na ang biometric authentication feature. Upang paganahin muli, buksan ang settings ng Voidbox.</string>
-	<string name="dialog_enter_license_title">Magbigay ng wastong lisensya</string>
-	<string name="dialog_enter_license_content">Natuklasan namin na ang nakainstall mong Voidbox ay hind nanggaling sa Google Play Store. Maaari lamang na magbigay ng wastong lisensya na mabibili sa <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Ang lisensyang binigay ay hindi wasto. Siguraduhing tama ang iyong pagkakalagay.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Ang ibinigay na key ay isang desktop supporter certificate. Mangyaring magpasok ng wastong lisensya.</string>
-	<string name="dialog_enter_license_no_content">Walang ibinigay na lisensya. Mangyaring magpasok ng wastong lisensya.</string>
-	<string name="dialog_enter_license_decline_button">I-sara</string>
-	<string name="dialog_license_confirmation_title">Pagkumpirma ng lisensya</string>
-	<string name="dialog_license_confirmation_message">Salamat %1$s sa pagbigay ng wastong lisensya.</string>
-	<string name="dialog_update_available_title">Available ang update</string>
-	<string name="dialog_update_available_message">I-update ang Voidbox sa pinakabagong bersyon. Sa pamamagitan ng pagpindot sa OK, ida-download namin ang app sa background at hihilingin sa iyo na i-install ito.</string>
-	<string name="dialog_update_available_update">I-update ngayon</string>
-	<string name="dialog_update_available_download_site">Pumunta sa download site</string>
-	<string name="dialog_update_available_cancel">Mamaya</string>
-	<string name="dialog_download_update_title">Tumatakbo ang pag-download</string>
-	<string name="dialog_download_update_message">Nagda-download ng pinakabagong bersyon ng Voidbox</string>
 	<string name="dialog_sym_link_title">Ang folder na ito ay isang symbolic link</string>
 	<string name="dialog_sym_link_message">Hindi maaaring puntahan ang symbolic link na ito</string>
 	<string name="dialog_sym_link_back_button">Bumalik</string>
@@ -370,9 +304,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Kinakailangan ang paglipat ng password ng Vault</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Dahil sa mga pagpapahusay sa seguridad, hihilingin sa iyo ang iyong biometric na pagpapatotoo nang dalawang beses para sa bawat vault upang muling i-encrypt ang iyong mga password sa vault. Ito ay kinakailangan upang patuloy na maprotektahan ang iyong mga password sa vault gamit ang pinakabagong teknolohiya. Kung hindi mo gustong mangyari ito, aalisin ang mga nakaimbak na password.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Mag-migrate</string>
-	<string name="dialog_restore_successful_title">Ibalik ang Matagumpay</string>
-	<string name="dialog_no_full_version_title">Walang Buong Bersyon</string>
-	<string name="permission_snackbar_auth_local_vault">Kailangan ng Voidbox ng access sa storage para magamit ang mga lokal na vault</string>
 	<string name="permission_snackbar_auth_auto_upload">Kailangan ng Voidbox ng access sa storage upang magamit ang awtomatikong pag-upload ng larawan</string>
 	<string name="permission_snackbar_notifications">Ang Voidbox ay nangangailangan ng mga pahintulot sa abiso upang ipakita ang status ng vault halimbawa</string>
 	<!-- # error reports -->
@@ -421,20 +352,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">I-tap para i-refresh ang pagpapatotoo.</string>
 	<string name="notification_open_writable_file_title">Buksan ang nasusulat na file</string>
 	<string name="notification_open_writable_file_message">Nananatiling naka-unlock ang Vault hanggang matapos ang pag-edit</string>
-	<string name="notification_update_check_finished_latest">Naka-install ang pinakabagong bersyon</string>
 	<string name="notification_authenticating">Pagpapatunay ng&#8230;</string>
 	<string name="screen_settings_lru_cache">Cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Na-access kamakailan ng cache ang mga file na naka-encrypt nang lokal sa device para magamit muli sa ibang pagkakataon kapag muling binuksan</string>
 	<string name="screen_settings_lru_cache_size">Kabuuang laki ng cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Linisin ang Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Ang mga pagbabago ay makikita pagkatapos ng pag-restart ng app</string>
-	<string name="screen_settings_license_title_unlock">I-unlock ang Buong Bersyon</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Pamahalaan ang Subscription</string>
-	<string name="dialog_trial_expired_unlock">I-unlock ang Buong Bersyon</string>
-	<string name="dialog_settings_update_check_interval_title">I-update ang agwat ng pagsusuri</string>
-	<string name="screen_settings_check_updates">Tingnan ang mga update</string>
-	<string name="screen_settings_last_check_updates">Huling pagtakbo %1$s</string>
 	<string name="dialog_cache_size_title">Laki ng cache sa bawat Cloud</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Instant</string>
@@ -455,6 +378,4 @@
 	<string name="follow_system">Awtomatico (sundan ang system)</string>
 	<string name="light">Light</string>
 	<string name="dark">Dark</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Isang beses sa isang araw</string>
 </resources>

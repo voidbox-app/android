@@ -5,7 +5,6 @@ import org.cryptomator.domain.LocalStorageCloud
 import org.cryptomator.domain.OnedriveCloud
 import org.cryptomator.domain.PCloud
 import org.cryptomator.domain.S3Cloud
-import org.cryptomator.domain.SharepointCloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.FatalBackendException
@@ -14,7 +13,6 @@ import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
 import org.cryptomator.domain.usecases.cloud.LogoutCloudUseCase
 import org.cryptomator.generator.Callback
 import org.cryptomator.presentation.R
-import org.cryptomator.util.FlavorConfig
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.Intents
 import org.cryptomator.presentation.model.CloudModel
@@ -23,7 +21,6 @@ import org.cryptomator.presentation.model.LocalStorageModel
 import org.cryptomator.presentation.model.OnedriveCloudModel
 import org.cryptomator.presentation.model.PCloudModel
 import org.cryptomator.presentation.model.S3CloudModel
-import org.cryptomator.presentation.model.SharepointCloudModel
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.model.mappers.CloudModelMapper
 import org.cryptomator.presentation.ui.activity.view.CloudSettingsView
@@ -44,7 +41,6 @@ class CloudSettingsPresenter @Inject constructor( //
 		CloudTypeModel.CRYPTO,  //
 		CloudTypeModel.LOCAL,  //
 		CloudTypeModel.ONEDRIVE,  //
-		CloudTypeModel.SHAREPOINT,  //
 		CloudTypeModel.PCLOUD, //
 		CloudTypeModel.S3, //
 		CloudTypeModel.WEBDAV
@@ -102,7 +98,6 @@ class CloudSettingsPresenter @Inject constructor( //
 	private fun effectiveTitle(cloudTypeModel: CloudTypeModel): String {
 		when (cloudTypeModel) {
 			CloudTypeModel.ONEDRIVE -> return context().getString(R.string.screen_cloud_settings_onedrive_connections)
-			CloudTypeModel.SHAREPOINT -> return context().getString(R.string.screen_cloud_settings_sharepoint_connections)
 			CloudTypeModel.PCLOUD -> return context().getString(R.string.screen_cloud_settings_pcloud_connections)
 			CloudTypeModel.WEBDAV -> return context().getString(R.string.screen_cloud_settings_webdav_connections)
 			CloudTypeModel.S3 -> return context().getString(R.string.screen_cloud_settings_s3_connections)
@@ -136,29 +131,24 @@ class CloudSettingsPresenter @Inject constructor( //
 		override fun onSuccess(clouds: List<Cloud>) {
 			val cloudModel = cloudModelMapper.toModels(clouds) //
 				.filter { isSingleLoginCloud(it) } //
-				.filter { cloud -> !(FlavorConfig.excludesGoogleDrive && cloud.cloudType() == CloudTypeModel.GOOGLE_DRIVE) } //
 				.toMutableList() //
 				.also {
 					it.add(aOnedriveCloud())
-					it.add(aSharepointCloud())
 					it.add(aPCloud())
 					it.add(aWebdavCloud())
 					it.add(aS3Cloud())
 					it.add(aLocalCloud())
 				}
-				.filter { cloud -> !(FlavorConfig.isLiteFlavor && excludeApiCloudsInLite(cloud.cloudType())) } //
+				.filter { cloud -> !excludeApiClouds(cloud.cloudType()) } //
 			view?.render(cloudModel)
 		}
 
-		private fun excludeApiCloudsInLite(cloudType: CloudTypeModel): Boolean {
+		private fun excludeApiClouds(cloudType: CloudTypeModel): Boolean {
 			return when (cloudType) {
 				CloudTypeModel.GOOGLE_DRIVE -> {
 					true
 				}
 				CloudTypeModel.ONEDRIVE -> {
-					true
-				}
-				CloudTypeModel.SHAREPOINT -> {
 					true
 				}
 				CloudTypeModel.DROPBOX -> {
@@ -173,10 +163,6 @@ class CloudSettingsPresenter @Inject constructor( //
 
 		private fun aOnedriveCloud(): OnedriveCloudModel {
 			return OnedriveCloudModel(OnedriveCloud.aOnedriveCloud().build())
-		}
-
-		private fun aSharepointCloud(): SharepointCloudModel {
-			return SharepointCloudModel(SharepointCloud.aSharepointCloud().build())
 		}
 
 		private fun aPCloud(): PCloudModel {

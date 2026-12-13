@@ -30,7 +30,7 @@ class UnlockedNotification {
 
 	private static final int NOTIFICATION_ID = 94873;
 	private static final String NOTIFICATION_CHANNEL_ID = "65478";
-	private static final String NOTIFICATION_CHANNEL_NAME = "Cryptomator";
+	private static final String NOTIFICATION_CHANNEL_NAME = "Voidbox";
 	private static final String NOTIFICATION_GROUP_KEY = "CryptomatorGroup";
 
 	private final Service service;

@@ -2,14 +2,6 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	android:id="@+id/activity_root_view">
 
-	<PreferenceCategory android:key="license">
-
-		<androidx.preference.PreferenceScreen
-			android:enabled="false"
-			android:key="mail" />
-
-	</PreferenceCategory>
-
 	<PreferenceCategory
 		android:key="@string/screen_settings_section_general"
 		android:title="@string/screen_settings_section_general">
@@ -42,11 +34,6 @@
 			android:key="screenStyleMode"
 			android:summary="%s"
 			android:title="@string/screen_settings_style_mode" />
-
-		<androidx.preference.PreferenceScreen
-			android:key="cryptomatorVariants"
-			android:summary="@string/screen_settings_cryptomator_variants_summary"
-			android:title="@string/screen_settings_cryptomator_variants_label" />
 
 	</PreferenceCategory>
 
@@ -232,26 +219,12 @@
 	</PreferenceCategory>
 
 	<PreferenceCategory
-		android:key="versionCategory"
 		android:title="@string/screen_settings_section_version">
 
 		<androidx.preference.PreferenceScreen
 			android:enabled="false"
 			android:key="appVersion"
 			android:title="@string/app_name" />
-
-		<ListPreference
-			android:defaultValue="1"
-			android:dialogTitle="@string/dialog_settings_update_check_interval_title"
-			android:entries="@array/update_interval_entries"
-			android:entryValues="@array/update_interval_values"
-			android:key="updateInterval"
-			android:summary="%s"
-			android:title="@string/dialog_settings_update_check_interval_title" />
-
-		<androidx.preference.PreferenceScreen
-			android:key="updateCheck"
-			android:title="@string/screen_settings_check_updates" />
 
 	</PreferenceCategory>
 

@@ -17,14 +17,10 @@
 	<string name="error_cloud_already_exists">மேகக்கணி ஏற்கனவே உள்ளது.</string>
 	<string name="error_activity_not_found">இந்தக் கோப்பைத் திறக்கக்கூடிய செயலியைப் பதிவிறக்கவும்.</string>
 	<string name="error_server_not_found">சேவையகம் காணப்படவில்லை.</string>
-	<string name="error_device_policy_manager_not_found">உங்கள் சாதன அமைப்புகளைத் திறந்து, திரைப் பூட்டைக் அமைக்கவும்</string>
 	<string name="error_export_illegal_file_name">ஏற்றுமதி தோல்வியடைந்தது. கோப்பு பெயர்களிலிருந்து சிறப்பு எழுத்துக்களை அகற்றி மீண்டும் ஏற்றுமதி செய்ய முயற்சிக்கவும்.</string>
 	<string name="error_name_contains_invalid_characters">சிறப்பு எழுத்துகள் இருக்க கூடாது.</string>
 	<string name="error_names_contains_invalid_characters">கோப்புகளின் பெயரில் சிறப்பு எழுத்துக்கள் இருக்க கூடாது.</string>
 	<string name="error_vault_name_contains_invalid_characters">பெட்டகத்தின் பெயரில் சிறப்பு எழுத்துக்கள் இருக்க கூடாது.</string>
-	<string name="error_general_update">புதுப்பிப்பு சரிபார்ப்பு தோல்வியடைந்தது. பொதுவான பிழை ஏற்பட்டது.</string>
-	<string name="error_update_no_internet">புதுப்பிப்பு சரிபார்ப்பு தோல்வியடைந்தது. இணைய இணைப்பு இல்லை.</string>
-	<string name="error_biometric_auth_aborted">உயிரியளவுகள் உறுதிசெய்தல் கைவிடப்பட்டது</string>
 	<string name="error_vault_config_loading">பெட்டகத்தின் உள்ளமைவை ஏற்றும்போது பொதுவான பிழை ஏற்பட்டது</string>
 	<string name="error_file_not_found_after_opening_using_3party">மீண்டும் Voidbox-இற்கு மாறியபிறகு, உள்ளூர் கோப்பு இல்லை. சாத்தியமான மாற்றங்களை மீண்டும் மேகக்கணிக்கு பரப்ப முடியாது.</string>
 	<string name="error_no_such_bucket">இப்பெயருள்ள bucket இல்லை</string>
@@ -48,15 +44,12 @@
 	<string name="snack_bar_action_title_sort_oldest">பழயது முதலில்</string>
 	<string name="snack_bar_action_title_sort_biggest">மிகப்பெரியது முதலில்</string>
 	<string name="snack_bar_action_title_sort_smallest">மிகச்சிறியது முதலில்</string>
-	<string name="snack_bar_cryptomator_variants_title">மேலும் வாசிக்க</string>
-	<string name="snack_bar_cryptomator_variants_hint">மேகக்கணி பட்டியலில் இல்லையா?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Voidbox இல் சேர்</string>
 	<string name="screen_vault_list_action_create_new_vault">புதிய பெட்டகத்தை உருவாக்கவும்</string>
 	<string name="screen_vault_list_action_add_existing_vault">ஏற்கனவே உள்ள பெட்டகத்தைச் சேர்க்கவும்</string>
 	<string name="screen_vault_list_vault_action_delete">நீக்கு</string>
-	<string name="screen_vault_list_vault_creation_hint">புதிய பெட்டகத்தை உருவாக்க இங்கே தட்டவும்</string>
 	<string name="screen_vault_list_change_password_successful">கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">பெட்டகம்</string>
@@ -77,7 +70,6 @@
 	<string name="screen_file_browser_msg_file_exported">கோப்பு ஏற்றுமதி செய்யப்பட்டது</string>
 	<string name="screen_file_browser_msg_files_exported">கோப்புகள் ஏற்றுமதி செய்யப்பட்டன</string>
 	<string name="screen_file_browser_nothing_to_export">ஏற்றுமதி செய்ய எதுவும் இல்லை</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">பதிவிறக்க கோப்பகத்தை உருவாக்குவதில் தோல்வியடைந்தது</string>
 	<string name="screen_file_browser_node_action_share">பகிர்</string>
 	<string name="screen_file_browser_node_action_rename">மறுபெயரிடு</string>
 	<string name="screen_file_browser_node_action_edit_text">திருத்து</string>
@@ -127,7 +119,6 @@
 	<string name="screen_settings_live_search">நேரடி தேடல்</string>
 	<string name="screen_settings_auto_lock_timeout">இதன்பிறகு செயலியை பூட்டு</string>
 	<string name="screen_settings_section_auto_photo_upload_toggle">செயல்படுத்து</string>
-	<string name="screen_settings_facebook_label">Facebook இல் எங்களை போன்ற</string>
 	<string name="screen_settings_section_legal">சட்டம்</string>
 	<string name="screen_settings_section_support">ஆதரவு</string>
 	<!-- ## screen: cloud settings -->
@@ -135,16 +126,12 @@
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_update_pcloud_connections_title">pCloud நற்சான்றிதழ்களைப் புதுப்பிக்கவும்</string>
-	<!-- ## screen: cryptomator app variants -->
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">ரத்து செய்</string>
 	<string name="dialog_enter_password_positive_button">பூட்டுநீக்கு</string>
 	<string name="dialog_change_password_msg_new_password_empty">கடவுச்சொல் காலியாக இருக்கக்கூடாது.</string>
 	<!-- Vault not found -->
 	<string name="dialog_vault_not_found_positive_button_text">நீக்கு</string>
-	<string name="dialog_existing_file_title">கோப்பு ஏற்கனவே உள்ளது</string>
-	<string name="dialog_existing_file_positive_button">மாற்று</string>
-	<string name="dialog_existing_file_message">ஏற்கனவே \'%1$s\' என்ற பெயரில் வெறெரு கோப்பு உள்ளது.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">ஏற்கனவே இருப்பதை தவிர்க்கவும்</string>
 	<string name="dialog_replace_positive_button_all_files_exist">அனைத்தையும் மாற்று</string>
 	<string name="dialog_replace_positive_button_some_files_exist">ஏற்கனவே உள்ளதை மாற்றவும்</string>
@@ -163,7 +150,6 @@
 	<string name="dialog_disable_app_obscured_disclaimer_title">கவனிக்க</string>
 	<string name="dialog_disable_app_obscured_positive_button">முடக்கு</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">மூடு</string>
-	<string name="dialog_enter_license_decline_button">ரத்து செய்</string>
 	<string name="dialog_sym_link_back_button">பின் செல்</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -178,9 +164,6 @@
 	<string name="time_unit_years_sg">ஆண்டு</string>
 	<!-- ## biometric authentication -->
 	<!-- notification -->
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="dialog_settings_update_check_interval_title">சரிபார்ப்பு இடைவெளியைப் புதுப்பி</string>
-	<string name="screen_settings_check_updates">புதுப்பிப்புகளை தேடு</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_1m">1 நிமிடம்</string>
 	<string name="lock_timeout_2m">2 நிமிடங்கள்</string>
@@ -199,6 +182,4 @@
 	<string name="follow_system">தானியங்கி (கைப்பேசியைப் பின்தொடரவும்)</string>
 	<string name="light">ஒளி</string>
 	<string name="dark">இருள்</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">தினம் ஒருமுறை</string>
 </resources>

@@ -17,24 +17,18 @@
 	<string name="error_cloud_already_exists">این فضای ابری از قبل وجود دارد.</string>
 	<string name="error_activity_not_found">لطفاً برنامه ای را دانلود کنید که بتواند این فایل را باز کند.</string>
 	<string name="error_server_not_found">سرور یافت نشد.</string>
-	<string name="error_device_policy_manager_not_found">لطفاً تنظیمات دستگاه خود را باز کرده و قفل صفحه را تنظیم کنید</string>
 	<string name="error_export_illegal_file_name">خروجی ناموفق بود. سعی کنید کاراکترهای خاص را از نام فایل‌ها حذف کرده و دوباره خروجی بگیرید.</string>
 	<string name="error_name_contains_invalid_characters">نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
 	<string name="error_names_contains_invalid_characters">نام فایل‌ها نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
 	<string name="error_vault_name_contains_invalid_characters">نام مخزن نمی‌تواند حاوی کاراکترهای خاص باشد.</string>
-	<string name="error_general_update">بررسی به‌روزرسانی ناموفق بود. خطای عمومی رخ داده است.</string>
-	<string name="error_hash_mismatch_update">بررسی به‌روزرسانی ناموفق بود. هش محاسبه شده با فایل بارگذاری شده مطابقت ندارد</string>
-	<string name="error_update_no_internet">بررسی به‌روزرسانی ناموفق بود. اتصال به اینترنت وجود ندارد.</string>
 	<string name="error_failed_to_decrypt_webdav_password">رمزگشایی رمز عبور WebDAV موفقیت آمیز نبود، لطفاً دوباره آن را در تنظیمات اضافه کنید</string>
 	<string name="error_play_services_not_available">خدمات گوگل پلی نصب نشده است</string>
-	<string name="error_biometric_auth_aborted">احراز هویت بیومتریک لغو شد</string>
 	<string name="error_vault_version_mismatch">نسخه تعیین شده در %1$s با %2$s متفاوت است</string>
 	<string name="error_vault_key_invalid">%1$s با این %2$s مطابقت ندارد</string>
 	<string name="error_vault_config_loading">خطای عمومی در هنگام بارگذاری پیکربندی مخزن</string>
 	<string name="error_file_not_found_after_opening_using_3party">پس از بازگشت به کریپتوماتور، فایل محلی دیگر موجود نیست. تغییرات احتمالی را نمی توان به فضای ابری اضافه کرد.</string>
 	<string name="error_no_such_bucket">چنین پارامتری وجود ندارد</string>
 	<string name="error_masterkey_location_not_supported">مکان سفارشی برای کلید اصلی هم اکنون پشتیبانی نمی‌شود</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">برقراری ارتباط با برنامه F-Droid ناموفق بود. نصب نشده است؟</string>
 	<!-- # read-only & purchases -->
 	<string name="next">بعدی</string>
 	<string name="back">بازگشت</string>
@@ -43,9 +37,6 @@
 	<string name="cloud_names_local_storage">فضای ذخیره‌سازی محلی</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">کریپتوماتور جهت ایجاد فایل‌های خروجی نیاز به دسترسی به فضای ذخیره‌سازی دارد</string>
-	<string name="permission_message_upload_file">کریپتوماتور جهت بارگذاری فایل‌ها نیاز به دسترسی به فضای ذخیره‌سازی دارد</string>
-	<string name="permission_message_share_file">کریپتوماتور جهت اشتراک‌گذاری فایل‌ها نیاز به دسترسی به فضای ذخیره‌سازی دارد</string>
 	<string name="permission_revoked_re_request_permission">کریپتوماتور اجازه دسترسی به این مکان را از دست داده است. لطفاً دوباره این پوشه را جهت بازیابی مجوز انتخاب کنید.</string>
 	<string name="snack_bar_action_title_settings">تنظیمات</string>
 	<string name="snack_bar_action_title_search">جستجو</string>
@@ -58,17 +49,13 @@
 	<string name="snack_bar_action_title_sort_oldest">ابتدا قدیمی‌ترین</string>
 	<string name="snack_bar_action_title_sort_biggest">ابتدا بزرگترین</string>
 	<string name="snack_bar_action_title_sort_smallest">ابتدا کوچک‌ترین</string>
-	<string name="snack_bar_cryptomator_variants_title">ادامه مطلب</string>
-	<string name="snack_bar_cryptomator_variants_hint">فضای ابری در لیست نمی‌باشد؟</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">اضافه کردن به کریپتوماتور</string>
 	<string name="screen_vault_list_action_create_new_vault">ساخت مخزن جدید</string>
 	<string name="screen_vault_list_action_add_existing_vault">اضافه کردن مخزن موجود</string>
 	<string name="screen_vault_list_vault_action_delete">حذف</string>
-	<string name="screen_vault_list_vault_creation_hint">برای ایجاد یک مخزن جدید، اینجا را ضربه بزنید</string>
 	<string name="screen_vault_list_change_password_successful">رمز عبور با موفقیت تغییر یافت</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">لغو</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">مخزن</string>
 	<string name="screen_file_browser_create_new_vault_button_text">اینجا قرار دهید</string>
@@ -88,7 +75,6 @@
 	<string name="screen_file_browser_msg_file_exported">فایل خروجی ایجاد گردید</string>
 	<string name="screen_file_browser_msg_files_exported">فایل‌های خروجی ایجاد گردید</string>
 	<string name="screen_file_browser_nothing_to_export">چیزی برای گرفتن خروجی وجود ندارد</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">ایجاد پوشه دانلود ناموفق بود</string>
 	<string name="screen_file_browser_node_action_share">اشتراک‌گذاری</string>
 	<string name="screen_file_browser_node_action_rename">تغییر نام</string>
 	<string name="screen_file_browser_node_action_edit_text">ویرایش</string>
@@ -117,7 +103,6 @@
 	<string name="screen_choose_cloud_service_title">خدمات ابری</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">محل را انتخاب کنید</string>
-	<string name="screen_cloud_connections_no_connections">برای افزودن مکان‌ها، اینجا ضربه بزنید</string>
 	<string name="screen_cloud_error_webdav_not_supported">به نظر نمی رسد سرور با WebDAV سازگار باشد</string>
 	<string name="screen_cloud_local_error_no_content_provider">هیچ مدیر فایلی یافت نشد که از باز کردن دایرکتوری ها پشتیبانی کند</string>
 	<!-- ## screen: webdav settings -->
@@ -168,7 +153,6 @@
 	<string name="screen_settings_section_auto_photo_upload">بارگذاری خودکار عکس</string>
 	<string name="screen_settings_section_auto_photo_upload_including_videos">بارگذاری ویدئوها</string>
 	<string name="screen_settings_website_label">وب‌سایت کریپتوماتور</string>
-	<string name="screen_settings_facebook_label">ما را در فیس بوک بپسندید</string>
 	<string name="screen_settings_section_legal">قوانین</string>
 	<string name="screen_settings_licenses_label">مجوزها</string>
 	<string name="screen_settings_section_support">پشتیبانی</string>
@@ -183,11 +167,6 @@
 	<string name="screen_cloud_settings_log_in_to"></string>
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_lite_install">نصب</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">اضافه کردن</string>
-	<string name="screen_cryptomator_variants_website_title">وب سایت</string>
-	<string name="screen_cryptomator_variants_website_description"></string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">انصراف</string>
 	<string name="dialog_enter_password_positive_button">بازکردن قفل</string>
@@ -201,9 +180,6 @@
 	<string name="dialog_vault_not_found_title">خزانه %1$s پیدا نشد</string>
 	<string name="dialog_vault_not_found_message">نام خزانه تغییر پیدا کرده، منتقل شده یا حذف شده است. برای ادامه این خزانه را از لیست حذف کرده و دوباره اضافه کنید. اکنون حذف شود؟</string>
 	<string name="dialog_vault_not_found_positive_button_text">حذف</string>
-	<string name="dialog_existing_file_title">فایل هم اکنون وجود دارد</string>
-	<string name="dialog_existing_file_positive_button">جایگزین کردن</string>
-	<string name="dialog_existing_file_message">فایل با نام \'%1$s\' در حال حاضر وجود دارد.</string>
 	<string name="dialog_replace_positive_button_all_files_exist">جایگزین کردن همه</string>
 	<string name="dialog_replace_positive_button_single_file_exists">جایگزین کردن</string>
 	<string name="dialog_replace_title_single_file_exists">فایل جایگزین شود؟</string>
@@ -212,7 +188,6 @@
 	<string name="dialog_file_name_hint">نام فایل</string>
 	<string name="dialog_lock_vault">قفل</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">ببند</string>
-	<string name="dialog_enter_license_decline_button">انصراف</string>
 	<string name="dialog_sym_link_back_button">بازگشت</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -223,5 +198,4 @@
 	<!-- lock timeout names -->
 	<!-- cache size names -->
 	<!-- screen scheme mode names -->
-	<!-- update interval names -->
 </resources>

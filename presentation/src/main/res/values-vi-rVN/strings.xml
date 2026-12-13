@@ -17,42 +17,19 @@
 	<string name="error_cloud_already_exists">Đám mây đã tồn tại.</string>
 	<string name="error_activity_not_found">Hãy tải ứng dụng có thể mở được tệp tin này.</string>
 	<string name="error_server_not_found">Không tìm thấy máy chủ.</string>
-	<string name="error_device_policy_manager_not_found">Vui lòng mở cài đặt thiết bị của bạn và đặt khóa màn hình bằng tay</string>
 	<string name="error_export_illegal_file_name">Không xuất được. Cố gắng xóa các ký tự đặc biệt khỏi tên tệp và xuất lại.</string>
 	<string name="error_name_contains_invalid_characters">Không được chứa kí tự đặc biệt.</string>
 	<string name="error_names_contains_invalid_characters">Tên tệp tin không thể chứa ký tự đặc biệt.</string>
 	<string name="error_vault_name_contains_invalid_characters">Tên vault không được chứa các ký tự đặc biệt.</string>
-	<string name="error_general_update">Kiểm tra cập nhật không thành công. Đã xảy ra lỗi chung.</string>
-	<string name="error_hash_mismatch_update">Kiểm tra cập nhật không thành công. Hàm băm được tính toán không khớp với tệp đã tải lên</string>
-	<string name="error_update_no_internet">Kiểm tra cập nhật không thành công. Không có kết nối mạng.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Giải mã mật khẩu WebDAV thất bại, vui lòng thêm lại vào cài đặt</string>
 	<string name="error_play_services_not_available">Dịch vụ Google Play chưa được cài đặt</string>
-	<string name="error_biometric_auth_aborted">Xác thực sinh trắc học bị huỷ bỏ</string>
 	<string name="error_vault_version_mismatch">Phiên bản được chỉ định trong %1$s khác với %2$s</string>
 	<string name="error_vault_key_invalid">%1$s không khớp với %2$s</string>
 	<string name="error_vault_config_loading">Lỗi không rõ khi tải cấu hình vault</string>
 	<string name="error_file_not_found_after_opening_using_3party">Tệp cục bộ không còn xuất hiện nữa sau khi chuyển về Voidbox. Những thay đổi có thể xảy ra không thể được truyền trở lại đám mây.</string>
 	<string name="error_no_such_bucket">Không có vùng lưu trữ như vậy</string>
 	<string name="error_masterkey_location_not_supported">Vị trí tùy chọn của Khoá Chính chưa được hỗ trợ</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Không giao tiếp được với ứng dụng F-Droid. Chưa cài đặt?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Chia sẻ trong gia đình</string>
-	<string name="screen_license_check_benefit_write_access">Quyền ghi vào những vault của bạn</string>
-	<string name="screen_license_check_title_full_version">Mở khóa bản đầy đủ</string>
-	<string name="screen_license_check_trial_title">Trải nghiệm 30 ngày</string>
-	<string name="screen_license_check_trial_price">Miễn phí</string>
-	<string name="screen_license_check_trial_subtitle">trong 30 ngày</string>
-	<string name="screen_license_check_subscription_title">Đăng Ký Theo Năm</string>
-	<string name="screen_license_check_subscription_subtitle">hàng năm</string>
-	<string name="screen_license_check_lifetime_title">Giấy phép trọn đời</string>
-	<string name="screen_license_check_lifetime_subtitle">một lần</string>
-	<string name="screen_license_check_restore_purchase">Khôi phục lại lượt mua</string>
-	<string name="screen_license_check_terms">Điều khoản sử dụng</string>
-	<string name="screen_license_check_privacy">Chính sách bảo mật</string>
-	<string name="screen_license_check_trial_status_active">Hoạt động</string>
-	<string name="screen_license_check_trial_status_expired">Hết hạn</string>
-	<string name="screen_license_check_trial_expired_info">Bản dùng thử của bạn đã hết hạn.</string>
-	<string name="screen_welcome_title">Chào mừng</string>
 	<string name="screen_welcome_continue_button">Tiếp tục</string>
 	<string name="screen_welcome_screen_lock_button">Đặt khoá màn hình</string>
 	<string name="next">Tiếp</string>
@@ -62,9 +39,6 @@
 	<string name="cloud_names_local_storage">Bộ nhớ cục bộ</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox cần truy cập nơi lưu trữ để xuất tệp</string>
-	<string name="permission_message_upload_file">Voidbox cần quyền truy cập nơi lưu trữ để tải tệp lên</string>
-	<string name="permission_message_share_file">Voidbox cần quyền truy cập bộ nhớ chia sẻ tệp</string>
 	<string name="permission_revoked_re_request_permission">Voidbox đã mất quyền truy cập vào vị trí này. Vui lòng chọn lại thư mục này để khôi phục quyền.</string>
 	<string name="snack_bar_action_title_settings">Các cài đặt</string>
 	<string name="snack_bar_action_title_search">Tìm kiếm</string>
@@ -77,17 +51,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Cũ nhất trước</string>
 	<string name="snack_bar_action_title_sort_biggest">Lớn nhất trước</string>
 	<string name="snack_bar_action_title_sort_smallest">Nhỏ nhất trước</string>
-	<string name="snack_bar_cryptomator_variants_title">Xem thêm</string>
-	<string name="snack_bar_cryptomator_variants_hint">Đám mây không có trong danh sách?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Thêm vào Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Tạo vault mới</string>
 	<string name="screen_vault_list_action_add_existing_vault">Thêm vault hiện có</string>
 	<string name="screen_vault_list_vault_action_delete">Xóa</string>
-	<string name="screen_vault_list_vault_creation_hint">Nhấn vào đây để tạo một vault mới</string>
 	<string name="screen_vault_list_change_password_successful">Thay đổi mật khẩu thành công</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Bỏ qua</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Đặt ở đây</string>
@@ -107,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Đã xuất tệp</string>
 	<string name="screen_file_browser_msg_files_exported">Đã xuất tệp</string>
 	<string name="screen_file_browser_nothing_to_export">Không có gì để xuất</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Tạo thư mục tải xuống thất bại</string>
 	<string name="screen_file_browser_node_action_share">Chia sẻ</string>
 	<string name="screen_file_browser_node_action_rename">Đổi tên</string>
 	<string name="screen_file_browser_node_action_edit_text">Chỉnh sửa</string>
@@ -136,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Dịch vụ đám mây</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Chọn vị trí</string>
-	<string name="screen_cloud_connections_no_connections">Nhấn vào đây để thêm vị trí</string>
 	<string name="screen_cloud_error_webdav_not_supported">Máy chủ dường như không tương thích với WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Không tìm thấy trình quản lý tệp nào hỗ trợ mở thư mục</string>
 	<!-- ## screen: webdav settings -->
@@ -203,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Tải lên video</string>
 	<string name="screen_settings_auto_photo_upload_title">Lưu tệp tải lên tự động vào&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox website</string>
-	<string name="screen_settings_facebook_label">Hãy like chúng tôi trên Facebook</string>
 	<string name="screen_settings_section_legal">Pháp lý</string>
 	<string name="screen_settings_licenses_label">Giấy phép</string>
 	<string name="screen_settings_license_terms_label">Điều khoản cấp phép</string>
@@ -212,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">Chế độ gỡ lỗi</string>
 	<string name="screen_settings_error_report_label">Gửi tệp nhật ký</string>
 	<string name="screen_settings_error_report_failed">Gửi thất bại</string>
-	<string name="screen_settings_security_label">Gợi ý bảo mật</string>
 	<string name="screen_settings_section_version">Phiên bản</string>
 	<string name="screen_settings_advanced_settings">Cài đặt nâng cao</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Giải pháp mở tệp Microsoft</string>
@@ -233,19 +199,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s không thể được xác thực.</string>
 	<string name="screen_update_pcloud_connections_title">Cập nhật thông tin đăng nhập pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Các biến thể của Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Kho F-Droid Chính</string>
-	<string name="screen_cryptomator_variants_lite_description">Bị loại trừ vì chúng yêu cầu khoá API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Cài đặt</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Kho F-Droid Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Bị loại trừ vì nó chứa các phụ thuộc độc quyền.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Thêm kho Voidbox vào ứng dụng F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Thêm</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Cài đặt Voidbox bằng F-Droid.\nNếu lỗi không tìm thấy hiển thị, hãy đợi cho đến khi quá trình đồng bộ hoá F-Droid kết thúc.</string>
-	<string name="screen_cryptomator_variants_website_title">Website</string>
-	<string name="screen_cryptomator_variants_website_description">Chứa các phụ thuộc độc quyền.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Chuyển đổi từ hoặc đến biến thể trên kho F-Droid chính yêu cầu thiết lập lại ứng dụng.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Hủy</string>
 	<string name="dialog_enter_password_positive_button">Mở khoá</string>
@@ -259,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Không tìm thấy vault %1$s</string>
 	<string name="dialog_vault_not_found_message">Vault đã bị đổi tên, di chuyển hoặc xoá. Xoá vault này khỏi danh sách và thêm lại để tiếp tục. Xoá ngay bây giờ?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Xóa</string>
-	<string name="dialog_existing_file_title">Tệp tin đã tồn tại</string>
-	<string name="dialog_existing_file_positive_button">Thay thế</string>
-	<string name="dialog_existing_file_message">Tệp có tên \'%1$s\' đã tồn tại.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Bỏ qua đã tồn tại</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Thay thế tất cả</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Thay thế hiện có</string>
@@ -340,21 +290,6 @@
 	<string name="dialog_confirm_delete_folder_message">Thao tác này sẽ xoá tất cả nội dung của thư mục. Bạn có chắc chắn muốn xoá thư mục này?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Đã tắt tính năng xác thực sinh trắc học</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Vì khoá đã bị vô hiệu nên tính năng xác thực sinh trắc học đã bị tắt. Để bật lại, hãy mở cài đặt Voidbox.</string>
-	<string name="dialog_enter_license_title">Cung cấp giấy phép hợp lệ</string>
-	<string name="dialog_enter_license_content">Chúng tôi phát hiện ra rằng bạn đã cài đặt Voidbox mà không sử dụng Cửa hàng Google Play. Cung cấp giấy phép hợp lệ, mà bạn có thể mua trên <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Giấy phép được cung cấp không hợp lệ. Hãy chắc chắn rằng bạn đã nhập nó một cách chính xác.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Khoá được cung cấp là chứng chỉ người hỗ trợ dành cho máy tính để bàn. Vui lòng nhập giấy phép hợp lệ.</string>
-	<string name="dialog_enter_license_no_content">Không có giấy phép được cung cấp. Vui lòng nhập giấy phép hợp lệ.</string>
-	<string name="dialog_enter_license_decline_button">Thoát</string>
-	<string name="dialog_license_confirmation_title">Xác nhận giấy phép</string>
-	<string name="dialog_license_confirmation_message">Cảm ơn %1$s đã cung cấp giấy phép hợp lệ của bạn.</string>
-	<string name="dialog_update_available_title">Đã có bản cập nhật</string>
-	<string name="dialog_update_available_message">Cập nhật Voidbox lên phiên bản mới nhất. Bằng cách nhấn OK, chúng tôi sẽ tải xuống ứng dụng ở chế độ nền và sẽ yêu cầu bạn cài đặt ứng dụng đó.</string>
-	<string name="dialog_update_available_update">Cập nhật ngay</string>
-	<string name="dialog_update_available_download_site">Đến trang tải xuống</string>
-	<string name="dialog_update_available_cancel">Để sau</string>
-	<string name="dialog_download_update_title">Đang tải</string>
-	<string name="dialog_download_update_message">Đang tải phiên bản mới nhất của Voidbox</string>
 	<string name="dialog_sym_link_title">Thư mục là một liên kết tượng trưng</string>
 	<string name="dialog_sym_link_message">Bạn không thể điều hướng vào liên kết tượng trưng này</string>
 	<string name="dialog_sym_link_back_button">Quay lại</string>
@@ -363,9 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Không còn hình ảnh để hiển thị&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Đã cập nhật thông tin xác thực của \'%1$s\'</string>
 	<string name="dialog_pcloud_credentials_updated">Nếu bạn định thêm tài khoản pCloud mới, hãy nhấn vào url này <a href="https://www.pcloud.com">www.pcloud.com</a>, đăng xuất khỏi tài khoản hiện tại và nhấn lại vào \'+\' trong ứng dụng này để tạo kết nối đám mây mới.</string>
-	<string name="dialog_restore_successful_title">Khôi phục thành công</string>
-	<string name="dialog_no_full_version_title">Không có bản đầy đủ</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox cần quyền truy cập bộ nhớ để sử dụng vault cục bộ</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox cần quyền truy cập bộ nhớ để sử dụng tính năng tự động tải ảnh lên</string>
 	<string name="permission_snackbar_notifications">Voidbox cần quyền thông báo để hiển thị trạng thái vault chẳng hạn</string>
 	<!-- # error reports -->
@@ -414,19 +346,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Nhấn để làm mới xác thực.</string>
 	<string name="notification_open_writable_file_title">Mở tệp có thể ghi</string>
 	<string name="notification_open_writable_file_message">Vault vẫn mở khoá cho đến khi chỉnh sửa xong</string>
-	<string name="notification_update_check_finished_latest">Phiên bản mới nhất được cài đặt</string>
 	<string name="notification_authenticating">Đang xác thực&#8230;</string>
 	<string name="screen_settings_lru_cache">Bộ nhớ cache</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Lưu đệm các tệp được truy cập gần đây trong khi mã hoá cục bộ trên thiết bị để sử dụng lại sau này khi mở lại</string>
 	<string name="screen_settings_lru_cache_size">Tổng kích thước bộ đệm</string>
 	<string name="screen_settings_clear_lru_cache_size">Xóa bộ nhớ Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Các thay đổi sẽ được áp dụng vào lần tiếp theo ứng dụng khởi động lại</string>
-	<string name="screen_settings_license_title_unlock">Mở khóa bản đầy đủ</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="dialog_trial_expired_unlock">Mở khóa bản đầy đủ</string>
-	<string name="dialog_settings_update_check_interval_title">Khoảng thời gian kiểm tra cập nhật</string>
-	<string name="screen_settings_check_updates">Kiểm tra cập nhật</string>
-	<string name="screen_settings_last_check_updates">Lần chạy cuối %1$s</string>
 	<string name="dialog_cache_size_title">Kích thước bộ đệm trên mỗi đám mây</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Ngay lập tức</string>
@@ -447,6 +372,4 @@
 	<string name="follow_system">Tự động (theo hệ thống)</string>
 	<string name="light">Sáng</string>
 	<string name="dark">Tối</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Ngày một lần</string>
 </resources>

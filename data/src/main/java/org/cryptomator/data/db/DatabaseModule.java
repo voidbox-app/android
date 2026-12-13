@@ -5,7 +5,6 @@ import android.content.Context;
 import androidx.room.Room;
 
 import org.cryptomator.data.db.dao.CloudDao;
-import org.cryptomator.data.db.dao.UpdateCheckDao;
 import org.cryptomator.data.db.dao.VaultDao;
 
 import javax.inject.Singleton;
@@ -31,11 +30,6 @@ public class DatabaseModule {
 	@Provides
 	public CloudDao provideCloudDao(CryptomatorDatabase database) {
 		return database.cloudDao();
-	}
-
-	@Provides
-	public UpdateCheckDao provideUpdateCheckDao(CryptomatorDatabase database) {
-		return database.updateCheckDao();
 	}
 
 	@Provides

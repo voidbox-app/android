@@ -17,44 +17,19 @@
 	<string name="error_cloud_already_exists">Bulut zaten var.</string>
 	<string name="error_activity_not_found">Lütfen bu dosyayı açabilen bir uygulama edinin.</string>
 	<string name="error_server_not_found">Sunucu bulunamadı.</string>
-	<string name="error_device_policy_manager_not_found">Lütfen cihaz ayarlarınızı açın ve ekran kilidini elle ayarlayın</string>
 	<string name="error_export_illegal_file_name">Dışa aktarma başarısız oldu. Dosya adlarından özel karakterleri kaldırın ve dışa aktarmayı tekrar deneyin.</string>
 	<string name="error_name_contains_invalid_characters">Özel karakterler içeremez.</string>
 	<string name="error_names_contains_invalid_characters">Dosya adları özel karakterler içeremez.</string>
 	<string name="error_vault_name_contains_invalid_characters">Kasa adı özel karakterler içeremez.</string>
-	<string name="error_general_update">Genel bir hata oluştu ve güncelleme kontrolü başarısız oldu.</string>
-	<string name="error_hash_mismatch_update">Güncelleme kontrolü başarısız. Hesaplanan sağlama özeti, yüklenen dosyanınkiyle ile eşleşmiyor</string>
-	<string name="error_update_no_internet">Güncelleme kontrolü başarısız oldu. İnternet bağlantısı yok.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV parolasının şifresi çözülemedi, lütfen ayarlarda yeniden ekleyin</string>
 	<string name="error_play_services_not_available">Google Play Hizmetleri yüklenmedi</string>
-	<string name="error_biometric_auth_aborted">Biyometrik kimlik doğrulama iptal edildi</string>
 	<string name="error_vault_version_mismatch">%1$s içinde belirtilen sürüm %2$s\'den farklı</string>
 	<string name="error_vault_key_invalid">%1$s, bu %2$s ile eşleşmiyor</string>
 	<string name="error_vault_config_loading">Kasa yapılandırması yüklenirken genel hata</string>
 	<string name="error_file_not_found_after_opening_using_3party">Voidbox\'a geri döndükten sonra yerel dosya artık mevcut değil. Olası değişiklikler buluta geri aktarılamaz.</string>
 	<string name="error_no_such_bucket">Böyle bir kova yok</string>
 	<string name="error_masterkey_location_not_supported">Özel ana anahtar konumu henüz desteklenmiyor</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid uygulamasıyla iletişim kurulamadı. Yüklü değil mi?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Aile paylaşımı</string>
-	<string name="screen_license_check_benefit_write_access">Kasalarınıza yazma erişimi</string>
-	<string name="screen_license_check_benefit_support">Açık kaynak geliştirme</string>
-	<string name="screen_license_check_title_full_version">Tam Sürümün Kilidini Aç</string>
-	<string name="screen_license_check_trial_title">30 Günlük Deneme</string>
-	<string name="screen_license_check_trial_price">Ücretsiz</string>
-	<string name="screen_license_check_trial_subtitle">30 gün boyunca</string>
-	<string name="screen_license_check_subscription_title">Yıllık Abonelik</string>
-	<string name="screen_license_check_subscription_subtitle">yıllık</string>
-	<string name="screen_license_check_lifetime_title">Ömür Boyu Kullanım Lisansı</string>
-	<string name="screen_license_check_lifetime_subtitle">bir kez</string>
-	<string name="screen_license_check_restore_purchase">Satın Almayı Geri Yükle</string>
-	<string name="screen_license_check_terms">Kullanım Koşulları</string>
-	<string name="screen_license_check_privacy">Gizlilik Politikası</string>
-	<string name="screen_license_check_trial_status_active">Aktif</string>
-	<string name="screen_license_check_trial_status_expired">Süresi doldu</string>
-	<string name="screen_license_check_trial_expired_info">Deneme süreniz doldu.</string>
-	<string name="screen_license_check_subscription_upgrade_hint">Aktif bir aboneliğiniz mevcut. Geçiş yapmak için ömürlük lisans satın alın ve aboneliğinizi iptal edebilirsiniz.</string>
-	<string name="screen_welcome_title">Hoş geldiniz</string>
 	<string name="screen_welcome_notifications_message">Voidbox\u0027ın size arka plan aktiviteleri, otomatik yüklemeleri veya diğer önemli olayları haber vermesi için bildirimlere izin verin.</string>
 	<string name="screen_welcome_continue_button">Devam et</string>
 	<string name="screen_welcome_screen_lock_button">Ekran kilidini ayarla</string>
@@ -65,9 +40,6 @@
 	<string name="cloud_names_local_storage">Yerel depolama</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox\'un dosyaları dışa aktarmak için depolama erişimine ihtiyacı var</string>
-	<string name="permission_message_upload_file">Voidbox\'un dosyaları yüklemek için depolama erişimine ihtiyacı var</string>
-	<string name="permission_message_share_file">Voidbox\'un dosyaları paylaşmak için depolama erişimine ihtiyacı var</string>
 	<string name="permission_revoked_re_request_permission">Voidbox bu konuma erişim iznini kaybetti. İzni geri yüklemek için lütfen bu klasörü tekrar seçin.</string>
 	<string name="snack_bar_action_title_settings">Ayarlar</string>
 	<string name="snack_bar_action_title_search">Ara</string>
@@ -80,17 +52,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Önce en eskisi</string>
 	<string name="snack_bar_action_title_sort_biggest">Önce en büyüğü</string>
 	<string name="snack_bar_action_title_sort_smallest">Önce en küçüğü</string>
-	<string name="snack_bar_cryptomator_variants_title">Daha fazlasını oku</string>
-	<string name="snack_bar_cryptomator_variants_hint">Bulut listede yok mu?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Voidbox\'a ekle</string>
 	<string name="screen_vault_list_action_create_new_vault">Yeni kasa oluştur</string>
 	<string name="screen_vault_list_action_add_existing_vault">Mevcut kasayı ekle</string>
 	<string name="screen_vault_list_vault_action_delete">Kaldır</string>
-	<string name="screen_vault_list_vault_creation_hint">Yeni kasa oluşturmak için buraya dokunun</string>
 	<string name="screen_vault_list_change_password_successful">Parola başarıyla değiştirildi</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Yoksay</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Kasa</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Ana anahtar veya kasa dosyasını seç</string>
@@ -111,7 +79,6 @@
 	<string name="screen_file_browser_msg_file_exported">Dosya dışa aktarıldı</string>
 	<string name="screen_file_browser_msg_files_exported">Dosyalar dışa aktarıldı</string>
 	<string name="screen_file_browser_nothing_to_export">Dışa aktarılacak bir şey yok</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">İndirme dizini oluşturulamadı</string>
 	<string name="screen_file_browser_node_action_share">Paylaş</string>
 	<string name="screen_file_browser_node_action_rename">Yeniden Adlandır</string>
 	<string name="screen_file_browser_node_action_edit_text">Düzenle</string>
@@ -140,7 +107,6 @@
 	<string name="screen_choose_cloud_service_title">Bulut hizmeti</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Bir yer seçin</string>
-	<string name="screen_cloud_connections_no_connections">Konum eklemek için buraya dokunun</string>
 	<string name="screen_cloud_error_webdav_not_supported">Sunucu WebDAV uyumlu görünmüyor</string>
 	<string name="screen_cloud_local_error_no_content_provider">Dizin açmayı destekleyen dosya yöneticisi bulunamadı</string>
 	<!-- ## screen: webdav settings -->
@@ -207,8 +173,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Videoları yükle</string>
 	<string name="screen_settings_auto_photo_upload_title">Otomatik yükleme&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox web sitesi</string>
-	<string name="screen_settings_mastodon_label">Bizi Mastodon\'da takip edin</string>
-	<string name="screen_settings_facebook_label">Bizi Facebook\'ta beğenin</string>
 	<string name="screen_settings_section_legal">Yasal</string>
 	<string name="screen_settings_licenses_label">Lisanslar</string>
 	<string name="screen_settings_license_terms_label">Lisans şartları</string>
@@ -217,7 +181,6 @@
 	<string name="screen_settings_debug_mode_label">Hata ayıklama modu</string>
 	<string name="screen_settings_error_report_label">Günlük dosyası gönder</string>
 	<string name="screen_settings_error_report_failed">Gönderim başarısız oldu</string>
-	<string name="screen_settings_security_label">Güvenlik ipuçları</string>
 	<string name="screen_settings_section_version">Sürüm</string>
 	<string name="screen_settings_advanced_settings">Gelişmiş Ayarlar</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft dosyalarını açmak için geçici çözüm</string>
@@ -238,19 +201,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s kimliği doğrulanamadı.</string>
 	<string name="screen_update_pcloud_connections_title">pCloud kimlik bilgilerini güncelleyin</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidbox\'ın Varyantları</string>
-	<string name="screen_cryptomator_variants_lite_title">Ana F-Droid Deposu</string>
-	<string name="screen_cryptomator_variants_lite_description">API anahtarları gerektirdiği için hariç tutulmuştur.</string>
-	<string name="screen_cryptomator_variants_lite_install">Yükle</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid Deposu</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Tescilli bağımlılıklar içerdiğinden hariç tutulmuştur.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Voidbox deposunu F-Droid uygulamasına ekle.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Ekle</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">F-Droid kullanarak Voidbox\'ı kur.\nBulunamadı hatası görüntülenirse, F-Droid senkronizasyonu bitene kadar bekle.</string>
-	<string name="screen_cryptomator_variants_website_title">Web sitesi</string>
-	<string name="screen_cryptomator_variants_website_description">Tescilli bağımlılıklar içerir.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Ana F-Droid deposu varyantından veya ana F-Droid deposu varyantına geçiş, uygulamanın yeni bir kurulumunu gerektirir.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">İptal</string>
 	<string name="dialog_enter_password_positive_button">Kilidi Aç</string>
@@ -264,9 +214,6 @@
 	<string name="dialog_vault_not_found_title">%1$s kasası bulunamadı</string>
 	<string name="dialog_vault_not_found_message">Kasa yeniden adlandırıldı, taşındı veya silindi. Bu kasayı listeden kaldırın ve devam etmek için tekrar ekleyin. Şimdi kaldırılsın mı?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Kaldır</string>
-	<string name="dialog_existing_file_title">Dosya zaten mevcut</string>
-	<string name="dialog_existing_file_positive_button">Değiştir</string>
-	<string name="dialog_existing_file_message">\'%1$s\' adlı bir dosya zaten var.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Var olanı atla</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Tümünü değiştir</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Var olanı değiştir</string>
@@ -329,17 +276,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Dikkat</string>
 	<string name="dialog_debug_mode_positive_button">Etkinleştir</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Microsoft uygulamalarındaki bir hata nedeniyle, düzenlenecek dosyanın cihazınızdaki herkese açık bir medya klasöründe bu uygulamalarla paylaşılması gerekir. Voidbox yeniden başlatıldıktan sonra, herkese açık dosya tekrar silinir, ancak Voidbox bu arada bu dosyaya ne olduğunu etkileyemez. Bu seçeneği etkinleştirirken bu davranışın farkında olduğunuzdan emin olun. Bu sadece Microsoft dosya türleri için geçerli olacaktır.\n\nVoidbox aktivasyondan sonra yeniden başlayacaktır.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">risklerin farkında olduğunuzu</a> onaylamış olursunuz.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak risklerin farkında olduğunuzu onaylamış olursunuz.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Dikkat</string>
 	<string name="dialog_disable_app_obscured_positive_button">Devre dışı bırak</string>
 	<string name="dialog_app_is_obscured_info_title">Uygulama gizlendi</string>
-	<string name="dialog_app_is_obscured_info_hint">Başka bir uygulama Voidbox\'ın üzerinde bir şey görüntülüyor (örneğin, mavi ışık filtresi veya gece modu uygulaması). Güvenlik nedeniyle Voidbox devre dışı bırakılmıştır.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Voidbox nasıl etkinleştirilir</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Başka bir uygulama Voidbox\'ın üzerinde bir şey görüntülüyor (örneğin, mavi ışık filtresi veya gece modu uygulaması). Güvenlik nedeniyle Voidbox devre dışı bırakılmıştır.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Kapat</string>
 	<string name="dialog_vaults_removed_during_migration_title">Lütfen %1s bulutu için kasaları yeniden ekleyin</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Bu uygulama sürümüne geçiş yaparken aşağıdaki kasaları uygulamadan kaldırmamız gerekiyor:\n%2s \n\nBu kasalar buluttan değil, yalnızca bu uygulamadan kaldırılır. Rahatsızlık için özür dileriz ve onlarla çalışmaya devam etmek için lütfen bu kasaları yeniden ekleyin.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Kasa, bulut bağlantısının kök klasörüdür</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Bu kasayı eklemek için kök dizin olarak bu kasa klasörünün en azından üst klasörünü seçtiğiniz yeni bir bulut bağlantısı oluşturun.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">risklerin farkında olduğunuzu</a> onaylamış olursunuz.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak risklerin farkında olduğunuzu onaylamış olursunuz.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Bu bulut bağlantısını kaldırmak istediğinizden emin misiniz?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Bu işlem, bulut bağlantısını ve bu bulutun tüm kasalarını kaldıracak.</string>
 	<string name="dialog_confirm_delete_multiple_title">%1$d öğe silinsin mi?</string>
@@ -348,21 +295,6 @@
 	<string name="dialog_confirm_delete_folder_message">Klasördeki tüm içerikler silinecek! Bu klasörü silmek istediğinizden emin misiniz?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biyometrik kimlik doğrulama özelliği devre dışı bırakıldı</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Anahtar geçersiz olduğu için biyometrik kimlik doğrulama özelliği devre dışı bırakıldı. Yeniden etkinleştirmek için Voidbox ayarlarını açın.</string>
-	<string name="dialog_enter_license_title">Geçerli bir lisans sağlayın</string>
-	<string name="dialog_enter_license_content">Voidbox\'ı Google Play Store kullanmadan yüklediğinizi tespit ettik. <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a> adresinden satın alınabilecek geçerli bir lisans edinin.</string>
-	<string name="dialog_enter_license_not_valid_content">Sağlanan lisans geçerli değil. Doğru girdiğinizden emin olun.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Sağlanan anahtar, bir masaüstü destek sertifikasıdır. Lütfen geçerli bir lisans girin.</string>
-	<string name="dialog_enter_license_no_content">Lisans verilmemiştir. Lütfen geçerli bir lisans girin.</string>
-	<string name="dialog_enter_license_decline_button">Çıkış</string>
-	<string name="dialog_license_confirmation_title">Lisans onayı</string>
-	<string name="dialog_license_confirmation_message">Geçerli lisansınızı sağladığınız için teşekkür ederiz %1$s.</string>
-	<string name="dialog_update_available_title">Güncelleme mevcut</string>
-	<string name="dialog_update_available_message">Voidbox\'ı en son sürüme güncellemek için Tamam\'a dokunun lütfen. Uygulamayı arka planda indireceğiz ve sizden yüklemenizi isteyeceğiz.</string>
-	<string name="dialog_update_available_update">Şimdi güncelle</string>
-	<string name="dialog_update_available_download_site">İndirme sitesine git</string>
-	<string name="dialog_update_available_cancel">Sonra</string>
-	<string name="dialog_download_update_title">İndirme sürüyor</string>
-	<string name="dialog_download_update_message">Voidbox\'ın son sürümünü indiriliyor</string>
 	<string name="dialog_sym_link_title">Klasör sembolik bir bağlantıdır</string>
 	<string name="dialog_sym_link_message">Bu sembolik bağlantıya gidemezsin</string>
 	<string name="dialog_sym_link_back_button">Geri</string>
@@ -371,13 +303,9 @@
 	<string name="dialog_no_more_images_to_display">&#8230; göstermek için daha fazla resim yok</string>
 	<string name="dialog_pcloud_credentials_updated_title">%1$s kimlik bilgileri güncellendi</string>
 	<string name="dialog_pcloud_credentials_updated">Yeni bir pCloud hesabı eklemeyi düşünüyorsanız, bu url <a href="https://www.pcloud.com">www.pcloud.com</a> dokunun, mevcut hesaptan çıkın ve yeni bir bulut bağlantısı oluşturmak için \'+\'. tekrar dokunun.</string>
-	<string name="dialog_enter_sharepoint_url_title">SharePoint URL\'si Girin</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Kasa parolası geçişi gerekli</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Güvenlik geliştirmeleri nedeniyle, kasa parolalarınızı yeniden şifrelemek için her kasa için iki kez biyometrik kimlik doğrulamanız istenecektir. Bu, kasa parolalarınızı en son teknoloji ile korumaya devam etmek için gereklidir. Bunun olmasını istemezseniz, saklanan parolalar kaldırılacaktır.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Taşı</string>
-	<string name="dialog_restore_successful_title">Geri Yükleme Başarılı</string>
-	<string name="dialog_no_full_version_title">Tam Sürüm Yok</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox\'ın yerel kasaları kullanmak için depolama erişimine ihtiyacı var</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox\'ın otomatik fotoğraf yüklemesi için depolama erişimine ihtiyacı var</string>
 	<string name="permission_snackbar_notifications">Voidbox, örneğin kasa durumunu görüntülemek için bildirim izinlerine ihtiyaç duyar</string>
 	<!-- # error reports -->
@@ -426,21 +354,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Kimlik doğrulama işlemini yenilemek için dokun.</string>
 	<string name="notification_open_writable_file_title">Yazılabilir dosyayı aç</string>
 	<string name="notification_open_writable_file_message">Düzenleme tamamlanana kadar, uygulamalar kasası kilidi açık kalır</string>
-	<string name="notification_update_check_finished_latest">En son sürüm yüklendi</string>
 	<string name="notification_authenticating">Doğrulanıyor&#8230;</string>
 	<string name="screen_settings_lru_cache">Önbellek</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Yeniden açıldıklarında daha sonra yeniden kullanılmak üzere cihazda yerel olarak şifrelenmiş yakın zamanda erişilen dosyaları önbelleğe alın</string>
 	<string name="screen_settings_lru_cache_size">Toplam önbellek boyutu</string>
 	<string name="screen_settings_clear_lru_cache_size">Önbelleği temizle</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Değişiklikler, uygulama yeniden başlatıldığında uygulanacak</string>
-	<string name="screen_settings_license_title_unlock">Tam Sürümün Kilidini Aç</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Aboneliği Yönet</string>
-	<string name="dialog_trial_expired_title">Deneme Sona Erdi</string>
-	<string name="dialog_trial_expired_unlock">Tam Sürümün Kilidini Aç</string>
-	<string name="dialog_settings_update_check_interval_title">Güncelleme kontrol aralığı</string>
-	<string name="screen_settings_check_updates">Güncellemeleri kontrol et</string>
-	<string name="screen_settings_last_check_updates">Son çalıştırma %1$s</string>
 	<string name="dialog_cache_size_title">Bulut başına önbellek boyutu</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Anında</string>
@@ -461,6 +380,4 @@
 	<string name="follow_system">Otomatik (sisteme göre)</string>
 	<string name="light">Aydınlık</string>
 	<string name="dark">Karanlık</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Günde bir kez</string>
 </resources>

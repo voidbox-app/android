@@ -15,7 +15,6 @@
 	<string name="error_vault_has_been_locked">Slėptuvė užrakinta.</string>
 	<string name="error_server_not_found">Serveris nerastas.</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_privacy">Privatumo politika</string>
 	<string name="screen_welcome_continue_button">Тęsti</string>
 	<string name="next">Kitas</string>
 	<string name="back">Atgal</string>
@@ -31,7 +30,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Sukurti naują slėptuvę</string>
 	<string name="screen_vault_list_action_add_existing_vault">Pridėti esamą slėptuvę</string>
 	<string name="screen_vault_list_vault_action_delete">Šalinti</string>
-	<string name="screen_vault_list_vault_creation_hint">Bakstelėkite čia norėdami pridėti naują slėptuvę</string>
 	<string name="screen_vault_list_change_password_successful">Slaptažodis sėkmingai pakeistas</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Slėptuvė</string>
@@ -79,10 +77,6 @@
 	<!-- ## screen: cloud settings -->
 	<!-- ## screen: licenses -->
 	<!-- ## screen: authenticate cloud -->
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_lite_install">Įdiegti</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Pridėti</string>
-	<string name="screen_cryptomator_variants_website_title">Internetinė svetainė</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Atsisakyti</string>
 	<string name="dialog_enter_password_positive_button">Atrakinti</string>
@@ -93,8 +87,6 @@
 	<string name="dialog_change_password_msg_new_password_empty">Naujas slaptažodis negali būti tuščias.</string>
 	<!-- Vault not found -->
 	<string name="dialog_vault_not_found_positive_button_text">Šalinti</string>
-	<string name="dialog_existing_file_title">Failas jau yra</string>
-	<string name="dialog_existing_file_positive_button">Pakeisti</string>
 	<string name="dialog_replace_positive_button_single_file_exists">Pakeisti</string>
 	<string name="dialog_replace_title_single_file_exists">Pakeisti failą?</string>
 	<string name="dialog_replace_title_multiple_files_exist">Pakeisti failus?</string>
@@ -134,10 +126,6 @@
 	<string name="dialog_app_is_obscured_info_neutral_button">Užverti</string>
 	<string name="dialog_confirm_delete_file_message">Ar tikrai norite ištrinti šį failą?</string>
 	<string name="dialog_confirm_delete_folder_message">Tai ištrins visą aplanke esantį turinį. Ar tikrai norite ištrinti šį aplanką?</string>
-	<string name="dialog_enter_license_decline_button">Atsisakyti</string>
-	<string name="dialog_update_available_title">Yra prieinamas atnaujinimas</string>
-	<string name="dialog_update_available_update">Atnaujinti dabar</string>
-	<string name="dialog_update_available_cancel">Vėliau</string>
 	<string name="dialog_sym_link_back_button">Atgal</string>
 	<string name="dialog_no_dir_file_title">Nepavyko įkelti katalogo turinio</string>
 	<!-- # error reports -->
@@ -152,12 +140,10 @@
 	<string name="dialog_biometric_auth_use_password">Naudoti slėptuvės slaptažodį</string>
 	<!-- notification -->
 	<string name="notification_unlocked">Atrakintų slėptuvių: %1$d</string>
-	<string name="notification_update_check_finished_latest">Įdiegta naujausia versija</string>
 	<string name="notification_authenticating">Atliekamas tapatybės nustatymas&#8230;</string>
 	<string name="screen_settings_lru_cache">Podėlis</string>
 	<string name="screen_settings_lru_cache_size">Bendras podėlio dydis</string>
 	<string name="screen_settings_clear_lru_cache_size">Išvalyti podėlį</string>
-	<string name="screen_settings_license_mail">%1$s</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_never">Niekada</string>
 	<!-- cache size names -->
@@ -169,5 +155,4 @@
 	<string name="cache_size_5000m">5 GB</string>
 	<!-- screen scheme mode names -->
 	<string name="screen_settings_style_mode">Stilius</string>
-	<!-- update interval names -->
 </resources>

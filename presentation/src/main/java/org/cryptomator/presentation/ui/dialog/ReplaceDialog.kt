@@ -28,7 +28,7 @@ class ReplaceDialog private constructor(private val context: Context) {
 		if (uploadingFilesCount > 1 && existingFilesCount != uploadingFilesCount) {
 			alertDialogBuilder.setNegativeButton(effectiveReplaceDialogNegativeButton()) { _: DialogInterface, _: Int -> callback.onReplaceNegativeClicked() }
 		}
-		alertDialogBuilder.create().show()
+		DialogWindowProtection.protect(alertDialogBuilder.create(), context).show()
 	}
 
 	private fun effectiveReplaceDialogPositiveButton(existingFilesCount: Int, uploadingFilesCount: Int): String {

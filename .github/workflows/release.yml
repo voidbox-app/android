@@ -44,9 +44,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Build lite release APK
+      - name: Build release APK
         if: steps.version.outputs.skip != 'true'
-        run: ./gradlew --no-daemon :presentation:assembleLiteRelease
+        run: ./gradlew --no-daemon :presentation:assembleRelease
 
       - name: Sign APK
         if: steps.version.outputs.skip != 'true'
@@ -56,7 +56,7 @@ jobs:
         run: |
           echo "$KEYSTORE_B64" | base64 -d > release.jks
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          unsigned=$(ls presentation/build/outputs/apk/lite/release/*.apk | head -1)
+          unsigned=$(ls presentation/build/outputs/apk/release/*.apk | head -1)
           "$tools/apksigner" sign --ks release.jks --ks-key-alias voidbox \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
             --out "voidbox-${{ steps.version.outputs.version }}.apk" "$unsigned"

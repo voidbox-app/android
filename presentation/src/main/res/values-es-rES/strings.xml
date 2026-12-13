@@ -17,46 +17,19 @@
 	<string name="error_cloud_already_exists">La nube ya existe.</string>
 	<string name="error_activity_not_found">Descargue una aplicación que pueda abrir este archivo.</string>
 	<string name="error_server_not_found">Servidor no encontrado.</string>
-	<string name="error_device_policy_manager_not_found">Abra los ajustes de su dispositivo y establezca el bloqueo de pantalla manualmente</string>
 	<string name="error_export_illegal_file_name">Exportación fallida. Intente eliminar los caracteres especiales de los nombres de archivo y vuelva a exportar.</string>
 	<string name="error_name_contains_invalid_characters">No puede contener caracteres especiales.</string>
 	<string name="error_names_contains_invalid_characters">Los nombres de archivo no pueden contener caracteres especiales.</string>
 	<string name="error_vault_name_contains_invalid_characters">El nombre de la bóveda no puede contener caracteres especiales.</string>
-	<string name="error_general_update">Error al comprobar la actualización. Ocurrió un error general.</string>
-	<string name="error_hash_mismatch_update">Error al comprobar la actualización. El hash calculado no coincide con el archivo cargado</string>
-	<string name="error_update_no_internet">Error al comprobar la actualización. Sin conexión a Internet.</string>
 	<string name="error_failed_to_decrypt_webdav_password">No se pudo descifrar la contraseña de WebDAV, vuelva a agregarla en los ajustes</string>
 	<string name="error_play_services_not_available">Los Servicios de Google Play no están instalados</string>
-	<string name="error_biometric_auth_aborted">Autenticación biométrica abortada</string>
 	<string name="error_vault_version_mismatch">La versión especificada en %1$s es diferente de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s no coincide con este %2$s</string>
 	<string name="error_vault_config_loading">Error general al cargar la configuración de la bóveda</string>
 	<string name="error_file_not_found_after_opening_using_3party">El archivo local ya no está presente después de volver a Voidbox. Los posibles cambios no se pueden propagar a la nube.</string>
 	<string name="error_no_such_bucket">El bucket no existe</string>
 	<string name="error_masterkey_location_not_supported">Ubicación personalizada Masterkey aún no soportada</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Error al comunicarse con la aplicación F-Droid. ¿No está instalada?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Cuota familiar</string>
-	<string name="screen_license_check_benefit_write_access">Acceso de escritura a sus bóvedas</string>
-	<string name="screen_license_check_benefit_support">Desarrollo de código abierto</string>
-	<string name="screen_license_check_title_full_version">Desbloquear versión completa</string>
-	<string name="screen_license_check_trial_title">Prueba de 30 días</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">por 30 días</string>
-	<string name="screen_license_check_subscription_title">Suscripción anual</string>
-	<string name="screen_license_check_subscription_subtitle">anual</string>
-	<string name="screen_license_check_lifetime_title">Licencia vitalicia</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% de descuento hasta %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Oferta por tiempo limitado</string>
-	<string name="screen_license_check_lifetime_subtitle">pago único</string>
-	<string name="screen_license_check_restore_purchase">Restaurar compra</string>
-	<string name="screen_license_check_terms">Términos de uso</string>
-	<string name="screen_license_check_privacy">Política de privacidad</string>
-	<string name="screen_license_check_trial_status_active">Activa</string>
-	<string name="screen_license_check_trial_status_expired">Expirada</string>
-	<string name="screen_license_check_trial_expired_info">Su prueba ha expirado.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Ahora tienes una licencia de por vida. Para evitar cargos futuros, cancela tu suscripción anual a través de la opción %1$s en Ajustes.</string>
-	<string name="screen_welcome_title">Bienvenido</string>
 	<string name="screen_welcome_continue_button">Continuar</string>
 	<string name="screen_welcome_screen_lock_button">Establecer bloqueo de pantalla</string>
 	<string name="next">Siguiente</string>
@@ -66,9 +39,6 @@
 	<string name="cloud_names_local_storage">Almacenamiento local</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox necesita acceso al almacenamiento para exportar archivos</string>
-	<string name="permission_message_upload_file">Voidbox necesita acceso al almacenamiento para subir archivos</string>
-	<string name="permission_message_share_file">Voidbox necesita acceso al almacenamiento para compartir archivos</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ha perdido permiso para acceder a esta ubicación. Seleccione esta carpeta de nuevo para restaurar el permiso.</string>
 	<string name="snack_bar_action_title_settings">Configuración</string>
 	<string name="snack_bar_action_title_search">Buscar</string>
@@ -81,18 +51,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Más antiguo primero</string>
 	<string name="snack_bar_action_title_sort_biggest">Más grande primero</string>
 	<string name="snack_bar_action_title_sort_smallest">Más pequeño primero</string>
-	<string name="snack_bar_cryptomator_variants_title">Más información</string>
-	<string name="snack_bar_cryptomator_variants_hint">¿La nube no está en la lista?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Añadir a Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Crear bóveda nueva</string>
 	<string name="screen_vault_list_action_add_existing_vault">Añadir bóveda existente</string>
 	<string name="screen_vault_list_vault_action_delete">Eliminar</string>
-	<string name="screen_vault_list_vault_creation_hint">Pulse aquí para crear una bóveda nueva</string>
 	<string name="screen_vault_list_change_password_successful">Contraseña cambiada con éxito</string>
-	<string name="screen_vault_list_sale_promo_banner">🔥 La licencia de por vida tiene %1$d%% de descuento hasta %2$s</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Descartar</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Bóveda</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Seleccionar archivo masterkey o bóveda</string>
@@ -113,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Archivo exportado</string>
 	<string name="screen_file_browser_msg_files_exported">Archivos exportados</string>
 	<string name="screen_file_browser_nothing_to_export">Nada que exportar</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Error al crear el directorio de descarga</string>
 	<string name="screen_file_browser_node_action_share">Compartir</string>
 	<string name="screen_file_browser_node_action_rename">Renombrar</string>
 	<string name="screen_file_browser_node_action_edit_text">Editar</string>
@@ -142,9 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Servicio de nube</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Elegir ubicación</string>
-	<string name="screen_cloud_connections_no_connections">Pulse aquí para añadir ubicaciones</string>
-	<string name="screen_cloud_connections_msg_no_sharepoint_drives">No hay unidades disponibles.</string>
-	<string name="screen_cloud_connections_msg_sharepoint_site_not_found">El sitio de SharePoint no se ha encontrado. Por favor, compruebe la URL.</string>
 	<string name="screen_cloud_error_webdav_not_supported">El servidor no parece ser compatible con WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">No se encontró ningún administrador de archivos que admita la apertura de directorios</string>
 	<!-- ## screen: webdav settings -->
@@ -211,8 +172,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Cargar videos</string>
 	<string name="screen_settings_auto_photo_upload_title">Guardar archivos de carga automática en&#8230;</string>
 	<string name="screen_settings_website_label">Web de Voidbox</string>
-	<string name="screen_settings_mastodon_label">Síguenos en Mastodon</string>
-	<string name="screen_settings_facebook_label">Denos me gusta en Facebook</string>
 	<string name="screen_settings_section_legal">Legal</string>
 	<string name="screen_settings_licenses_label">Licencias</string>
 	<string name="screen_settings_license_terms_label">Términos de la licencia</string>
@@ -221,7 +180,6 @@
 	<string name="screen_settings_debug_mode_label">Modo de depuración</string>
 	<string name="screen_settings_error_report_label">Enviar archivo de registro</string>
 	<string name="screen_settings_error_report_failed">Error en el envío</string>
-	<string name="screen_settings_security_label">Consejos de seguridad</string>
 	<string name="screen_settings_section_version">Versión</string>
 	<string name="screen_settings_advanced_settings">Ajustes avanzados</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Solución para abrir archivos de Microsoft</string>
@@ -232,7 +190,6 @@
 	<string name="screen_settings_keep_unlocked_while_editing_files_summary">Mantener las bóvedas desbloqueadas durante la edición de archivos</string>
 	<!-- ## screen: cloud settings -->
 	<string name="screen_cloud_settings_onedrive_connections">Conexiones de OneDrive</string>
-	<string name="screen_cloud_settings_sharepoint_connections">Conexiones de SharePoint</string>
 	<string name="screen_cloud_settings_webdav_connections">Conexiones de WebDAV</string>
 	<string name="screen_cloud_settings_pcloud_connections">Conexiones de pCloud</string>
 	<string name="screen_cloud_settings_s3_connections">Conexiones S3</string>
@@ -243,19 +200,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">No se pudo autenticar en %1$s.</string>
 	<string name="screen_update_pcloud_connections_title">Actualizar credenciales de pCloud</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Variantes de Voidbox</string>
-	<string name="screen_cryptomator_variants_lite_title">Repositorio principal de F-Droid</string>
-	<string name="screen_cryptomator_variants_lite_description">Excluidos porque requieren claves de API.</string>
-	<string name="screen_cryptomator_variants_lite_install">Instalar</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Repositorio F-Droid de Voidbox</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Excluido porque contiene dependencias propietarias.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Añadir repositorio de Voidbox a la app F-Droid.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Añadir</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Instalar Voidbox usando F-Droid.\nSi se muestra un error no encontrado, espere hasta que finalice la sincronización de F-Droid.</string>
-	<string name="screen_cryptomator_variants_website_title">Sitio web</string>
-	<string name="screen_cryptomator_variants_website_description">Contiene dependencias propietarias.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Cambiar desde o hacia la variante principal del repositorio F-Droid requiere una configuración nueva de la aplicación.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Cancelar</string>
 	<string name="dialog_enter_password_positive_button">Desbloquear</string>
@@ -269,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Bóveda %1$s no encontrada</string>
 	<string name="dialog_vault_not_found_message">La bóveda ha sido renombrada, movida o eliminada. Elimine esta bóveda de la lista y añádala de nuevo para continuar. ¿Eliminar ahora?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Eliminar</string>
-	<string name="dialog_existing_file_title">El archivo ya existe</string>
-	<string name="dialog_existing_file_positive_button">Reemplazar</string>
-	<string name="dialog_existing_file_message">Ya existe un archivo llamado %1$s.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Omitir existentes</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Reemplazar todos</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Reemplazar existentes</string>
@@ -334,17 +275,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Aviso</string>
 	<string name="dialog_debug_mode_positive_button">Activar</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Debido a un error en las aplicaciones de Microsoft, el archivo que se va a editar debe compartirse con estas aplicaciones en una carpeta de medios públicos en su dispositivo. Una vez que se reanude Voidbox, el archivo de acceso público se elimina nuevamente, pero Voidbox no puede influir en lo que sucedió con este archivo mientras tanto. Asegúrese de conocer este comportamiento al activar esta opción. Esto solo se aplicará a los tipos de archivos de Microsoft.\n\nVoidbox se reiniciará después de la activación.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Esta opción es una función de seguridad y evita que otras aplicaciones engañen a los usuarios para que hagan cosas que no quieren hacer.\n\nAl desactivarla, confirma que es <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">consciente de los riesgos</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Esta opción es una función de seguridad y evita que otras aplicaciones engañen a los usuarios para que hagan cosas que no quieren hacer.\n\nAl desactivarla, confirma que es consciente de los riesgos.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Aviso</string>
 	<string name="dialog_disable_app_obscured_positive_button">Desactivar</string>
 	<string name="dialog_app_is_obscured_info_title">La aplicación está oscura</string>
-	<string name="dialog_app_is_obscured_info_hint">Otra aplicación está mostrando algo sobre Voidbox (por ejemplo, un filtro de luz azul o una aplicación en modo nocturno). Por razones de seguridad, Voidbox está desactivado.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Cómo activar Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Otra aplicación está mostrando algo sobre Voidbox (por ejemplo, un filtro de luz azul o una aplicación en modo nocturno). Por razones de seguridad, Voidbox está desactivado.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Cerrar</string>
 	<string name="dialog_vaults_removed_during_migration_title">Vuelva a añadir bóvedas para la nube %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Mientras se migra a esta versión de la aplicación, necesitamos eliminar las siguientes bóvedas de la aplicación:\n%2s \n\nEsas bóvedas no se eliminan de la nube sino sólo de esta aplicación. Lamentamos las molestias, por favor añada de nuevo estas bóvedas para seguir trabajando con ellas.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">La bóveda es la carpeta raíz de la conexión a la nube</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Crear una conexión nueva en la nube donde seleccione al menos la carpeta padre de esta carpeta de bóveda como directorio raíz para añadir esta bóveda.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Esta opción es una función de seguridad y evita que otras aplicaciones engañen a los usuarios para que hagan cosas que no quieren hacer.\n\nAl desactivar, confirma que es <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">consciente de los riesgos</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Esta opción es una función de seguridad y evita que otras aplicaciones engañen a los usuarios para que hagan cosas que no quieren hacer.\n\nAl desactivar, confirma que es consciente de los riesgos.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">\"¿Está seguro que desea eliminar esta conexión a la nube?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Esta acción eliminará la conexión a la nube y todas las bóvedas de esta nube.</string>
 	<string name="dialog_confirm_delete_multiple_title">¿Eliminar %1$d elementos?</string>
@@ -353,21 +294,6 @@
 	<string name="dialog_confirm_delete_folder_message">Esto borrará todo el contenido de la carpeta. ¿Está seguro que desea eliminar esta carpeta?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Función de autenticación biométrica desactivada</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Debido a que la clave ha sido invalidada, la función de autenticación biométrica ha sido desactivada. Para reactivarla, abra los ajustes de Voidbox.</string>
-	<string name="dialog_enter_license_title">Proporcione una licencia válida</string>
-	<string name="dialog_enter_license_content">Hemos detectado que ha instalado Voidbox sin usar Google Play Store. Proporcione una licencia válida, que se puede adquirir en <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">La licencia proporcionada no es válida. Asegúrese de que la ha ingresado correctamente.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">La clave proporcionada es un certificado de soporte de escritorio. Ingrese una licencia válida.</string>
-	<string name="dialog_enter_license_no_content">Ninguna licencia proporcionada. Por favor, ingrese una licencia válida.</string>
-	<string name="dialog_enter_license_decline_button">Salir</string>
-	<string name="dialog_license_confirmation_title">Confirmación de licencia</string>
-	<string name="dialog_license_confirmation_message">Gracias %1$s por proporcionar su licencia válida.</string>
-	<string name="dialog_update_available_title">Actualizacion disponible</string>
-	<string name="dialog_update_available_message">Actualice Voidbox a la última versión. Al pulsar Aceptar descargaremos la aplicación en segundo plano y le pediremos que la instale.</string>
-	<string name="dialog_update_available_update">Actualizar ahora</string>
-	<string name="dialog_update_available_download_site">Ir al sitio de descargas</string>
-	<string name="dialog_update_available_cancel">Más tarde</string>
-	<string name="dialog_download_update_title">Descarga en ejecución</string>
-	<string name="dialog_download_update_message">Descargando la última versión de Voidbox</string>
 	<string name="dialog_sym_link_title">La carpeta es un enlace simbólico</string>
 	<string name="dialog_sym_link_message">No puede navegar en este enlace simbólico</string>
 	<string name="dialog_sym_link_back_button">Volver</string>
@@ -376,18 +302,9 @@
 	<string name="dialog_no_more_images_to_display">No hay más imágenes para mostrar&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Credenciales de \'%1$s\' actualizadas</string>
 	<string name="dialog_pcloud_credentials_updated">Si desea añadir una cuenta pCloud nueva, pulse en esta url <a href="https://www.pcloud.com">www.pcloud.com</a>, cierre la sesión de la cuenta actual y pulse de nuevo en \'+\' de esta aplicación para crear una conexión nueva en la nube.</string>
-	<string name="dialog_enter_sharepoint_url_title">Introduzca la URL de SharePoint</string>
-	<string name="dialog_enter_sharepoint_url_hint">URL del sitio SharePoint</string>
-	<string name="dialog_enter_sharepoint_url_format">Introduzca la dirección de su sitio SharePoint, p. ej., https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_enter_sharepoint_url_invalid">Esta no es la dirección de un sitio de SharePoint. Por favor, introduzca una como https://{…}.sharepoint.com/sites/{…}.</string>
-	<string name="dialog_choose_sharepoint_drive_title">Seleccione unidad</string>
-	<string name="dialog_choose_sharepoint_drive_hint">Seleccione la unidad SharePoint con la que desea trabajar.</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Migración de contraseña de bóveda requerida</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Debido a las mejoras de seguridad, se le pedirá la autenticación biométrica dos veces por cada bóveda para volver a cifrar sus contraseñas de bóveda. Esto es necesario para continuar protegiendo sus contraseñas de bóveda con la última tecnología. Si no desea que esto suceda, se eliminarán las contraseñas almacenadas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="dialog_restore_successful_title">Restauración exitosa</string>
-	<string name="dialog_no_full_version_title">Sin versión completa</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox necesita acceso de almacenamiento para usar bóvedas locales</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox necesita acceso de almacenamiento para cargar fotos automáticamente</string>
 	<string name="permission_snackbar_notifications">Voidbox necesita permisos de notificación para mostrar el estado de la bóveda por ejemplo</string>
 	<!-- # error reports -->
@@ -436,21 +353,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Toque para actualizar la autenticación.</string>
 	<string name="notification_open_writable_file_title">Abrir archivo escribible</string>
 	<string name="notification_open_writable_file_message">La bóveda permanece desbloqueada hasta finalizar la edición</string>
-	<string name="notification_update_check_finished_latest">Última versión instalada</string>
 	<string name="notification_authenticating">Autenticando&#8230;</string>
 	<string name="screen_settings_lru_cache">Caché</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Almacene en caché los archivos cifrados localmente a los que accedió recientemente en el dispositivo para su posterior reutilización cuando se vuelvan a abrir</string>
 	<string name="screen_settings_lru_cache_size">Tamaño total de la caché</string>
 	<string name="screen_settings_clear_lru_cache_size">Vaciar la caché</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Los cambios se aplicarán en el próximo reinicio de la aplicación</string>
-	<string name="screen_settings_license_title_unlock">Desbloquear versión completa</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Gestionar suscripción</string>
-	<string name="screen_settings_upgrade_to_lifetime">Actualice a una suscripción vitalicia</string>
-	<string name="dialog_trial_expired_unlock">Desbloquear versión completa</string>
-	<string name="dialog_settings_update_check_interval_title">Actualizar intervalo de verificación</string>
-	<string name="screen_settings_check_updates">Comprobar actualizaciones</string>
-	<string name="screen_settings_last_check_updates">Última ejecución %1$s</string>
 	<string name="dialog_cache_size_title">Tamaño de la caché por nube</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Instantáneo</string>
@@ -471,6 +379,4 @@
 	<string name="follow_system">Automático (seguir sistema)</string>
 	<string name="light">Claro</string>
 	<string name="dark">Oscuro</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Una vez al día</string>
 </resources>

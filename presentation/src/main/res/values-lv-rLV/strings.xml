@@ -17,48 +17,19 @@
 	<string name="error_cloud_already_exists">Mākonis jau pastāv.</string>
 	<string name="error_activity_not_found">Lūgums lejupielādēt lietotni, kas var atvērt šo datni.</string>
 	<string name="error_server_not_found">Serveris nav atrasts.</string>
-	<string name="error_device_policy_manager_not_found">Lūgums atvērt savas ierīces iestatījumus un pašrocīgi iestatīt ekrāna aizslēgšanu</string>
 	<string name="error_export_illegal_file_name">Izgūšana neizdevās. Jāmēģina no datņu nosaukumiem noņemt īpašās rakstzīmes un jāizgūst vēlreiz.</string>
 	<string name="error_name_contains_invalid_characters">Nevar saturēt īpašas rakstzīmes.</string>
 	<string name="error_names_contains_invalid_characters">Datņu nosaukumi nevar saturēt īpašas rakstzīmes.</string>
 	<string name="error_vault_name_contains_invalid_characters">Glabātavas nosaukums nevar saturēt īpašas rakstzīmes.</string>
-	<string name="error_general_update">Atjauninājuma meklēšana neizdevās. Atgadījās vispārēja kļūda.</string>
-	<string name="error_hash_mismatch_update">Atjauninājuma meklēšana neizdevās. Aprēķinātā jaucējvērtība neatbilst augšupielādētajai datnei</string>
-	<string name="error_update_no_internet">Atjauninājuma meklēšana neizdevās. Nav savienojuma ar internetu.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Neizdevās atšifrēt WebDAV paroli, lūgums to iestatījumos pievienot no jauna</string>
 	<string name="error_play_services_not_available">Nav uzstādīti Google Play Pakalpojumi</string>
-	<string name="error_biometric_auth_aborted">Pārtraukta autentificēšanās ar biometriju</string>
 	<string name="error_vault_version_mismatch">%1$s norādītā versija atšķiras no %2$s</string>
 	<string name="error_vault_key_invalid">%1$s neatbilst %2$s</string>
 	<string name="error_vault_config_loading">Vispārēja kļūda glabātavas konfigurācijas ielādēšanā</string>
 	<string name="error_file_not_found_after_opening_using_3party">Pēc pārslēgšanās atpakaļ uz Voidbox vietējā datne vairs nav klātesoša. Iespējamās izmaiņas nevar nogādāt atpakaļ mākonī.</string>
 	<string name="error_no_such_bucket">Nav šāda krājuma</string>
 	<string name="error_masterkey_location_not_supported">Pielāgota galvenās atslēgas atrašanās vieta vēl netiek nodrošināta</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Neizdevās sazināties ar F-Droid lietotni. Nav uzstādīta?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_title">Atslēgt rakstīšanas piekļuvi</string>
-	<string name="screen_license_check_benefit_title">Tavi ieguvumi</string>
-	<string name="screen_license_check_benefit_family_sharing">Koplietošana ar ģimeni</string>
-	<string name="screen_license_check_benefit_write_access">Rakstīšanas piekļuve glabātavām</string>
-	<string name="screen_license_check_benefit_support">Atvērtā pirmkoda izstrāde</string>
-	<string name="screen_license_check_title_full_version">Atslēgt pilno versiju</string>
-	<string name="screen_license_check_trial_title">30 dienu izmēģinājuma versija</string>
-	<string name="screen_license_check_trial_price">Bezmaksas</string>
-	<string name="screen_license_check_trial_subtitle">30 dienas</string>
-	<string name="screen_license_check_subscription_title">Gada abonements</string>
-	<string name="screen_license_check_subscription_subtitle">ik gadu</string>
-	<string name="screen_license_check_lifetime_title">Mūža licence</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% atlaide līdz %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Ierobežots izpārdošanas laiks</string>
-	<string name="screen_license_check_lifetime_subtitle">vienreiz</string>
-	<string name="screen_license_check_restore_purchase">Atjaunot pirkumu</string>
-	<string name="screen_license_check_terms">Izmantošanas nosacījumi</string>
-	<string name="screen_license_check_privacy">Privātuma pamatnostādnes</string>
-	<string name="screen_license_check_trial_status_active">Aktīvs</string>
-	<string name="screen_license_check_trial_status_expired">Beidzies</string>
-	<string name="screen_license_check_trial_expired_info">Izmēģinājuma laiks ir beidzies.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Tev tagad ir licence uz mūžu. Lai izvairītos no nākotnes maksām, iestatījumos jāatceļ savs ikgadējais abonements ar iespēju “%1$s”.</string>
-	<string name="screen_welcome_title">Laipni lūdzam</string>
 	<string name="screen_welcome_continue_button">Turpināt</string>
 	<string name="screen_welcome_screen_lock_button">Iestatīt ekrāna aizslēgšanu</string>
 	<string name="next">Tālāk</string>
@@ -68,9 +39,6 @@
 	<string name="cloud_names_local_storage">Vietēja krātuve</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox ir nepieciešama piekļuve krātuvei, lai izgūtu datnes</string>
-	<string name="permission_message_upload_file">Voidbox ir nepieciešama piekļuve krātuvei, lai augšupielādētu datnes</string>
-	<string name="permission_message_share_file">Voidbox ir nepieciešama piekļuve krātuvei, lai kopīgotu datnes</string>
 	<string name="permission_revoked_re_request_permission">Voidbox zaudēja atļauju piekļūt šai atrašanās vietai. Lūgums vēlreiz atlasīt šo mapi, lai atjaunotu atļauju.</string>
 	<string name="snack_bar_action_title_settings">Iestatījumi</string>
 	<string name="snack_bar_action_title_search">Meklēt</string>
@@ -83,17 +51,13 @@
 	<string name="snack_bar_action_title_sort_oldest">Vecākie vispirms</string>
 	<string name="snack_bar_action_title_sort_biggest">Lielākie vispirms</string>
 	<string name="snack_bar_action_title_sort_smallest">Mazākie vispirms</string>
-	<string name="snack_bar_cryptomator_variants_title">Rādīt vairāk</string>
-	<string name="snack_bar_cryptomator_variants_hint">Mākonis nav sarakstā?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Pievienot Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Izveidot jaunu glabātavu</string>
 	<string name="screen_vault_list_action_add_existing_vault">Pievienot esošu glabātavu</string>
 	<string name="screen_vault_list_vault_action_delete">Noņemt</string>
-	<string name="screen_vault_list_vault_creation_hint">Piesist šeit, lai izveidotu jaunu glabātavu</string>
 	<string name="screen_vault_list_change_password_successful">Parole sekmīgi nomainīta</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Atmest</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Glabātava</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Atlasīt galvenās atslēgas vai glabātavas datni</string>
@@ -114,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datne izgūta</string>
 	<string name="screen_file_browser_msg_files_exported">Datnes izgūtas</string>
 	<string name="screen_file_browser_nothing_to_export">Nav nekā, ko izgūt</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Lejupielāžu mapes izveidošana neizdevās</string>
 	<string name="screen_file_browser_node_action_share">Kopīgot</string>
 	<string name="screen_file_browser_node_action_rename">Pārdēvēt</string>
 	<string name="screen_file_browser_node_action_edit_text">Labot</string>
@@ -143,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Mākoņpakalpojums</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Izvēlēties atrašanās vietu</string>
-	<string name="screen_cloud_connections_no_connections">Piesist šeit, lai pievienotu atrašanās vietas</string>
 	<string name="screen_cloud_error_webdav_not_supported">Neizskatās, ka serveris būtu saderīgs ar WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Netika atrasts neviens datņu pārvaldnieks, kas nodrošina mapju atvēršanu</string>
 	<!-- ## screen: webdav settings -->
@@ -210,8 +172,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Augšupielādēt video</string>
 	<string name="screen_settings_auto_photo_upload_title">Saglabāt automātiski augšupielādētās datnes&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox tīmekļvietne</string>
-	<string name="screen_settings_mastodon_label">Sekot mums Mastodon</string>
-	<string name="screen_settings_facebook_label">Sekot mums Facebook</string>
 	<string name="screen_settings_section_legal">Juridiski</string>
 	<string name="screen_settings_licenses_label">Licences</string>
 	<string name="screen_settings_license_terms_label">Licences noteikumi</string>
@@ -220,7 +180,6 @@
 	<string name="screen_settings_debug_mode_label">Atkļūdošana</string>
 	<string name="screen_settings_error_report_label">Nosūtīt žurnāla datni</string>
 	<string name="screen_settings_error_report_failed">Nosūtīšana neizdevās</string>
-	<string name="screen_settings_security_label">Drošības norādes</string>
 	<string name="screen_settings_section_version">Versija</string>
 	<string name="screen_settings_advanced_settings">Papildu iestatījumi</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft datņu atvēršanas aprisinājums</string>
@@ -241,19 +200,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s nevarēja autentificēt.</string>
 	<string name="screen_update_pcloud_connections_title">Atjaunināt pCloud pieteikšanās datus</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Voidbox paveidi</string>
-	<string name="screen_cryptomator_variants_lite_title">Galvenā F-Droid glabātava</string>
-	<string name="screen_cryptomator_variants_lite_description">Nav iekļauti, jo tiem ir nepieciešamas API atslēgas.</string>
-	<string name="screen_cryptomator_variants_lite_install">Uzstādīt</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid glabātava</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Nav iekļauts, jo tas satur slēgtas atkarības.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Pievienot Voidbox glabātavu F-Droid lietotnē.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Pievienot</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Uzstādīt Voidbox ar F-Droid.\nJa netiks atrasta, tiks attēlota kļūda. Jāgaida līdz F-Droid sinhronizēšana būs pabeigta.</string>
-	<string name="screen_cryptomator_variants_website_title">Tīmekļvietne</string>
-	<string name="screen_cryptomator_variants_website_description">Satur īpašumatkarības.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Ir nepieciešama lietotnes iestatīšana no jauna, lai pārslēgtos no vai uz galveno F-Droid glabātavu.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Atcelt</string>
 	<string name="dialog_enter_password_positive_button">Atslēgt</string>
@@ -267,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Glabātava %1$s nav atrasta</string>
 	<string name="dialog_vault_not_found_message">Glabātava tika pārdēvēta, pārvietota vai izdzēsta. Lai turpinātu, tā ir jānoņem no saraksta un jāpievieno atkārtoti. Noņemt tagad?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Noņemt</string>
-	<string name="dialog_existing_file_title">Datne jau pastāv</string>
-	<string name="dialog_existing_file_positive_button">Aizstāt</string>
-	<string name="dialog_existing_file_message">Datne ar nosaukumu \"%1$s\" jau pastāv.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Izlaist pastāvošās</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Aizstāt visas</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Aizstāt pastāvošās</string>
@@ -332,17 +275,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Uzmanību</string>
 	<string name="dialog_debug_mode_positive_button">Iespējot</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Kļūdas Microsoft lietotnēs dēļ labojamā datne ir jākopīgo ar šīm lietotnēm ierīcē esošā publiskā datu nesēju mapē. Pēc Voidbox atsākšanas publiski pieejamā datne tiek izdzēsta, bet Voidbox nevar ietekmēt, kas šajā laikā ir noticis ar šo datni. Jāapzinās šāda uzvedība, kad šī iespēja tiek aktivēta. Tas attieksies tikai uz Microsoft datņu veidiem.\n\nVoidbox pēc aktivēšanas atkārtoti palaidīsies.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">apzināti riski</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek apzināti riski.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Uzmanību</string>
 	<string name="dialog_disable_app_obscured_positive_button">Atspējot</string>
 	<string name="dialog_app_is_obscured_info_title">Lietotne ir aizsegta</string>
-	<string name="dialog_app_is_obscured_info_hint">Cita lietotne kaut ko attēlo virs Voidbox (piemēram, zilās gaismas aizturēšanas vai nakts krāsu lietotne). Drošības iemeslu dēļ Voidbox ir atspējota.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Kā iespējot Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Cita lietotne kaut ko attēlo virs Voidbox (piemēram, zilās gaismas aizturēšanas vai nakts krāsu lietotne). Drošības iemeslu dēļ Voidbox ir atspējota.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Aizvērt</string>
 	<string name="dialog_vaults_removed_during_migration_title">Lūgums no jauna pievienot glabātavas %1s mākonim</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Lai arī pārietu uz šo lietotnes versiju, mums ir nepieciešams noņemt no lietotnes zemāk esošās glabātavas:\n%2s\n\nTās netiks noņemts no mākoņa, bet tikai no šīs lietotnes. Atvainojamies par sagādātajām neērtībām un lūdzam no jauna pievienot šīs glabātavas, lai turpinātu ar tām darboties.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Glabātava ir savienojuma ar mākoni pamata mape</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Jāizveido jauns savienojums ar mākoni, kurā jāatlasa vismaz šīs glabātavas iekļaujošā mape kā pamatmape, lai pievienotu šo glabātavu.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">apzināti riski</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek apzināti riski.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Vai tiešām noņemt šo mākoņa savienojumu?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Šī darbība noņems mākoņa savienojumu visas glabātavas tajā.</string>
 	<string name="dialog_confirm_delete_multiple_title">Izdzēst %1$d vienumus?</string>
@@ -351,21 +294,6 @@
 	<string name="dialog_confirm_delete_folder_message">Šī darbība izdzēsīs visu mapes saturu. Vai tiešām izdzēst šo mapi?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Autentificēšana ar biometriju deaktivēta</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Tā kā atslēga ir padarīta par nederīgu, autentificēšanās ar biometriju tika deaktivēta. Lai iespējotu no jauna, jāatver Voidbox iestatījumi.</string>
-	<string name="dialog_enter_license_title">Iesniegt derīgu licenci</string>
-	<string name="dialog_enter_license_content">Mēs noteicām, ka Voidbox ir uzstādīta bez Google Play veikala izmantošanas. Jāiesniedz derīga licence, ko var iegādāties <a href="https://cryptomator.org/android/">https://cryptomator.org/android</a></string>
-	<string name="dialog_enter_license_not_valid_content">Iesniegtā licence nav derīga. Jāpārliecinās, ka tā ir pareizi ievadīta.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Iesniegtā atslēga ir darbvirsmas atbalstītāja sertifikāts. Lūgums ievadīt derīgu licenci.</string>
-	<string name="dialog_enter_license_no_content">Nav iesniegta licence Lūgums ievadīt derīgu licenci.</string>
-	<string name="dialog_enter_license_decline_button">Iziet</string>
-	<string name="dialog_license_confirmation_title">Licences apstiprinājums</string>
-	<string name="dialog_license_confirmation_message">Paldies, %1$s, par derīgas licences iesniegšanu!</string>
-	<string name="dialog_update_available_title">Pieejams atjauninājums</string>
-	<string name="dialog_update_available_message">Voidbox jāatjaunina uz jaunāko versiju. Pēc \"Labi\" nospiešanas mēs fonā lejupielādēsim lietotni un vaicāsim to uzstadīt.</string>
-	<string name="dialog_update_available_update">Atjaunināt tagad</string>
-	<string name="dialog_update_available_download_site">Doties uz lejupielāžu vietni</string>
-	<string name="dialog_update_available_cancel">Vēlāk</string>
-	<string name="dialog_download_update_title">Notiek lejupielāde</string>
-	<string name="dialog_download_update_message">Lejupielādē jaunāko Voidbox versiju</string>
 	<string name="dialog_sym_link_title">Mape ir simboliska saite</string>
 	<string name="dialog_sym_link_message">Šajā simboliskajā saitē nevar ieiet</string>
 	<string name="dialog_sym_link_back_button">Atpakaļ</string>
@@ -374,13 +302,9 @@
 	<string name="dialog_no_more_images_to_display">Vairs nav attēlu, ko parādīt&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">\"%1$s\" pieteikšanās dati atjaunināti</string>
 	<string name="dialog_pcloud_credentials_updated">Ja bija paredzēts pievienot jaunu pCloud kontu, jāpiesit saitei <a href="https://www.pcloud.com">www.pcloud.com</a>, jāatsakās no pašreizējā konta un vēlreiz jāpiesit \"+\" šajā lietotnē, lai izveidotu jaunu mākoņa savienojumu.</string>
-	<string name="dialog_enter_sharepoint_url_title">Jāievada SharePoint URL</string>
 	<string name="dialog_cbc_password_vaults_migration_title">Nepieciešama glabātavas paroles pārcelšana</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Drošības uzlabojumu dēļ katrai glabātavai divreiz tiks vaicāta biometriskā autentificēšanās, lai no jauna šifrētu glabātavu paroles. Tas ir nepiciešams, lai turpinātu aizsargāt glabātavu paroles ar jaunākajām tehnoloģijām. Ja nav vēlēšanas, lai tas notiktu, saglabātās paroles tiks noņemtas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Pārcelt</string>
-	<string name="dialog_restore_successful_title">Sekmīga atjaunošana</string>
-	<string name="dialog_no_full_version_title">Nav pilnā versija</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox ir nepieciešama piekļuve krātuvei, lai izmantotu vietējās krātuves</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox ir nepieciešama piekļuve krātuvei, lai izmantotu automātiski augšupielādētu fotoattēlus</string>
 	<string name="permission_snackbar_notifications">Voidbox ir nepieciešamas paziņojumu atļaujas, lai, piemēram, attēlotu glabātavas stāvokli</string>
 	<!-- # error reports -->
@@ -429,26 +353,12 @@
 	<string name="notification_auto_upload_failed_due_to_authentication_problem">Piesist, lai atsvaidzinātu autentificēšanu.</string>
 	<string name="notification_open_writable_file_title">Atvērt rakstāmo datni</string>
 	<string name="notification_open_writable_file_message">Glabātava paliek atslēgta līdz labošanas pabeigšanai</string>
-	<string name="notification_update_check_finished_latest">Uzstādīta jaunākā versija</string>
 	<string name="notification_authenticating">Autentificē&#8230;</string>
 	<string name="screen_settings_lru_cache">Kešatmiņa</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Kešot nesen atvērtās datnes ierīcē šifrētā veidā atkārtotai izmantošanai vēlāk atkārtotas atvēršanas gadījumā</string>
 	<string name="screen_settings_lru_cache_size">Kopējais kešatmiņas izmērs</string>
 	<string name="screen_settings_clear_lru_cache_size">Notīrīt kešatmiņu</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Izmaiņas tiks pielietotas nākamajā lietotnes palaišanas reizē</string>
-	<string name="screen_settings_license_title_unlock">Atslēgt pilno versiju</string>
-	<string name="screen_settings_license_title_unlocked">Pilnā versija</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_license_summary_write_access">Atslēgta rakstīšanas piekļuve.</string>
-	<string name="screen_settings_license_summary_tap_to_unlock">Piesist, lai atslēgut rakstīšanas piekļuvi</string>
-	<string name="screen_settings_license_summary_write_access_mail">Rakstīšanas piekļuve %1$s</string>
-	<string name="screen_settings_manage_subscription">Pārvaldīt abonementu</string>
-	<string name="screen_settings_upgrade_to_lifetime">Uzlabot uz mūža</string>
-	<string name="dialog_trial_expired_title">Izmēģinājums beidzies</string>
-	<string name="dialog_trial_expired_unlock">Atslēgt pilno versiju</string>
-	<string name="dialog_settings_update_check_interval_title">Laiks starp atjauninājumu pārbaudēm</string>
-	<string name="screen_settings_check_updates">Meklēt atjauninājumus</string>
-	<string name="screen_settings_last_check_updates">Pēdējoreiz veikta %1$s</string>
 	<string name="dialog_cache_size_title">Kešatmiņas izmērs vienam mākonim</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Tūlītēja</string>
@@ -469,6 +379,4 @@
 	<string name="follow_system">Automātisks (izmantot sistēmas)</string>
 	<string name="light">Gaišs</string>
 	<string name="dark">Tumšs</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Reizi dienā</string>
 </resources>

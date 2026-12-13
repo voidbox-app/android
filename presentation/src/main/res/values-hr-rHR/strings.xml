@@ -17,43 +17,19 @@
 	<string name="error_cloud_already_exists">Oblak već postoji.</string>
 	<string name="error_activity_not_found">Molimo preuzmite program koji može otvoriti ovu datoteku.</string>
 	<string name="error_server_not_found">Poslužitelj nije pronađen.</string>
-	<string name="error_device_policy_manager_not_found">Molimo otvorite postavke svog uređaja i ručno postavite zaključavanje zaslona</string>
 	<string name="error_export_illegal_file_name">Izvoz neuspješan. Uklonite posebne znakove iz imena datoteka i izvezite ponovno.</string>
 	<string name="error_name_contains_invalid_characters">Ne može sadržavati posebne znakove.</string>
 	<string name="error_names_contains_invalid_characters">Nazivi datoteka ne mogu sadržavati posebne znakove.</string>
 	<string name="error_vault_name_contains_invalid_characters">Naziv trezora ne može sadržavati posebne znakove.</string>
-	<string name="error_general_update">Provjera ažuriranja neuspješna. Došlo je do opće greške.</string>
-	<string name="error_hash_mismatch_update">Provjera ažuriranja neuspješna. Izračunati hash ne odgovara prenesenoj datoteci</string>
-	<string name="error_update_no_internet">Provjera ažuriranja neuspješna. Nema pristupa Internetu.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Neuspješno dešifriranje WebDAV lozinke, molimo ponovno ju dodajte u postavke</string>
 	<string name="error_play_services_not_available">Usluge za Google Play nisu instalirane</string>
-	<string name="error_biometric_auth_aborted">Biometrijska autentikacija prekinuta</string>
 	<string name="error_vault_version_mismatch">Verzija navedena u %1$s je drugačija od one u %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ne odgovara onom u %2$s</string>
 	<string name="error_vault_config_loading">Opća greška kod učitavanja postavki trezora</string>
 	<string name="error_file_not_found_after_opening_using_3party">Lokalna datoteka više ne postoji nakon povratka u Voidbox. Moguće promjene ne mogu se propagirati nazad u oblak.</string>
 	<string name="error_no_such_bucket">Nepostojeća kanta</string>
 	<string name="error_masterkey_location_not_supported">Prilagođena lokacija glavnog ključa još nije podržano</string>
-	<string name="error_interact_with_fdroid_but_fdroid_missing">Komunikacija s aplikacijom F-Droid nije uspjela. Nije instalirana?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Obiteljsko dijeljenje</string>
-	<string name="screen_license_check_benefit_write_access">Pravo pisanja u Vaš trezor</string>
-	<string name="screen_license_check_benefit_support">Razvoj otvorenog koda</string>
-	<string name="screen_license_check_title_full_version">Otključaj punu verziju</string>
-	<string name="screen_license_check_trial_title">30-dnevna probna verzija</string>
-	<string name="screen_license_check_trial_price">Besplatno</string>
-	<string name="screen_license_check_trial_subtitle">za 30 dana</string>
-	<string name="screen_license_check_subscription_title">Godišnja pretplata</string>
-	<string name="screen_license_check_subscription_subtitle">godišnje</string>
-	<string name="screen_license_check_lifetime_title">Doživotna licenca</string>
-	<string name="screen_license_check_lifetime_subtitle">jednokratno</string>
-	<string name="screen_license_check_restore_purchase">Obnovi kupnju</string>
-	<string name="screen_license_check_terms">Uvjeti korištenja</string>
-	<string name="screen_license_check_privacy">Pravila o privatnosti</string>
-	<string name="screen_license_check_trial_status_active">Aktivan</string>
-	<string name="screen_license_check_trial_status_expired">Isteklo</string>
-	<string name="screen_license_check_trial_expired_info">Vaša je probna verzija istekla.</string>
-	<string name="screen_welcome_title">Dobrodošli</string>
 	<string name="screen_welcome_continue_button">Nastavi</string>
 	<string name="screen_welcome_screen_lock_button">Postaviti zaključavanje zaslona</string>
 	<string name="next">Sljedeći</string>
@@ -63,9 +39,6 @@
 	<string name="cloud_names_local_storage">Lokalna pohrana</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox treba pristup pohrani da izveze datoteke</string>
-	<string name="permission_message_upload_file">Voidbox treba pristup pohrani da prenese datoteke</string>
-	<string name="permission_message_share_file">Voidbox treba pristup pohrani da dijeli datoteke</string>
 	<string name="permission_revoked_re_request_permission">Voidbox je izgubio dozvolu pristupa ovoj lokaciji. Ponovno odaberite mapu za povrat dozvole.</string>
 	<string name="snack_bar_action_title_settings">Postavke</string>
 	<string name="snack_bar_action_title_search">Traži</string>
@@ -78,15 +51,12 @@
 	<string name="snack_bar_action_title_sort_oldest">Prvo najstarije</string>
 	<string name="snack_bar_action_title_sort_biggest">Prvo najveće</string>
 	<string name="snack_bar_action_title_sort_smallest">Prvo najmanje</string>
-	<string name="snack_bar_cryptomator_variants_title">Pročitaj više</string>
-	<string name="snack_bar_cryptomator_variants_hint">Oblak nije na popisu?</string>
 	<!-- # screens -->
 	<!-- # screen: vault list -->
 	<string name="screen_vault_list_actions_title">Dodaj u Voidbox</string>
 	<string name="screen_vault_list_action_create_new_vault">Izradi novi trezor</string>
 	<string name="screen_vault_list_action_add_existing_vault">Dodaj postojeći trezor</string>
 	<string name="screen_vault_list_vault_action_delete">Ukloni</string>
-	<string name="screen_vault_list_vault_creation_hint">Dodirnite ovdje za izradu novog trezora</string>
 	<string name="screen_vault_list_change_password_successful">Lozinka je uspješno promijenjena</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Trezor</string>
@@ -107,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datoteka izvezena</string>
 	<string name="screen_file_browser_msg_files_exported">Datoteke izvezene</string>
 	<string name="screen_file_browser_nothing_to_export">Ništa za izvoz</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Neuspješno stvaranje mape za preuzimanje</string>
 	<string name="screen_file_browser_node_action_share">Podijeli</string>
 	<string name="screen_file_browser_node_action_rename">Preimenuj</string>
 	<string name="screen_file_browser_node_action_edit_text">Izmjeni</string>
@@ -136,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Usluga u oblaku</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Odaberi lokaciju</string>
-	<string name="screen_cloud_connections_no_connections">Dodirnite ovdje za dodavanje lokacija</string>
 	<string name="screen_cloud_error_webdav_not_supported">Čini se da poslužitelj nije WebDAV kompatibilan</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nije pronađen upravitelj dodateka koji podržava otvaranje mapa</string>
 	<!-- ## screen: webdav settings -->
@@ -203,7 +171,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Prenesi video</string>
 	<string name="screen_settings_auto_photo_upload_title">Pohrani automatski prenesene datoteke u&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox web stranica</string>
-	<string name="screen_settings_facebook_label">Lajkajte nas na Facebooku</string>
 	<string name="screen_settings_section_legal">Pravno</string>
 	<string name="screen_settings_licenses_label">Licence</string>
 	<string name="screen_settings_license_terms_label">Licenčni uvjeti</string>
@@ -212,7 +179,6 @@
 	<string name="screen_settings_debug_mode_label">Način rada otklanjanja pogrešaka</string>
 	<string name="screen_settings_error_report_label">Pošalji log datoteku</string>
 	<string name="screen_settings_error_report_failed">Slanje neuspješno</string>
-	<string name="screen_settings_security_label">Savjeti o sigurnosti</string>
 	<string name="screen_settings_section_version">Verzija</string>
 	<string name="screen_settings_advanced_settings">Napredne postavke</string>
 	<string name="screen_settings_background_unlock_preparation_label">Ubrzaj otključavanje</string>
@@ -231,19 +197,6 @@
 	<!-- ## screen: authenticate cloud -->
 	<string name="screen_authenticate_auth_authentication_failed">%1$s se ne može autenticirati.</string>
 	<string name="screen_update_pcloud_connections_title">Ažuriraj pCloud vjerodajnice</string>
-	<!-- ## screen: cryptomator app variants -->
-	<string name="screen_cryptomator_variants_title">Varijante Voidboxa</string>
-	<string name="screen_cryptomator_variants_lite_title">Glavno spremište F-Droida</string>
-	<string name="screen_cryptomator_variants_lite_description">Isključeno jer zahtijevaju API ključeve.</string>
-	<string name="screen_cryptomator_variants_lite_install">Instaliraj</string>
-	<string name="screen_cryptomator_variants_fdroid_title">Voidbox F-Droid spremište</string>
-	<string name="screen_cryptomator_variants_fdroid_description">Isključeno jer sadrži vlasničke ovisnosti.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo_hint">Dodajte Voidbox-ovo spremište u F-Droid aplikaciju.</string>
-	<string name="screen_cryptomator_variants_fdroid_add_repo">Dodaj</string>
-	<string name="screen_cryptomator_variants_fdroid_install_hint">Instalirajte Voidbox pomoću F-Droida.\nAko se prikaže greška \"Nije pronađeno\", pričekajte dok se F-Droid sinkronizacija ne završi.</string>
-	<string name="screen_cryptomator_variants_website_title">Web stranica</string>
-	<string name="screen_cryptomator_variants_website_description">Sadrži vlasničke ovisnosti.</string>
-	<string name="screen_cryptomator_variants_installation_hint">Prebacivanje s ili na glavnu varijantu spremišta F-Droid zahtijeva novo postavljanje aplikacije.</string>
 	<!-- # dialogs -->
 	<string name="dialog_button_cancel">Odustani</string>
 	<string name="dialog_enter_password_positive_button">Otključaj</string>
@@ -257,9 +210,6 @@
 	<string name="dialog_vault_not_found_title">Trezor %1$s nije pronađen</string>
 	<string name="dialog_vault_not_found_message">Trezor je preimenovan, pomaknut ili obrisan. Uklonite trezor s liste i dodajte ga ponovno za nastavak. Ukloniti sada?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Ukloni</string>
-	<string name="dialog_existing_file_title">Datoteka već postoji</string>
-	<string name="dialog_existing_file_positive_button">Zamijeni</string>
-	<string name="dialog_existing_file_message">Datoteka s imenom \'%1$s\' već postoji.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Preskoči postojeće</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Zamijeni sve</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Zamijeni postojeće</string>
@@ -337,21 +287,6 @@
 	<string name="dialog_confirm_delete_folder_message">Ovo će obrisati sav sadržaj mape. Sigurni ste da želite obrisati ovu mapu?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrijska autentikacija deaktivirana</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Budući da je ključ poništen, biometrijska autentikacija je deaktivirana. Da biste ju ponovno omogućili, otvorite postavke Voidbox-a.</string>
-	<string name="dialog_enter_license_title">Pružite važeću licencu</string>
-	<string name="dialog_enter_license_content">Otkrili smo da ste instalirali Voidbox bez upotrebe trgovine Google Play. Navedite važeću licencu koja se može kupiti na <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Navedena licenca nije važeća. Provjerite jeste li ju ispravno unijeli.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Navedeni ključ je certifikat tzv. stolnog podržavatelja. Molimo unesite važeću licencu.</string>
-	<string name="dialog_enter_license_no_content">Licenca nije pružena. Molimo unesite važeću licencu.</string>
-	<string name="dialog_enter_license_decline_button">Izlaz</string>
-	<string name="dialog_license_confirmation_title">Potvrda licence</string>
-	<string name="dialog_license_confirmation_message">Hvala %1$s za pružanje valjane licence.</string>
-	<string name="dialog_update_available_title">Ažuriranje dostupno</string>
-	<string name="dialog_update_available_message">Ažurirajte Voidbox na najnoviju verziju. Pritiskom na OK aplikaciju ćemo preuzeti u pozadini i zatražiti od Vas da ju instalirate.</string>
-	<string name="dialog_update_available_update">Ažuriraj sada</string>
-	<string name="dialog_update_available_download_site">Idi na stranicu za preuzimanja</string>
-	<string name="dialog_update_available_cancel">Kasnije</string>
-	<string name="dialog_download_update_title">Preuzimanje u tijeku</string>
-	<string name="dialog_download_update_message">Preuzimanje zadnje verzije Voidbox-a</string>
 	<string name="dialog_sym_link_title">Mapa je simbolička veza</string>
 	<string name="dialog_sym_link_message">Ne možete pratiti ovu simboličku vezu</string>
 	<string name="dialog_sym_link_back_button">Nazad</string>
@@ -360,9 +295,6 @@
 	<string name="dialog_no_more_images_to_display">Nema više slika za prikaz&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Vjerodajnice od \'%1$s\' ažurirane</string>
 	<string name="dialog_pcloud_credentials_updated">Ako ste namjeravali dodati novi pCloud račun, dodirnite ovaj url <a href="https://www.pcloud.com">www.pcloud.com</a>, odjavite se s trenutačnog računa i ponovno dodirnite \'+\' u ovoj aplikaciji za stvaranje nove veze u oblaku.</string>
-	<string name="dialog_restore_successful_title">Obnavljanje uspješno</string>
-	<string name="dialog_no_full_version_title">Nema pune verzije</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox treba pristup pohrani da koristi lokalne trezore</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox treba pristup pohrani da koristi automatski prijenos slika</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -409,20 +341,12 @@
 	<string name="notification_auto_upload_failed_due_to_vault_not_found">Trezor određen za automatski prijenos više ne postoji.</string>
 	<string name="notification_open_writable_file_title">Datoteka otvorena za pisanje</string>
 	<string name="notification_open_writable_file_message">Trezor ostaje otvoren dok se ne završi izmjena</string>
-	<string name="notification_update_check_finished_latest">Najnovija verzija je instalirana</string>
 	<string name="notification_authenticating">Autentikacija&#8230;</string>
 	<string name="screen_settings_lru_cache">Predmemorija</string>
 	<string name="screen_settings_lru_cache_toggle_summary">Predmemorija je nedavno pristupila datotekama šifriranima lokalno na uređaju za kasniju ponovnu upotrebu</string>
 	<string name="screen_settings_lru_cache_size">Ukupna veličina predmemorije</string>
 	<string name="screen_settings_clear_lru_cache_size">Očisti predmemoriju</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Promjene će se primijeniti kod slijedećeg pokretanja aplikacije</string>
-	<string name="screen_settings_license_title_unlock">Otključaj punu verziju</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Upravljaj pretplatom</string>
-	<string name="dialog_trial_expired_unlock">Otključaj punu verziju</string>
-	<string name="dialog_settings_update_check_interval_title">Razmak ažuriranja</string>
-	<string name="screen_settings_check_updates">Potraži ažuriranja</string>
-	<string name="screen_settings_last_check_updates">Posljednji put pokrenuto %1$s</string>
 	<string name="dialog_cache_size_title">Veličina predmemorije po oblaku</string>
 	<!-- lock timeout names -->
 	<string name="lock_timeout_instant">Odmah</string>
@@ -443,6 +367,4 @@
 	<string name="follow_system">Automatski (slijedi sustav)</string>
 	<string name="light">Svijetlo</string>
 	<string name="dark">Tamno</string>
-	<!-- update interval names -->
-	<string name="update_interval_1d">Jednom dnevno</string>
 </resources>
