@@ -115,14 +115,12 @@
 	<string name="screen_settings_section_auto_photo_upload_toggle_instant_upload">อัปโหลดทันที</string>
 	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">อัปโหลดเฉพาะเมื่อใช้ WIFI</string>
 	<string name="screen_settings_website_label">เว็บไซต์ Voidbox</string>
-	<string name="screen_settings_facebook_label">กดถูกใจเราบน Facebook</string>
 	<string name="screen_settings_section_legal">กฎหมาย</string>
 	<string name="screen_settings_licenses_label">สิทธิ์การใช้งาน</string>
 	<string name="screen_settings_section_support">สนับสนุน</string>
 	<string name="screen_settings_contact_label">ขอความช่วยเหลือ</string>
 	<string name="screen_settings_debug_mode_label">โหมดดีบัก</string>
 	<string name="screen_settings_error_report_failed">ส่งไม่สำเร็จ</string>
-	<string name="screen_settings_security_label">คำแนะนำด้านความปลอดภัย</string>
 	<string name="screen_settings_section_version">เวอร์ชั่น</string>
 	<string name="screen_settings_advanced_settings">การตั้งค่าขั้นสูง</string>
 	<string name="screen_settings_background_unlock_preparation_label">เร่งการปลดล็อก</string>

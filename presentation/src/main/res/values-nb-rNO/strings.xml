@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Last opp videoer</string>
 	<string name="screen_settings_auto_photo_upload_title">Lagre de automatisk opplastede filene til &#8230;</string>
 	<string name="screen_settings_website_label">Voidboxs nettside</string>
-	<string name="screen_settings_facebook_label">Lik oss på Facebook</string>
 	<string name="screen_settings_section_legal">Juridisk</string>
 	<string name="screen_settings_licenses_label">Lisenser</string>
 	<string name="screen_settings_license_terms_label">Lisensvilkår</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Feilsøkingsmodus</string>
 	<string name="screen_settings_error_report_label">Send loggfil</string>
 	<string name="screen_settings_error_report_failed">Sending feilet</string>
-	<string name="screen_settings_security_label">Sikkerhetstips</string>
 	<string name="screen_settings_section_version">Versjon</string>
 	<string name="screen_settings_advanced_settings">Avanserte innstillinger</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">En mulig løsning for å åpne Microsoft-filer</string>

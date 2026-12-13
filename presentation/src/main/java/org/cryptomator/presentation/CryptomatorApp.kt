@@ -50,8 +50,8 @@ class CryptomatorApp : Application(), HasComponent<ApplicationComponent> {
 		val sharedPreferencesHandler = SharedPreferencesHandler(applicationContext())
 
 		Timber.tag("App").i(
-			"Cryptomator v%s (%d) \"%s\" started on android %s / API%d using a %s",  //
-			BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, "F-Droid Main Repo Edition",  //
+			"Voidbox v%s (%d) started on android %s / API%d using a %s",  //
+			BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE,  //
 			Build.VERSION.RELEASE, Build.VERSION.SDK_INT,  //
 			Build.MODEL
 		)

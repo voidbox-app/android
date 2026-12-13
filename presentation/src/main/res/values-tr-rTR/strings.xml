@@ -182,8 +182,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Videoları yükle</string>
 	<string name="screen_settings_auto_photo_upload_title">Otomatik yükleme&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox web sitesi</string>
-	<string name="screen_settings_mastodon_label">Bizi Mastodon\'da takip edin</string>
-	<string name="screen_settings_facebook_label">Bizi Facebook\'ta beğenin</string>
 	<string name="screen_settings_section_legal">Yasal</string>
 	<string name="screen_settings_licenses_label">Lisanslar</string>
 	<string name="screen_settings_license_terms_label">Lisans şartları</string>
@@ -192,7 +190,6 @@
 	<string name="screen_settings_debug_mode_label">Hata ayıklama modu</string>
 	<string name="screen_settings_error_report_label">Günlük dosyası gönder</string>
 	<string name="screen_settings_error_report_failed">Gönderim başarısız oldu</string>
-	<string name="screen_settings_security_label">Güvenlik ipuçları</string>
 	<string name="screen_settings_section_version">Sürüm</string>
 	<string name="screen_settings_advanced_settings">Gelişmiş Ayarlar</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft dosyalarını açmak için geçici çözüm</string>
@@ -291,17 +288,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Dikkat</string>
 	<string name="dialog_debug_mode_positive_button">Etkinleştir</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Microsoft uygulamalarındaki bir hata nedeniyle, düzenlenecek dosyanın cihazınızdaki herkese açık bir medya klasöründe bu uygulamalarla paylaşılması gerekir. Voidbox yeniden başlatıldıktan sonra, herkese açık dosya tekrar silinir, ancak Voidbox bu arada bu dosyaya ne olduğunu etkileyemez. Bu seçeneği etkinleştirirken bu davranışın farkında olduğunuzdan emin olun. Bu sadece Microsoft dosya türleri için geçerli olacaktır.\n\nVoidbox aktivasyondan sonra yeniden başlayacaktır.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">risklerin farkında olduğunuzu</a> onaylamış olursunuz.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak risklerin farkında olduğunuzu onaylamış olursunuz.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Dikkat</string>
 	<string name="dialog_disable_app_obscured_positive_button">Devre dışı bırak</string>
 	<string name="dialog_app_is_obscured_info_title">Uygulama gizlendi</string>
-	<string name="dialog_app_is_obscured_info_hint">Başka bir uygulama Voidbox\'ın üzerinde bir şey görüntülüyor (örneğin, mavi ışık filtresi veya gece modu uygulaması). Güvenlik nedeniyle Voidbox devre dışı bırakılmıştır.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Voidbox nasıl etkinleştirilir</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Başka bir uygulama Voidbox\'ın üzerinde bir şey görüntülüyor (örneğin, mavi ışık filtresi veya gece modu uygulaması). Güvenlik nedeniyle Voidbox devre dışı bırakılmıştır.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Kapat</string>
 	<string name="dialog_vaults_removed_during_migration_title">Lütfen %1s bulutu için kasaları yeniden ekleyin</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Bu uygulama sürümüne geçiş yaparken aşağıdaki kasaları uygulamadan kaldırmamız gerekiyor:\n%2s \n\nBu kasalar buluttan değil, yalnızca bu uygulamadan kaldırılır. Rahatsızlık için özür dileriz ve onlarla çalışmaya devam etmek için lütfen bu kasaları yeniden ekleyin.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Kasa, bulut bağlantısının kök klasörüdür</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Bu kasayı eklemek için kök dizin olarak bu kasa klasörünün en azından üst klasörünü seçtiğiniz yeni bir bulut bağlantısı oluşturun.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">risklerin farkında olduğunuzu</a> onaylamış olursunuz.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak risklerin farkında olduğunuzu onaylamış olursunuz.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Bu bulut bağlantısını kaldırmak istediğinizden emin misiniz?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Bu işlem, bulut bağlantısını ve bu bulutun tüm kasalarını kaldıracak.</string>
 	<string name="dialog_confirm_delete_multiple_title">%1$d öğe silinsin mi?</string>

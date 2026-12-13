@@ -1,6 +1,6 @@
 # From https://github.com/signalapp/Signal-Android
 
-# This Docker image can be used to build the 'lite' flavor of Cryptomator for Android
+# This Docker image can be used to build Cryptomator for Android
 # To build it
 #  1. Clone this repository
 #  2. Checkout the tag you want to build, e.g. 1.8.0

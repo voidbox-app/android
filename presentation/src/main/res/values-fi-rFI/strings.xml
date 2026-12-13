@@ -135,7 +135,6 @@
 	<!-- ## screen: settings -->
 	<string name="screen_settings_section_general">Yleiset</string>
 	<string name="screen_settings_section_search">Hae</string>
-	<string name="screen_settings_facebook_label">Tykkää meistä Facebookissa</string>
 	<string name="screen_settings_licenses_label">Käyttöoikeudet</string>
 	<string name="screen_settings_license_terms_label">Käyttöehdot</string>
 	<string name="screen_settings_section_support">Tuki</string>
@@ -143,7 +142,6 @@
 	<string name="screen_settings_debug_mode_label">Vianmääritystila</string>
 	<string name="screen_settings_error_report_label">Lähetä lokitiedosto</string>
 	<string name="screen_settings_error_report_failed">Lähettäminen epäonnistui</string>
-	<string name="screen_settings_security_label">Turvallisuusvihjeet</string>
 	<string name="screen_settings_section_version">Veriso</string>
 	<string name="screen_settings_advanced_settings">Edistyneet asetukset</string>
 	<string name="screen_settings_microsoft_apps_workaround_summary">Avaa tiedostot Microsoftin ohjelmissa kirjoitusoikeuksilla</string>

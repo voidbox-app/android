@@ -179,7 +179,7 @@
 	<string name="screen_settings_biometric_auth">Биометрическая аутентификация</string>
 	<string name="screen_settings_activate_biometric_auth">Биометрическая аутентификация</string>
 	<string name="screen_settings_confirm_face_unlock">Разблокировка по лицу (если доступно)</string>
-	<string name="screen_settings_block_app_when_obscured">Блокировать при закрытии</string>
+	<string name="screen_settings_block_app_when_obscured">Блокировать при перекрытии</string>
 	<string name="screen_settings_block_app_when_obscured_summary">Блокировать перехват ввода, показывая ложный интерфейс</string>
 	<string name="screen_settings_secure_screen">Блокировать скриншоты</string>
 	<string name="screen_settings_secure_screen_summary">Блокировать скриншоты в списке недавних и внутри приложения</string>
@@ -201,8 +201,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Отправка видео</string>
 	<string name="screen_settings_auto_photo_upload_title">Сохранять автозагруженные файлы в&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox на GitHub</string>
-	<string name="screen_settings_mastodon_label">Подпишитесь на нас в Mastodon</string>
-	<string name="screen_settings_facebook_label">Оцените нас в Facebook</string>
 	<string name="screen_settings_section_legal">Правовая информация</string>
 	<string name="screen_settings_licenses_label">Лицензии</string>
 	<string name="screen_settings_license_terms_label">Лицензионное соглашение</string>
@@ -211,7 +209,6 @@
 	<string name="screen_settings_debug_mode_label">Режим отладки</string>
 	<string name="screen_settings_error_report_label">Отправить файл журнала</string>
 	<string name="screen_settings_error_report_failed">Ошибка отправки</string>
-	<string name="screen_settings_security_label">Советы по безопасности</string>
 	<string name="screen_settings_source_license_label">Лицензия Voidbox (GPLv3)</string>
 	<string name="screen_settings_section_version">Версия</string>
 	<string name="screen_settings_advanced_settings">Дополнительные настройки</string>
@@ -312,17 +309,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Внимание</string>
 	<string name="dialog_debug_mode_positive_button">Вкл.</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Из-за ошибки в приложениях Microsoft, редактируемый файл должен быть передан этим приложениям в публичной папке на вашем устройстве. После возобновления работы Voidbox общедоступный файл снова удаляется, но Voidbox не может влиять на то, что случилось с этим файлом. При активации этой опции убедитесь, что вы знаете об таком поведении. Применимо только к типам файлов Microsoft.\n\nПосле активации Voidbox будет перезапущен.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">осознаёте риски</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что осознаёте риски.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Внимание</string>
 	<string name="dialog_disable_app_obscured_positive_button">Выкл.</string>
-	<string name="dialog_app_is_obscured_info_title">Приложение скрыто</string>
-	<string name="dialog_app_is_obscured_info_hint">Другое приложение отображает что-то поверх Voidbox (например, фильтр синего цвета или приложение ночного режима). В целях безопасности Voidbox отключён.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Как включить Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_title">Приложение перекрыто</string>
+	<string name="dialog_app_is_obscured_info_hint">Поверх Voidbox отображается другое приложение: экранный фильтр, ночной режим или плавающее окно. Для защиты ввода нажатия не принимаются, пока экран перекрыт.\n\nЗакройте это приложение или отключите в нём наложение. Либо отключите «Блокировать при перекрытии» в настройках Voidbox.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Закрыть</string>
 	<string name="dialog_vaults_removed_during_migration_title">Добавьте хранилища заново для облака %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Во время переноса в эту версию приложения необходимо удалить следующие хранилища из приложения:\n%2s \n\nЭти хранилища не удаляются из облака, а только из приложения. Извините за неудобства и добавьте снова эти хранилища, чтобы продолжить работу с ними.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Хранилище — это корневая папка подключения к облаку</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Создайте новое облачное соединение, в котором вы выберете по крайней мере родительскую папку этой папки хранилища в качестве корневой папки для добавления этого хранилища.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">осознаёте риски</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Эта настройка безопасности не позволяет другим приложениям обманом вынуждать пользователей делать то, что им не нужно.\n\nОтключая её, вы подтверждаете, что осознаёте риски.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Вы действительно хотите удалить это облачное соединение?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Это действие удалит облако и все хранилища в нём.</string>
 	<string name="dialog_confirm_delete_multiple_title">Удалить %1$d элем.?</string>

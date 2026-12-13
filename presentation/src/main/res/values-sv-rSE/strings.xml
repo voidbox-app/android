@@ -181,8 +181,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Ladda upp video</string>
 	<string name="screen_settings_auto_photo_upload_title">Spara automatiskt uppladdade filer till&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox webbplats</string>
-	<string name="screen_settings_mastodon_label">Följ oss på Mastodon</string>
-	<string name="screen_settings_facebook_label">Gilla oss på Facebook</string>
 	<string name="screen_settings_section_legal">Juridiskt</string>
 	<string name="screen_settings_licenses_label">Licenser</string>
 	<string name="screen_settings_license_terms_label">Licensvillkor</string>
@@ -191,7 +189,6 @@
 	<string name="screen_settings_debug_mode_label">Felsökningsläge</string>
 	<string name="screen_settings_error_report_label">Skicka loggfil</string>
 	<string name="screen_settings_error_report_failed">Sändningen misslyckades</string>
-	<string name="screen_settings_security_label">Säkerhetstips</string>
 	<string name="screen_settings_section_version">Version</string>
 	<string name="screen_settings_advanced_settings">Avancerade inställningar</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Alternativt sätt att öppna Microsoft-filer</string>
@@ -290,17 +287,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Observera</string>
 	<string name="dialog_debug_mode_positive_button">Aktivera</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">På grund av ett fel i Microsoft-appar, måste filen som ska redigeras delas med dessa appar i en offentlig mediemapp på din enhet. Efter att Voidbox återupptas raderas den allmänt tillgängliga filen igen, men Voidbox kan inte påverka vad som har hänt med filen under tiden. Det är viktigt att du är medveten om detta beteende när du aktiverar detta alternativ. Detta kommer endast att gälla för Microsoft filtyper.\n\nVoidbox startar om efter aktivering.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Den här inställningen är en säkerhetsfunktion som hindrar andra appar från att lura användare att göra saker de inte vill.\n\nGenom att stänga av säkerhetsfunktionen bekräftar du att du är <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">medveten om riskerna</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Den här inställningen är en säkerhetsfunktion som hindrar andra appar från att lura användare att göra saker de inte vill.\n\nGenom att stänga av säkerhetsfunktionen bekräftar du att du är medveten om riskerna.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Observera</string>
 	<string name="dialog_disable_app_obscured_positive_button">Inaktivera</string>
 	<string name="dialog_app_is_obscured_info_title">Appen är täckt</string>
-	<string name="dialog_app_is_obscured_info_hint">Ett annat program visar något ovanpå Voidbox (t.ex. ett blåljusfilter eller en app för nattläge). Av säkerhetsskäl är Voidbox inaktiverad.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Så här aktiverar du Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Ett annat program visar något ovanpå Voidbox (t.ex. ett blåljusfilter eller en app för nattläge). Av säkerhetsskäl är Voidbox inaktiverad.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Stäng</string>
 	<string name="dialog_vaults_removed_during_migration_title">Vänligen lägg till valv igen för %1s molnet</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Medan vi migrerar till den här appversionen måste vi ta bort följande valv från appen:\n%2s \n\nDessa valv tas inte bort från molnet utan endast från den här appen. Ledsen för besväret. Du lägger sedan till dessa valv igen för att fortsätta arbeta med dem.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Valvet är rotmapp för molnanslutningen</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Skapa en ny molnanslutning där du väljer minst den överordnade mappen i denna valvkatalog som rotkatalog för att lägga till valvet.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Den här inställningen är en säkerhetsfunktion som hindrar andra appar från att lura användare att göra saker de inte vill.\n\nGenom att stänga av säkerhetsfunktionen bekräftar du att du är <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">medveten om riskerna</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Den här inställningen är en säkerhetsfunktion som hindrar andra appar från att lura användare att göra saker de inte vill.\n\nGenom att stänga av säkerhetsfunktionen bekräftar du att du är medveten om riskerna.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Är du säker på att du vill ta bort den här molnanslutningen?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Denna åtgärd kommer att ta bort molnanslutningen och alla valv i detta moln.</string>
 	<string name="dialog_confirm_delete_multiple_title">Ta bort %1$d objekt?</string>
