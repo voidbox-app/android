@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Ирекле Masterkey урыны терәкләнмәй</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droid ҡушымтаһы менән бәйләнешкә инеп булманы. Ҡуйылмағанмы?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Ғаилә менән уртаҡлашыу</string>
-	<string name="screen_license_check_benefit_write_access">Һаҡлағыстарға яҙыу рөхсәте</string>
-	<string name="screen_license_check_benefit_support">Open-source эшләү</string>
-	<string name="screen_license_check_title_full_version">Тулы версияны асыу</string>
-	<string name="screen_license_check_trial_title">30 көнлөк һынау</string>
-	<string name="screen_license_check_trial_price">Түләүһеҙ</string>
-	<string name="screen_license_check_trial_subtitle">30 көн</string>
-	<string name="screen_license_check_subscription_title">Йыллыҡ яҙылыу</string>
-	<string name="screen_license_check_subscription_subtitle">йыл һайын</string>
-	<string name="screen_license_check_lifetime_title">Ғүмерлек рөхсәтнамә</string>
-	<string name="screen_license_check_lifetime_subtitle">бер тапҡыр</string>
-	<string name="screen_license_check_restore_purchase">Һатып алыуҙы тергеҙеү</string>
-	<string name="screen_license_check_terms">Ҡулланыу шарттары</string>
-	<string name="screen_license_check_privacy">Хосусилыҡ сәйәсәте</string>
-	<string name="screen_license_check_trial_status_active">Ғәмәлдә</string>
-	<string name="screen_license_check_trial_status_expired">Ваҡыты үткән</string>
-	<string name="screen_license_check_trial_expired_info">Һынау вакыты бөттө.</string>
 	<string name="screen_welcome_title">Рәхим итегеҙ</string>
 	<string name="screen_welcome_continue_button">Дауам ит</string>
 	<string name="screen_welcome_screen_lock_button">Экран биге ҡуйыу</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Алып ташлау</string>
 	<string name="screen_vault_list_vault_creation_hint">Яңы һаҡлағыс яһау өсөн бында баҫығыҙ</string>
 	<string name="screen_vault_list_change_password_successful">Серһүҙ уңышлы үҙгәртелде</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Кире ҡаҡ</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Һаҡлағыс</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Бында ҡуйығыҙ</string>
@@ -341,14 +323,6 @@
 	<string name="dialog_confirm_delete_folder_message">Был папканың бөтә эстәлеген юясаҡ. Был папканы ысындан да юйырға теләйһегеҙме?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Биометрик аутентиклау үҙенсәлеге ябылған</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Асҡыс ғәмәлдән сығарылғанға күрә, биометрик аутентиклау һүндерелгән. Яңынан активлаштырыу өсөн Voidbox көйләүҙәрен асығыҙ.</string>
-	<string name="dialog_enter_license_title">Ғәмәлдә булған рөхсәтнамә яҙығыҙ</string>
-	<string name="dialog_enter_license_content">Google Play Store ҡулланмайынса Voidbox ҡуйыуығыҙҙы асыҡланыҡ. <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a> сайтында һатып алып булған һәм ғәмәлдәге рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_not_valid_content">Бирелгән рөхсәтнамә ғәмәлдә түгел. Уны дөрөҫ яҙғанығыҙҙы тикшерегеҙ.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Бирелгән асҡыс — ярҙамсы сертификаты. Ғәмәлдә булған рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_no_content">Рөхсәтнамә яҙылмаған. Ғәмәлдә булған рөхсәтнамә яҙығыҙ.</string>
-	<string name="dialog_enter_license_decline_button">Сыҡ</string>
-	<string name="dialog_license_confirmation_title">Рөхсәтнамә раҫлау</string>
-	<string name="dialog_license_confirmation_message">Ғәмәлдәге рөхсәтнамә биргәнегеҙ өсөн рәхмәт %1$s.</string>
 	<string name="dialog_update_available_title">Яңыртыу бар</string>
 	<string name="dialog_update_available_message">Voidbox-ҙы һуңғы версияға яңыртыу. ОК төймәһенә баҫҡандан һәм ҡушымта артҡы планда күсереп алынғандан һуң уны ҡуйыуығыҙҙы һораясаҡбыҙ.</string>
 	<string name="dialog_update_available_update">Хәҙер яңырт</string>
@@ -364,8 +338,6 @@
 	<string name="dialog_no_more_images_to_display">Күрһәтерлек һүрәттәр юҡ&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">\'%1$s\' иҫәп яҙыуы мәғлүмәттәре яңыртылды</string>
 	<string name="dialog_pcloud_credentials_updated">Әгәр ҙә һеҙ яңы pCloud иҫәп яҙмаһы өҫтәргә ниәтләһәгеҙ, ошо url <a href="https://www.pcloud.com">www.pcloud.com</a> аша күсегеҙ, ағымдағы иҫәп яҙмаһынан сығығыҙ һәм яңы болот бәйләнеше булдырыу өсөн был ҡушымталағы \'+\' төймәһенә баҫығыҙ.</string>
-	<string name="dialog_restore_successful_title">Тергеҙеү уңышлы булды</string>
-	<string name="dialog_no_full_version_title">Тулы версия табылманы</string>
 	<string name="permission_snackbar_auth_local_vault">Урындағы һаҡлағыстарҙы ҡулланыу өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_auth_auto_upload">Автоматик фото тейәү өсөн Voidbox-ға һаҡлағысҡа инеү рәхсәте кәрәк</string>
 	<string name="permission_snackbar_notifications">Voidbox-ға белдереү ебәреү хоҡуҡтары кәрәк. Мәҫәлән, һаҡлағыс торошо тураһында.</string>
@@ -422,10 +394,6 @@
 	<string name="screen_settings_lru_cache_size">Дөйөм кэш күләме</string>
 	<string name="screen_settings_clear_lru_cache_size">Кэшты таҙартыу</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Үҙгәрештәр ҡушымтаны ҡайтанан эшләтеп ебәргәндә ҡулланыласаҡ</string>
-	<string name="screen_settings_license_title_unlock">Тулы версияны асыу</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Яҙылыуҙар менән идара итеү</string>
-	<string name="dialog_trial_expired_unlock">Тулы версияны асыу</string>
 	<string name="dialog_settings_update_check_interval_title">Яңыртыу тикшереү интервалы</string>
 	<string name="screen_settings_check_updates">Яңыртыуҙарҙы тикшереү</string>
 	<string name="screen_settings_last_check_updates">Һуңғы тикшереү %1$s</string>

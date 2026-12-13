@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">好きな場所に Masterkey を置くことはまだできません</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">F-Droidアプリと通信ができません。インストールしてありませんか？</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">ファミリー共有</string>
-	<string name="screen_license_check_benefit_write_access">金庫への書き込みアクセス</string>
-	<string name="screen_license_check_benefit_support">オープンソース開発</string>
-	<string name="screen_license_check_title_full_version">フル バージョンのロックを解除</string>
-	<string name="screen_license_check_trial_title">30日間のトライアル</string>
-	<string name="screen_license_check_trial_price">無料</string>
-	<string name="screen_license_check_trial_subtitle">30日間</string>
-	<string name="screen_license_check_subscription_title">年間サブスクリプション</string>
-	<string name="screen_license_check_subscription_subtitle">毎年</string>
-	<string name="screen_license_check_lifetime_title">永続ライセンス</string>
-	<string name="screen_license_check_lifetime_subtitle">ワンタイム</string>
-	<string name="screen_license_check_restore_purchase">購入情報の復元</string>
-	<string name="screen_license_check_terms">利用規約</string>
-	<string name="screen_license_check_privacy">プライバシーポリシー</string>
-	<string name="screen_license_check_trial_status_active">有効</string>
-	<string name="screen_license_check_trial_status_expired">期限切れ</string>
-	<string name="screen_license_check_trial_expired_info">試用版の有効期限が切れました。</string>
 	<string name="screen_welcome_title">ようこそ</string>
 	<string name="screen_welcome_continue_button">続行</string>
 	<string name="screen_welcome_screen_lock_button">画面ロックを設定</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">削除</string>
 	<string name="screen_vault_list_vault_creation_hint">金庫の作成ためにここをタップ</string>
 	<string name="screen_vault_list_change_password_successful">パスワードが正常に変更されました</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">閉じる</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">金庫</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">マスターキーまたは金庫のファイルを選択</string>
@@ -346,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">この操作はフォルダーの内容をすべて削除します。本当にこのフォルダーを削除してもよろしいですか？</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">生体認証機能が無効になりました</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">鍵が無効になったため、生体認証が無効になりました。再度有効にするには、Voidbox の設定を開いてください。</string>
-	<string name="dialog_enter_license_title">有効なライセンスを入力してください</string>
-	<string name="dialog_enter_license_content">Google Play ストアを使用せずに Voidbox をインストールしたことを検出しました。有効なライセンスを購入してください: <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">入力されたライセンスが無効です。正しく入力されていることを確認してください。</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">入力されたキーはデスクトップサポーター証明書です。有効なライセンスを入力してください。</string>
-	<string name="dialog_enter_license_no_content">ライセンスがありません。有効なライセンスを入力してください。</string>
-	<string name="dialog_enter_license_decline_button">終了</string>
-	<string name="dialog_license_confirmation_title">ライセンスの確認を完了</string>
-	<string name="dialog_license_confirmation_message">%1$s-san 有効なライセンスを入力していただきありがとうございます。 </string>
 	<string name="dialog_update_available_title">利用可能なアップデートがあります</string>
 	<string name="dialog_update_available_message">Voidbox を最新のバージョンに更新します。OK を押すとバックグラウンドでアプリがダウンロードされ、インストール可能になると通知されます。</string>
 	<string name="dialog_update_available_update">すぐに更新</string>
@@ -372,8 +346,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">金庫のパスワード移行が必要です</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">セキュリティ強化のため、金庫ごとに生体認証を２回ずつ要求されます。これは最新技術で金庫のパスワードを保護し続けるために必要です。これを行いたくない場合は保存されたパスワードが削除されます。</string>
 	<string name="dialog_cbc_password_vaults_migration_action">移行</string>
-	<string name="dialog_restore_successful_title">正常に復元されました</string>
-	<string name="dialog_no_full_version_title">フルバージョンではありません</string>
 	<string name="permission_snackbar_auth_local_vault">ローカルの金庫を使用するには、Voidbox がストレージにアクセスする許可が必要です</string>
 	<string name="permission_snackbar_auth_auto_upload">自動的に画像をアップロードするには、Voidbox がストレージにアクセスする許可が必要です</string>
 	<string name="permission_snackbar_notifications">金庫の状態などを表示するには、Voidbox に通知権限が必要です。</string>
@@ -430,12 +402,6 @@
 	<string name="screen_settings_lru_cache_size">キャッシュの合計サイズ</string>
 	<string name="screen_settings_clear_lru_cache_size">キャッシュを削除する</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">変更は次のアプリの再起動時に適用されます</string>
-	<string name="screen_settings_license_title_unlock">フル バージョンのロックを解除</string>
-	<string name="screen_settings_license_title_unlocked">フルバージョン</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">サブスクリプションの管理</string>
-	<string name="screen_settings_upgrade_to_lifetime">永久ライセンスにアップグレードする</string>
-	<string name="dialog_trial_expired_unlock">フル バージョンのロックを解除</string>
 	<string name="dialog_settings_update_check_interval_title">更新確認の間隔</string>
 	<string name="screen_settings_check_updates">更新の確認</string>
 	<string name="screen_settings_last_check_updates">最終実行 %1$s</string>

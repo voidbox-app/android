@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">尚不支持自定义 Masterkey 路径</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">无法找到 F-Droid 应用程序。可能未安装？</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">家庭成员共享</string>
-	<string name="screen_license_check_benefit_write_access">保险库写入访问权限</string>
-	<string name="screen_license_check_benefit_support">开源开发</string>
-	<string name="screen_license_check_title_full_version">解锁完整版</string>
-	<string name="screen_license_check_trial_title">30 天免费试用</string>
-	<string name="screen_license_check_trial_price">免费版</string>
-	<string name="screen_license_check_trial_subtitle">30 天</string>
-	<string name="screen_license_check_subscription_title">按年订阅</string>
-	<string name="screen_license_check_subscription_subtitle">按年</string>
-	<string name="screen_license_check_lifetime_title">终身许可证</string>
-	<string name="screen_license_check_lifetime_subtitle">一次付费</string>
-	<string name="screen_license_check_restore_purchase">恢复购买</string>
-	<string name="screen_license_check_terms">使用条款</string>
-	<string name="screen_license_check_privacy">隐私政策</string>
-	<string name="screen_license_check_trial_status_active">进行中</string>
-	<string name="screen_license_check_trial_status_expired">已到期</string>
-	<string name="screen_license_check_trial_expired_info">您的试用期已结束。</string>
 	<string name="screen_welcome_title">欢迎使用</string>
 	<string name="screen_welcome_continue_button">继续</string>
 	<string name="screen_welcome_screen_lock_button">设置屏幕锁定</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">删除</string>
 	<string name="screen_vault_list_vault_creation_hint">新建保险库</string>
 	<string name="screen_vault_list_change_password_successful">密码修改成功</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">放弃</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">保险库</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">选择 Masterkey 或保险库文件</string>
@@ -346,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">这将删除文件夹的所有内容，您确定要删除此文件夹吗？</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">生物识别认证功能已停用</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">由于密钥已失效，生物识别认证功能已停用。重新启用请打开 Voidbox 设置</string>
-	<string name="dialog_enter_license_title">请提供有效许可证</string>
-	<string name="dialog_enter_license_content">我们检测到您在没有使用 Google Play 商店的情况下安装了 Voidbox。请提供有效许可证，可前往 <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a> 购买</string>
-	<string name="dialog_enter_license_not_valid_content">提供的许可证无效，请确保输入正确。</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">提供的密钥为桌面版支持者证书。请输入有效的许可证。</string>
-	<string name="dialog_enter_license_no_content">未提供许可证，请输入有效许可证。</string>
-	<string name="dialog_enter_license_decline_button">退出</string>
-	<string name="dialog_license_confirmation_title">授权通过</string>
-	<string name="dialog_license_confirmation_message">感谢 %1$s 提供您的有效许可证</string>
 	<string name="dialog_update_available_title">发现新版本</string>
 	<string name="dialog_update_available_message">请更新 Voidbox 到最新版本。点击确定后，我们将在后台下载应用并提醒您安装。</string>
 	<string name="dialog_update_available_update">立即更新</string>
@@ -373,8 +347,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">需要迁移保险库密码</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">由于安全性能增强，每个保险库都会要求您进行两次生物识别验证，以重新加密您的保险库密码。这是继续使用最新技术保护您的保险库密码所必需的。如果您不希望这样做，存储的密码将被删除。</string>
 	<string name="dialog_cbc_password_vaults_migration_action">迁移</string>
-	<string name="dialog_restore_successful_title">恢复成功</string>
-	<string name="dialog_no_full_version_title">未购买完整版</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox 需要存储权限以使用本地保险库</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox 需要存储权限以自动上传图片</string>
 	<string name="permission_snackbar_notifications">Voidbox 需要通知权限以显示保险库状态等</string>
@@ -431,11 +403,6 @@
 	<string name="screen_settings_lru_cache_size">缓存总大小</string>
 	<string name="screen_settings_clear_lru_cache_size">清除缓存</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">更改将在下次应用重启时生效</string>
-	<string name="screen_settings_license_title_unlock">解锁完整版</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">管理订阅</string>
-	<string name="screen_settings_upgrade_to_lifetime">升级到终生版</string>
-	<string name="dialog_trial_expired_unlock">解锁完整版</string>
 	<string name="dialog_settings_update_check_interval_title">更新检查频率</string>
 	<string name="screen_settings_check_updates">检查更新</string>
 	<string name="screen_settings_last_check_updates">上次检查 %1$s</string>

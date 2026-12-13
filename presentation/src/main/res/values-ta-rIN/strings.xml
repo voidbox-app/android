@@ -163,7 +163,6 @@
 	<string name="dialog_disable_app_obscured_disclaimer_title">கவனிக்க</string>
 	<string name="dialog_disable_app_obscured_positive_button">முடக்கு</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">மூடு</string>
-	<string name="dialog_enter_license_decline_button">ரத்து செய்</string>
 	<string name="dialog_sym_link_back_button">பின் செல்</string>
 	<!-- # error reports -->
 	<!-- # misc -->
@@ -178,7 +177,6 @@
 	<string name="time_unit_years_sg">ஆண்டு</string>
 	<!-- ## biometric authentication -->
 	<!-- notification -->
-	<string name="screen_settings_license_mail">%1$s</string>
 	<string name="dialog_settings_update_check_interval_title">சரிபார்ப்பு இடைவெளியைப் புதுப்பி</string>
 	<string name="screen_settings_check_updates">புதுப்பிப்புகளை தேடு</string>
 	<!-- lock timeout names -->

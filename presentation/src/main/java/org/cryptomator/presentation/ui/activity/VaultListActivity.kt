@@ -15,13 +15,11 @@ import org.cryptomator.presentation.databinding.ActivityLayoutObscureAwareBindin
 import org.cryptomator.presentation.intent.Intents.browseFilesIntent
 import org.cryptomator.presentation.intent.Intents.settingsIntent
 import org.cryptomator.presentation.intent.VaultListIntent
-import org.cryptomator.presentation.licensing.LicenseEnforcer
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.presenter.VaultListPresenter
 import org.cryptomator.presentation.service.OpenWritableFileNotification
-import org.cryptomator.presentation.service.SalePromo
 import org.cryptomator.presentation.ui.activity.view.VaultListView
 import org.cryptomator.presentation.ui.bottomsheet.AddVaultBottomSheet
 import org.cryptomator.presentation.ui.bottomsheet.SettingsVaultBottomSheet
@@ -29,7 +27,6 @@ import org.cryptomator.presentation.ui.callback.VaultListCallback
 import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
 import org.cryptomator.presentation.ui.dialog.BetaConfirmationDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
-import org.cryptomator.presentation.ui.dialog.TrialExpiredDialog
 import org.cryptomator.presentation.ui.dialog.UpdateAppAvailableDialog
 import org.cryptomator.presentation.ui.dialog.UpdateAppDialog
 import org.cryptomator.presentation.ui.dialog.VaultDeleteConfirmationDialog
@@ -52,14 +49,10 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 	UpdateAppDialog.Callback, //
 	BetaConfirmationDialog.Callback, //
 	CBCPasswordVaultsMigrationDialog.Callback, //
-	BiometricAuthenticationMigration.Callback, //
-	TrialExpiredDialog.Callback {
+	BiometricAuthenticationMigration.Callback {
 
 	@Inject
 	lateinit var vaultListPresenter: VaultListPresenter
-
-	@Inject
-	lateinit var licenseEnforcer: LicenseEnforcer
 
 	@InjectIntent
 	lateinit var vaultListIntent: VaultListIntent
@@ -167,14 +160,6 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 		vaultListFragment().hideVaultCreationHint()
 	}
 
-	override fun showSalePromoBanner(salePromo: SalePromo) {
-		vaultListFragment().showSalePromoBanner(salePromo)
-	}
-
-	override fun hideSalePromoBanner() {
-		vaultListFragment().hideSalePromoBanner()
-	}
-
 	override fun deleteVaultFromAdapter(vaultId: Long) {
 		vaultListFragment().deleteVaultFromAdapter(vaultId)
 	}
@@ -196,9 +181,6 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 	}
 
 	override fun onCreateVault() {
-		if (!licenseEnforcer.ensureWriteAccess(this, LicenseEnforcer.LockedAction.CREATE_VAULT)) {
-			return
-		}
 		vaultListPresenter.onCreateVault()
 	}
 
@@ -229,10 +211,6 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 
 	override fun onAskForLockScreenFinished(setScreenLock: Boolean) {
 		vaultListPresenter.onAskForLockScreenFinished(setScreenLock)
-	}
-
-	override fun onUnlockFullVersionClicked() {
-		vaultListPresenter.onUnlockFullVersionClicked()
 	}
 
 	private fun vaultListFragment(): VaultListFragment = //

@@ -36,26 +36,6 @@
 	<string name="error_masterkey_location_not_supported">A localização de Chave-Mestra personalizada ainda não é suportada</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Falha em comunicar-se com a aplicação F-Droid. Não está instalado?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Partilha familiar</string>
-	<string name="screen_license_check_benefit_write_access">Acesso de gravação aos seus cofres</string>
-	<string name="screen_license_check_benefit_support">Desenvolvimento de código aberto</string>
-	<string name="screen_license_check_title_full_version">Desbloqueie a versão completa</string>
-	<string name="screen_license_check_trial_title">30 dias de avaliação</string>
-	<string name="screen_license_check_trial_price">Grátis</string>
-	<string name="screen_license_check_trial_subtitle">durante 30 dias</string>
-	<string name="screen_license_check_subscription_title">Subscrição anual</string>
-	<string name="screen_license_check_subscription_subtitle">anual</string>
-	<string name="screen_license_check_lifetime_title">Licença Vitalícia</string>
-	<string name="screen_license_check_lifetime_discount_badge_until">🔥 %1$d%% de desconto até %2$s</string>
-	<string name="screen_license_check_lifetime_discount_badge_generic">🔥 Venda por tempo limitado</string>
-	<string name="screen_license_check_lifetime_subtitle">uma vez</string>
-	<string name="screen_license_check_restore_purchase">Restaurar compra</string>
-	<string name="screen_license_check_terms">Termos de Utilização</string>
-	<string name="screen_license_check_privacy">Política de Privacidade</string>
-	<string name="screen_license_check_trial_status_active">Ativo</string>
-	<string name="screen_license_check_trial_status_expired">Expirou</string>
-	<string name="screen_license_check_trial_expired_info">O seu período de teste expirou.</string>
-	<string name="screen_license_check_cancel_subscription_hint">Agora possui uma licença vitalícia. Para evitar cobranças futuras, cancele a sua subscrição anual através da opção %1$s em Definições.</string>
 	<string name="screen_welcome_title">Bem-vindo(a)</string>
 	<string name="screen_welcome_continue_button">Continuar</string>
 	<string name="screen_welcome_screen_lock_button">Definir bloqueio de ecrã</string>
@@ -91,8 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Remover</string>
 	<string name="screen_vault_list_vault_creation_hint">Toque aqui para criar um novo cofre</string>
 	<string name="screen_vault_list_change_password_successful">Palavra-passe alterada com sucesso</string>
-	<string name="screen_vault_list_sale_promo_banner">🔥 A licença vitalícia está com um desconto de %1$d%% até %2$s</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Ignorar</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Cofre</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Selecionar ficheiro chave-mestra ou o ficheiro do cofre</string>
@@ -353,14 +331,6 @@
 	<string name="dialog_confirm_delete_folder_message">Isto irá apagar todo o conteúdo da pasta. Tem certeza que deseja apagar esta pasta?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Autenticação biométrica desativada</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Como a chave foi invalidada, o recurso de autenticação biométrica foi desativado. Para reativar, abra as configurações do Voidbox.</string>
-	<string name="dialog_enter_license_title">Fornecer uma licença válida</string>
-	<string name="dialog_enter_license_content">Detectamos que instalou o Voidbox sem usar a Google Play Store. Forneça uma licença válida que pode ser comprada em <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">A licença fornecida não é válida. Verifique se a digitou corretamente.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">A chave fornecida é um certificado de apoiante para computador/portátil. Por favor, insira uma licença válida.</string>
-	<string name="dialog_enter_license_no_content">Nenhuma licença fornecida. Por favor insira uma licença válida.</string>
-	<string name="dialog_enter_license_decline_button">Sair</string>
-	<string name="dialog_license_confirmation_title">Confirmação de licença</string>
-	<string name="dialog_license_confirmation_message">Obrigado %1$s por fornecer a sua licença válida.</string>
 	<string name="dialog_update_available_title">Atualização disponível</string>
 	<string name="dialog_update_available_message">Atualize o Voidbox para a versão mais recente. Pressionando OK, vamos descarregar o aplicativo em segundo plano e pediremos que você o instale.</string>
 	<string name="dialog_update_available_update">Atualizar agora</string>
@@ -385,8 +355,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">É necessária a migração da palavra-passe do cofre</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Devido a melhorias de segurança, ser-lhe-á pedida a sua autenticação biométrica duas vezes para cada cofre, para voltar a encriptar as suas palavras-passe dos cofres. Isto é necessário para continuar a proteção das palavras-passe dos cofres com a última tecnologia. Se preferir que isso não aconteça, as palavras-passe serão removidas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="dialog_restore_successful_title">Restauração bem-sucedida</string>
-	<string name="dialog_no_full_version_title">Sem Versão Completa</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox precisa de acesso ao armazenamento para usar cofres locais</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox precisa de acesso ao armazenamento para usar o envio automático de fotos</string>
 	<string name="permission_snackbar_notifications">O Voidbox precisa de permissões de notificação para exibir, como exemplo, o estado do cofre</string>
@@ -443,11 +411,6 @@
 	<string name="screen_settings_lru_cache_size">Tamanho total do cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Limpar cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">As alterações serão aplicadas na próxima inicialização do aplicativo</string>
-	<string name="screen_settings_license_title_unlock">Desbloqueie a versão completa</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Gerir subscrição</string>
-	<string name="screen_settings_upgrade_to_lifetime">Atualizar para licença vitalícia</string>
-	<string name="dialog_trial_expired_unlock">Desbloqueie a versão completa</string>
 	<string name="dialog_settings_update_check_interval_title">Intervalo de verificação de actualizações</string>
 	<string name="screen_settings_check_updates">Procurar actualizações</string>
 	<string name="screen_settings_last_check_updates">Última execução %1$s</string>

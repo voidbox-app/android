@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Egendefinert lokasjon for Hovednøkkel er foreløpig ikke støttet</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Mislyktes i å kommunisere med F-Droid-app\'en. Ikke installert?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Familiedeling</string>
-	<string name="screen_license_check_benefit_write_access">Skrivetilgang til hvelvene dine</string>
-	<string name="screen_license_check_benefit_support">Utviklet med åpen kildekode</string>
-	<string name="screen_license_check_title_full_version">Lås opp fullversjonen</string>
-	<string name="screen_license_check_trial_title">30-dagers prøveperiode</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">i 30 dager</string>
-	<string name="screen_license_check_subscription_title">Årlig abonnement</string>
-	<string name="screen_license_check_subscription_subtitle">årlig</string>
-	<string name="screen_license_check_lifetime_title">Livsvarig lisens</string>
-	<string name="screen_license_check_lifetime_subtitle">engangs</string>
-	<string name="screen_license_check_restore_purchase">Gjenopprett kjøp</string>
-	<string name="screen_license_check_terms">Bruksvilkår</string>
-	<string name="screen_license_check_privacy">Personvernerklæring</string>
-	<string name="screen_license_check_trial_status_active">Aktiv</string>
-	<string name="screen_license_check_trial_status_expired">Utløpt</string>
-	<string name="screen_license_check_trial_expired_info">Prøveperioden din er utløpt.</string>
 	<string name="screen_welcome_title">Velkommen</string>
 	<string name="screen_welcome_continue_button">Fortsett</string>
 	<string name="screen_welcome_screen_lock_button">Sett skjermlås</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Fjern</string>
 	<string name="screen_vault_list_vault_creation_hint">Trykk her for å lage et nytt hvelv</string>
 	<string name="screen_vault_list_change_password_successful">Passordet er endret</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Avvis</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Hvelv</string>
 	<string name="screen_file_browser_create_new_vault_button_text">Plasser her</string>
@@ -341,14 +323,6 @@
 	<string name="dialog_confirm_delete_folder_message">Dette vil slette hele mappens innhold. Er du sikker på at du vil slette mappen?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Biometrisk autentisering deaktivert</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Fordi nøkkelen er ugyldig, er biometrisk autentisering deaktivert. For å re-aktivere, åpne innstillingene for Voidbox.</string>
-	<string name="dialog_enter_license_title">Oppgi en gyldig lisens</string>
-	<string name="dialog_enter_license_content">Vi oppdaget at du installerte Voidbox uten å bruke Google Play Store. Oppgi en gyldig lisens, som kan kjøpes på <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Den oppgitte lisensen er ikke gyldig. Kontroller at du har skrevet den inn riktig.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Denne nøkkelen er et skrivebord supporter sertifikat. Vennligst angi en gyldig lisens.</string>
-	<string name="dialog_enter_license_no_content">Ingen lisens oppgitt. Vennligst skriv inn en gyldig lisens.</string>
-	<string name="dialog_enter_license_decline_button">Avslutt</string>
-	<string name="dialog_license_confirmation_title">Lisensbekreftelse</string>
-	<string name="dialog_license_confirmation_message">Takk %1$s for at du oppgir en gyldig lisens.</string>
 	<string name="dialog_update_available_title">Oppdatering tilgjengelig</string>
 	<string name="dialog_update_available_message">Oppdater Voidbox til den nyeste versjonen. Ved å trykke OK laster vi ned appen i bakgrunnen og ber deg om å installere den.</string>
 	<string name="dialog_update_available_update">Oppdater nå</string>
@@ -364,8 +338,6 @@
 	<string name="dialog_no_more_images_to_display">Ingen flere bilder å vise&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Legitimasjonen til \'%1$s\' er oppdatert</string>
 	<string name="dialog_pcloud_credentials_updated">Dersom du akter å legge til en ny pCloud-konto, trykk på denne URL-en <a href="https://www.pcloud.com">www.pcloud.com</a>, logg ut fra den nåværende kontoen og trykk på «+» i denne app\'en for å opprette en ny nettskyforbindelse.</string>
-	<string name="dialog_restore_successful_title">Gjenoppretting vellykket</string>
-	<string name="dialog_no_full_version_title">Ingen fullversjon</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox trenger lagringstilgang for å bruke lokale hvelv</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox trenger lagringstilgang for å bruke automatisk bildeopplasting</string>
 	<string name="permission_snackbar_notifications">Voidbox trenger varseltillatelser for å for eksempel vise hvelvets status</string>
@@ -422,10 +394,6 @@
 	<string name="screen_settings_lru_cache_size">Total hurtigminnestørrelse</string>
 	<string name="screen_settings_clear_lru_cache_size">Tøm hurtigminnet</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Endringer vil bli tatt i bruk ved neste omstart av appen</string>
-	<string name="screen_settings_license_title_unlock">Lås opp fullversjonen</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Administrer abonnement</string>
-	<string name="dialog_trial_expired_unlock">Lås opp fullversjonen</string>
 	<string name="dialog_settings_update_check_interval_title">Intervall for å se etter oppdateringer</string>
 	<string name="screen_settings_check_updates">Se etter oppdateringer</string>
 	<string name="screen_settings_last_check_updates">Sist kjørt %1$s</string>

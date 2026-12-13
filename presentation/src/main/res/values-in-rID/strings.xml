@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Lokasi Kunci utama belum didukung</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Gagal berkomunikasi dengan aplikasi F-Droid. Belum dipasang?</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Berbagi dengan keluarga</string>
-	<string name="screen_license_check_benefit_write_access">Akses tulis ke vault-vault Anda</string>
-	<string name="screen_license_check_benefit_support">Pengembangan sumber terbuka</string>
-	<string name="screen_license_check_title_full_version">Buka Versi Lengkap</string>
-	<string name="screen_license_check_trial_title">Percobaan 30-Hari</string>
-	<string name="screen_license_check_trial_price">Gratis</string>
-	<string name="screen_license_check_trial_subtitle">untuk 30 hari</string>
-	<string name="screen_license_check_subscription_title">Berlangganan Tahunan</string>
-	<string name="screen_license_check_subscription_subtitle">tiap tahun</string>
-	<string name="screen_license_check_lifetime_title">Lisensi Seumur Hidup</string>
-	<string name="screen_license_check_lifetime_subtitle">sekali</string>
-	<string name="screen_license_check_restore_purchase">Pulihkan Pembelian</string>
-	<string name="screen_license_check_terms">Persyaratan Penggunaan</string>
-	<string name="screen_license_check_privacy">Kebijakan Privasi</string>
-	<string name="screen_license_check_trial_status_active">Aktifkan</string>
-	<string name="screen_license_check_trial_status_expired">Kadaluarsa</string>
-	<string name="screen_license_check_trial_expired_info">Masa percobaan Anda telah berakhir.</string>
 	<string name="screen_welcome_title">Selamat Datang</string>
 	<string name="screen_welcome_continue_button">Lanjut</string>
 	<string name="screen_welcome_screen_lock_button">Atur kunci layar</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Hapus</string>
 	<string name="screen_vault_list_vault_creation_hint">Ketuk disini untuk membuat vault baru</string>
 	<string name="screen_vault_list_change_password_successful">Kasa Sandi berhasil diubah</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Tutup</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Pilih file Masterkey atau berkas brangkas</string>
@@ -346,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">Ini akan menghapus semua isi folder. Anda yakin ingin menghapus folder ini?</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Fitur autentikasi biometrik dinonaktifkan</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Karena kunci telah dibatalkan, fitur autentikasi biometrik telah dinonaktifkan. Untuk mengaktifkan kembali, buka pengaturan Voidbox.</string>
-	<string name="dialog_enter_license_title">Berikan lisensi yang valid</string>
-	<string name="dialog_enter_license_content">Kami mendeteksi bahwa Anda menginstal Voidbox tanpa menggunakan Google Play Store. Berikan lisensi yang valid, yang dapat dibeli di <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Lisensi yang diberikan tidak valid. Pastikan Anda memasukkannya dengan benar.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Kunci yang Anda input adalah kunci supporter certificate untuk pengguna desktop. Harap masukkan lisensi yang valid.</string>
-	<string name="dialog_enter_license_no_content">Tidak ada lisensi yang diberikan. Harap masukkan lisensi yang valid.</string>
-	<string name="dialog_enter_license_decline_button">Keluar</string>
-	<string name="dialog_license_confirmation_title">Konfirmasi lisensi</string>
-	<string name="dialog_license_confirmation_message">Terima kasih %1$s Anda telah memberikan lisensi yang valid.</string>
 	<string name="dialog_update_available_title">Pembaruan tersedia</string>
 	<string name="dialog_update_available_message">Perbarui Voidbox ke versi terbaru. Dengan menekan OK, kami akan mengunduh aplikasi di latar belakang dan akan meminta Anda untuk menginstalnya.</string>
 	<string name="dialog_update_available_update">Perbarui sekarang</string>
@@ -373,8 +347,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Diperlukan migrasi kata sandi vault</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Untuk peningkatan keamanan, Anda akan diminta melakukan autentikasi biometrik dua kali untuk tiap brangkas guna mengenkripsi ulang kata sandi brangkas Anda. Hal ini diperlukan guna melindungi kata sandi brangkas Anda dengan teknologi terkini. Jika Anda tidak ingin hal ini terjadi, kata sandi yang tersimpan akan dihapus.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrasi</string>
-	<string name="dialog_restore_successful_title">Pemulihan Berhasil</string>
-	<string name="dialog_no_full_version_title">Versi Lengkap Tidak Tersedia</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox membutuhkan akses penyimpanan untuk menggunakan vault lokal</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox membutuhkan akses penyimpanan untuk menggunakan unggahan foto otomatis</string>
 	<string name="permission_snackbar_notifications">Voidbox perlu izin pemberitahuan untuk menampilkan status brankas, misalnya</string>
@@ -431,10 +403,6 @@
 	<string name="screen_settings_lru_cache_size">Total ukuran cache</string>
 	<string name="screen_settings_clear_lru_cache_size">Bersihkan Cache</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Perubahan akan diterapkan pada saat aplikasi dibuka kembali</string>
-	<string name="screen_settings_license_title_unlock">Buka Versi Lengkap</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Atur Langganan</string>
-	<string name="dialog_trial_expired_unlock">Buka Versi Lengkap</string>
 	<string name="dialog_settings_update_check_interval_title">Jangka waktu pembaruan</string>
 	<string name="screen_settings_check_updates">Periksa untuk pembaruan</string>
 	<string name="screen_settings_last_check_updates">Terakhir dijalankan %1$s</string>

@@ -36,23 +36,6 @@
 	<string name="error_masterkey_location_not_supported">Η προσαρμοσμένη τοποθεσία Masterkey δεν υποστηρίζεται ακόμα</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">Αποτυχία επικοινωνίας με την εφαρμογή F-Droid. Δεν έχει εγκατασταθεί;</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_license_check_benefit_family_sharing">Οικογενειακή κοινή χρήση</string>
-	<string name="screen_license_check_benefit_write_access">Πρόσβαση εγγραφής στις κρύπτες σας</string>
-	<string name="screen_license_check_benefit_support">Ανοιχτού κώδικα ανάπτυξη</string>
-	<string name="screen_license_check_title_full_version">Ξεκλείδωμα Πλήρους Έκδοσης</string>
-	<string name="screen_license_check_trial_title">Δοκιμή 30-Ημερών</string>
-	<string name="screen_license_check_trial_price">Δωρεάν</string>
-	<string name="screen_license_check_trial_subtitle">για 30 ημέρες</string>
-	<string name="screen_license_check_subscription_title">Ετήσια Συνδρομή</string>
-	<string name="screen_license_check_subscription_subtitle">ετήσια</string>
-	<string name="screen_license_check_lifetime_title">Άδεια Εφ\' όρου ζωής</string>
-	<string name="screen_license_check_lifetime_subtitle">μια φορά</string>
-	<string name="screen_license_check_restore_purchase">Επαναφορά Αγοράς</string>
-	<string name="screen_license_check_terms">Όροι Χρήσης</string>
-	<string name="screen_license_check_privacy">Πολιτική Απορρήτου</string>
-	<string name="screen_license_check_trial_status_active">Ενεργή</string>
-	<string name="screen_license_check_trial_status_expired">Έληξε</string>
-	<string name="screen_license_check_trial_expired_info">Η δοκιμαστική έκδοση έχει λήξει.</string>
 	<string name="screen_welcome_title">Καλώς ήρθατε</string>
 	<string name="screen_welcome_continue_button">Συνέχεια</string>
 	<string name="screen_welcome_screen_lock_button">Ορισμός κλειδώματος οθόνης</string>
@@ -88,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">Αφαίρεση</string>
 	<string name="screen_vault_list_vault_creation_hint">Πατήστε εδώ για να δημιουργήσετε μια κρύπτη</string>
 	<string name="screen_vault_list_change_password_successful">Ο κωδικός πρόσβασης άλλαξε επιτυχώς</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">Παράβλεψη</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Κρύπτη</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Επιλέξτε masterkey ή αρχείο κρύπτης</string>
@@ -346,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">Αυτό θα διαγράψει όλα τα περιεχόμενα του φακέλου. Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το φάκελο;</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">Η λειτουργία βιομετρικής ταυτοποίησης απενεργοποιήθηκε</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">Επειδή το κλειδί έχει ακυρωθεί, η βιομετρική λειτουργία ταυτοποιήσης έχει απενεργοποιηθεί. Για επανενεργοποίηση, ανοίξτε τις ρυθμίσεις Voidbox.</string>
-	<string name="dialog_enter_license_title">Δώστε μια έγκυρη άδεια</string>
-	<string name="dialog_enter_license_content">Εντοπίσαμε ότι εγκαταστήσατε Voidbox χωρίς τη χρήση του Google Play Store. Παρέχετε έγκυρη άδεια, η οποία μπορεί να αγοραστεί στο <a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a></string>
-	<string name="dialog_enter_license_not_valid_content">Η παρεχόμενη άδεια δεν είναι έγκυρη. Βεβαιωθείτε ότι την εισαγάγατε σωστά.</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">Το κλειδί που παρέχεται είναι ένα πιστοποιητικό υποστήριξης επιφάνειας εργασίας. Παρακαλώ εισαγάγετε μια έγκυρη άδεια.</string>
-	<string name="dialog_enter_license_no_content">Δεν παρέχεται άδεια. Παρακαλώ εισάγετε μια έγκυρη άδεια.</string>
-	<string name="dialog_enter_license_decline_button">Έξοδος</string>
-	<string name="dialog_license_confirmation_title">Επιβεβαίωση άδειας</string>
-	<string name="dialog_license_confirmation_message">Ευχαριστούμε %1$s για την παροχή της έγκυρης άδειας χρήσης σας.</string>
 	<string name="dialog_update_available_title">Διαθέσιμη ενημέρωση</string>
 	<string name="dialog_update_available_message">Ενημέρωση Voidbox στην τελευταία έκδοση. Με το πάτημα OK θα κατεβάσετε την εφαρμογή στο παρασκήνιο και θα σας ζητηθεί να την εγκαταστήσετε.</string>
 	<string name="dialog_update_available_update">Ενημέρωση τώρα</string>
@@ -373,8 +347,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Απαιτείται κωδικός πρόσβασης μετεγκατάστασης κρύπτης</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Λόγω βελτιώσεων ασφαλείας, θα σας ζητηθεί η βιομετρική ταυτοποίησή σας δύο φορές για κάθε κρύπτη για να επανκρυπτογραφήσετε τους κωδικούς πρόσβασης της κρύπτης σας. Αυτό είναι απαραίτητο για να συνεχίσετε να προστατεύετε τους κωδικούς πρόσβασης της κρύπτης σας με την τελευταία τεχνολογία. Αν δεν επιθυμείτε να συμβεί αυτό, οι αποθηκευμένοι κωδικοί πρόσβασης θα αφαιρεθούν.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Μετεγκατάσταση</string>
-	<string name="dialog_restore_successful_title">Επιτυχής Επαναφορά</string>
-	<string name="dialog_no_full_version_title">Χωρίς Πλήρη Έκδοση</string>
 	<string name="permission_snackbar_auth_local_vault">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για τη χρήση τοπικών κρυπτών</string>
 	<string name="permission_snackbar_auth_auto_upload">Το Voidbox χρειάζεται πρόσβαση στον αποθηκευτικό χώρο για να χρησιμοποιηθεί η αυτόματη μεταφόρτωση φωτογραφιών</string>
 	<string name="permission_snackbar_notifications">Το Voidbox χρειάζεται δικαιώματα ειδοποίησης για να εμφανίσει για παράδειγμα την κατάσταση κρύπτης</string>
@@ -431,10 +403,6 @@
 	<string name="screen_settings_lru_cache_size">Συνολικό μέγεθος προσωρινής μνήμης</string>
 	<string name="screen_settings_clear_lru_cache_size">Εκκαθάριση προσωρινής μνήμης</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">Οι αλλαγές θα εφαρμοστούν στην επόμενη επανεκκίνηση της εφαρμογής</string>
-	<string name="screen_settings_license_title_unlock">Ξεκλείδωμα Πλήρους Έκδοσης</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">Διαχείριση Συνδρομής</string>
-	<string name="dialog_trial_expired_unlock">Ξεκλείδωμα Πλήρους Έκδοσης</string>
 	<string name="dialog_settings_update_check_interval_title">Διάστημα ελέγχου ενημερώσεων</string>
 	<string name="screen_settings_check_updates">\'Έλεγχος για ενημερώσεις</string>
 	<string name="screen_settings_last_check_updates">Τελευταίος έλεγχος: %1$s</string>

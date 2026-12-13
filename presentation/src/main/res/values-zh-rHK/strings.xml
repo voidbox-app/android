@@ -7,7 +7,6 @@
 	<string name="error_authentication_failed">認證失敗</string>
 	<string name="error_authentication_failed_re_authenticate">認證失敗，請重新使用 %1$s 登入。</string>
 	<string name="error_no_network_connection">沒有網路連線</string>
-	<string name="error_purchase_not_available">購買不可用。請稍後再試。</string>
 	<string name="error_invalid_passphrase">密碼錯誤</string>
 	<string name="error_file_or_folder_exists">該檔案或資料夾已存在。</string>
 	<string name="error_vault_version_not_supported">不支援 %1$s 版本的加密庫。這加密庫是使用 Voidbox 較舊或較新版本建立的。</string>
@@ -37,37 +36,6 @@
 	<string name="error_masterkey_location_not_supported">尚未支援自訂主金鑰位置</string>
 	<string name="error_interact_with_fdroid_but_fdroid_missing">無法連結到 F-Droid，是否未安裝 F-Droid?</string>
 	<!-- # read-only & purchases -->
-	<string name="toast_purchase_revoked_refunded">你的終身授權購買已經退款。你現有只讀權限。</string>
-	<string name="toast_purchase_revoked_subscription_inactive">您的訂閲已經不再有效。你現有只讀權限。</string>
-	<string name="screen_license_check_locked_create_vault">解鎖完整版本以創建加密庫</string>
-	<string name="screen_license_check_locked_upload_files">解鎖完整版本以上載文件</string>
-	<string name="screen_license_check_locked_create_folder">解鎖完整版本以創建資料夾</string>
-	<string name="screen_license_check_locked_create_text_file">解鎖完整版本以創建文字檔</string>
-	<string name="screen_license_check_locked_share_node">解鎖完整版本以創建資料夾</string>
-	<string name="screen_license_check_locked_rename_node">解鎖完整版本以重命名文件或資料夾</string>
-	<string name="screen_license_check_locked_move_node">解鎖完整版本以移動文件或資料夾</string>
-	<string name="screen_license_check_locked_delete_node">解鎖完整版本以刪除文件或資料夾</string>
-	<string name="screen_license_check_title">解鎖寫入權限</string>
-	<string name="screen_license_check_benefit_title">您的福利</string>
-	<string name="screen_license_check_benefit_family_sharing">家庭共享</string>
-	<string name="screen_license_check_benefit_write_access">寫入加密庫功能</string>
-	<string name="screen_license_check_benefit_support">鼓勵開源程式開發者</string>
-	<string name="screen_license_check_button_purchase">透過 Google Play 購買解鎖</string>
-	<string name="screen_license_check_button_enter_license">輸入授權</string>
-	<string name="screen_license_check_title_full_version">解鎖完整版</string>
-	<string name="screen_license_check_trial_title">三十日試用</string>
-	<string name="screen_license_check_trial_price">免費</string>
-	<string name="screen_license_check_trial_subtitle">30 日</string>
-	<string name="screen_license_check_subscription_title">年度訂閱</string>
-	<string name="screen_license_check_subscription_subtitle">每年</string>
-	<string name="screen_license_check_lifetime_title">終身授權</string>
-	<string name="screen_license_check_lifetime_subtitle">一次性</string>
-	<string name="screen_license_check_restore_purchase">復原已購項目</string>
-	<string name="screen_license_check_terms">使用條款</string>
-	<string name="screen_license_check_privacy">私隱政策</string>
-	<string name="screen_license_check_trial_status_active">生效中</string>
-	<string name="screen_license_check_trial_status_expired">已過期</string>
-	<string name="screen_license_check_trial_expired_info">你的試用期已過。</string>
 	<string name="screen_welcome_title">歡迎</string>
 	<string name="screen_welcome_continue_button">繼續</string>
 	<string name="screen_welcome_screen_lock_button">設定螢幕鎖定</string>
@@ -103,7 +71,6 @@
 	<string name="screen_vault_list_vault_action_delete">移除</string>
 	<string name="screen_vault_list_vault_creation_hint">按此建立新的加密庫</string>
 	<string name="screen_vault_list_change_password_successful">密碼已成功更改</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">忽略</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">加密庫</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">請選擇主金鑰或加密庫</string>
@@ -361,14 +328,6 @@
 	<string name="dialog_confirm_delete_folder_message">這將會刪除資料夾中的全部內容。確定要刪除這個資料夾嗎？</string>
 	<string name="dialog_biometric_auth_key_invalidated_title">生物識別驗證已停用</string>
 	<string name="dialog_biometric_auth_key_invalidated_message">由於密鑰已失效，生物識別驗證功能已停用。 若要重新啟用，請打開 Voidbox 設置。</string>
-	<string name="dialog_enter_license_title">提供有效的授權</string>
-	<string name="dialog_enter_license_content">我們檢測到你沒有使用 Google Play 商店安裝 Voidbox。請提供一個有效的授權，授權可以從<a href="https://cryptomator.org/android/">https://cryptomator.org/android/</a>購買</string>
-	<string name="dialog_enter_license_not_valid_content">提供的授權無效。請確認輸入無誤。</string>
-	<string name="dialog_enter_license_not_valid_content_desktop_supporter_certificate">所提供的授權是桌面版上的贊助憑證。請輸入有效的授權。</string>
-	<string name="dialog_enter_license_no_content">未提供授權。請輸入一個有效的授權。</string>
-	<string name="dialog_enter_license_decline_button">退出</string>
-	<string name="dialog_license_confirmation_title">授權確認</string>
-	<string name="dialog_license_confirmation_message">感謝 %1$s 提供你的授權。</string>
 	<string name="dialog_update_available_title">有可用更新</string>
 	<string name="dialog_update_available_message">將 Voidbox 更新到最新版本。按 OK 後，我們將在背景下載該應用程式並要求你安裝。</string>
 	<string name="dialog_update_available_update">立即更新</string>
@@ -387,8 +346,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">加密庫密碼需遷移</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">基於安全加強，每個檔案庫將會要求您進行兩次生物辨識驗證以重新加密您的加密庫密碼。這是為了繼續使用最新技術來保護加密庫密碼所需的必要動作。如果您不想這麼做，儲存的密碼將會被刪除。</string>
 	<string name="dialog_cbc_password_vaults_migration_action">遷移</string>
-	<string name="dialog_restore_successful_title">復原成功</string>
-	<string name="dialog_no_full_version_title">沒有完整版</string>
 	<string name="permission_snackbar_auth_local_vault">Voidbox 需要儲存權限以存取本機上的加密庫</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox 需要儲存權限以便開啟自動圖片上傳。</string>
 	<string name="permission_snackbar_notifications">Voidbox 需要通知權限以顯示加密檔案庫的狀態等。</string>
@@ -445,10 +402,6 @@
 	<string name="screen_settings_lru_cache_size">快取總大小</string>
 	<string name="screen_settings_clear_lru_cache_size">清理快取</string>
 	<string name="screen_settings_lru_cache_changed__restart_toast">變更將會在應用程式重啟後應用</string>
-	<string name="screen_settings_license_title_unlock">解鎖完整版</string>
-	<string name="screen_settings_license_mail">%1$s</string>
-	<string name="screen_settings_manage_subscription">管理訂閱</string>
-	<string name="dialog_trial_expired_unlock">解鎖完整版</string>
 	<string name="dialog_settings_update_check_interval_title">檢查更新間隔</string>
 	<string name="screen_settings_check_updates">檢查更新</string>
 	<string name="screen_settings_last_check_updates">上次檢查於 %1$s</string>

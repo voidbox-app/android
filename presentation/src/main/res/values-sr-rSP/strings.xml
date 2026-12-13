@@ -42,7 +42,6 @@
 	<string name="dialog_vault_not_found_positive_button_text">Уклони</string>
 	<string name="dialog_lock_vault">Zaključaj</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zatvori</string>
-	<string name="dialog_enter_license_decline_button">Otkaži</string>
 	<string name="dialog_sym_link_back_button">Nazad</string>
 	<!-- # error reports -->
 	<!-- # misc -->

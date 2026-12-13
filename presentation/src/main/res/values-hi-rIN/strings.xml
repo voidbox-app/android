@@ -70,7 +70,6 @@
 	<string name="screen_vault_list_vault_action_delete">हटाएँ</string>
 	<string name="screen_vault_list_vault_creation_hint">नया तिजोरी बनाने के लिए यहां टैप करें।</string>
 	<string name="screen_vault_list_change_password_successful">पासवर्ड सफलतापूर्वक बदला गया।</string>
-	<string name="screen_vault_list_sale_promo_banner_dismiss">खारिज करें</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">गुप्त तिजोरी</string>
 	<string name="screen_file_browser_create_new_vault_button_text">यहाँ रखें</string>
@@ -285,7 +284,6 @@
 	<string name="dialog_http_security_checkbox">HTTPS में बदलें</string>
 	<string name="dialog_http_security_title">HTTPS का उपयोग करें?</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">बंद करें</string>
-	<string name="dialog_enter_license_decline_button">रद्द करें</string>
 	<string name="dialog_update_available_cancel">बाद में</string>
 	<string name="dialog_download_update_title">डाउनलोड चल रहा है।</string>
 	<string name="dialog_download_update_message">क्रिप्टोमेटर का नवीनतम संस्करण डाउनलोड हो रहा है।</string>
