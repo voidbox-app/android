@@ -42,6 +42,13 @@ class ChooseCloudServicePresenterTest {
 	}
 
 	@Test
+	fun testResumedOffersOnlyTheCloudsWithoutApiKeys() {
+		inTest.resumed()
+
+		verify(view).render(listOf(CloudTypeModel.NEXTCLOUD, CloudTypeModel.WEBDAV, CloudTypeModel.S3, CloudTypeModel.LOCAL))
+	}
+
+	@Test
 	fun testNextcloudOpensItsConnectionList() {
 		val targets = mutableListOf<Any?>()
 		Mockito.mockConstruction(Intent::class.java) { _, construction -> targets.add(construction.arguments().getOrNull(1)) }.use { intents ->

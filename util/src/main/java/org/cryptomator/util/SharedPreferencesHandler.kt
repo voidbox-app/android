@@ -198,12 +198,11 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		return defaultSharedPreferences.getValue(LRU_CACHE_SIZE, "100").toInt() * 1024 * 1024
 	}
 
-	fun licenseToken(): String {
-		return defaultSharedPreferences.getValue(LICENSE_TOKEN, "")
-	}
-
-	fun setLicenseToken(licenseToken: String) {
-		defaultSharedPreferences.setValue(LICENSE_TOKEN, licenseToken)
+	fun removeLicenseData() {
+		val editor = defaultSharedPreferences.edit()
+		editor.remove(MAIL)
+		editor.remove(LICENSE_TOKEN)
+		editor.commit()
 	}
 
 	fun keepUnlockedWhileEditing(): Boolean {
@@ -312,6 +311,7 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		const val LRU_CACHE_SIZE = "lruCacheSize"
 		const val THUMBNAILS = "thumbnails"
 		const val MICROSOFT_WORKAROUND = "shareOfficeFilePublicly"
+		const val MAIL = "mail"
 		const val LICENSE_TOKEN = "licenseToken"
 		const val UPDATE_INTERVAL = "updateInterval"
 		const val CLOUD_SETTINGS = "cloudSettings"

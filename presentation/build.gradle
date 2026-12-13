@@ -5,12 +5,6 @@ apply plugin: 'kotlin-parcelize'
 apply plugin: 'de.mannodermaus.android-junit'
 apply plugin: 'org.jetbrains.kotlinx.kover'
 
-if (!liteFlavor()) {
-	apply from: 'prebuild.gradle'
-} else {
-	delete new File('src/main/res/raw/auth_config_onedrive.json')
-}
-
 android {
 	signingConfigs {
 		debug {
@@ -69,10 +63,7 @@ android {
 			shrinkResources false
 			zipAlignEnabled true
 
-			buildConfigField "String", "DROPBOX_API_KEY", "\"" + getApiKey('DROPBOX_API_KEY') + "\""
-			buildConfigField "String", "PCLOUD_CLIENT_ID", "\"" + getApiKey('PCLOUD_CLIENT_ID') + "\""
-
-			manifestPlaceholders = [DROPBOX_API_KEY: getApiKey('DROPBOX_API_KEY'), ONEDRIVE_API_KEY_DECODED: getOnedriveApiKey()]
+			buildConfigField "String", "PCLOUD_CLIENT_ID", "\"\""
 		}
 
 		debug {
@@ -82,73 +73,11 @@ android {
 			minifyEnabled false
 			shrinkResources false
 
-			buildConfigField "String", "DROPBOX_API_KEY", "\"" + getApiKey('DROPBOX_API_KEY') + "\""
-			buildConfigField "String", "PCLOUD_CLIENT_ID", "\"" + getApiKey('PCLOUD_CLIENT_ID') + "\""
-
-			manifestPlaceholders = [DROPBOX_API_KEY: getApiKey('DROPBOX_API_KEY'), ONEDRIVE_API_KEY_DECODED: getOnedriveApiKey()]
+			buildConfigField "String", "PCLOUD_CLIENT_ID", "\"\""
 
 			versionNameSuffix '-DEBUG'
 			enableUnitTestCoverage false
 			enableAndroidTestCoverage false
-		}
-	}
-
-	flavorDimensions "version"
-
-	productFlavors {
-		playstore {
-			dimension "version"
-		}
-
-		playstoreiap {
-			dimension "version"
-
-			applicationIdSuffix ".freemium"
-			resValue "string", "app_id", androidApplicationId + applicationIdSuffix
-		}
-
-		apkstore {
-			dimension "version"
-		}
-
-		fdroid {
-			dimension "version"
-		}
-
-		lite {
-			dimension "version"
-
-			resValue "string", "app_id", androidApplicationId
-		}
-
-		accrescent {
-			dimension "version"
-		}
-	}
-
-	sourceSets {
-		playstore {
-			java.srcDirs = ['src/main/java', 'src/apiKey/java/', 'src/apkStorePlaystore/java/', 'src/nonplaystoreiap/java/']
-		}
-
-		playstoreiap {
-			java.srcDirs = ['src/main/java', 'src/apiKey/java/', 'src/apkStorePlaystore/java/', 'src/playstoreiap/java/']
-		}
-
-		apkstore {
-			java.srcDirs = ['src/main/java/', 'src/apiKey/java/', 'src/apkStorePlaystore/java/', 'src/nonplaystoreiap/java/']
-		}
-
-		fdroid {
-			java.srcDirs = ['src/main/java/', 'src/apiKey/java/', 'src/fdroid/java/', 'src/fdroidLiteAccrescent/java/', 'src/nonplaystoreiap/java/']
-		}
-
-		lite {
-			java.srcDirs = ['src/main/java/', 'src/lite/java/', 'src/fdroidLiteAccrescent/java/', 'src/nonplaystoreiap/java/']
-		}
-
-		accrescent {
-			java.srcDirs = ['src/main/java/', 'src/apiKey/java/', 'src/accrescent/java/', 'src/fdroidLiteAccrescent/java/', 'src/nonplaystoreiap/java/']
 		}
 	}
 
@@ -174,17 +103,6 @@ android {
 
 dependencies {
 	def dependencies = rootProject.ext.dependencies
-	def cloudFlavors = ['playstore', 'playstoreiap', 'apkstore', 'fdroid', 'accrescent']
-	def googleFlavors = ['playstore', 'playstoreiap', 'apkstore']
-	def addToFlavors = { flavors, dep, Closure config = null ->
-		flavors.each { flavor ->
-			if (config) {
-				add("${flavor}Implementation", dep, config)
-			} else {
-				add("${flavor}Implementation", dep)
-			}
-		}
-	}
 
 	// custom code generators
 	kapt project(':generator')
@@ -217,38 +135,12 @@ dependencies {
 	implementation dependencies.androidxBiometric
 	implementation dependencies.androidxLocalBroadcastManager
 
-	// cloud
-	addToFlavors(cloudFlavors, dependencies.dropboxCore)
-	addToFlavors(cloudFlavors, dependencies.dropboxAndroid)
-
-	addToFlavors(cloudFlavors, dependencies.msgraphAuth)
-	addToFlavors(cloudFlavors, dependencies.msgraph)
-
-	addToFlavors(googleFlavors, dependencies.googleApiServicesDrive) {
-		exclude module: 'guava-jdk5'
-		exclude module: 'httpclient'
-		exclude group: "com.google.http-client", module: "google-http-client"
-	}
-	addToFlavors(googleFlavors, dependencies.googleApiClientAndroid) {
-		exclude module: 'guava-jdk5'
-		exclude module: 'httpclient'
-		exclude module: "google-http-client"
-		exclude module: "jetified-google-http-client"
-		exclude group: "com.google.http-client", module: "google-http-client"
-		exclude group: "com.google.http-client", module: "jetified-google-http-client"
-	}
-
-	addToFlavors(googleFlavors, dependencies.trackingFreeGoogleCLient)
-	addToFlavors(googleFlavors, dependencies.trackingFreeGoogleAndroidCLient)
-
 	// rest
 	implementation dependencies.rxJava
 	implementation dependencies.rxAndroid
 	compileOnly dependencies.javaxAnnotation
 	implementation dependencies.zxcvbn
 	implementation dependencies.rxBinding
-
-	playstoreiapImplementation dependencies.billing
 
 	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
@@ -302,20 +194,6 @@ configurations.configureEach {
 	exclude group: 'com.google.guava', module: 'listenablefuture'
 }
 
-def liteFlavor() {
-	gradle.startParameter.taskNames.stream().filter(t -> t.toLowerCase().contains("lite")).findAny().isPresent()
-}
-
-def getOnedriveApiKey() {
-	if (liteFlavor()) {
-		return ""
-	}
-	String onedrivePath = "" + getApiKey('ONEDRIVE_API_REDIRCT_URI')
-	String idStr = onedrivePath.substring(onedrivePath.lastIndexOf('/') + 1)
-	URI uri = new URI(idStr)
-	return uri.path
-}
-
 tasks.withType(Test) {
 	testLogging {
 		events "failed"
@@ -362,13 +240,8 @@ project.afterEvaluate {
 	}
 }
 
-// unit test coverage of the shipped lite flavor, across all modules: koverXmlReportLite
+// unit test coverage of the debug build, across all modules: koverXmlReportDebug
 kover {
-	currentProject {
-		createVariant("lite") {
-			add(["liteDebug"] as String[], false)
-		}
-	}
 	reports {
 		filters {
 			excludes {
