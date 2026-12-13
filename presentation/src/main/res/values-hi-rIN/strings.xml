@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">क्लाउड पहले से ही मौजूद है।</string>
 	<string name="error_activity_not_found">कृपया एक ऐप डाउनलोड करें जो इस फाइल को खोल सकता है।</string>
 	<string name="error_server_not_found">सर्वर नहीं मिला।</string>
-	<string name="error_device_policy_manager_not_found">कृपया अपने डिवाइस की सेटिंग्स खोलें और स्क्रीन लॉक को सेट करें।</string>
 	<string name="error_export_illegal_file_name">फाइल का निर्यात नहीं हो पाया है। फाइल के नाम से विशेष पात्रों को निकाल कर निर्यात करने की कोशिश करें।</string>
 	<string name="error_name_contains_invalid_characters">नाम में विशेष वर्ण नहीं हो सकते।</string>
 	<string name="error_names_contains_invalid_characters">फ़ाइल नामों में विशेष वर्ण नहीं हो सकते हैं।</string>
 	<string name="error_vault_name_contains_invalid_characters">वॉल्ट के नाम में विशेष वर्ण नहीं हो सकते हैं।</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV पासवर्ड को डिक्रिप्ट करने में विफल, कृपया सेटिंग्स में फिर से जोड़ें</string>
 	<string name="error_play_services_not_available">Google Play सेवाएं स्थापित नहीं हैं</string>
-	<string name="error_biometric_auth_aborted">बायोमेट्रिक प्रमाणीकरण निरस्त</string>
 	<string name="error_vault_version_mismatch">%1$s में निर्दिष्ट किया हुआ अनुवाद संख्या %2$s से भिन्न है |</string>
 	<string name="error_vault_key_invalid">%1$s इस %2$s से मेल नहीं खाता |</string>
 	<string name="error_vault_config_loading">वॉल्ट कॉन्फ़िगरेशन लोड करते समय सामान्य त्रुटि</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">ऐसी कोई बकेट नहीं है।</string>
 	<string name="error_masterkey_location_not_supported">व्यक्तिगत मास्टरकी स्थान का सपोर्ट अभीतक उपलब्ध नहीं हैं |</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">स्वागत है</string>
 	<string name="screen_welcome_continue_button">जारी रखें</string>
 	<string name="next">अगला</string>
 	<string name="back">पीछे जाएं</string>
@@ -41,9 +38,6 @@
 	<string name="cloud_names_local_storage">स्थानीय भंडार</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox को निर्यात फ़ाइलों के लिए भंडारण पहुंच की आवश्यकता है</string>
-	<string name="permission_message_upload_file">Voidbox को फाइल अपलोड करने के लिए स्टोरेज एक्सेस की आवश्यकता होती है</string>
-	<string name="permission_message_share_file">Voidbox को फाइलों को साझा करने के लिए स्टोरेज एक्सेस की आवश्यकता होती है</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ने इस स्थान तक पहुँचने की अनुमति खो दी है। अनुमति को पुनर्स्थापित करने के लिए कृपया इस फ़ोल्डर को फिर से चुनें।</string>
 	<string name="snack_bar_action_title_settings">सेटिंग्स</string>
 	<string name="snack_bar_action_title_search">खोज करें</string>
@@ -62,7 +56,6 @@
 	<string name="screen_vault_list_action_create_new_vault">नयी वॉल्ट बनाए</string>
 	<string name="screen_vault_list_action_add_existing_vault">मौजूदा वॉल्ट ऐड करें</string>
 	<string name="screen_vault_list_vault_action_delete">हटाएँ</string>
-	<string name="screen_vault_list_vault_creation_hint">नया तिजोरी बनाने के लिए यहां टैप करें।</string>
 	<string name="screen_vault_list_change_password_successful">पासवर्ड सफलतापूर्वक बदला गया।</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">गुप्त तिजोरी</string>
@@ -83,7 +76,6 @@
 	<string name="screen_file_browser_msg_file_exported">दस्तावेज निर्यात हुआ</string>
 	<string name="screen_file_browser_msg_files_exported">दस्तावेज निर्यात हुए</string>
 	<string name="screen_file_browser_nothing_to_export">निर्यात करने के लिए कुछ भी नहीं</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">डाउनलोड डिरेक्टररी बनाना विफल हुआ |</string>
 	<string name="screen_file_browser_node_action_share">साझा करें</string>
 	<string name="screen_file_browser_node_action_rename">नाम बदलें</string>
 	<string name="screen_file_browser_node_action_edit_text">संपादित करें</string>
@@ -112,7 +104,6 @@
 	<string name="screen_choose_cloud_service_title">क्लाउड सेवा</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">स्थान चुनें |</string>
-	<string name="screen_cloud_connections_no_connections">खाता खोलने के लिए यहाँ दबाएँ |</string>
 	<string name="screen_cloud_error_webdav_not_supported">सर्वर वेबडेव (WebDAV) के साथ अनुरूप नहीं है |</string>
 	<string name="screen_cloud_local_error_no_content_provider">ऐसा कोई फ़ाइल प्रबंधक नहीं मिला जो निर्देशिका खोलने का समर्थन करता हो</string>
 	<!-- ## screen: webdav settings -->
@@ -220,9 +211,6 @@
 	<string name="dialog_vault_not_found_title">तिजोरी %1$s नहीं मिली |</string>
 	<string name="dialog_vault_not_found_message">तिजोरी का नाम बदल दिया गया है, स्थानांतरित कर दिया गया है या हटा दिया गया है। इस वॉल्ट को सूची से हटाएं और आगे बढ़ने के लिए इसे फिर से जोड़ें। अभी हटाएं?</string>
 	<string name="dialog_vault_not_found_positive_button_text">हटाएँ</string>
-	<string name="dialog_existing_file_title">फ़ाइल पहले से ही मौजूद है</string>
-	<string name="dialog_existing_file_positive_button">फ़ाइलो को बदलें</string>
-	<string name="dialog_existing_file_message">\'%1$s\' नाम की फ़ाइल पहले से मौजूद है।</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">मौजूदा फ़ाइलो को छोड़ें</string>
 	<string name="dialog_replace_positive_button_all_files_exist">सभी फ़ाइलो को बदलें</string>
 	<string name="dialog_replace_positive_button_some_files_exist">मौजूदा फ़ाइलें बदलें</string>

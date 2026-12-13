@@ -23,9 +23,6 @@
 	<string name="cloud_names_local_storage">Мясцовае сховішча</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox патрэбны доступ да сховішча, каб экспартаваць файлы</string>
-	<string name="permission_message_upload_file">Voidbox патрэбны доступ да сховішча, каб запампаваць файлы</string>
-	<string name="permission_message_share_file">Voidbox патрэбны доступ да сховішча, каб абагуліць файлы</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ня мае дазволу на доступ да гэтай мясцовасьці. Калі ласка, абяры гэту тэчку яшчэ раз, каб аднавіць дазвол.</string>
 	<string name="snack_bar_action_title_settings">Налады</string>
 	<string name="snack_bar_action_title_search">Шукаць</string>
@@ -44,7 +41,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Стварыць новую скарбніцу</string>
 	<string name="screen_vault_list_action_add_existing_vault">Дадаць існуючую скрабніцу</string>
 	<string name="screen_vault_list_vault_action_delete">Выдаліць</string>
-	<string name="screen_vault_list_vault_creation_hint">Націсні тут, каб стварыць новую скрабніцу</string>
 	<string name="screen_vault_list_change_password_successful">Пароль паспяхова зменены</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Скарбніца</string>
@@ -65,7 +61,6 @@
 	<string name="screen_file_browser_msg_file_exported">Файл экспартаваны</string>
 	<string name="screen_file_browser_msg_files_exported">Файлы экспартаваныя</string>
 	<string name="screen_file_browser_nothing_to_export">Няма чаго экспартаваць</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Не атрымалася стварыць тэчку для спамповак</string>
 	<string name="screen_file_browser_node_action_share">Абагуліць</string>
 	<string name="screen_file_browser_node_action_rename">Пераназваць</string>
 	<string name="screen_file_browser_node_action_edit_text">Рэдагаваць</string>
@@ -93,7 +88,6 @@
 	<string name="screen_choose_cloud_service_title">Воблачны сэрвіс</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Абяры месцазнаходжанне</string>
-	<string name="screen_cloud_connections_no_connections">Пстрыкні тут, каб дадаць месцазнаходжанні</string>
 	<!-- ## screen: webdav settings -->
 	<string name="screen_webdav_settings_url_port_label">URL</string>
 	<string name="screen_webdav_settings_username_label">Імя карыстальніка</string>

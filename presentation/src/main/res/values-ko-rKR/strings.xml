@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">클라우드가 이미 존재합니다.</string>
 	<string name="error_activity_not_found">이 파일을 열 수 있는 애플리케이션을 다운로드하십시오.</string>
 	<string name="error_server_not_found">서버를 찾을 수 없습니다.</string>
-	<string name="error_device_policy_manager_not_found">기기 설정에서 화면 잠금을 직접 설정하십시오</string>
 	<string name="error_export_illegal_file_name">내보내기 실패. 파일명에서 특수문자를 없앤 뒤 다시 내보내기 하십시오.</string>
 	<string name="error_name_contains_invalid_characters">특수문자는 포함할 수 없습니다.</string>
 	<string name="error_names_contains_invalid_characters">파일명에 특수문자를 포함할 수 없습니다.</string>
 	<string name="error_vault_name_contains_invalid_characters">Vault 이름은 특수문자를 포함할 수 없습니다.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV 비밀번호를 복호화하는데 실패했습니다. 다시 설정해주세요.</string>
 	<string name="error_play_services_not_available">Google Play 서비스가 설치되지 않았습니다</string>
-	<string name="error_biometric_auth_aborted">생체 인증 취소됨</string>
 	<string name="error_vault_version_mismatch">%1$s에 기록된 버전이 %2$s에 기록된 버전과 다릅니다</string>
 	<string name="error_vault_key_invalid">%1$s이(가) %2$s와 동일하지 않습니다</string>
 	<string name="error_vault_config_loading">Vault 설정을 불러오는 중 오류 발생</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">해당 버킷을 찾을 수 없습니다.</string>
 	<string name="error_masterkey_location_not_supported">사용자 지정 마스터키 경로는 아직 지원하지 않습니다</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">환영합니다</string>
 	<string name="screen_welcome_notifications_title">알림 받기</string>
 	<string name="screen_welcome_notifications_message">Voidbox가 백그라운드 활동, 자동 업로드 및 기타 중요 이벤트에 대해 안내할 수 있도록 알림을 허용해 주십시오.</string>
 	<string name="screen_welcome_notifications_button">알림 허용하기</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">로컬 저장소</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">파일을 내보내기 위해 저장소 접근 권한이 필요합니다.</string>
-	<string name="permission_message_upload_file">파일을 업로드하기 위해 저장소 접근 권한이 필요합니다.</string>
-	<string name="permission_message_share_file">파일을 공유하기 위해 저장소 접근 권한이 필요합니다.</string>
 	<string name="permission_revoked_re_request_permission">Voidbox에서 이 경로에 접근할 권한을 잃었습니다. 폴더를 선택한 후 권한을 복구해주세요.</string>
 	<string name="snack_bar_action_title_settings">설정</string>
 	<string name="snack_bar_action_title_search">검색</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">새 Vault 생성</string>
 	<string name="screen_vault_list_action_add_existing_vault">기존 Vault 추가</string>
 	<string name="screen_vault_list_vault_action_delete">제거</string>
-	<string name="screen_vault_list_vault_creation_hint">여기를 눌러 새 Vault를 생성하세요</string>
 	<string name="screen_vault_list_change_password_successful">비밀번호 변경 성공</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">파일 내보내기 완료</string>
 	<string name="screen_file_browser_msg_files_exported">파일 내보내기 완료</string>
 	<string name="screen_file_browser_nothing_to_export">내보낼 대상 없음</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">다운로드 디렉터리 생성에 실패하였습니다</string>
 	<string name="screen_file_browser_node_action_share">공유하기</string>
 	<string name="screen_file_browser_node_action_rename">이름 변경</string>
 	<string name="screen_file_browser_node_action_edit_text">수정</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">클라우드 서비스</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">위치 선택</string>
-	<string name="screen_cloud_connections_no_connections">여기를 탭하여 경로 위치 추가</string>
 	<string name="screen_cloud_error_webdav_not_supported">WebDAV가 지원되지 않는 서버입니다</string>
 	<string name="screen_cloud_local_error_no_content_provider">디렉터리를 열 수 있는 파일 관리자를 찾을 수 없습니다</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Vault %1$s을(를) 찾을 수 없음</string>
 	<string name="dialog_vault_not_found_message">이 Vault는 이름이 변경됐거나, 경로가 옮겨졌거나, 삭제되었습니다. 이 Vault를 목록에서 삭제하고 다시 추가하여 계속 진행하십시오. 지금 삭제하시겠습니까?</string>
 	<string name="dialog_vault_not_found_positive_button_text">제거</string>
-	<string name="dialog_existing_file_title">파일이 이미 존재합니다</string>
-	<string name="dialog_existing_file_positive_button">덮어쓰기</string>
-	<string name="dialog_existing_file_message">\'%1$s\' 파일이 이미 존재합니다.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">중복 파일 건너뛰기</string>
 	<string name="dialog_replace_positive_button_all_files_exist">모두 덮어쓰기</string>
 	<string name="dialog_replace_positive_button_some_files_exist">중복 파일 덮어쓰기</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Vault 비밀번호 이전 필요</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">보안 향상을 위해, Vault 비밀번호를 암호화하도록 생체 인증을 두번 해야 합니다. 최신 기술로 Vault 비밀번호를 보호하기 위해서 필수적입니다. 원치 않는다면 저장된 비밀번호는 제거될 것입니다.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">이전</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox에서 로컬 Vault에 접근하기 위해 저장소 접근 권한이 필요합니다.</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox에서 자동으로 사진을 업로드하기 위해 저장소 접근 권한이 필요합니다.</string>
 	<string name="permission_snackbar_notifications">Voidbox는 Vault 상태 표시 등의 이유로 알림 권한이 필요합니다</string>
 	<!-- # error reports -->

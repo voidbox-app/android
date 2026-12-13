@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">La nube ya existe.</string>
 	<string name="error_activity_not_found">Descargue una aplicación que pueda abrir este archivo.</string>
 	<string name="error_server_not_found">Servidor no encontrado.</string>
-	<string name="error_device_policy_manager_not_found">Abra los ajustes de su dispositivo y establezca el bloqueo de pantalla manualmente</string>
 	<string name="error_export_illegal_file_name">Exportación fallida. Intente eliminar los caracteres especiales de los nombres de archivo y vuelva a exportar.</string>
 	<string name="error_name_contains_invalid_characters">No puede contener caracteres especiales.</string>
 	<string name="error_names_contains_invalid_characters">Los nombres de archivo no pueden contener caracteres especiales.</string>
 	<string name="error_vault_name_contains_invalid_characters">El nombre de la bóveda no puede contener caracteres especiales.</string>
 	<string name="error_failed_to_decrypt_webdav_password">No se pudo descifrar la contraseña de WebDAV, vuelva a agregarla en los ajustes</string>
 	<string name="error_play_services_not_available">Los Servicios de Google Play no están instalados</string>
-	<string name="error_biometric_auth_aborted">Autenticación biométrica abortada</string>
 	<string name="error_vault_version_mismatch">La versión especificada en %1$s es diferente de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s no coincide con este %2$s</string>
 	<string name="error_vault_config_loading">Error general al cargar la configuración de la bóveda</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">El bucket no existe</string>
 	<string name="error_masterkey_location_not_supported">Ubicación personalizada Masterkey aún no soportada</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Bienvenido</string>
 	<string name="screen_welcome_continue_button">Continuar</string>
 	<string name="screen_welcome_screen_lock_button">Establecer bloqueo de pantalla</string>
 	<string name="next">Siguiente</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Almacenamiento local</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox necesita acceso al almacenamiento para exportar archivos</string>
-	<string name="permission_message_upload_file">Voidbox necesita acceso al almacenamiento para subir archivos</string>
-	<string name="permission_message_share_file">Voidbox necesita acceso al almacenamiento para compartir archivos</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ha perdido permiso para acceder a esta ubicación. Seleccione esta carpeta de nuevo para restaurar el permiso.</string>
 	<string name="snack_bar_action_title_settings">Configuración</string>
 	<string name="snack_bar_action_title_search">Buscar</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Crear bóveda nueva</string>
 	<string name="screen_vault_list_action_add_existing_vault">Añadir bóveda existente</string>
 	<string name="screen_vault_list_vault_action_delete">Eliminar</string>
-	<string name="screen_vault_list_vault_creation_hint">Pulse aquí para crear una bóveda nueva</string>
 	<string name="screen_vault_list_change_password_successful">Contraseña cambiada con éxito</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Bóveda</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">Archivo exportado</string>
 	<string name="screen_file_browser_msg_files_exported">Archivos exportados</string>
 	<string name="screen_file_browser_nothing_to_export">Nada que exportar</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Error al crear el directorio de descarga</string>
 	<string name="screen_file_browser_node_action_share">Compartir</string>
 	<string name="screen_file_browser_node_action_rename">Renombrar</string>
 	<string name="screen_file_browser_node_action_edit_text">Editar</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Servicio de nube</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Elegir ubicación</string>
-	<string name="screen_cloud_connections_no_connections">Pulse aquí para añadir ubicaciones</string>
 	<string name="screen_cloud_error_webdav_not_supported">El servidor no parece ser compatible con WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">No se encontró ningún administrador de archivos que admita la apertura de directorios</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Bóveda %1$s no encontrada</string>
 	<string name="dialog_vault_not_found_message">La bóveda ha sido renombrada, movida o eliminada. Elimine esta bóveda de la lista y añádala de nuevo para continuar. ¿Eliminar ahora?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Eliminar</string>
-	<string name="dialog_existing_file_title">El archivo ya existe</string>
-	<string name="dialog_existing_file_positive_button">Reemplazar</string>
-	<string name="dialog_existing_file_message">Ya existe un archivo llamado %1$s.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Omitir existentes</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Reemplazar todos</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Reemplazar existentes</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Migración de contraseña de bóveda requerida</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Debido a las mejoras de seguridad, se le pedirá la autenticación biométrica dos veces por cada bóveda para volver a cifrar sus contraseñas de bóveda. Esto es necesario para continuar protegiendo sus contraseñas de bóveda con la última tecnología. Si no desea que esto suceda, se eliminarán las contraseñas almacenadas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox necesita acceso de almacenamiento para usar bóvedas locales</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox necesita acceso de almacenamiento para cargar fotos automáticamente</string>
 	<string name="permission_snackbar_notifications">Voidbox necesita permisos de notificación para mostrar el estado de la bóveda por ejemplo</string>
 	<!-- # error reports -->

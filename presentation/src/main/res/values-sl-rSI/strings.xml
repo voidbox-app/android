@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Ta povezava na oblačno storitev že obstaja.</string>
 	<string name="error_activity_not_found">Prosim naložite aplikacijo, ki lahko odpre to datoteko.</string>
 	<string name="error_server_not_found">Strežnika ni mogoče najti.</string>
-	<string name="error_device_policy_manager_not_found">Prosimo odprite nastavitve vaše naprave in nastavite ročno zaklepanje zaslona</string>
 	<string name="error_export_illegal_file_name">Izvoz ni bil uspešen. Odstranite posebne znake iz imen datotek in poskusite znova.</string>
 	<string name="error_name_contains_invalid_characters">Imena ne smejo vsebovati posebnih znakov.</string>
 	<string name="error_names_contains_invalid_characters">Imena datotek ne smejo vsebovati posebnih znakov.</string>
 	<string name="error_vault_name_contains_invalid_characters">Ime trezorja ne sme vsebovati posebnih znakov.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Dešifriranje WebDAV gesla ni uspelo, prosimo ponovno ga dodajte v nastavitvah</string>
 	<string name="error_play_services_not_available">Storitev Google Play ni naložena</string>
-	<string name="error_biometric_auth_aborted">Biometrična overitev je bila preklicana</string>
 	<string name="error_vault_version_mismatch">Verzija navedena v %1$s je drugačna od verzije v %2$s</string>
 	<string name="error_vault_key_invalid">%1$s se ne ujema s %2$s</string>
 	<string name="error_vault_config_loading">Napaka pri branju nastavitev trezorja</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Ni takšnega bucket-a</string>
 	<string name="error_masterkey_location_not_supported">Poljubna lokacija glavnega ključa še ni podprta</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Dobrodošli</string>
 	<string name="screen_welcome_continue_button">Nadaljuj</string>
 	<string name="next">Naslednji</string>
 	<string name="back">Nazaj</string>
@@ -41,9 +38,6 @@
 	<string name="cloud_names_local_storage">Lokalna shramba</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Za izvoz datotek Voidbox potrebuje dostop do shrambe</string>
-	<string name="permission_message_upload_file">Za nalaganje datotek Voidbox potrebuje dostop do shrambe</string>
-	<string name="permission_message_share_file">Za deljenje datotek Voidbox potrebuje dostop do shrambe</string>
 	<string name="permission_revoked_re_request_permission">Crptomator nima več dovoljena za dostop do te lokacije. Prosim ponovno izberite to mapo da boste ponovno dovolili dostop.</string>
 	<string name="snack_bar_action_title_settings">Nastavitve</string>
 	<string name="snack_bar_action_title_search">Iskanje</string>
@@ -62,7 +56,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Ustvari nov trezor</string>
 	<string name="screen_vault_list_action_add_existing_vault">Dodaj obstoječi trezor</string>
 	<string name="screen_vault_list_vault_action_delete">Odstrani</string>
-	<string name="screen_vault_list_vault_creation_hint">Pritisnite to za ustvarjanje novega trezorja</string>
 	<string name="screen_vault_list_change_password_successful">Geslo je bilo uspešno spremenjeno</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Trezor</string>
@@ -83,7 +76,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datoteka je bila izvožena</string>
 	<string name="screen_file_browser_msg_files_exported">Datoteke so bile izvožene</string>
 	<string name="screen_file_browser_nothing_to_export">Ničesar ni za izvoz</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Ustvarjanje mape za nalaganje ni supelo</string>
 	<string name="screen_file_browser_node_action_share">Deli</string>
 	<string name="screen_file_browser_node_action_rename">Preimenuj</string>
 	<string name="screen_file_browser_node_action_edit_text">Uredi</string>
@@ -112,7 +104,6 @@
 	<string name="screen_choose_cloud_service_title">Storitev v oblaku</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Izberite mesto</string>
-	<string name="screen_cloud_connections_no_connections">Tapnite sem da dodate lokacijo</string>
 	<string name="screen_cloud_error_webdav_not_supported">Strežni ni združljiv z WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Urejevalnik datotek, ki bi lahko odpiral mape ni bil najden</string>
 	<!-- ## screen: webdav settings -->
@@ -218,9 +209,6 @@
 	<string name="dialog_vault_not_found_title">Trezorja %1$s ne najdem</string>
 	<string name="dialog_vault_not_found_message">Trezor je bil preimenovan, premaknjen ali izbrisan. Za nadaljevanje odstranite ta trezor s seznama in ga znova dodajte. Odstranim zdaj?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Odstrani</string>
-	<string name="dialog_existing_file_title">Datoteka že obstaja</string>
-	<string name="dialog_existing_file_positive_button">Zamenjaj</string>
-	<string name="dialog_existing_file_message">Datoteka \'%1$s\' že obstaja.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Preskoči izhod</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Zamenjaj vse</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Zamenjaj obstoječe</string>

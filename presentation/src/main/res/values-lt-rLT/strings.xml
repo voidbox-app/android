@@ -30,7 +30,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Sukurti naują slėptuvę</string>
 	<string name="screen_vault_list_action_add_existing_vault">Pridėti esamą slėptuvę</string>
 	<string name="screen_vault_list_vault_action_delete">Šalinti</string>
-	<string name="screen_vault_list_vault_creation_hint">Bakstelėkite čia norėdami pridėti naują slėptuvę</string>
 	<string name="screen_vault_list_change_password_successful">Slaptažodis sėkmingai pakeistas</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Slėptuvė</string>
@@ -88,8 +87,6 @@
 	<string name="dialog_change_password_msg_new_password_empty">Naujas slaptažodis negali būti tuščias.</string>
 	<!-- Vault not found -->
 	<string name="dialog_vault_not_found_positive_button_text">Šalinti</string>
-	<string name="dialog_existing_file_title">Failas jau yra</string>
-	<string name="dialog_existing_file_positive_button">Pakeisti</string>
 	<string name="dialog_replace_positive_button_single_file_exists">Pakeisti</string>
 	<string name="dialog_replace_title_single_file_exists">Pakeisti failą?</string>
 	<string name="dialog_replace_title_multiple_files_exist">Pakeisti failus?</string>

@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Cloud již existuje.</string>
 	<string name="error_activity_not_found">Stáhněte si prosím aplikaci, která umí otevřít tento soubor.</string>
 	<string name="error_server_not_found">Server nenalezen.</string>
-	<string name="error_device_policy_manager_not_found">Otevřete prosím nastavení zařízení a nastavte zámek obrazovky ručně</string>
 	<string name="error_export_illegal_file_name">Export se nezdařil. Zkuste odstranit speciální znaky z názvů souborů a znovu exportovat.</string>
 	<string name="error_name_contains_invalid_characters">Nesmí obsahovat speciální znaky.</string>
 	<string name="error_names_contains_invalid_characters">Názvy souborů nesmí obsahovat speciální znaky.</string>
 	<string name="error_vault_name_contains_invalid_characters">Název trezoru nemůže obsahovat speciální znaky.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Dešifrování WebDAV hesla se nezdařilo, přidejte jej prosím znovu do nastavení</string>
 	<string name="error_play_services_not_available">Obchod Google Play není nainstalován</string>
-	<string name="error_biometric_auth_aborted">Ověření pomocí otisků prstů selhalo</string>
 	<string name="error_vault_version_mismatch">Verze zadaná v %1$s se liší od verze %2$s</string>
 	<string name="error_vault_key_invalid">%1$s se neshoduje s %2$s</string>
 	<string name="error_vault_config_loading">Obecná chyba při načítání konfigurace trezoru</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Bucket neexistuje</string>
 	<string name="error_masterkey_location_not_supported">Vlastní umístění hlavního klíče ještě není podporováno</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Vítejte</string>
 	<string name="screen_welcome_continue_button">Pokračovat</string>
 	<string name="screen_welcome_screen_lock_button">Nastavit zámek obrazovky</string>
 	<string name="next">Další</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Místní úložiště</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox potřebuje přístup k úložišti pro export souborů</string>
-	<string name="permission_message_upload_file">Voidbox potřebuje přístup k úložišti pro nahrávání souborů</string>
-	<string name="permission_message_share_file">Voidbox potřebuje přístup k úložišti pro sdílení souborů</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ztratil oprávnění pro přístup k tomuto umístění. Prosím vyberte tuto složku znovu pro obnovení oprávnění.</string>
 	<string name="snack_bar_action_title_settings">Nastavení</string>
 	<string name="snack_bar_action_title_search">Vyhledat</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Vytvořit nový trezor</string>
 	<string name="screen_vault_list_action_add_existing_vault">Přidat existující trezor</string>
 	<string name="screen_vault_list_vault_action_delete">Odstranit</string>
-	<string name="screen_vault_list_vault_creation_hint">Klepnutím sem vytvoříte nový trezor</string>
 	<string name="screen_vault_list_change_password_successful">Heslo bylo úspěšně změněno</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Trezor</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Soubor exportován</string>
 	<string name="screen_file_browser_msg_files_exported">Soubory exportovány</string>
 	<string name="screen_file_browser_nothing_to_export">Nic k exportu</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Vytvoření adresáře ke stažení se nezdařilo</string>
 	<string name="screen_file_browser_node_action_share">Sdílet</string>
 	<string name="screen_file_browser_node_action_rename">Přejmenovat</string>
 	<string name="screen_file_browser_node_action_edit_text">Upravit</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Cloudová služba</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Vyberte umístění</string>
-	<string name="screen_cloud_connections_no_connections">Klepnutím sem přidáte umístění</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server není kompatibilní s WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nebyl nalezen žádný správce souborů, který by podporoval otevírání adresářů</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Trezor %1$s nebyl nalezen</string>
 	<string name="dialog_vault_not_found_message">Trezor byl přejmenován, přesunut nebo odstraněn. Odstraňte tento trezor ze seznamu a znovu jej přidejte pro pokračování. Odstranit nyní?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Odstranit</string>
-	<string name="dialog_existing_file_title">Soubor již existuje</string>
-	<string name="dialog_existing_file_positive_button">Nahradit</string>
-	<string name="dialog_existing_file_message">Soubor s názvem \'%1$s\' již existuje.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Přeskočit existující</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Nahradit vše</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Nahradit stávající</string>
@@ -310,7 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Žádné další obrázky k zobrazení&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Údaje o \'%1$s\' byly aktualizovány</string>
 	<string name="dialog_pcloud_credentials_updated">Pokud máte v úmyslu přidat nový účet na pCloud, klepněte na tuto url <a href="https://www.pcloud.com">www.pcloud. om</a>, odhlas jste se z aktuálního účtu a znovu klepněte na \'+\' v této aplikaci pro vytvoření nového cloudového připojení.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox potřebuje přístup k úložišti, aby mohl používat místní trezory</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox potřebuje přístup k úložišti pro automatické nahrávání fotek</string>
 	<string name="permission_snackbar_notifications">Voidbox potřebuje oprávnění k oznámení. Například: zobrazení stavu trezoru</string>
 	<!-- # error reports -->

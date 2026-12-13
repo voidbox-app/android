@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Umiiral na ang cloud na ito.</string>
 	<string name="error_activity_not_found">Magdownload ng app na kayang buksan ang file na ito.</string>
 	<string name="error_server_not_found">Hindi mahanap ang server.</string>
-	<string name="error_device_policy_manager_not_found">Maaaring buksan ang device settings at sariling itakda ang screen lock</string>
 	<string name="error_export_illegal_file_name">Hindi nagtagumpay ang pag export. Subukang alisin ang mga special characters mula sa pangalan nang files at i-export muli.</string>
 	<string name="error_name_contains_invalid_characters">Hindi maaring maglagay ng espesyal na mga karakter.</string>
 	<string name="error_names_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
 	<string name="error_vault_name_contains_invalid_characters">Hindi maaaring lagyan ng espesyal na karakter ang pangalan ng file.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Hindi ma decrypt ang WebDAV password, subukang i-dagdag multi ito sa settings</string>
 	<string name="error_play_services_not_available">Hindi naka-install ang Google Play Services</string>
-	<string name="error_biometric_auth_aborted">Kinansela ang biometric authentication</string>
 	<string name="error_vault_version_mismatch">Ang bersyon na nakasulat sa %1$s ay naiiba sa %2$s</string>
 	<string name="error_vault_key_invalid">%1$s ay naiiba sa %2$s</string>
 	<string name="error_vault_config_loading">Karaniwang kamalian habang nag lo-load ang vault config</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Hindi matagpuan ang bucket na ito</string>
 	<string name="error_masterkey_location_not_supported">Hindi pa suportado ang custom Masterkey location</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Maligayang pagdating</string>
 	<string name="screen_welcome_continue_button">Magpatuloy</string>
 	<string name="screen_welcome_screen_lock_button">Itakda ang lock ng screen</string>
 	<string name="next">Sunod</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Local storage</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Kailangan ng Voidbox ng access sa storage para mag-export ng mga file</string>
-	<string name="permission_message_upload_file">Kailangan ng Voidbox ng access sa storage para mag-upload ng mga file</string>
-	<string name="permission_message_share_file">Kailangan ng Voidbox ng access sa storage para makapagbahagi ng mga file</string>
 	<string name="permission_revoked_re_request_permission">Nawalan ng pahintulot ang Voidbox na i-access ang lokasyong ito. Mangyaring piliin muli ang folder na ito upang maibalik ang pahintulot.</string>
 	<string name="snack_bar_action_title_settings">Settings</string>
 	<string name="snack_bar_action_title_search">Hanapin</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Gumawa ng bagong vault</string>
 	<string name="screen_vault_list_action_add_existing_vault">Magdagdag ng umiiral na vault</string>
 	<string name="screen_vault_list_vault_action_delete">Tanggalin</string>
-	<string name="screen_vault_list_vault_creation_hint">Mag-tap dito para gumawa ng bagong vault</string>
 	<string name="screen_vault_list_change_password_successful">Matagumpay na napalitan ang password</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Na-export na ang file</string>
 	<string name="screen_file_browser_msg_files_exported">Na-export na ang mga files</string>
 	<string name="screen_file_browser_nothing_to_export">Walang mai-export</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Nabigo ang paggawa ng direktoryo sa pag-download</string>
 	<string name="screen_file_browser_node_action_share">Ibahagi</string>
 	<string name="screen_file_browser_node_action_rename">Baguhin ang pangalan</string>
 	<string name="screen_file_browser_node_action_edit_text">I-edit</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Cloud service</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Piliin ang location</string>
-	<string name="screen_cloud_connections_no_connections">Mag-tap dito para magdagdag ng mga lokasyon</string>
 	<string name="screen_cloud_error_webdav_not_supported">Ang server na ito ay mukhang hindi tugma sa WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Walang nakitang file manager na sumusuporta sa pagbubukas ng mga direktoryo</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Hindi nahanap ang Vault %1$s</string>
 	<string name="dialog_vault_not_found_message">Ang vault ay pinalitan ng pangalan, inilipat o tinanggal. Alisin ang vault na ito sa listahan at idagdag itong muli upang magpatuloy. Alisin ngayon?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Tanggalin</string>
-	<string name="dialog_existing_file_title">Mayroon na ng file na ito</string>
-	<string name="dialog_existing_file_positive_button">Palitan</string>
-	<string name="dialog_existing_file_message">Umiiral na ang file na may pangalang \'%1$s\'.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Laktawan ang umiiral</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Palitan lahat</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Palitan ang umiiral</string>
@@ -316,7 +304,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Kinakailangan ang paglipat ng password ng Vault</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Dahil sa mga pagpapahusay sa seguridad, hihilingin sa iyo ang iyong biometric na pagpapatotoo nang dalawang beses para sa bawat vault upang muling i-encrypt ang iyong mga password sa vault. Ito ay kinakailangan upang patuloy na maprotektahan ang iyong mga password sa vault gamit ang pinakabagong teknolohiya. Kung hindi mo gustong mangyari ito, aalisin ang mga nakaimbak na password.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Mag-migrate</string>
-	<string name="permission_snackbar_auth_local_vault">Kailangan ng Voidbox ng access sa storage para magamit ang mga lokal na vault</string>
 	<string name="permission_snackbar_auth_auto_upload">Kailangan ng Voidbox ng access sa storage upang magamit ang awtomatikong pag-upload ng larawan</string>
 	<string name="permission_snackbar_notifications">Ang Voidbox ay nangangailangan ng mga pahintulot sa abiso upang ipakita ang status ng vault halimbawa</string>
 	<!-- # error reports -->

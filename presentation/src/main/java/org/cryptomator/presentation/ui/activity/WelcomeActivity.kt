@@ -160,7 +160,6 @@ class WelcomeActivity : BaseActivity<ActivityWelcomeBinding>(ActivityWelcomeBind
 
 	private fun completeWelcomeFlow() {
 		sharedPreferencesHandler.setWelcomeFlowCompleted()
-		sharedPreferencesHandler.setScreenLockDialogAlreadyShown()
 		openVaultList()
 	}
 

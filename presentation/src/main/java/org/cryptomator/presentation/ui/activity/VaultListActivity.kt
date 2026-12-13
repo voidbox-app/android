@@ -22,8 +22,6 @@ import org.cryptomator.presentation.ui.activity.view.VaultListView
 import org.cryptomator.presentation.ui.bottomsheet.AddVaultBottomSheet
 import org.cryptomator.presentation.ui.bottomsheet.SettingsVaultBottomSheet
 import org.cryptomator.presentation.ui.callback.VaultListCallback
-import org.cryptomator.presentation.ui.dialog.AskForLockScreenDialog
-import org.cryptomator.presentation.ui.dialog.BetaConfirmationDialog
 import org.cryptomator.presentation.ui.dialog.CBCPasswordVaultsMigrationDialog
 import org.cryptomator.presentation.ui.dialog.VaultDeleteConfirmationDialog
 import org.cryptomator.presentation.ui.dialog.VaultRenameDialog
@@ -40,8 +38,6 @@ import com.google.android.material.color.MaterialColors
 class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(ActivityLayoutObscureAwareBinding::inflate), //
 	VaultListView, //
 	VaultListCallback, //
-	AskForLockScreenDialog.Callback, //
-	BetaConfirmationDialog.Callback, //
 	CBCPasswordVaultsMigrationDialog.Callback, //
 	BiometricAuthenticationMigration.Callback {
 
@@ -203,16 +199,8 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 		vaultListPresenter.deleteVault(vaultModel)
 	}
 
-	override fun onAskForLockScreenFinished(setScreenLock: Boolean) {
-		vaultListPresenter.onAskForLockScreenFinished(setScreenLock)
-	}
-
 	private fun vaultListFragment(): VaultListFragment = //
 		getCurrentFragment(R.id.fragment_container) as VaultListFragment
-
-	override fun onAskForBetaConfirmationFinished() {
-		sharedPreferencesHandler.setBetaScreenDialogAlreadyShown(true)
-	}
 
 	override fun onCBCPasswordVaultsMigrationClicked(cbcVaults: List<Vault>) {
 		vaultListPresenter.cBCPasswordVaultsMigrationClicked(cbcVaults)

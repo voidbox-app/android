@@ -7,9 +7,7 @@
 	<string name="error_invalid_passphrase">รหัสผ่านไม่ถูกต้อง</string>
 	<string name="error_vault_has_been_locked">Vault ถูกล็อก</string>
 	<string name="error_server_not_found">ไม่พบเซิฟเวอร์</string>
-	<string name="error_biometric_auth_aborted">การยืนยันตัวตนด้วยไบโอเมตริกซ์ถูกยกเลิก</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">ยินดีต้อนรับ</string>
 	<string name="screen_welcome_continue_button">ดำเนินการต่อ</string>
 	<string name="screen_welcome_screen_lock_button">ตั้งค่าการล็อกหน้าจอ</string>
 	<string name="next">ถัดไป</string>
@@ -138,8 +136,6 @@
 	<string name="dialog_change_password">เปลี่ยนรหัสผ่าน</string>
 	<!-- Vault not found -->
 	<string name="dialog_vault_not_found_positive_button_text">ลบ</string>
-	<string name="dialog_existing_file_title">มีไฟล์อยู่แล้ว</string>
-	<string name="dialog_existing_file_positive_button">แทนที่</string>
 	<string name="dialog_replace_positive_button_all_files_exist">แทนที่ทั้งหมด</string>
 	<string name="dialog_replace_positive_button_some_files_exist">แทนที่ที่มีอยู่</string>
 	<string name="dialog_replace_positive_button_single_file_exists">แทนที่</string>

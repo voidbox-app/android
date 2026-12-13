@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Núvol ja existent.</string>
 	<string name="error_activity_not_found">Descarregueu un aplicació que pugui obrir aquest fitxer.</string>
 	<string name="error_server_not_found">No s\'ha trobat el servidor.</string>
-	<string name="error_device_policy_manager_not_found">Si us plau, aneu a la configuració del dispositiu i establiu el bloqueig de la pantalla manualment</string>
 	<string name="error_export_illegal_file_name">Ha fallat l\'exportació. Proveu a eliminar caràcters especials dels noms dels fitxers i torneu a exportar.</string>
 	<string name="error_name_contains_invalid_characters">No pot tenir caràcters especials.</string>
 	<string name="error_names_contains_invalid_characters">Els noms dels fitxers no poden tenir caràcters especials.</string>
 	<string name="error_vault_name_contains_invalid_characters">El nom de la caixa forta no pot tenir caràcters especials.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Error desxifrant la contrasenya WebDAV, torneu a afegir-la a la configuració</string>
 	<string name="error_play_services_not_available">Serveis de Google Play no instal·lats</string>
-	<string name="error_biometric_auth_aborted">Autenticació biomètrica avortada</string>
 	<string name="error_vault_version_mismatch">La versió especificada a %1$s és diferent a la de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s no coincideix amb aquest %2$s</string>
 	<string name="error_vault_config_loading">Error general carregant la configuració de la caixa forta</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">No existeix el cubell</string>
 	<string name="error_masterkey_location_not_supported">Encara no es permet la ubicació personalitzada de la clau mestra</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Us donem la benvinguda</string>
 	<string name="screen_welcome_continue_button">Continua</string>
 	<string name="screen_welcome_screen_lock_button">Bloqueig de pantalla establert</string>
 	<string name="next">Següent</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Emmagatzematge local</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox necessita accés a l\'emmagatzematge per a exportar fitxers</string>
-	<string name="permission_message_upload_file">Voidbox necessita accés a l\'emmagatzematge per a carregar fitxers</string>
-	<string name="permission_message_share_file">Voidbox necessita accés a l\'emmagatzematge per a compartir fitxers</string>
 	<string name="permission_revoked_re_request_permission">Voidbox ja no té permisos per accedir a aquesta ubicació. Selecciona novament la carpeta per a restaurar els permisos.</string>
 	<string name="snack_bar_action_title_settings">Configuració</string>
 	<string name="snack_bar_action_title_search">Cercar</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Crea una caixa forta nova</string>
 	<string name="screen_vault_list_action_add_existing_vault">Afegeix una caixa forta existent</string>
 	<string name="screen_vault_list_vault_action_delete">Elimina</string>
-	<string name="screen_vault_list_vault_creation_hint">Cliqueu aquí per crear una nova caixa forta</string>
 	<string name="screen_vault_list_change_password_successful">La contrasenya s\'han canviat correctament</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Caixa forta</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Fitxer exportat</string>
 	<string name="screen_file_browser_msg_files_exported">Fitxers exportats</string>
 	<string name="screen_file_browser_nothing_to_export">No hi ha res a exportar</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">La creació del directori de baixades ha fallat</string>
 	<string name="screen_file_browser_node_action_share">Comparteix</string>
 	<string name="screen_file_browser_node_action_rename">Canvia el nom</string>
 	<string name="screen_file_browser_node_action_edit_text">Editar</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Servei al núvol</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Trieu una destinació</string>
-	<string name="screen_cloud_connections_no_connections">Cliqueu aquí per afegir localitzacions</string>
 	<string name="screen_cloud_error_webdav_not_supported">El servidor no sembla que sigui compatible amb WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">No s\'ha trobat cap gestor de fitxers que suporte l\'obertura de directoris/carpetes</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">No s\'ha trobat la caixa forta %1$s</string>
 	<string name="dialog_vault_not_found_message">La caixa forta ha canviat de nom, s\'ha mogut o s\'ha esborrat. Elimina aquesta caixa forta de la llista i torna-la a afegir per a continuar. Vols eliminar-la ara?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Elimina</string>
-	<string name="dialog_existing_file_title">El fitxer ja existeix</string>
-	<string name="dialog_existing_file_positive_button">Substitueix</string>
-	<string name="dialog_existing_file_message">Ja existeix un fitxer anomenat \'%1$s\'.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Omet els existents</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Substitueix-ho tot</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Substitueix els existents</string>
@@ -314,7 +302,6 @@
 	<string name="dialog_pcloud_credentials_updated_title">Credencials de \'%1$s\' actualitzades</string>
 	<string name="dialog_pcloud_credentials_updated">Si teníeu la intenció d\'afegir un compte de pCloud nou, toqueu aquest URL <a href="https://www.pcloud.com">www.pcloud.com</a>, tanqueu la sessió del compte actual i torneu a tocar el \"+\" d\'aquesta aplicació per crear una nova connexió al núvol.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migra</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox necessita accés a l\'emmagatzematge per a fer servir caixes fortes locals</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox necessita accés a l\'emmagatzematge per a la pujada de fotos automàtica</string>
 	<string name="permission_snackbar_notifications">Voidbox necessita permís de notificacions per poder informar del seu estat, per exemple</string>
 	<!-- # error reports -->

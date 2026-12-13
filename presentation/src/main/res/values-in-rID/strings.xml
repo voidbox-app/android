@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Cloud sudah ada.</string>
 	<string name="error_activity_not_found">Silakan unduh aplikasi yang dapat membuka berkas ini.</string>
 	<string name="error_server_not_found">Server tidak ditemukan.</string>
-	<string name="error_device_policy_manager_not_found">Silakan buka pengaturan perangkat Anda dan atur kunci layar dengan tangan</string>
 	<string name="error_export_illegal_file_name">Ekspor gagal. Coba hapus karakter khusus dari nama berkas dan ekspor lagi.</string>
 	<string name="error_name_contains_invalid_characters">Tidak boleh mengandung karakter khusus.</string>
 	<string name="error_names_contains_invalid_characters">Nama berkas tidak boleh mengandung karakter khusus.</string>
 	<string name="error_vault_name_contains_invalid_characters">Nama brankas tidak boleh mengandung karakter khusus.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Gagal mendekripsi kata sandi WebDAV, harap tambahkan kembali di pengaturan</string>
 	<string name="error_play_services_not_available">Google Play Services belum terpasang</string>
-	<string name="error_biometric_auth_aborted">Autentikasi biometrik digugurkan</string>
 	<string name="error_vault_version_mismatch">Versi yang ditentukan di %1$s berbeda dengan %2$s</string>
 	<string name="error_vault_key_invalid">%1$s tidak cocok dengan %2$s ini</string>
 	<string name="error_vault_config_loading">Kesalahan umum saat memuat konfigurasi brankas</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Bucket tidak ada</string>
 	<string name="error_masterkey_location_not_supported">Lokasi Kunci utama belum didukung</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Selamat Datang</string>
 	<string name="screen_welcome_continue_button">Lanjut</string>
 	<string name="screen_welcome_screen_lock_button">Atur kunci layar</string>
 	<string name="next">Lanjut</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Penyimpanan lokal</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox membutuhkan akses penyimpanan untuk mengekspor berkas</string>
-	<string name="permission_message_upload_file">Voidbox membutuhkan akses penyimpanan untuk mengunggah berkas</string>
-	<string name="permission_message_share_file">Voidbox membutuhkan akses penyimpanan untuk membagikan berkas</string>
 	<string name="permission_revoked_re_request_permission">Voidbox telah kehilangan izin untuk mengakses lokasi ini. Harap pilih folder ini lagi untuk memulihkan izin.</string>
 	<string name="snack_bar_action_title_settings">Pengaturan</string>
 	<string name="snack_bar_action_title_search">Cari</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Buat vault baru</string>
 	<string name="screen_vault_list_action_add_existing_vault">Tambahkan vault yang sudah ada</string>
 	<string name="screen_vault_list_vault_action_delete">Hapus</string>
-	<string name="screen_vault_list_vault_creation_hint">Ketuk disini untuk membuat vault baru</string>
 	<string name="screen_vault_list_change_password_successful">Kasa Sandi berhasil diubah</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
@@ -85,7 +78,6 @@
 	<string name="screen_file_browser_msg_file_exported">File diekspor</string>
 	<string name="screen_file_browser_msg_files_exported">File diekspor</string>
 	<string name="screen_file_browser_nothing_to_export">Tidak ada yang diekspor</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Gagal membuat direktori unduhan</string>
 	<string name="screen_file_browser_node_action_share">Bagikan</string>
 	<string name="screen_file_browser_node_action_rename">Ganti nama</string>
 	<string name="screen_file_browser_node_action_edit_text">Ubah</string>
@@ -114,7 +106,6 @@
 	<string name="screen_choose_cloud_service_title">Layanan Cloud</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Pilih lokasi</string>
-	<string name="screen_cloud_connections_no_connections">Ketuk disini untuk menambahkan lokasi</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server tampaknya tidak kompatibel dengan WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Tidak ditemukan file manager yang dapat membuka direktori ini</string>
 	<!-- ## screen: webdav settings -->
@@ -222,9 +213,6 @@
 	<string name="dialog_vault_not_found_title">Vault %1$s tidak ditemukan</string>
 	<string name="dialog_vault_not_found_message">Vault telah diganti namanya, dipindahkan, atau dihapus. Hapus vauly ini dari daftar dan tambahkan lagi untuk melanjutkan. Hapus sekarang?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Hapus</string>
-	<string name="dialog_existing_file_title">File sudah ada</string>
-	<string name="dialog_existing_file_positive_button">Menimpa</string>
-	<string name="dialog_existing_file_message">File dengan nama \'%1$s\' sudah ada.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Lewati yang sudah ada</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Menimpa semua</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Menimpa yang sudah ada</string>
@@ -317,7 +305,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Diperlukan migrasi kata sandi vault</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Untuk peningkatan keamanan, Anda akan diminta melakukan autentikasi biometrik dua kali untuk tiap brangkas guna mengenkripsi ulang kata sandi brangkas Anda. Hal ini diperlukan guna melindungi kata sandi brangkas Anda dengan teknologi terkini. Jika Anda tidak ingin hal ini terjadi, kata sandi yang tersimpan akan dihapus.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrasi</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox membutuhkan akses penyimpanan untuk menggunakan vault lokal</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox membutuhkan akses penyimpanan untuk menggunakan unggahan foto otomatis</string>
 	<string name="permission_snackbar_notifications">Voidbox perlu izin pemberitahuan untuk menampilkan status brankas, misalnya</string>
 	<!-- # error reports -->

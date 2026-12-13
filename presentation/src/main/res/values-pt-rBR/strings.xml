@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">O provedor de nuvem já existe.</string>
 	<string name="error_activity_not_found">Baixe um aplicativo que consiga abrir esse arquivo.</string>
 	<string name="error_server_not_found">Servidor não encontrado.</string>
-	<string name="error_device_policy_manager_not_found">Abra as configurações do dispositivo e defina o bloqueio de tela manualmente</string>
 	<string name="error_export_illegal_file_name">Falha ao exportar. Tente remover os caracteres especiais dos nomes de arquivo e exporte novamente.</string>
 	<string name="error_name_contains_invalid_characters">Não pode conter caracteres especiais.</string>
 	<string name="error_names_contains_invalid_characters">Os nomes de arquivo não podem conter caracteres especiais.</string>
 	<string name="error_vault_name_contains_invalid_characters">O nome do cofre não pode conter caracteres especiais.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Falha ao descriptografar a senha WebDAV. Adicione-a novamente nas configurações</string>
 	<string name="error_play_services_not_available">Serviços da Google Play não instalados</string>
-	<string name="error_biometric_auth_aborted">Autenticação biométrica cancelada</string>
 	<string name="error_vault_version_mismatch">A versão especificada em %1$s é diferente de %2$s</string>
 	<string name="error_vault_key_invalid">%1$s é diferente de %2$s</string>
 	<string name="error_vault_config_loading">Ocorreu um erro ao carregar a configuração do cofre</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Nenhum bucket encontrado</string>
 	<string name="error_masterkey_location_not_supported">O local da Masterkey personalizada ainda não é suportada</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Bem-vindo(a)</string>
 	<string name="screen_welcome_notifications_title">Manter-se notificado</string>
 	<string name="screen_welcome_notifications_message">Permita as notificações para que o Voidbox consiga informar a você sobre as atividades em segundo plano, envios automáticos ou outros eventos importantes.</string>
 	<string name="screen_welcome_notifications_button">Permitir notificações</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Armazenamento local</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">O Voidbox precisa de permissão de acesso ao armazenamento para exportar arquivos</string>
-	<string name="permission_message_upload_file">O Voidbox precisa de permissão de acesso ao armazenamento para enviar arquivos</string>
-	<string name="permission_message_share_file">O Voidbox precisa de permissão de acesso ao armazenamento para compartilhar arquivos</string>
 	<string name="permission_revoked_re_request_permission">O Voidbox perdeu a permissão para acessar este local. Selecione esta pasta novamente para restaurar a permissão.</string>
 	<string name="snack_bar_action_title_settings">Configurações</string>
 	<string name="snack_bar_action_title_search">Buscar</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Criar novo cofre</string>
 	<string name="screen_vault_list_action_add_existing_vault">Adicionar ao cofre existente</string>
 	<string name="screen_vault_list_vault_action_delete">Remover</string>
-	<string name="screen_vault_list_vault_creation_hint">Toque aqui para criar um cofre</string>
 	<string name="screen_vault_list_change_password_successful">Senha alterada com sucesso</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Cofre</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Arquivo exportado</string>
 	<string name="screen_file_browser_msg_files_exported">Arquivos exportados</string>
 	<string name="screen_file_browser_nothing_to_export">Nada para exportar</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Falha ao criar diretório de download</string>
 	<string name="screen_file_browser_node_action_share">Compartilhar</string>
 	<string name="screen_file_browser_node_action_rename">Renomear</string>
 	<string name="screen_file_browser_node_action_edit_text">Editar</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Serviço de nuvem</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Escolha um local</string>
-	<string name="screen_cloud_connections_no_connections">Toque aqui para adicionar novos locais</string>
 	<string name="screen_cloud_error_webdav_not_supported">O servidor não parece ser compatível com WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Nenhum gerenciador de arquivos encontrado que seja compatível para abrir os diretórios</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Cofre %1$s não encontrado</string>
 	<string name="dialog_vault_not_found_message">O cofre pode ter sido renomeado, movido ou apagado. Remova-o da lista e adicione ele novamente para prosseguir. Remover agora?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Remover</string>
-	<string name="dialog_existing_file_title">O arquivo já existe</string>
-	<string name="dialog_existing_file_positive_button">Substituir</string>
-	<string name="dialog_existing_file_message">Já existe um arquivo chamado \"%1$s\".</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Pular existente</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Substituir todos</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Substituir existente</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Requer migração da senha do cofre</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Devido a melhorias na segurança, você será solicitado a fornecer sua autenticação biométrica duas vezes para cada cofre para criptografar novamente suas senhas. Isso é necessário para continuar protegendo suas senhas de cofre com a tecnologia mais recente. Se você não quiser que isso aconteça, as senhas armazenadas serão removidas.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrar</string>
-	<string name="permission_snackbar_auth_local_vault">O Voidbox precisa de permissão de acesso ao armazenamento para usar os cofres locais</string>
 	<string name="permission_snackbar_auth_auto_upload">O Voidbox precisa de permissão de acesso ao armazenamento para usar o envio automático de fotos</string>
 	<string name="permission_snackbar_notifications">O Voidbox precisa de permissões para notificar o estado dos cofres, por exemplo.</string>
 	<!-- # error reports -->

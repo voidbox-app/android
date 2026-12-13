@@ -140,9 +140,6 @@
 	<string name="dialog_vault_not_found_title">వాల్ట్ %1$s కనుగొనబడలేదు</string>
 	<string name="dialog_vault_not_found_message">ఖజానా పేరు మార్చబడింది, తరలించబడింది లేదా తొలగించబడింది. జాబితా నుండి ఈ ఖజానాను తీసివేసి, కొనసాగించడానికి దాన్ని మళ్లీ జోడించండి. ఇప్పుడు తీసివేయాలా?</string>
 	<string name="dialog_vault_not_found_positive_button_text">తొలగించు</string>
-	<string name="dialog_existing_file_title">ఫైల్ ఇప్పటికే ఉంది</string>
-	<string name="dialog_existing_file_positive_button">భర్తీ చేయండి</string>
-	<string name="dialog_existing_file_message">\'%1$s\' పేరుతో ఫైల్ ఇప్పటికే ఉంది.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">ఉనికిని దాటవేయి</string>
 	<string name="dialog_replace_positive_button_all_files_exist">అన్నింటినీ భర్తీ చేయండి</string>
 	<string name="dialog_replace_positive_button_some_files_exist">ఇప్పటికే ఉన్న వాటిని భర్తీ చేయండి</string>

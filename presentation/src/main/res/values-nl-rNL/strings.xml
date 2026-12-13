@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Cloud bestaat reeds.</string>
 	<string name="error_activity_not_found">Download een app die dit bestand kan openen.</string>
 	<string name="error_server_not_found">Server niet gevonden.</string>
-	<string name="error_device_policy_manager_not_found">Open de instellingen van uw apparaat en stel de schermvergrendeling met de hand in</string>
 	<string name="error_export_illegal_file_name">Exporteren is mislukt. Verwijder speciale tekens uit de bestandsnamen en probeer opnieuw.</string>
 	<string name="error_name_contains_invalid_characters">Kan geen speciale tekens bevatten.</string>
 	<string name="error_names_contains_invalid_characters">Bestandsnamen mogen geen speciale tekens bevatten.</string>
 	<string name="error_vault_name_contains_invalid_characters">Kluisnaam mag geen speciale tekens bevatten.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Fout bij het decoderen van WebDAV wachtwoord, voeg dit opnieuw toe in de instellingen</string>
 	<string name="error_play_services_not_available">Google Play Services niet geïnstalleerd</string>
-	<string name="error_biometric_auth_aborted">Biometrische authenticatie geannuleerd</string>
 	<string name="error_vault_version_mismatch">Versie gespecificeerd in %1$s is anders dan %2$s</string>
 	<string name="error_vault_key_invalid">%1$s komt niet overeen met deze %2$s</string>
 	<string name="error_vault_config_loading">Algemene fout tijdens het laden van de kluisconfiguratie</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Deze bucket is niet gevonden</string>
 	<string name="error_masterkey_location_not_supported">Aangepaste Masterkey locatie nog niet ondersteund</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Welkom</string>
 	<string name="screen_welcome_notifications_title">Blijf op de hoogte</string>
 	<string name="screen_welcome_notifications_message">Sta meldingen toe, zodat Voidbox je kan informeren over activiteiten op de achtergrond, automatische uploads f andere belangrijke gebeurtenissen.</string>
 	<string name="screen_welcome_notifications_button">Sta meldingen toe</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Lokale opslag</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox heeft toegang tot opslag nodig om bestanden te exporteren</string>
-	<string name="permission_message_upload_file">Voidbox heeft toegang tot opslag nodig om bestanden te uploaden</string>
-	<string name="permission_message_share_file">Voidbox heeft toegang tot opslag nodig om bestanden te delen</string>
 	<string name="permission_revoked_re_request_permission">Voidbox heeft geen toegang meer tot deze locatie. Selecteer de map opnieuw om de toegangsrechten te herstellen.</string>
 	<string name="snack_bar_action_title_settings">Instellingen</string>
 	<string name="snack_bar_action_title_search">Zoeken</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Nieuwe kluis aanmaken</string>
 	<string name="screen_vault_list_action_add_existing_vault">Bestaande kluis toevoegen</string>
 	<string name="screen_vault_list_vault_action_delete">Verwijderen</string>
-	<string name="screen_vault_list_vault_creation_hint">Klik hier om een nieuwe kluis aan te maken</string>
 	<string name="screen_vault_list_change_password_successful">Wachtwoord succesvol gewijzigd</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Kluis</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Bestand geëxporteerd</string>
 	<string name="screen_file_browser_msg_files_exported">Geëxporteerde bestanden</string>
 	<string name="screen_file_browser_nothing_to_export">Niets te exporteren</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Aanmaken download map mislukt</string>
 	<string name="screen_file_browser_node_action_share">Delen</string>
 	<string name="screen_file_browser_node_action_rename">Wijzig naam</string>
 	<string name="screen_file_browser_node_action_edit_text">Bewerken</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Cloud service</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Kies een locatie</string>
-	<string name="screen_cloud_connections_no_connections">Klik hier om locaties toe te voegen</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server lijkt niet WebDAV compatibel te zijn</string>
 	<string name="screen_cloud_local_error_no_content_provider">Geen bestandsbeheerder gevonden die het openen van mappen ondersteunt</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Kluis %1$s niet gevonden</string>
 	<string name="dialog_vault_not_found_message">De kluis is hernoemd, verplaatst of verwijderd. Verwijder deze kluis uit de lijst en voeg opnieuw toe om verder te gaan. Nu verwijderen?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Verwijderen</string>
-	<string name="dialog_existing_file_title">Bestand bestaat al</string>
-	<string name="dialog_existing_file_positive_button">Vervangen</string>
-	<string name="dialog_existing_file_message">Een bestand met de naam \'%1$s\' bestaat al.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Bestaande overslaan</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Vervang alles</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Vervang bestaande</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Migratie van kluis wachtwoord is vereist</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Als gevolg van verbeteringen in veiligheid vragen we u per kluis tweemaal om uw biometrische authenticatie om deze te versleutelen. Dit is nodig om je wachtwoorden met de nieuwste technologie te blijven beschermen. Indien je dit niet wilt, worden de opgeslagen wachtwoorden verwijderd.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migreren</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox heeft toegang tot opslag nodig om lokale kluizen te kunnen gebruiken</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox heeft toegang tot opslag nodig om automatisch uploaden van foto\'s te kunnen gebruiken</string>
 	<string name="permission_snackbar_notifications">Voidbox heeft notificatie toegang nodig om een voorbeeld van de kluis status weer te geven</string>
 	<!-- # error reports -->

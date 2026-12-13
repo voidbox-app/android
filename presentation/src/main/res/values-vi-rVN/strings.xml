@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Đám mây đã tồn tại.</string>
 	<string name="error_activity_not_found">Hãy tải ứng dụng có thể mở được tệp tin này.</string>
 	<string name="error_server_not_found">Không tìm thấy máy chủ.</string>
-	<string name="error_device_policy_manager_not_found">Vui lòng mở cài đặt thiết bị của bạn và đặt khóa màn hình bằng tay</string>
 	<string name="error_export_illegal_file_name">Không xuất được. Cố gắng xóa các ký tự đặc biệt khỏi tên tệp và xuất lại.</string>
 	<string name="error_name_contains_invalid_characters">Không được chứa kí tự đặc biệt.</string>
 	<string name="error_names_contains_invalid_characters">Tên tệp tin không thể chứa ký tự đặc biệt.</string>
 	<string name="error_vault_name_contains_invalid_characters">Tên vault không được chứa các ký tự đặc biệt.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Giải mã mật khẩu WebDAV thất bại, vui lòng thêm lại vào cài đặt</string>
 	<string name="error_play_services_not_available">Dịch vụ Google Play chưa được cài đặt</string>
-	<string name="error_biometric_auth_aborted">Xác thực sinh trắc học bị huỷ bỏ</string>
 	<string name="error_vault_version_mismatch">Phiên bản được chỉ định trong %1$s khác với %2$s</string>
 	<string name="error_vault_key_invalid">%1$s không khớp với %2$s</string>
 	<string name="error_vault_config_loading">Lỗi không rõ khi tải cấu hình vault</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Không có vùng lưu trữ như vậy</string>
 	<string name="error_masterkey_location_not_supported">Vị trí tùy chọn của Khoá Chính chưa được hỗ trợ</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Chào mừng</string>
 	<string name="screen_welcome_continue_button">Tiếp tục</string>
 	<string name="screen_welcome_screen_lock_button">Đặt khoá màn hình</string>
 	<string name="next">Tiếp</string>
@@ -42,9 +39,6 @@
 	<string name="cloud_names_local_storage">Bộ nhớ cục bộ</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox cần truy cập nơi lưu trữ để xuất tệp</string>
-	<string name="permission_message_upload_file">Voidbox cần quyền truy cập nơi lưu trữ để tải tệp lên</string>
-	<string name="permission_message_share_file">Voidbox cần quyền truy cập bộ nhớ chia sẻ tệp</string>
 	<string name="permission_revoked_re_request_permission">Voidbox đã mất quyền truy cập vào vị trí này. Vui lòng chọn lại thư mục này để khôi phục quyền.</string>
 	<string name="snack_bar_action_title_settings">Các cài đặt</string>
 	<string name="snack_bar_action_title_search">Tìm kiếm</string>
@@ -63,7 +57,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Tạo vault mới</string>
 	<string name="screen_vault_list_action_add_existing_vault">Thêm vault hiện có</string>
 	<string name="screen_vault_list_vault_action_delete">Xóa</string>
-	<string name="screen_vault_list_vault_creation_hint">Nhấn vào đây để tạo một vault mới</string>
 	<string name="screen_vault_list_change_password_successful">Thay đổi mật khẩu thành công</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>
@@ -84,7 +77,6 @@
 	<string name="screen_file_browser_msg_file_exported">Đã xuất tệp</string>
 	<string name="screen_file_browser_msg_files_exported">Đã xuất tệp</string>
 	<string name="screen_file_browser_nothing_to_export">Không có gì để xuất</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Tạo thư mục tải xuống thất bại</string>
 	<string name="screen_file_browser_node_action_share">Chia sẻ</string>
 	<string name="screen_file_browser_node_action_rename">Đổi tên</string>
 	<string name="screen_file_browser_node_action_edit_text">Chỉnh sửa</string>
@@ -113,7 +105,6 @@
 	<string name="screen_choose_cloud_service_title">Dịch vụ đám mây</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Chọn vị trí</string>
-	<string name="screen_cloud_connections_no_connections">Nhấn vào đây để thêm vị trí</string>
 	<string name="screen_cloud_error_webdav_not_supported">Máy chủ dường như không tương thích với WebDAV</string>
 	<string name="screen_cloud_local_error_no_content_provider">Không tìm thấy trình quản lý tệp nào hỗ trợ mở thư mục</string>
 	<!-- ## screen: webdav settings -->
@@ -221,9 +212,6 @@
 	<string name="dialog_vault_not_found_title">Không tìm thấy vault %1$s</string>
 	<string name="dialog_vault_not_found_message">Vault đã bị đổi tên, di chuyển hoặc xoá. Xoá vault này khỏi danh sách và thêm lại để tiếp tục. Xoá ngay bây giờ?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Xóa</string>
-	<string name="dialog_existing_file_title">Tệp tin đã tồn tại</string>
-	<string name="dialog_existing_file_positive_button">Thay thế</string>
-	<string name="dialog_existing_file_message">Tệp có tên \'%1$s\' đã tồn tại.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Bỏ qua đã tồn tại</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Thay thế tất cả</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Thay thế hiện có</string>
@@ -310,7 +298,6 @@
 	<string name="dialog_no_more_images_to_display">Không còn hình ảnh để hiển thị&#8230;</string>
 	<string name="dialog_pcloud_credentials_updated_title">Đã cập nhật thông tin xác thực của \'%1$s\'</string>
 	<string name="dialog_pcloud_credentials_updated">Nếu bạn định thêm tài khoản pCloud mới, hãy nhấn vào url này <a href="https://www.pcloud.com">www.pcloud.com</a>, đăng xuất khỏi tài khoản hiện tại và nhấn lại vào \'+\' trong ứng dụng này để tạo kết nối đám mây mới.</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox cần quyền truy cập bộ nhớ để sử dụng vault cục bộ</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox cần quyền truy cập bộ nhớ để sử dụng tính năng tự động tải ảnh lên</string>
 	<string name="permission_snackbar_notifications">Voidbox cần quyền thông báo để hiển thị trạng thái vault chẳng hạn</string>
 	<!-- # error reports -->

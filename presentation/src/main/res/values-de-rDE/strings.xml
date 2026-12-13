@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Cloud existiert bereits.</string>
 	<string name="error_activity_not_found">Bitte installiere eine App, die diesen Dateityp unterstützt.</string>
 	<string name="error_server_not_found">Server nicht gefunden.</string>
-	<string name="error_device_policy_manager_not_found">Bitte öffne die Einstellungen deines Geräts und stelle die Bildschirmsperre von Hand ein</string>
 	<string name="error_export_illegal_file_name">Export fehlgeschlagen. Versuche, Sonderzeichen aus den Dateinamen zu entfernen und erneut zu exportieren.</string>
 	<string name="error_name_contains_invalid_characters">Keine Sonderzeichen möglich.</string>
 	<string name="error_names_contains_invalid_characters">Dateinamen können keine Sonderzeichen enthalten.</string>
 	<string name="error_vault_name_contains_invalid_characters">Tresorname kann keine Sonderzeichen enthalten.</string>
 	<string name="error_failed_to_decrypt_webdav_password">Beim Entschlüsseln des WebDAV-Passworts trat ein Fehler auf. Bitte lege es in den Einstellungen erneut fest.</string>
 	<string name="error_play_services_not_available">Google-Play-Dienste nicht installiert</string>
-	<string name="error_biometric_auth_aborted">Biometrischer Login abgebrochen</string>
 	<string name="error_vault_version_mismatch">Die in %1$s angegebene Version ist nicht identisch mit der Version in %2$s</string>
 	<string name="error_vault_key_invalid">%1$s stimmt nicht mit %2$s überein</string>
 	<string name="error_vault_config_loading">Allgemeiner Fehler beim Laden der Tresorkonfiguration</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Bucket existiert nicht</string>
 	<string name="error_masterkey_location_not_supported">Benutzerdefinierter Ort der Masterkey-Datei wird noch nicht unterstützt</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Willkommen</string>
 	<string name="screen_welcome_notifications_title">Bleib informiert</string>
 	<string name="screen_welcome_notifications_message">Erlaube Benachrichtigungen, damit Voidbox dich über Hintergrundaktivitäten, automatische Uploads oder andere wichtige Ereignisse informieren kann.</string>
 	<string name="screen_welcome_notifications_button">Benachrichtigungen erlauben</string>
@@ -47,9 +44,6 @@
 	<string name="cloud_names_local_storage">Lokaler Speicher</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Zum Exportieren von Dateien benötigt Voidbox Speicherzugriff</string>
-	<string name="permission_message_upload_file">Zum Hochladen von Dateien benötigt Voidbox Speicherzugriff</string>
-	<string name="permission_message_share_file">Zum Teilen von Dateien benötigt Voidbox Speicherzugriff</string>
 	<string name="permission_revoked_re_request_permission">Voidbox hat die Berechtigung zum Zugriff auf diesen Ort verloren. Bitte wähle diesen Ordner erneut aus, um die Berechtigung wiederherzustellen.</string>
 	<string name="snack_bar_action_title_settings">Einstellungen</string>
 	<string name="snack_bar_action_title_search">Suche</string>
@@ -68,7 +62,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Neuen Tresor anlegen</string>
 	<string name="screen_vault_list_action_add_existing_vault">Bestehenden Tresor hinzufügen</string>
 	<string name="screen_vault_list_vault_action_delete">Entfernen</string>
-	<string name="screen_vault_list_vault_creation_hint">Hier antippen, um einen neuen Tresor zu erstellen</string>
 	<string name="screen_vault_list_change_password_successful">Passwort wurde erfolgreich geändert</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Tresor</string>
@@ -90,7 +83,6 @@
 	<string name="screen_file_browser_msg_file_exported">Datei exportiert</string>
 	<string name="screen_file_browser_msg_files_exported">Dateien exportiert</string>
 	<string name="screen_file_browser_nothing_to_export">Nichts zum exportieren</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">Download-Verzeichnis konnte nicht erstellt werden</string>
 	<string name="screen_file_browser_node_action_share">Teilen</string>
 	<string name="screen_file_browser_node_action_rename">Umbenennen</string>
 	<string name="screen_file_browser_node_action_edit_text">Bearbeiten</string>
@@ -119,7 +111,6 @@
 	<string name="screen_choose_cloud_service_title">Cloud-Dienst</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Ort auswählen</string>
-	<string name="screen_cloud_connections_no_connections">Hier antippen, um neue Orte hinzufügen</string>
 	<string name="screen_cloud_error_webdav_not_supported">Server scheint nicht WebDAV-kompatibel zu sein</string>
 	<string name="screen_cloud_local_error_no_content_provider">Kein Dateimanager gefunden, der das Öffnen von Verzeichnissen unterstützt</string>
 	<!-- ## screen: webdav settings -->
@@ -227,9 +218,6 @@
 	<string name="dialog_vault_not_found_title">Tresor %1$s nicht gefunden</string>
 	<string name="dialog_vault_not_found_message">Der Tresor wurde umbenannt, verschoben oder gelöscht. Entferne diesen aus der Tresorliste und füge ihn erneut hinzu um fortzufahren. Tresor jetzt entfernen?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Entfernen</string>
-	<string name="dialog_existing_file_title">Datei existiert bereits</string>
-	<string name="dialog_existing_file_positive_button">Ersetzen</string>
-	<string name="dialog_existing_file_message">Eine Datei namens „%1$s“ existiert bereits.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Bestehende überspringen</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Alle ersetzen</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Bestehende ersetzen</string>
@@ -322,7 +310,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Tresor Passwort-Migration erforderlich</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Aufgrund von Sicherheitsverbesserungen wirst du zweimal nach deiner biometrischen Authentifizierung für jeden Tresor gefragt, um deine Tresorpasswörter neu zu verschlüsseln. Dies ist notwendig, um deine Tresorpasswörter weiterhin mit der neuesten Technologie zu schützen. Wenn du dies nicht möchtest, werden die gespeicherten Passwörter entfernt.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Migrieren</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox benötigt Speicherzugriff, um lokale Tresore nutzen zu können</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox benötigt Zugriff auf den Speicher um den automatischen Foto-Upload zu nutzen</string>
 	<string name="permission_snackbar_notifications">Voidbox benötigt die Berechtigung zur Anzeige von Benachrichtigungen, um beispielsweise den Status des Tresors anzeigen zu können</string>
 	<!-- # error reports -->

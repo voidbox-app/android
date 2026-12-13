@@ -29,6 +29,7 @@ class NotEnoughVaultsDialog private constructor(private val context: Context) {
 			.setPositiveButton(R.string.dialog_unable_to_share_positive_button) { _: DialogInterface, _: Int -> callback.onNotEnoughVaultsOkClicked() } //
 			.setNegativeButton(R.string.dialog_unable_to_share_negative_button) { _: DialogInterface, _: Int -> callback.onNotEnoughVaultsCreateVaultClicked() } //
 			.create() //
+			.let { DialogWindowProtection.protect(it, context) } //
 			.show()
 	}
 

@@ -44,9 +44,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		defaultSharedPreferences.setValue(SCREEN_STYLE_MODE, newValue)
 	}
 
-	val isScreenLockDialogAlreadyShown: Boolean
-		get() = defaultSharedPreferences.contains(SCREEN_LOCK_DIALOG_SHOWN)
-
 	fun addLockTimeoutChangedListener(listener: Consumer<LockTimeout>) {
 		lockTimeoutChangedListeners[listener] = null
 		listener.accept(lockTimeout)
@@ -81,11 +78,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 
 	fun lockOnScreenOff(): Boolean {
 		return defaultSharedPreferences.getValue(LOCK_ON_SCREEN_OFF, true)
-	}
-
-	fun setScreenLockDialogAlreadyShown() {
-		defaultSharedPreferences //
-			.setValue(SCREEN_LOCK_DIALOG_SHOWN, true)
 	}
 
 	fun isBetaModeAlreadyShown(): Boolean {
@@ -280,7 +272,6 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 
 	companion object {
 
-		private const val SCREEN_LOCK_DIALOG_SHOWN = "askForScreenLockDialogShown"
 		private const val ASK_IGNORE_BATTERY_OPTIMIZATIONS_DIALOG_DISABLED = "askIgnoreBatteryOptimizationsDialogDisabled"
 		private const val SCREEN_BETA_DIALOG_SHOWN = "askForBetaConfirmationDialogShown"
 		private const val USE_BIOMETRIC_AUTHENTICATION = "useFingerprint"

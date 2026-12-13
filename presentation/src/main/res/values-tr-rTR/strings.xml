@@ -17,14 +17,12 @@
 	<string name="error_cloud_already_exists">Bulut zaten var.</string>
 	<string name="error_activity_not_found">Lütfen bu dosyayı açabilen bir uygulama edinin.</string>
 	<string name="error_server_not_found">Sunucu bulunamadı.</string>
-	<string name="error_device_policy_manager_not_found">Lütfen cihaz ayarlarınızı açın ve ekran kilidini elle ayarlayın</string>
 	<string name="error_export_illegal_file_name">Dışa aktarma başarısız oldu. Dosya adlarından özel karakterleri kaldırın ve dışa aktarmayı tekrar deneyin.</string>
 	<string name="error_name_contains_invalid_characters">Özel karakterler içeremez.</string>
 	<string name="error_names_contains_invalid_characters">Dosya adları özel karakterler içeremez.</string>
 	<string name="error_vault_name_contains_invalid_characters">Kasa adı özel karakterler içeremez.</string>
 	<string name="error_failed_to_decrypt_webdav_password">WebDAV parolasının şifresi çözülemedi, lütfen ayarlarda yeniden ekleyin</string>
 	<string name="error_play_services_not_available">Google Play Hizmetleri yüklenmedi</string>
-	<string name="error_biometric_auth_aborted">Biyometrik kimlik doğrulama iptal edildi</string>
 	<string name="error_vault_version_mismatch">%1$s içinde belirtilen sürüm %2$s\'den farklı</string>
 	<string name="error_vault_key_invalid">%1$s, bu %2$s ile eşleşmiyor</string>
 	<string name="error_vault_config_loading">Kasa yapılandırması yüklenirken genel hata</string>
@@ -32,7 +30,6 @@
 	<string name="error_no_such_bucket">Böyle bir kova yok</string>
 	<string name="error_masterkey_location_not_supported">Özel ana anahtar konumu henüz desteklenmiyor</string>
 	<!-- # read-only & purchases -->
-	<string name="screen_welcome_title">Hoş geldiniz</string>
 	<string name="screen_welcome_notifications_message">Voidbox\u0027ın size arka plan aktiviteleri, otomatik yüklemeleri veya diğer önemli olayları haber vermesi için bildirimlere izin verin.</string>
 	<string name="screen_welcome_continue_button">Devam et</string>
 	<string name="screen_welcome_screen_lock_button">Ekran kilidini ayarla</string>
@@ -43,9 +40,6 @@
 	<string name="cloud_names_local_storage">Yerel depolama</string>
 	<!-- # permission -->
 	<!-- ## permission messages -->
-	<string name="permission_message_export_file">Voidbox\'un dosyaları dışa aktarmak için depolama erişimine ihtiyacı var</string>
-	<string name="permission_message_upload_file">Voidbox\'un dosyaları yüklemek için depolama erişimine ihtiyacı var</string>
-	<string name="permission_message_share_file">Voidbox\'un dosyaları paylaşmak için depolama erişimine ihtiyacı var</string>
 	<string name="permission_revoked_re_request_permission">Voidbox bu konuma erişim iznini kaybetti. İzni geri yüklemek için lütfen bu klasörü tekrar seçin.</string>
 	<string name="snack_bar_action_title_settings">Ayarlar</string>
 	<string name="snack_bar_action_title_search">Ara</string>
@@ -64,7 +58,6 @@
 	<string name="screen_vault_list_action_create_new_vault">Yeni kasa oluştur</string>
 	<string name="screen_vault_list_action_add_existing_vault">Mevcut kasayı ekle</string>
 	<string name="screen_vault_list_vault_action_delete">Kaldır</string>
-	<string name="screen_vault_list_vault_creation_hint">Yeni kasa oluşturmak için buraya dokunun</string>
 	<string name="screen_vault_list_change_password_successful">Parola başarıyla değiştirildi</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Kasa</string>
@@ -86,7 +79,6 @@
 	<string name="screen_file_browser_msg_file_exported">Dosya dışa aktarıldı</string>
 	<string name="screen_file_browser_msg_files_exported">Dosyalar dışa aktarıldı</string>
 	<string name="screen_file_browser_nothing_to_export">Dışa aktarılacak bir şey yok</string>
-	<string name="screen_file_browser_msg_creating_download_dir_failed">İndirme dizini oluşturulamadı</string>
 	<string name="screen_file_browser_node_action_share">Paylaş</string>
 	<string name="screen_file_browser_node_action_rename">Yeniden Adlandır</string>
 	<string name="screen_file_browser_node_action_edit_text">Düzenle</string>
@@ -115,7 +107,6 @@
 	<string name="screen_choose_cloud_service_title">Bulut hizmeti</string>
 	<!-- ## screen: cloud connections -->
 	<string name="screen_cloud_connections_title">Bir yer seçin</string>
-	<string name="screen_cloud_connections_no_connections">Konum eklemek için buraya dokunun</string>
 	<string name="screen_cloud_error_webdav_not_supported">Sunucu WebDAV uyumlu görünmüyor</string>
 	<string name="screen_cloud_local_error_no_content_provider">Dizin açmayı destekleyen dosya yöneticisi bulunamadı</string>
 	<!-- ## screen: webdav settings -->
@@ -223,9 +214,6 @@
 	<string name="dialog_vault_not_found_title">%1$s kasası bulunamadı</string>
 	<string name="dialog_vault_not_found_message">Kasa yeniden adlandırıldı, taşındı veya silindi. Bu kasayı listeden kaldırın ve devam etmek için tekrar ekleyin. Şimdi kaldırılsın mı?</string>
 	<string name="dialog_vault_not_found_positive_button_text">Kaldır</string>
-	<string name="dialog_existing_file_title">Dosya zaten mevcut</string>
-	<string name="dialog_existing_file_positive_button">Değiştir</string>
-	<string name="dialog_existing_file_message">\'%1$s\' adlı bir dosya zaten var.</string>
 	<string name="dialog_replace_negative_button_at_least_two_but_not_all_files_exist">Var olanı atla</string>
 	<string name="dialog_replace_positive_button_all_files_exist">Tümünü değiştir</string>
 	<string name="dialog_replace_positive_button_some_files_exist">Var olanı değiştir</string>
@@ -318,7 +306,6 @@
 	<string name="dialog_cbc_password_vaults_migration_title">Kasa parolası geçişi gerekli</string>
 	<string name="dialog_cbc_password_vaults_migration_hint">Güvenlik geliştirmeleri nedeniyle, kasa parolalarınızı yeniden şifrelemek için her kasa için iki kez biyometrik kimlik doğrulamanız istenecektir. Bu, kasa parolalarınızı en son teknoloji ile korumaya devam etmek için gereklidir. Bunun olmasını istemezseniz, saklanan parolalar kaldırılacaktır.</string>
 	<string name="dialog_cbc_password_vaults_migration_action">Taşı</string>
-	<string name="permission_snackbar_auth_local_vault">Voidbox\'ın yerel kasaları kullanmak için depolama erişimine ihtiyacı var</string>
 	<string name="permission_snackbar_auth_auto_upload">Voidbox\'ın otomatik fotoğraf yüklemesi için depolama erişimine ihtiyacı var</string>
 	<string name="permission_snackbar_notifications">Voidbox, örneğin kasa durumunu görüntülemek için bildirim izinlerine ihtiyaç duyar</string>
 	<!-- # error reports -->
