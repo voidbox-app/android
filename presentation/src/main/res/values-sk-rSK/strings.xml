@@ -185,8 +185,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Nahrať videá</string>
 	<string name="screen_settings_auto_photo_upload_title">Uložiť auto ukladanie súborov do&#8230;</string>
 	<string name="screen_settings_website_label">Webstránky Voidbox-a</string>
-	<string name="screen_settings_mastodon_label">Sledujte nás na Mastodon-e</string>
-	<string name="screen_settings_facebook_label">Likujte nás na Facebooku</string>
 	<string name="screen_settings_section_legal">Právne informácie</string>
 	<string name="screen_settings_licenses_label">Licencie</string>
 	<string name="screen_settings_license_terms_label">Licenčné podmienky</string>
@@ -195,7 +193,6 @@
 	<string name="screen_settings_debug_mode_label">Režim ladenia</string>
 	<string name="screen_settings_error_report_label">Odoslať Log súbor</string>
 	<string name="screen_settings_error_report_failed">Odosielanie zlyhalo</string>
-	<string name="screen_settings_security_label">Bezpečnostné tipy</string>
 	<string name="screen_settings_section_version">Verzia</string>
 	<string name="screen_settings_advanced_settings">Pokročilé nastavenia</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Obídenie otvorenia súborov Microsoftu</string>
@@ -294,17 +291,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Upozornenie</string>
 	<string name="dialog_debug_mode_positive_button">Povoliť</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Z dôvodu chyby v Microsoft aplikácií,</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Toto nastavenie je bezpečnostná vlastnosť a zabraňuje ostatným aplikáciám klamať užívateľov robiť veci čo nechcú robiť.\n\nVypnutím súhlasíte s tým že<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">ste si vedomí rizika</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Toto nastavenie je bezpečnostná vlastnosť a zabraňuje ostatným aplikáciám klamať užívateľov robiť veci čo nechcú robiť.\n\nVypnutím súhlasíte s tým že ste si vedomí rizika.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Upozornenie</string>
 	<string name="dialog_disable_app_obscured_positive_button">Zakázať</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikácia je zatmavená</string>
-	<string name="dialog_app_is_obscured_info_hint">Ďalšia aplikácia zobrazuje niečo na vrchu Voidbox-a (ako napr. modré svetlo alebo nočný režim). Z bezpečnostných dôvodov je Voidbox zakázaný.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Ako povoliť Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Ďalšia aplikácia zobrazuje niečo na vrchu Voidbox-a (ako napr. modré svetlo alebo nočný režim). Z bezpečnostných dôvodov je Voidbox zakázaný.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zavrieť</string>
 	<string name="dialog_vaults_removed_during_migration_title">Prosím zadajte znovu trezory pre %1s cloud</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Počas migrácie na túto verziu aplikácie potrebujeme odstrániť nasledujúce trezory z aplikácie:\n%2s \n\n Tieto trezory nebudú odstránené z cloudu, ale len z tejto aplikácie. Prepáčte za nepohodlie a prosím znovu zadajte trezory pre pokračovanie ich používania.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Trezor je koreňovým adresárom cloudového spojenia</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Vytvorte nové cloudové pripojenie kde vyberiete minimálne nadradený adresár tohto trezora ako koreňový adresár pre pridanie tohot trezora.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Toto nastavenie je bezpečnostná vlastnosť a chráni ostatné aplikácie pred klamaním užívateľov robiť veci, ktoré nechcú obiť.\n\nVypnutím súhlasíte, že &lt;a href=\"https://docs.cryptomator.org/en/latest/android/settings/#screen-security\"&gt;ste si vedomí rizika.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Toto nastavenie je bezpečnostná vlastnosť a chráni ostatné aplikácie pred klamaním užívateľov robiť veci, ktoré nechcú obiť.\n\nVypnutím súhlasíte, že ste si vedomí rizika.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Ste si istý že chcete odstrániť toto cloudové pripojenie?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Táto akcia odstráni pripojenie cloudu a všetky trezory tohto cloudu.</string>
 	<string name="dialog_confirm_delete_multiple_title">Odstrániť %1$d položky?</string>

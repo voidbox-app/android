@@ -179,7 +179,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">वीडियो अपलोड करें</string>
 	<string name="screen_settings_auto_photo_upload_title">अपने आप अपलोड हुए फ़ाइलें को &#8230; में जमा करे</string>
 	<string name="screen_settings_website_label">क्रिप्टोमेटर वेबसाइट</string>
-	<string name="screen_settings_facebook_label">हमें फ़ेसबुक पर लाइक करें</string>
 	<string name="screen_settings_section_legal">कानूनी</string>
 	<string name="screen_settings_licenses_label">लाइसेंस</string>
 	<string name="screen_settings_license_terms_label">लाइसेंस की शर्तें</string>
@@ -188,7 +187,6 @@
 	<string name="screen_settings_debug_mode_label">डीबग मोड</string>
 	<string name="screen_settings_error_report_label">लॉग फ़ाइल भेजें</string>
 	<string name="screen_settings_error_report_failed">भेजने में विफल हुआ हैं |</string>
-	<string name="screen_settings_security_label">सुरक्षा के संकेत |</string>
 	<string name="screen_settings_section_version">संस्करण</string>
 	<string name="screen_settings_advanced_settings">एडवांस्ड सेटिंग्स</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">माइक्रोसॉफ्ट फ़ाइल खुलनेका वैकल्पिक हल |</string>

@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Tải lên video</string>
 	<string name="screen_settings_auto_photo_upload_title">Lưu tệp tải lên tự động vào&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox website</string>
-	<string name="screen_settings_facebook_label">Hãy like chúng tôi trên Facebook</string>
 	<string name="screen_settings_section_legal">Pháp lý</string>
 	<string name="screen_settings_licenses_label">Giấy phép</string>
 	<string name="screen_settings_license_terms_label">Điều khoản cấp phép</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Chế độ gỡ lỗi</string>
 	<string name="screen_settings_error_report_label">Gửi tệp nhật ký</string>
 	<string name="screen_settings_error_report_failed">Gửi thất bại</string>
-	<string name="screen_settings_security_label">Gợi ý bảo mật</string>
 	<string name="screen_settings_section_version">Phiên bản</string>
 	<string name="screen_settings_advanced_settings">Cài đặt nâng cao</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Giải pháp mở tệp Microsoft</string>

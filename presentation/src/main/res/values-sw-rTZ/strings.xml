@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Pakia video</string>
 	<string name="screen_settings_auto_photo_upload_title">Hifadhi faili za kupakia kiotomatiki kwenye &#8230;</string>
 	<string name="screen_settings_website_label">Tovuti ya Voidbox</string>
-	<string name="screen_settings_facebook_label">Tupende sisi kwenye Facebook</string>
 	<string name="screen_settings_section_legal">Kisheria</string>
 	<string name="screen_settings_licenses_label">Leseni</string>
 	<string name="screen_settings_license_terms_label">Masharti ya leseni</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Rekebisha hali</string>
 	<string name="screen_settings_error_report_label">Tuma faili logi</string>
 	<string name="screen_settings_error_report_failed">Kutuma kumeshindikana</string>
-	<string name="screen_settings_security_label">Vidokezo vya usalama</string>
 	<string name="screen_settings_section_version">Toleo</string>
 	<string name="screen_settings_advanced_settings">Mipangilio Pevu</string>
 	<string name="screen_settings_background_unlock_preparation_label">Kuharakisha kufungua</string>

@@ -178,7 +178,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Качване на видео</string>
 	<string name="screen_settings_auto_photo_upload_title">Запазване на качваните файлове в&#8230;</string>
 	<string name="screen_settings_website_label">Страница на Криптоматор</string>
-	<string name="screen_settings_facebook_label">Харесайте ни във Фейсбук</string>
 	<string name="screen_settings_section_legal">Правни въпроси</string>
 	<string name="screen_settings_licenses_label">Лицензи</string>
 	<string name="screen_settings_license_terms_label">Лицензни условия</string>
@@ -187,7 +186,6 @@
 	<string name="screen_settings_debug_mode_label">Режим за отстраняване на грешки</string>
 	<string name="screen_settings_error_report_label">Изпращане на дневника</string>
 	<string name="screen_settings_error_report_failed">Изпращането е неуспешно</string>
-	<string name="screen_settings_security_label">Съвети за сигурността</string>
 	<string name="screen_settings_section_version">Издание</string>
 	<string name="screen_settings_advanced_settings">Разширени настройки</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Заобиколен начин за отваряне на файлове на Microsoft</string>

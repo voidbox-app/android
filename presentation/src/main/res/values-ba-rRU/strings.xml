@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Видео тейәү</string>
 	<string name="screen_settings_auto_photo_upload_title">Автоматик тейәлгән файлдар урыны&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox сайты</string>
-	<string name="screen_settings_facebook_label">Facebook селтәрендә</string>
 	<string name="screen_settings_section_legal">Хоҡуҡи мәғлүмәт</string>
 	<string name="screen_settings_licenses_label">Рөхсәтнамәләр</string>
 	<string name="screen_settings_license_terms_label">Рөхсәтнамә шарттары</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Төҙөкләндереү режимы</string>
 	<string name="screen_settings_error_report_label">Журнал файлын ебәр</string>
 	<string name="screen_settings_error_report_failed">Ебәреү уңышһыҙ булды</string>
-	<string name="screen_settings_security_label">Хәүефһеҙлек кәңәштәре</string>
 	<string name="screen_settings_section_version">Версия</string>
 	<string name="screen_settings_advanced_settings">Өҫтәмә көйләүҙәр</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft файлдарын асыуҙың урау юлдары</string>

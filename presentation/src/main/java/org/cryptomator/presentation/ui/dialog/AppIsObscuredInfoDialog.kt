@@ -2,7 +2,6 @@ package org.cryptomator.presentation.ui.dialog
 
 import android.app.Activity
 import android.content.DialogInterface
-import android.text.method.LinkMovementMethod
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import org.cryptomator.generator.Dialog
@@ -23,9 +22,7 @@ class AppIsObscuredInfoDialog : BaseDialog<Activity, DialogAppIsObscuredInfoBind
 		return false
 	}
 
-	public override fun setupView() {
-		binding.tvAppIsObscuredInfo.movementMethod = LinkMovementMethod.getInstance()
-	}
+	public override fun setupView() {}
 
 	companion object {
 

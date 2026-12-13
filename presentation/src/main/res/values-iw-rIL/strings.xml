@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">העלה סרטוני וידאו</string>
 	<string name="screen_settings_auto_photo_upload_title">שמור קבצים מועלים אוטומטית ל&#8230;</string>
 	<string name="screen_settings_website_label">לאתר Voidbox</string>
-	<string name="screen_settings_facebook_label">תנו לנו לייק ב-Facebook</string>
 	<string name="screen_settings_section_legal">היבטים משפטיים</string>
 	<string name="screen_settings_licenses_label">רישיונות</string>
 	<string name="screen_settings_license_terms_label">תנאי שימוש</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">מצב ניפוי תקלות</string>
 	<string name="screen_settings_error_report_label">שלח יומן אירועים</string>
 	<string name="screen_settings_error_report_failed">השליחה נכשלה</string>
-	<string name="screen_settings_security_label">טיפים לאבטחה</string>
 	<string name="screen_settings_section_version">גרסה</string>
 	<string name="screen_settings_advanced_settings">הגדרות מתקדמות</string>
 	<string name="screen_settings_background_unlock_preparation_label">האץ פתיחה ברקע</string>

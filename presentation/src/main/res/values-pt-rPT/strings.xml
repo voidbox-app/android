@@ -181,8 +181,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Enviar vídeos</string>
 	<string name="screen_settings_auto_photo_upload_title">Guardar arquivos enviados automaticamente em&#8230;</string>
 	<string name="screen_settings_website_label">Site do Voidbox</string>
-	<string name="screen_settings_mastodon_label">Siga-nos no Mastodon</string>
-	<string name="screen_settings_facebook_label">Siga-nos no Facebook</string>
 	<string name="screen_settings_section_legal">Informação Legal</string>
 	<string name="screen_settings_licenses_label">Licenças</string>
 	<string name="screen_settings_license_terms_label">Termos de aceitação</string>
@@ -191,7 +189,6 @@
 	<string name="screen_settings_debug_mode_label">Modo de depuração</string>
 	<string name="screen_settings_error_report_label">Enviar ficheiro de registos</string>
 	<string name="screen_settings_error_report_failed">Falha ao enviar</string>
-	<string name="screen_settings_security_label">Dicas de segurança</string>
 	<string name="screen_settings_section_version">Versão</string>
 	<string name="screen_settings_advanced_settings">Definições Avançadas</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Solução para a abertura de arquivos Microsoft</string>
@@ -290,17 +287,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Atenção</string>
 	<string name="dialog_debug_mode_positive_button">Ativar</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Devido a um erro nas apps da Microsoft, o arquivo a ser editado deve ser partilhado com esses aplicativos numa pasta de média pública no seu dispositivo. Depois que o Voidbox é retomado, o arquivo acessível ao público é apagado novamente, mas o Voidbox não pode influenciar o que acontece a este arquivo, enquanto isso decore. Esteja ciente desse comportamento ao ativar esta opção. Isso só se aplicará aos tipos de arquivos da Microsoft.\n\nVoidbox reiniciará após a ativação.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Esta definição é uma funcionalidade de segurança e impede que outras aplicações enganem os utilizadores e os levem a fazer coisas que não querem.\n\nAo desativar, o utilizador confirma <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured"> que está ciente dos riscos</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Esta definição é uma funcionalidade de segurança e impede que outras aplicações enganem os utilizadores e os levem a fazer coisas que não querem.\n\nAo desativar, o utilizador confirma  que está ciente dos riscos.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Atenção</string>
 	<string name="dialog_disable_app_obscured_positive_button">Desativar</string>
 	<string name="dialog_app_is_obscured_info_title">O aplicativo está obscurecido</string>
-	<string name="dialog_app_is_obscured_info_hint">Outra aplicação está a apresentar algo em cima do Voidbox (por exemplo, um filtro de luz azul ou uma aplicação de modo noturno). Por motivos de segurança, o Voidbox está desativado.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Como ativar o Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Outra aplicação está a apresentar algo em cima do Voidbox (por exemplo, um filtro de luz azul ou uma aplicação de modo noturno). Por motivos de segurança, o Voidbox está desativado.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Fechar</string>
 	<string name="dialog_vaults_removed_during_migration_title">Por favor, adicionar novamente os cofres para a nuvem %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Durante a migração para esta versão do aplicativo, precisamos remover os seguintes cofres do aplicativo:\n%2s \n\nEsses cofres não são removidos da nuvem, somente deste aplicativo. Desculpe o inconveniente e por favor adicione novamente esses cofres para continuar a trabalhar com eles.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">O cofre é a pasta raiz da ligação com a nuvem</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Criar uma nova ligação com a nuvem onde deve selecionar pelo menos a pasta principal, desta pasta de cofre, como o diretório raiz para adicionar este cofre.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Esta definição é uma funcionalidade de segurança e impede que outras aplicações enganem os utilizadores para que façam coisas que não querem fazer.\n\nAo desativar, o utilizador confirma <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security"> que está ciente dos riscos</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Esta definição é uma funcionalidade de segurança e impede que outras aplicações enganem os utilizadores para que façam coisas que não querem fazer.\n\nAo desativar, o utilizador confirma  que está ciente dos riscos.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Tem certeza de que deseja remover esta ligação com a nuvem?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Esta ação removerá a ligação com a nuvem e todos os cofres desta nuvem.</string>
 	<string name="dialog_confirm_delete_multiple_title">Apagar %1$d ficheiros?</string>

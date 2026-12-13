@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Prenesi video</string>
 	<string name="screen_settings_auto_photo_upload_title">Pohrani automatski prenesene datoteke u&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox web stranica</string>
-	<string name="screen_settings_facebook_label">Lajkajte nas na Facebooku</string>
 	<string name="screen_settings_section_legal">Pravno</string>
 	<string name="screen_settings_licenses_label">Licence</string>
 	<string name="screen_settings_license_terms_label">Licenčni uvjeti</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Način rada otklanjanja pogrešaka</string>
 	<string name="screen_settings_error_report_label">Pošalji log datoteku</string>
 	<string name="screen_settings_error_report_failed">Slanje neuspješno</string>
-	<string name="screen_settings_security_label">Savjeti o sigurnosti</string>
 	<string name="screen_settings_section_version">Verzija</string>
 	<string name="screen_settings_advanced_settings">Napredne postavke</string>
 	<string name="screen_settings_background_unlock_preparation_label">Ubrzaj otključavanje</string>

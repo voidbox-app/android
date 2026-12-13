@@ -186,8 +186,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Carica video</string>
 	<string name="screen_settings_auto_photo_upload_title">Salva i file caricati automaticamente in&#8230;</string>
 	<string name="screen_settings_website_label">Sito web di Voidbox</string>
-	<string name="screen_settings_mastodon_label">Seguici su Mastodon</string>
-	<string name="screen_settings_facebook_label">Metti mi piace su Facebook</string>
 	<string name="screen_settings_section_legal">Legale</string>
 	<string name="screen_settings_licenses_label">Licenze</string>
 	<string name="screen_settings_license_terms_label">Termini di licenza</string>
@@ -196,7 +194,6 @@
 	<string name="screen_settings_debug_mode_label">Modalità debug</string>
 	<string name="screen_settings_error_report_label">Invia file di log</string>
 	<string name="screen_settings_error_report_failed">Invio non riuscito</string>
-	<string name="screen_settings_security_label">Suggerimenti di sicurezza</string>
 	<string name="screen_settings_section_version">Versione</string>
 	<string name="screen_settings_advanced_settings">Impostazioni Avanzate</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Soluzione per aprire i file Microsoft</string>
@@ -295,17 +292,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Attenzione</string>
 	<string name="dialog_debug_mode_positive_button">Abilita</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">A causa di un bug nelle applicazioni Microsoft, il file da modificare deve essere condiviso con queste applicazioni in una cartella pubblica sul tuo dispositivo. Dopo aver riavviato Voidbox, il file accessibile pubblicamente viene nuovamente eliminato, ma Voidbox non può controllare cosa sia successo a questo file nel frattempo. Assicurati di essere a conoscenza di questo comportamento quando attivi questa opzione. Questo si applica solo ai formati di file Microsoft.\n\nVoidbox si riavvia dopo l\'attivazione.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Questa impostazione è una funzione di sicurezza e impedisce ad altre applicazioni di spingere gli utenti a fare cose che non vogliono.\n\nDisabilitandola confermi di essere <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">consapevole dei rischi</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Questa impostazione è una funzione di sicurezza e impedisce ad altre applicazioni di spingere gli utenti a fare cose che non vogliono.\n\nDisabilitandola confermi di essere consapevole dei rischi.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Attenzione</string>
 	<string name="dialog_disable_app_obscured_positive_button">Disabilita</string>
 	<string name="dialog_app_is_obscured_info_title">L\'app è oscurata</string>
-	<string name="dialog_app_is_obscured_info_hint">Un\'altra app sta mostrando qualcosa sopra a Voidbox (e.g., un filtro per la luce blu o la modalità notte di un\'app). Per motivi di sicurezza, Voidbox è disabilitato.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Come abilitare Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Un\'altra app sta mostrando qualcosa sopra a Voidbox (e.g., un filtro per la luce blu o la modalità notte di un\'app). Per motivi di sicurezza, Voidbox è disabilitato.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Chiudi</string>
 	<string name="dialog_vaults_removed_during_migration_title">Si prega di ri-aggiungere cassaforti per il cloud %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Durante la migrazione a questa versione dell\'app abbiamo avuto bisogno di rimuovere le seguenti cassaforti dall\'app:\n%2s \n\nQueste cassaforti non sono state rimosse dal cloud ma solo da questa app. Siamo spiacenti per l\'inconveniente e si prega di ri-aggiungere queste cassaforti per continuare ad usarle.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">La cassaforte è la cartella root della connessione al cloud</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Crea una nuova connessione al cloud dove bisogna selezionare almeno la cartella padre di questa cassaforte come cartella radice per aggiungere questa cassaforte.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Questa impostazione è una funzione di sicurezza e impedisce ad altre applicazioni di spingere gli utenti a fare cose che non vogliono.\n\nDisabilitandola confermi di essere <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">consapevole dei rischi</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Questa impostazione è una funzione di sicurezza e impedisce ad altre applicazioni di spingere gli utenti a fare cose che non vogliono.\n\nDisabilitandola confermi di essere consapevole dei rischi.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Sei sicuro di voler rimuovere questa connessione cloud?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Questa azione rimuoverà la connessione cloud e tutte le cassaforti di questo cloud.</string>
 	<string name="dialog_confirm_delete_multiple_title">Eliminare %1$d elementi?</string>

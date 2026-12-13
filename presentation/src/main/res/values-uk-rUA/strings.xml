@@ -174,7 +174,7 @@
 	<string name="screen_settings_biometric_auth">Біометрична автентифікація</string>
 	<string name="screen_settings_activate_biometric_auth">Активувати біометричну автентифікацію</string>
 	<string name="screen_settings_confirm_face_unlock">Підтверджувати розблокування обличчям (якщо доступно)</string>
-	<string name="screen_settings_block_app_when_obscured">Блокувати програму, коли вона закрита іншими застосунками</string>
+	<string name="screen_settings_block_app_when_obscured">Блокувати при перекритті</string>
 	<string name="screen_settings_block_app_when_obscured_summary">Блокувати перехоплення введення та відображення фальшивого інтерфейсу</string>
 	<string name="screen_settings_secure_screen">Блокувати знімки екрану</string>
 	<string name="screen_settings_secure_screen_summary">Блокувати знімки екрану в списку нещодавніх та у додатку</string>
@@ -196,8 +196,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Завантажувати відео</string>
 	<string name="screen_settings_auto_photo_upload_title">Зберігати автоматично завантажені файли в&#8230;</string>
 	<string name="screen_settings_website_label">Вебсайт Voidbox</string>
-	<string name="screen_settings_mastodon_label">Слідкуйте за нами на Mastodon</string>
-	<string name="screen_settings_facebook_label">Вподобайте нас на Facebook</string>
 	<string name="screen_settings_section_legal">Правова інформація</string>
 	<string name="screen_settings_licenses_label">Ліцензії</string>
 	<string name="screen_settings_license_terms_label">Ліцензійні умови</string>
@@ -206,7 +204,6 @@
 	<string name="screen_settings_debug_mode_label">Режим налагодження</string>
 	<string name="screen_settings_error_report_label">Надіслати файл журналу</string>
 	<string name="screen_settings_error_report_failed">Не вдалося надіслати</string>
-	<string name="screen_settings_security_label">Поради з безпеки</string>
 	<string name="screen_settings_section_version">Версія</string>
 	<string name="screen_settings_advanced_settings">Розширені налаштування</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Альтернативний спосіб відкриття файлів Microsoft</string>
@@ -305,17 +302,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Увага</string>
 	<string name="dialog_debug_mode_positive_button">Увімкнути</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Через помилку в програмах Microsoft, файл, що редагується, повинен бути наданий цим програмам у загальнодоступній папці на вашому пристрої. Після відновлення роботи Voidbox цей загальнодоступний файл буде видалено, але Voidbox не може вплинути на те, що відбувається з цим файлом за цей час. Переконайтеся, що ви усвідомлюєте таку поведінку, перш ніж активувати цю опцію. Це стосуватиметься лише файлів Microsoft.\n\nПісля активації Voidbox буде перезапущено.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Це налаштування є функцією безпеки, що запобігає спробам інших програм змусити користувачів робити те, чого вони не хочуть.\n\nВимкнувши це, ви підтверджуєте, що <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">усвідомлюєте ризики</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Це налаштування є функцією безпеки, що запобігає спробам інших програм змусити користувачів робити те, чого вони не хочуть.\n\nВимкнувши це, ви підтверджуєте, що усвідомлюєте ризики.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Увага</string>
 	<string name="dialog_disable_app_obscured_positive_button">Вимкнути</string>
 	<string name="dialog_app_is_obscured_info_title">Програму перекрито іншими застосунками</string>
-	<string name="dialog_app_is_obscured_info_hint">Інша програма відображається поверх Voidbox (наприклад, фільтр синього світла або нічний режим). З міркувань безпеки Voidbox вимкнено.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Як увімкнути Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Поверх Voidbox відображається інша програма: екранний фільтр, нічний режим або плаваюче вікно. Для захисту введення натискання не приймаються, поки екран перекрито.\n\nЗакрийте цю програму або вимкніть у ній накладання. Або вимкніть «Блокувати при перекритті» у налаштуваннях Voidbox.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Закрити</string>
 	<string name="dialog_vaults_removed_during_migration_title">Будь ласка, додайте сховища для хмарного сховища %1s знову</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Під час переходу на цю версію програми нам потрібно видалити з програми такі сховища:\n%2s \n\nЦі сховища не було видалено з хмари, а лише з програми. Просимо вибачення за незручності. Будь ласка, додайте їх знову, щоб продовжити роботу.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Сховище є кореневою папкою хмарного підключення</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Створіть нове хмарне підключення, де ви оберете щонайменше батьківську папку цього сховища як кореневий каталог, щоб додати це сховище.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Це налаштування є функцією безпеки, що запобігає спробам інших програм змусити користувачів робити те, чого вони не хочуть.\n\nВимкнувши це, ви підтверджуєте, що <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">усвідомлюєте ризики</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Це налаштування є функцією безпеки, що запобігає спробам інших програм змусити користувачів робити те, чого вони не хочуть.\n\nВимкнувши це, ви підтверджуєте, що усвідомлюєте ризики.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Ви впевнені, що хочете вилучити це хмарне підключення?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Ця дія вилучить підключення до хмари та всі сховища з цієї хмари.</string>
 	<string name="dialog_confirm_delete_multiple_title">Видалити %1$d об’єкт(-и, -ів)?</string>

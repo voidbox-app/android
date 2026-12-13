@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Încarcă fişiere video</string>
 	<string name="screen_settings_auto_photo_upload_title">Salvați fișierele încărcate automat în&#8230;</string>
 	<string name="screen_settings_website_label">Pagina web a aplicației Voidbox</string>
-	<string name="screen_settings_facebook_label">Dă-ne un Like pe Facebook</string>
 	<string name="screen_settings_section_legal">Aspecte legale</string>
 	<string name="screen_settings_licenses_label">Licențe</string>
 	<string name="screen_settings_license_terms_label">Termenii şi condiţii</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Mod de depanare</string>
 	<string name="screen_settings_error_report_label">Trimiteți fişierul jurnal</string>
 	<string name="screen_settings_error_report_failed">Trimitere eșuată</string>
-	<string name="screen_settings_security_label">Indicații de securitate</string>
 	<string name="screen_settings_section_version">Versiune</string>
 	<string name="screen_settings_advanced_settings">Setări avansate</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Soluție pentru deschiderea fișierelor Microsoft</string>
@@ -288,11 +286,11 @@
 	<string name="dialog_debug_mode_disclaimer_title">Atenție</string>
 	<string name="dialog_debug_mode_positive_button">Activează</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Din cauza unei erori în aplicațiile Microsoft, fișierul care urmează să fie editat trebuie să fie partajat cu aceste aplicații într-un folder media public de pe dispozitivul dvs. După ce Voidbox este repornit, fişierul accesibil publicului este şters din nou, dar Voidbox nu poate influenţa ceea ce s-a întâmplat cu acest fişier între timp. Asigurați-vă că sunteți conștient de acest comportament atunci când activați această opțiune. Acest comportament se aplica doar tipurilor de fișiere Microsoft.\n\nVoidbox va reporni după activare.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Aceasta setare este o caracteristica de securitate si previne alte aplicatii sa pacaleasca utilizatorii sa faca lucruri pe care nu ar trebui sa le faca. \n\nPrin dezactivare, confirmati ca sunteti <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured"> constient de aceste riscuri</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Aceasta setare este o caracteristica de securitate si previne alte aplicatii sa pacaleasca utilizatorii sa faca lucruri pe care nu ar trebui sa le faca. \n\nPrin dezactivare, confirmati ca sunteti  constient de aceste riscuri.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Atenție</string>
 	<string name="dialog_disable_app_obscured_positive_button">Dezactivează</string>
 	<string name="dialog_app_is_obscured_info_title">Aplicația este ascunsă</string>
-	<string name="dialog_app_is_obscured_info_hint">O altă aplicație afișează ceva deasupra Voidbox (de exemplu, un filtru de lumină albastră sau o aplicație pentru modul de noapte). Din motive de siguranța, Voidbox este dezactivat.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Cum să activezi Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">O altă aplicație afișează ceva deasupra Voidbox (de exemplu, un filtru de lumină albastră sau o aplicație pentru modul de noapte). Din motive de siguranța, Voidbox este dezactivat.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Închide</string>
 	<string name="dialog_vaults_removed_during_migration_title">Vă rugăm să adăugați din nou seifurile pentru %1s cloud</string>
 	<string name="dialog_vaults_removed_during_migration_hint">În timp ce migrăm la această versiune de aplicație, trebuie să eliminăm următoarele seifuri din aplicație:\n%2s \n\nAceste seifuri nu sunt eliminate din cloud, ci doar din această aplicație. Ne cerem scuze pentru inconveniența creata şi vă rugăm să adăugați din nou aceste seifuri pentru a continua să le folosiți.</string>

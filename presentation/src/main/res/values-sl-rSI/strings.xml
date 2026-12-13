@@ -179,7 +179,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Naloži videe</string>
 	<string name="screen_settings_auto_photo_upload_title">Shrani samodejno naložene datoteko v&#8230;</string>
 	<string name="screen_settings_website_label">Voidboxjeva spletna stran</string>
-	<string name="screen_settings_facebook_label">Všečkaj nas na Facebooku</string>
 	<string name="screen_settings_section_legal">Pravni podatki</string>
 	<string name="screen_settings_licenses_label">Licence</string>
 	<string name="screen_settings_license_terms_label">Licenčni pogoji</string>
@@ -188,7 +187,6 @@
 	<string name="screen_settings_debug_mode_label">Način razhroščevanja</string>
 	<string name="screen_settings_error_report_label">Pošlji dnevniške datoteke</string>
 	<string name="screen_settings_error_report_failed">Pošiljanje ni uspelo</string>
-	<string name="screen_settings_security_label">Varnostni namigi</string>
 	<string name="screen_settings_section_version">Različica</string>
 	<string name="screen_settings_advanced_settings">Napredne nastavitve</string>
 	<string name="screen_settings_background_unlock_preparation_label">Pospeši odklepanje</string>

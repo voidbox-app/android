@@ -160,7 +160,6 @@
 	<string name="screen_settings_section_auto_photo_upload_only_wifi_toggle">ਸਿਰਫ਼ WIFI ਵਰਤ ਕੇ ਅੱਪਲੋਡ ਕਰੋ</string>
 	<string name="screen_settings_section_auto_photo_upload_including_videos">ਵੀਡੀਓ ਨੂੰ ਅੱਪਲੋਡ ਕਰੋ</string>
 	<string name="screen_settings_website_label">Voidbox ਦੀ ਵੈੱਬਸਾਈਟ</string>
-	<string name="screen_settings_facebook_label">ਫੇਸਬੁੱਕ ਉੱਤੇ ਸਾਨੂੰ ਪਸੰਦ ਕਰੋ</string>
 	<string name="screen_settings_section_legal">ਕਨੂੰਨੀ</string>
 	<string name="screen_settings_licenses_label">ਲਸੰਸ</string>
 	<string name="screen_settings_license_terms_label">ਲਸੰਸ ਦੀਆਂ ਸ਼ਰਤਾਂ</string>
@@ -169,7 +168,6 @@
 	<string name="screen_settings_debug_mode_label">ਡੀਬੱਗ ਮੋਡ</string>
 	<string name="screen_settings_error_report_label">ਲਾਗ ਫਾਇਲ ਨੂੰ ਭੇਜੋ</string>
 	<string name="screen_settings_error_report_failed">ਭੇਜਣਾ ਅਸਫ਼ਲ ਹੈ</string>
-	<string name="screen_settings_security_label">ਸੁਰੱਖਿਆ ਇਸ਼ਾਰੇ</string>
 	<string name="screen_settings_section_version">ਵਰਜ਼ਨ</string>
 	<string name="screen_settings_advanced_settings">ਤਕਨੀਕੀ ਸੈਟਿੰਗਾਂ</string>
 	<string name="screen_settings_keep_unlocked_while_editing_files">ਅਣ-ਲਾਕ ਰੱਖਿਆ</string>

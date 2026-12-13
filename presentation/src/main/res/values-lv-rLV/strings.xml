@@ -181,8 +181,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Augšupielādēt video</string>
 	<string name="screen_settings_auto_photo_upload_title">Saglabāt automātiski augšupielādētās datnes&#8230;</string>
 	<string name="screen_settings_website_label">Voidbox tīmekļvietne</string>
-	<string name="screen_settings_mastodon_label">Sekot mums Mastodon</string>
-	<string name="screen_settings_facebook_label">Sekot mums Facebook</string>
 	<string name="screen_settings_section_legal">Juridiski</string>
 	<string name="screen_settings_licenses_label">Licences</string>
 	<string name="screen_settings_license_terms_label">Licences noteikumi</string>
@@ -191,7 +189,6 @@
 	<string name="screen_settings_debug_mode_label">Atkļūdošana</string>
 	<string name="screen_settings_error_report_label">Nosūtīt žurnāla datni</string>
 	<string name="screen_settings_error_report_failed">Nosūtīšana neizdevās</string>
-	<string name="screen_settings_security_label">Drošības norādes</string>
 	<string name="screen_settings_section_version">Versija</string>
 	<string name="screen_settings_advanced_settings">Papildu iestatījumi</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Microsoft datņu atvēršanas aprisinājums</string>
@@ -290,17 +287,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Uzmanību</string>
 	<string name="dialog_debug_mode_positive_button">Iespējot</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Kļūdas Microsoft lietotnēs dēļ labojamā datne ir jākopīgo ar šīm lietotnēm ierīcē esošā publiskā datu nesēju mapē. Pēc Voidbox atsākšanas publiski pieejamā datne tiek izdzēsta, bet Voidbox nevar ietekmēt, kas šajā laikā ir noticis ar šo datni. Jāapzinās šāda uzvedība, kad šī iespēja tiek aktivēta. Tas attieksies tikai uz Microsoft datņu veidiem.\n\nVoidbox pēc aktivēšanas atkārtoti palaidīsies.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek <a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">apzināti riski</a>.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek apzināti riski.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Uzmanību</string>
 	<string name="dialog_disable_app_obscured_positive_button">Atspējot</string>
 	<string name="dialog_app_is_obscured_info_title">Lietotne ir aizsegta</string>
-	<string name="dialog_app_is_obscured_info_hint">Cita lietotne kaut ko attēlo virs Voidbox (piemēram, zilās gaismas aizturēšanas vai nakts krāsu lietotne). Drošības iemeslu dēļ Voidbox ir atspējota.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Kā iespējot Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Cita lietotne kaut ko attēlo virs Voidbox (piemēram, zilās gaismas aizturēšanas vai nakts krāsu lietotne). Drošības iemeslu dēļ Voidbox ir atspējota.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Aizvērt</string>
 	<string name="dialog_vaults_removed_during_migration_title">Lūgums no jauna pievienot glabātavas %1s mākonim</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Lai arī pārietu uz šo lietotnes versiju, mums ir nepieciešams noņemt no lietotnes zemāk esošās glabātavas:\n%2s\n\nTās netiks noņemts no mākoņa, bet tikai no šīs lietotnes. Atvainojamies par sagādātajām neērtībām un lūdzam no jauna pievienot šīs glabātavas, lai turpinātu ar tām darboties.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">Glabātava ir savienojuma ar mākoni pamata mape</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Jāizveido jauns savienojums ar mākoni, kurā jāatlasa vismaz šīs glabātavas iekļaujošā mape kā pamatmape, lai pievienotu šo glabātavu.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek <a href="https://docs.cryptomator.org/en/latest/android/settings/#screen-security">apzināti riski</a>.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek apzināti riski.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Vai tiešām noņemt šo mākoņa savienojumu?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Šī darbība noņems mākoņa savienojumu visas glabātavas tajā.</string>
 	<string name="dialog_confirm_delete_multiple_title">Izdzēst %1$d vienumus?</string>

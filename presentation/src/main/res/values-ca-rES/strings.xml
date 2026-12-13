@@ -180,8 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Puja vídeos</string>
 	<string name="screen_settings_auto_photo_upload_title">Desa els fitxers pujats automàticament a&#8230;</string>
 	<string name="screen_settings_website_label">Lloc web de Voidbox</string>
-	<string name="screen_settings_mastodon_label">Seguiu-nos a Mastodont</string>
-	<string name="screen_settings_facebook_label">Poseu-nos un \"m\'agrada\" a Facebook</string>
 	<string name="screen_settings_section_legal">Legal</string>
 	<string name="screen_settings_licenses_label">Llicències</string>
 	<string name="screen_settings_license_terms_label">Termes de la llicència</string>
@@ -190,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Mode de depuració</string>
 	<string name="screen_settings_error_report_label">Envia el fitxer de registre</string>
 	<string name="screen_settings_error_report_failed">L\'enviament ha fallat</string>
-	<string name="screen_settings_security_label">Consells de seguretat</string>
 	<string name="screen_settings_section_version">Versió</string>
 	<string name="screen_settings_advanced_settings">Configuració avançada</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Solució alternativa per obrir fitxers de Microsoft</string>
@@ -289,17 +286,17 @@
 	<string name="dialog_debug_mode_disclaimer_title">Atenció</string>
 	<string name="dialog_debug_mode_positive_button">Activa</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">A causa d\'un error en les aplicacions de Microsoft, el fitxer que s\'editarà s\'ha de compartir amb aquestes aplicacions en una carpeta de mitjans públics al dispositiu. Quan es reprengui Voidbox, el fitxer d\'accés públic s\'elimina novament, però Voidbox no pot influir en el que va passar amb aquest fitxer mentrestant. Assegureu-vos de conèixer aquest comportament en activar aquesta opció. Això només s\'aplicarà als tipus de fitxers de Microsoft.\n\nVoidbox es reiniciarà després de l\'activació.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_hint">Aquesta configuració és una funció de seguretat que evita que altres aplicacions enganyin els usuaris perquè facin coses que no volen fer.\n\nEn desactivar-la, confirmeu que en compreneu &lt;a href=\"https://docs.cryptomator.org\". /en/1.6/android/settings/#block-app-when-obscured\"&gt;els riscos&lt;/a&gt;.</string>
+	<string name="dialog_disable_app_obscured_disclaimer_hint">Aquesta configuració és una funció de seguretat que evita que altres aplicacions enganyin els usuaris perquè facin coses que no volen fer.\n\nEn desactivar-la, confirmeu que en compreneu els riscos.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Atenció</string>
 	<string name="dialog_disable_app_obscured_positive_button">Desactiva</string>
 	<string name="dialog_app_is_obscured_info_title">Alguna cosa està superposada a l\'aplicació</string>
-	<string name="dialog_app_is_obscured_info_hint">Una altra aplicació mostra alguna cosa a sobre de Voidbox (p. ex., un filtre de llum blava o una aplicació de mode nocturn). Per motius de seguretat, Voidbox s\'ha desactivat.\n\n<a href="https://docs.cryptomator.org/en/latest/android/settings/#block-app-when-obscured">Com activar Voidbox</a></string>
+	<string name="dialog_app_is_obscured_info_hint">Una altra aplicació mostra alguna cosa a sobre de Voidbox (p. ex., un filtre de llum blava o una aplicació de mode nocturn). Per motius de seguretat, Voidbox s\'ha desactivat.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Tanca</string>
 	<string name="dialog_vaults_removed_during_migration_title">Si us plau, torna a afegir les caixes fortes per el cloud %1s</string>
 	<string name="dialog_vaults_removed_during_migration_hint">Al migrar cap a aquesta versió de l\'app hem hagut d\'esborrar les següents caixes fortes de l\'aplicació:\n%2s \n\nAquestes caixes fortes no s\'han esborrat del cloud sinó que només de l\'aplicació. Sentim les molèsties ocasionades, si us plau torna a afegir les caixes fortes per a continuar treballant amb elles.</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_title">La caixa forta és la carpeta principal de la connexió al núvol</string>
 	<string name="dialog_vault_is_root_folder_of_cloud_hint">Crea una nova connexió al núvol on podeu seleccionar si més no la carpeta mare d\'aquesta caixa forta com a carpeta arrel per a afegir aquesta caixa forta.</string>
-	<string name="dialog_disable_secure_screen_disclaimer_hint">Aquesta configuració és una funció de seguretat que evita que altres aplicacions enganyin els usuaris perquè facin coses que no volen fer.\n\nEn desactivar-la, confirmeu que en compreneu &lt;a href=\"https://docs.cryptomator.org\". /en/1.6/android/settings/#block-app-when-obscured\"&gt;els riscos&lt;/a&gt;.</string>
+	<string name="dialog_disable_secure_screen_disclaimer_hint">Aquesta configuració és una funció de seguretat que evita que altres aplicacions enganyin els usuaris perquè facin coses que no volen fer.\n\nEn desactivar-la, confirmeu que en compreneu els riscos.</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">Estàs segur que vols esborrar aquesta connexió al cloud?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">Aquesta acció esborrarà la connexió al cloud i totes les seves caixes fortes.</string>
 	<string name="dialog_confirm_delete_multiple_title">Voleu suprimir %1$d elements?</string>

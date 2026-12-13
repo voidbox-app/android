@@ -153,7 +153,6 @@
 	<string name="screen_settings_confirm_face_unlock">Confirmar desbloqueo facial (se está dispoñíbel)</string>
 	<string name="screen_settings_section_search">Buscar</string>
 	<string name="screen_settings_error_report_failed">Erro ao enviar</string>
-	<string name="screen_settings_security_label">Consellos de seguridade</string>
 	<string name="screen_settings_section_version">Versión</string>
 	<string name="screen_settings_advanced_settings">Configuración avanzada</string>
 	<string name="screen_settings_background_unlock_preparation_label">Acelerar o desbloqueo</string>

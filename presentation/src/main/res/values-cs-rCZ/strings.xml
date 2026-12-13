@@ -180,7 +180,6 @@
 	<string name="screen_settings_section_auto_photo_upload_including_videos">Nahrát videa</string>
 	<string name="screen_settings_auto_photo_upload_title">Uložit automaticky nahrávané soubory do&#8230;</string>
 	<string name="screen_settings_website_label">Webové stránky Voidboxa</string>
-	<string name="screen_settings_facebook_label">Dejte nám like na Facebooku</string>
 	<string name="screen_settings_section_legal">Právní ustanovení</string>
 	<string name="screen_settings_licenses_label">Licence</string>
 	<string name="screen_settings_license_terms_label">Licenční podmínky</string>
@@ -189,7 +188,6 @@
 	<string name="screen_settings_debug_mode_label">Režim ladění (debugovací)</string>
 	<string name="screen_settings_error_report_label">Odeslat log soubor</string>
 	<string name="screen_settings_error_report_failed">Odeslání se nezdařilo</string>
-	<string name="screen_settings_security_label">Bezpečnostní rady</string>
 	<string name="screen_settings_section_version">Verze</string>
 	<string name="screen_settings_advanced_settings">Rozšířená nastavení</string>
 	<string name="screen_settings_microsoft_apps_workaround_label">Řešení otevírání souborů Microsoft</string>
