@@ -40,6 +40,9 @@
 	<color name="voidbox_outline">#747775</color>
 	<color name="voidbox_outline_variant">#C4C7C5</color>
 
+	<!-- The dark scheme's on-surface value in both modes, for surfaces that are always dark (the image viewer). -->
+	<color name="voidbox_dark_on_surface">#E3E3E3</color>
+
 
 	<!-- Legacy names still referenced by notifications, drawables and views. -->
 	<color name="colorPrimary">#1A73E8</color>

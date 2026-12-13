@@ -3,7 +3,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent">
 
-	<com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
+	<org.cryptomator.presentation.ui.imagepreview.VaultImageView
 		android:id="@+id/image_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent" />
@@ -15,5 +15,18 @@
 		android:layout_height="wrap_content"
 		android:layout_centerInParent="true" />
 
+	<!-- the viewer is always black, so the message takes the dark theme with Voidbox's dark on-surface value -->
+	<TextView
+		android:id="@+id/error_message"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_centerInParent="true"
+		android:gravity="center"
+		android:padding="@dimen/global_padding"
+		android:text="@string/screen_image_preview_error"
+		android:textAppearance="?attr/textAppearanceBodyLarge"
+		android:textColor="?attr/colorOnSurface"
+		android:theme="@style/AppTheme.ViewerOverlay"
+		android:visibility="gone" />
 
 </RelativeLayout>

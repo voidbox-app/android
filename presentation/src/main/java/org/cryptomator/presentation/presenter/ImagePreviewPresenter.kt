@@ -110,6 +110,17 @@ class ImagePreviewPresenter @Inject constructor( //
 			})
 	}
 
+	/**
+	 * One page per image. Pages restored after a screen rotation or process death stay as they were, so images
+	 * deleted in the viewer do not come back and the page count matches what the pager restores.
+	 */
+	fun initPageIndexes(imageCount: Int) {
+		if (::pageIndexes.isInitialized && pageIndexes.isNotEmpty() && pageIndexes.all { it in 0 until imageCount }) {
+			return
+		}
+		pageIndexes = (0 until imageCount).toCollection(ArrayList())
+	}
+
 	fun onImagePreviewClicked() {
 		if (isSystemUiVisible) {
 			view?.hideSystemUi()

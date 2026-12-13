@@ -169,6 +169,13 @@
 				android:action="android.intent.action.VIEW"
 				android:data="https://velocity.apache.org/" />
 		</Preference>
+		<Preference
+			android:summary="Apache License v2"
+			android:title="ZoomImage">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/panpf/zoomimage" />
+		</Preference>
 	</PreferenceCategory>
 	<PreferenceCategory android:title="@string/screen_settings_license_terms_label">
 		<Preference

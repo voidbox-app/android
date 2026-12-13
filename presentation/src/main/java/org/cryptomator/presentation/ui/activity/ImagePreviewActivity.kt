@@ -67,8 +67,8 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 				currentImageUri?.let { presenter.onShareImageClicked(it) }
 			}
 
-			setupViewPager(index)
-			setupToolbar(index)
+			val position = setupViewPager(index)
+			setupToolbar(position)
 			setupStatusBar()
 			toggleFullScreen()
 			attachSystemUiVisibilityChangeListener()
@@ -78,12 +78,18 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 		}
 	}
 
-	private fun setupViewPager(index: Int) {
+	/**
+	 * Returns the page shown first. After a screen rotation the pager restores its own page later; until then the
+	 * opened image is shown, or the next one if it was deleted.
+	 */
+	private fun setupViewPager(index: Int): Int {
 		imagePreviewSliderAdapter = ImagePreviewSliderAdapter(supportFragmentManager)
+		val position = presenter.pageIndexes.indexOfFirst { it >= index }.let { if (it < 0) presenter.pageIndexes.lastIndex else it }.coerceAtLeast(0)
 		binding.viewPager.adapter = imagePreviewSliderAdapter
-		binding.viewPager.currentItem = index
+		binding.viewPager.currentItem = position
 		binding.viewPager.addOnPageChangeListener(pageChangeListener)
 		binding.viewPager.pageMargin = 50
+		return position
 	}
 
 	override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -171,7 +177,7 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 
 	private fun fragmentFor(imagePreviewFile: ImagePreviewFile): ImagePreviewFragment? {
 		return supportFragmentManager.fragments
-			.map { it as ImagePreviewFragment }
+			.filterIsInstance<ImagePreviewFragment>()
 			.firstOrNull { it.imagePreviewFile() == imagePreviewFile }
 	}
 
@@ -221,7 +227,7 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 	inner class ImagePreviewSliderAdapter(fm: FragmentManager) : FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
 
 		init {
-			initPageIndexes()
+			presenter.initPageIndexes(imagePreviewFiles.size)
 		}
 
 		override fun getItem(position: Int): Fragment {
@@ -246,14 +252,6 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 
 		fun getIndex(position: Int): Int {
 			return presenter.pageIndexes[position]
-		}
-
-		private fun initPageIndexes() {
-			presenter.pageIndexes = ArrayList()
-
-			(0 until imagePreviewFiles.size).forEach { i ->
-				presenter.pageIndexes.add(i)
-			}
 		}
 	}
 

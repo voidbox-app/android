@@ -548,6 +548,7 @@
 	<string name="screen_media_preview_seek_forward">+10 с</string>
 	<string name="screen_media_preview_seek_back">\u221210 с</string>
 	<string name="screen_media_preview_error">Voidbox не может воспроизвести этот файл.</string>
+	<string name="screen_image_preview_error">Voidbox не может показать это изображение.</string>
 	<string name="screen_pdf_preview_error">Voidbox не может открыть этот PDF. Если он защищён паролем, экспортируйте его и откройте в другом приложении.</string>
 	<string name="screen_settings_thumbnails">Миниатюры</string>
 	<string name="screen_settings_thumbnails_never">Никогда</string>

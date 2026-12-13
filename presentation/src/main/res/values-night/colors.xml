@@ -23,7 +23,7 @@
 	<color name="voidbox_on_error_container">#F9DEDC</color>
 
 	<color name="voidbox_surface">#131314</color>
-	<color name="voidbox_on_surface">#E3E3E3</color>
+	<color name="voidbox_on_surface">@color/voidbox_dark_on_surface</color>
 	<color name="voidbox_surface_variant">#333537</color>
 	<color name="voidbox_on_surface_variant">#C4C7C5</color>
 	<color name="voidbox_surface_inverse">#E3E3E3</color>

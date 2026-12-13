@@ -143,6 +143,11 @@
 		<item name="backgroundTint">@color/voidbox_sheet</item>
 	</style>
 
+	<!-- Views on the always-black viewer: the dark theme with Voidbox's dark on-surface value -->
+	<style name="AppTheme.ViewerOverlay" parent="ThemeOverlay.Material3.Dark">
+		<item name="colorOnSurface">@color/voidbox_dark_on_surface</item>
+	</style>
+
 	<style name="AppTheme.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
 		<item name="alertDialogStyle">@style/AppTheme.DialogBackground</item>
 	</style>
