@@ -22,11 +22,17 @@ GitHub pre-release.
    release APK from `master`, signs it with the Voidbox key and publishes the release
    `v<VERSION>` with `voidbox-<VERSION>.apk` and its `.sha256` checksum. A version that already has
    a release is not rebuilt.
+
+   A regular release (not a pre-release) also updates the project board: every issue in its
+   **Release** column gets the milestone `<VERSION>` and moves to **Done**.
 4. Install the published APK on a phone and check that it starts and opens a vault.
 
 The APK is signed with one key for every channel, so users can move between GitHub, F-Droid and
 Google Play without reinstalling. The repository secrets `VOIDBOX_KEYSTORE_B64` and
 `VOIDBOX_KEYSTORE_PASSWORD` hold it; the keystore itself is never committed.
+
+The board is updated with the repository secret `PROJECT_TOKEN`, a token that can write to the
+organization's projects. Without it the release is published and the board is left as it is.
 
 ## Following Cryptomator
 
