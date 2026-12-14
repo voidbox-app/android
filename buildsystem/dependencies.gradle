@@ -37,7 +37,7 @@ allprojects {
 
 ext {
 	androidBuildToolsVersion = "37.0.0"
-	androidMinSdkVersion = 26
+	androidMinSdkVersion = 30
 	androidTargetSdkVersion = 37
 	androidCompileSdkVersion = 37
 

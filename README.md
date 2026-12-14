@@ -73,7 +73,7 @@ Free, with no ads, no tracking and no account.
 | [Obtainium](https://obtainium.imranr.dev) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/voidbox-app/android) for automatic updates |
 | F-Droid | Coming soon |
 
-Voidbox runs on Android 8.0 and newer.
+Voidbox runs on Android 11 and newer.
 
 ## Voidbox and Cryptomator
 

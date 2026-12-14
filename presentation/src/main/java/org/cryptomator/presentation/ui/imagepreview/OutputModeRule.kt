@@ -69,9 +69,6 @@ internal object OutputModeRule {
 	/** Gain maps and the window's HDR mode for them. */
 	const val HDR_API = 34
 
-	/** The first API level whose window takes a colour mode change while it is shown; earlier ones only at creation. */
-	const val WIDE_COLOR_API = 29
-
 	/**
 	 * Workaround: ZoomImage 1.7.0 turns its own tiles (JPEG, PNG, WebP with an EXIF orientation) into a new sRGB bitmap
 	 * and drops the gain map, so a turned photo with a gain map is shown without HDR. Set to true with the ZoomImage
@@ -95,7 +92,7 @@ internal object OutputModeRule {
 			null, TileTurn.NONE, TileTurn.PLATFORM -> true
 			TileTurn.ZOOMIMAGE -> ZOOMIMAGE_TURN_KEEPS_GAINMAP
 		}
-		val wideColor = apiLevel >= WIDE_COLOR_API && previewWideGamut && tilesKeepColour
+		val wideColor = previewWideGamut && tilesKeepColour
 		val hdr = apiLevel >= HDR_API && previewGainmap && tilesKeepGainmap && (!previewWideGamut || tilesKeepColour)
 		return PageOutput(hdr, wideColor)
 	}

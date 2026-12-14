@@ -1,7 +1,5 @@
 package org.cryptomator.presentation.ui.activity
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import org.cryptomator.domain.UnverifiedVaultConfig
 import org.cryptomator.domain.Vault
 import org.cryptomator.generator.Activity
@@ -47,13 +45,11 @@ class UnlockVaultActivity : BaseActivity<ActivityUnlockVaultBinding>(ActivityUnl
 		showDialog(EnterPasswordDialog.newInstance(vault))
 	}
 
-	@RequiresApi(api = Build.VERSION_CODES.M)
 	override fun showBiometricDialog(vault: VaultModel) {
 		biometricAuthentication = BiometricAuthentication(this, context(), BiometricAuthentication.CryptoMode.DECRYPT, presenter.useConfirmationInFaceUnlockBiometricAuthentication())
 		biometricAuthentication.startListening(unlockVaultFragment(), vault)
 	}
 
-	@RequiresApi(api = Build.VERSION_CODES.M)
 	override fun getEncryptedPasswordWithBiometricAuthentication(vaultModel: VaultModel) {
 		biometricAuthentication = BiometricAuthentication(this, context(), BiometricAuthentication.CryptoMode.ENCRYPT, presenter.useConfirmationInFaceUnlockBiometricAuthentication())
 		biometricAuthentication.startListening(unlockVaultFragment(), vaultModel)
@@ -63,12 +59,10 @@ class UnlockVaultActivity : BaseActivity<ActivityUnlockVaultBinding>(ActivityUnl
 		showDialog(BiometricAuthKeyInvalidatedDialog.newInstance())
 	}
 
-	@RequiresApi(api = Build.VERSION_CODES.M)
 	override fun cancelBasicAuthIfRunning() {
 		biometricAuthentication.stopListening()
 	}
 
-	@RequiresApi(api = Build.VERSION_CODES.M)
 	override fun stoppedBiometricAuthDuringCloudAuthentication(): Boolean {
 		return biometricAuthentication.stoppedBiometricAuthDuringCloudAuthentication()
 	}

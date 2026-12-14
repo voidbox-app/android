@@ -58,7 +58,7 @@ internal object ImageOutputReadout {
 		if (!BuildConfig.DEBUG) {
 			return
 		}
-		val wideGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) yesNo(window.isWideColorGamut) else "-"
+		val wideGranted = yesNo(window.isWideColorGamut)
 		Log.d(TAG, "window colorMode=$mode hdrAvailable=${yesNo(hdrAvailable)} screenHdr=${yesNo(configuration.isScreenHdr)} screenWide=${yesNo(configuration.isScreenWideColorGamut)} wideGranted=$wideGranted")
 	}
 

@@ -11,12 +11,7 @@ internal object SSLSocketFactories {
 
 	fun from(trustManager: X509TrustManager): SSLSocketFactory {
 		return try {
-			val tlsVersion = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-				"TLSv1.3"
-			} else {
-				"TLSv1.2"
-			}
-			val sslContext = SSLContext.getInstance(tlsVersion)
+			val sslContext = SSLContext.getInstance("TLSv1.3")
 			sslContext.init(null, arrayOf<TrustManager>(trustManager), null)
 			sslContext.socketFactory
 		} catch (e: GeneralSecurityException) {

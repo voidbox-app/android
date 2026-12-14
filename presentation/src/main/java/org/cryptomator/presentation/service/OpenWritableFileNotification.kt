@@ -23,14 +23,12 @@ class OpenWritableFileNotification(private val context: Context, private val uri
 	init {
 		this.notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-			val notificationChannel = NotificationChannel( //
-				NOTIFICATION_CHANNEL_ID, //
-				NOTIFICATION_CHANNEL_NAME, //
-				IMPORTANCE_LOW
-			)
-			notificationManager?.createNotificationChannel(notificationChannel)
-		}
+		val notificationChannel = NotificationChannel( //
+			NOTIFICATION_CHANNEL_ID, //
+			NOTIFICATION_CHANNEL_NAME, //
+			IMPORTANCE_LOW
+		)
+		notificationManager?.createNotificationChannel(notificationChannel)
 
 		this.builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID) //
 			.setContentTitle(context.getString(R.string.notification_open_writable_file_title)) //
