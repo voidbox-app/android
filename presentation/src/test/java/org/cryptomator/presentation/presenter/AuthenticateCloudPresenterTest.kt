@@ -15,6 +15,7 @@ import org.cryptomator.domain.usecases.ResultHandler
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
 import org.cryptomator.domain.usecases.cloud.GetUsernameUseCase
+import org.cryptomator.domain.usecases.cloud.UseCloudConnectionForThisSessionUseCase
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.AuthenticateCloudIntent
@@ -159,6 +160,7 @@ class AuthenticateCloudPresenterTest {
 			addOrChangeCloudConnectionUseCase,
 			getCloudsUseCase,
 			mock<GetUsernameUseCase>(),
+			mock<UseCloudConnectionForThisSessionUseCase>(),
 			mock<AddExistingVaultWorkflow>(),
 			mock<CreateNewVaultWorkflow>()
 		).also { it.view = view }

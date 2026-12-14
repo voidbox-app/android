@@ -10,6 +10,7 @@ import org.cryptomator.domain.CloudFolder;
 import org.cryptomator.domain.CloudType;
 import org.cryptomator.domain.UnverifiedVaultConfig;
 import org.cryptomator.domain.Vault;
+import org.cryptomator.domain.WebDavCloud;
 import org.cryptomator.domain.exception.BackendException;
 import org.cryptomator.domain.repository.CloudRepository;
 import org.cryptomator.domain.usecases.cloud.Flag;
@@ -70,6 +71,14 @@ class CloudRepositoryImpl implements CloudRepository {
 		dispatchingCloudContentRepository.updateCloudContentRepositoryFor(storedCloud);
 
 		return storedCloud;
+	}
+
+	@Override
+	public boolean useForThisSession(WebDavCloud cloud) {
+		if (cloud.id() == null) {
+			throw new IllegalArgumentException("Only a stored cloud can be used for this session");
+		}
+		return dispatchingCloudContentRepository.useCloudForThisSession(cloud);
 	}
 
 	@Override

@@ -8,6 +8,9 @@ import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.CloudFolder
 import org.cryptomator.domain.CloudNode
+import org.cryptomator.domain.CloudType
+import org.cryptomator.domain.Vault
+import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.exception.BackendException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
 import org.cryptomator.domain.repository.CloudContentRepository
@@ -18,6 +21,7 @@ import org.cryptomator.domain.usecases.cloud.DownloadState
 import org.cryptomator.domain.usecases.cloud.UploadState
 import java.io.File
 import java.io.OutputStream
+import java.util.Collections
 import java.util.WeakHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -29,7 +33,24 @@ class DispatchingCloudContentRepository @Inject constructor(
 	private val cryptoCloudContentRepositoryFactory: CryptoCloudContentRepositoryFactory
 ) : CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile> {
 
-	private val delegates: MutableMap<Cloud, CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile>> = WeakHashMap()
+	// single calls are synchronized by the map itself, everything that reads and then writes holds its lock
+	private val delegates: MutableMap<Cloud, CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile>> = Collections.synchronizedMap(WeakHashMap())
+
+	// the settings last saved or used for this session per connection, guarded by the lock of delegates: nodes of an
+	// unlocked vault keep carrying the cloud the vault was unlocked with, so a repository is built from these instead
+	private val cloudsInUse: MutableMap<Cloud, Cloud> = HashMap()
+
+	// counts changes of cloudsInUse and removed connections, guarded by the lock of delegates: a repository whose build
+	// began before a change is not kept
+	private var changes = 0L
+
+	// type and id of connections removed in this process, guarded by the lock of delegates: settings for this session
+	// do not bring them back
+	private val removedConnections: MutableSet<Pair<CloudType?, Long>> = HashSet()
+
+	// type and id of connections whose settings in cloudsInUse came from useCloudForThisSession, not from a save, guarded
+	// by the lock of delegates
+	private val connectionsUsedForThisSession: MutableSet<Pair<CloudType?, Long>> = HashSet()
 
 	@Throws(BackendException::class)
 	override fun root(cloud: Cloud): CloudFolder {
@@ -189,6 +210,12 @@ class DispatchingCloudContentRepository @Inject constructor(
 
 	@Throws(BackendException::class)
 	override fun checkAuthenticationAndRetrieveCurrentAccount(cloud: Cloud): String {
+		if (isConfiguredByEnteredSettings(cloud)) {
+			// the settings to check are the ones in this cloud, while a repository in use keeps the ones it was built
+			// from; the repository built here is not kept, so a failed check leaves nothing behind
+			networkConnectionCheck.assertConnectionIsPresent(cloud)
+			return createCloudContentRepositoryFor(cloud).checkAuthenticationAndRetrieveCurrentAccount(cloud)
+		}
 		return try {
 			networkConnectionCheck.assertConnectionIsPresent(cloud)
 			delegateFor(cloud).checkAuthenticationAndRetrieveCurrentAccount(cloud)
@@ -205,25 +232,84 @@ class DispatchingCloudContentRepository @Inject constructor(
 	}
 
 	fun removeCloudContentRepositoryFor(cloud: Cloud) {
-		val clouds = delegates.keys.iterator()
-		while (clouds.hasNext()) {
-			val current = clouds.next()
-			if (cloud == current) {
-				clouds.remove()
-			} else if (cloudIsDelegateOfCryptoCloud(current, cloud)) {
-				cryptoCloudContentRepositoryFactory.deregisterCryptor((current as CryptoCloud).vault, false)
+		val vaultsOfCloud = ArrayList<Vault>()
+		synchronized(delegates) {
+			cloudsInUse.remove(cloud)
+			cloud.id()?.let {
+				removedConnections.add(cloud.type() to it)
+				connectionsUsedForThisSession.remove(cloud.type() to it)
+			}
+			changes++
+			val clouds = delegates.keys.iterator()
+			while (clouds.hasNext()) {
+				val current = clouds.next()
+				if (cloud == current) {
+					clouds.remove()
+				} else if (cloudIsDelegateOfCryptoCloud(current, cloud)) {
+					vaultsOfCloud.add((current as CryptoCloud).vault)
+				}
+			}
+		}
+		// without the lock: deregistering notifies listeners that may take long
+		vaultsOfCloud.forEach { cryptoCloudContentRepositoryFactory.deregisterCryptor(it, false) }
+	}
+
+	fun updateCloudContentRepositoryFor(cloud: Cloud) {
+		synchronized(delegates) {
+			cloud.id()?.let {
+				removedConnections.remove(cloud.type() to it)
+				connectionsUsedForThisSession.remove(cloud.type() to it)
+			}
+			useForFurtherRequests(cloud)
+			val clouds = delegates.keys.iterator()
+			while (clouds.hasNext()) {
+				val current = clouds.next()
+				if (cloudIsDelegateOfCryptoCloud(current, cloud)) {
+					cryptoCloudContentRepositoryFactory.updateCloudInCryptor((current as CryptoCloud).vault, cloud)
+				}
 			}
 		}
 	}
 
-	fun updateCloudContentRepositoryFor(cloud: Cloud) {
-		val clouds = delegates.keys.iterator()
-		while (clouds.hasNext()) {
-			val current = clouds.next()
-			if (cloudIsDelegateOfCryptoCloud(current, cloud)) {
-				cryptoCloudContentRepositoryFactory.updateCloudInCryptor((current as CryptoCloud).vault, cloud)
+	/**
+	 * Uses [cloud], the stored connection plus a certificate accepted for this session, until the connection is saved or
+	 * removed or the app process ends. A later call replaces the certificate accepted before. Returns false and changes
+	 * nothing if the connection was removed, if settings saved in the meantime carry a certificate, or if settings saved
+	 * or used in the meantime differ from it in URL, user name or password.
+	 */
+	fun useCloudForThisSession(cloud: WebDavCloud): Boolean {
+		synchronized(delegates) {
+			val connection = cloud.type() to (cloud.id() ?: return false)
+			if (removedConnections.contains(connection)) {
+				return false
 			}
+			val inUse = cloudsInUse[cloud]
+			if (inUse != null && !onlyTheCertificateDiffers(inUse, cloud)) {
+				return false
+			}
+			if (inUse is WebDavCloud && inUse.certificate() != null && !connectionsUsedForThisSession.contains(connection)) {
+				return false
+			}
+			useForFurtherRequests(cloud)
+			connectionsUsedForThisSession.add(connection)
+			return true
 		}
+	}
+
+	private fun onlyTheCertificateDiffers(inUse: Cloud, cloud: WebDavCloud): Boolean {
+		return inUse is WebDavCloud //
+			&& inUse.url() == cloud.url() //
+			&& inUse.username() == cloud.username() //
+			&& inUse.password() == cloud.password()
+	}
+
+	// the caller holds the lock of delegates; the next request builds the repository from this cloud
+	private fun useForFurtherRequests(cloud: Cloud) {
+		// put alone would keep the first object stored for this connection as the key
+		cloudsInUse.remove(cloud)
+		cloudsInUse[cloud] = cloud
+		delegates.remove(cloud)
+		changes++
 	}
 
 	private fun cloudIsDelegateOfCryptoCloud(potentialCryptoCloud: Cloud, cloud: Cloud): Boolean {
@@ -234,6 +320,10 @@ class DispatchingCloudContentRepository @Inject constructor(
 		return false
 	}
 
+	private fun isConfiguredByEnteredSettings(cloud: Cloud): Boolean {
+		return cloud.type() == CloudType.WEBDAV || cloud.type() == CloudType.S3
+	}
+
 	private fun delegateFor(cloudNode: CloudNode): CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile> {
 		return cloudNode.cloud?.let {
 			delegateFor(it)
@@ -241,8 +331,21 @@ class DispatchingCloudContentRepository @Inject constructor(
 	}
 
 	private fun delegateFor(cloud: Cloud): CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile> {
-		return delegates.getOrPut(cloud) {
-			createCloudContentRepositoryFor(cloud)
+		while (true) {
+			val (source, changesBeforeBuild) = synchronized(delegates) {
+				val source = cloudsInUse[cloud] ?: cloud
+				delegates[source]?.let { return it }
+				source to changes
+			}
+			// built without the lock: building may take long and may call back into this class
+			val repository = createCloudContentRepositoryFor(source)
+			synchronized(delegates) {
+				delegates[source]?.let { return it }
+				if (changes == changesBeforeBuild) {
+					delegates[source] = repository
+					return repository
+				}
+			}
 		}
 	}
 

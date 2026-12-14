@@ -7,6 +7,7 @@ import org.cryptomator.domain.CloudFolder;
 import org.cryptomator.domain.CloudType;
 import org.cryptomator.domain.UnverifiedVaultConfig;
 import org.cryptomator.domain.Vault;
+import org.cryptomator.domain.WebDavCloud;
 import org.cryptomator.domain.exception.BackendException;
 import org.cryptomator.domain.usecases.cloud.Flag;
 import org.cryptomator.domain.usecases.vault.UnlockToken;
@@ -20,6 +21,14 @@ public interface CloudRepository {
 	List<Cloud> allClouds() throws BackendException;
 
 	Cloud store(Cloud cloud) throws BackendException;
+
+	/**
+	 * Uses the stored connection plus a certificate accepted for this session, without saving it. A later {@link #store(Cloud)} of the connection,
+	 * deleting it or the end of the app process ends this.
+	 *
+	 * @return false, with nothing changed, if the connection was deleted or its settings changed since they were read
+	 */
+	boolean useForThisSession(WebDavCloud cloud);
 
 	void delete(Cloud cloud) throws BackendException;
 
