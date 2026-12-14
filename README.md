@@ -77,7 +77,7 @@ Support for more cloud services is planned. For services without direct integrat
 
 Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/android), an open-source project with a long development history and an [independent audit of its cryptographic libraries](https://cryptomator.org/audits/2017-11-27%20crypto%20cure53.pdf) (Cure53, 2017).
 
-Voidbox keeps Cryptomator's original encryption mechanisms and vault format, with no modifications of its own to the cryptographic implementation.
+Voidbox preserves Cryptomator's original encryption mechanisms and vault format without modifying its cryptographic implementation. File contents are protected using AES-256 encryption, while file and directory names are encrypted using AES-SIV. Further technical details are available in the [Cryptomator security architecture](https://docs.cryptomator.org/security/architecture/).
 
 The main focus of Voidbox development is building functionality around the existing cryptographic architecture: working with vault contents directly inside the app, extending file handling capabilities, and minimising the presence of unencrypted data on the device.
 
