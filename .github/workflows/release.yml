@@ -31,7 +31,6 @@ jobs:
         run: |
           version=$(tr -d '[:space:]' < VERSION)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "upstream=$(tr -d '[:space:]' < UPSTREAM_TAG)" >> "$GITHUB_OUTPUT"
           case "$version" in
             *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
             *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
@@ -39,6 +38,9 @@ jobs:
           if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "release v$version already exists; bump VERSION to publish a new build"
             echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            # A release without notes is not published: fail before the build.
+            .github/scripts/release-notes.sh "$version" > "$RUNNER_TEMP/release-notes.md"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -75,12 +77,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           version="${{ steps.version.outputs.version }}"
-          upstream="${{ steps.version.outputs.upstream }}"
           prerelease=""
           if [ "${{ steps.version.outputs.prerelease }}" = "true" ]; then prerelease="--prerelease"; fi
           gh release create "v$version" "voidbox-$version.apk" "voidbox-$version.apk.sha256" --repo "$GITHUB_REPOSITORY" $prerelease \
             --title "Voidbox $version" \
-            --notes "Voidbox $version, built on Cryptomator $upstream: https://github.com/cryptomator/android/releases/tag/$upstream"
+            --notes-file "$RUNNER_TEMP/release-notes.md"
 
   board:
     needs: release
