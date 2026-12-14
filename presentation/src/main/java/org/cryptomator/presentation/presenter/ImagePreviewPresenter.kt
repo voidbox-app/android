@@ -117,8 +117,8 @@ class ImagePreviewPresenter @Inject constructor( //
 		view?.showProgress(ProgressModel.GENERIC)
 		deleteNodesUseCase
 			.withCloudNodes(listOf(imagePreviewFile.cloudFileModel.toCloudNode()))
-			.run(object : ProgressCompletingResultHandler<List<CloudNode?>?>() {
-				override fun onFinished() {
+			.run(object : DefaultResultHandler<List<CloudNode?>?>() {
+				override fun onSuccess(result: List<CloudNode?>?) {
 					view?.showProgress(ProgressModel.COMPLETED)
 					view?.onImageDeleted(index)
 				}
@@ -126,6 +126,7 @@ class ImagePreviewPresenter @Inject constructor( //
 				override fun onError(e: Throwable) {
 					Timber.tag("ImagePreviewPresenter").e(e, "Failed to delete preview image")
 					view?.showProgress(ProgressModel.COMPLETED)
+					showError(e)
 				}
 			})
 	}
