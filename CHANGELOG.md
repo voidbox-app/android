@@ -2,6 +2,68 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
+## 2.0.0 – 2026-12-15
+
+### Compatibility
+
+- The minimum supported Android version has been raised to Android 11 (API 30).
+- The offline storage mechanism has been changed. After updating from version 1.1.x, files for
+  offline access must be selected again.
+- Support for Cryptomator Hub has been discontinued. Password-protected vaults remain compatible.
+- WebDAV authentication across different hosts is no longer supported. For servers that redirect
+  authentication to another host, the connection must be configured with the destination URL.
+
+### Security
+
+- Thumbnails use the vault's cryptographic mechanisms and are available only after the vault is
+  unlocked. Thumbnails from previous versions are automatically deleted and regenerated.
+- Protection of credentials during authentication and redirect handling for Nextcloud and WebDAV
+  has been strengthened.
+- A warning about the use of an unencrypted HTTP connection has been added to the WebDAV setup.
+- File viewers and editors close automatically when the vault is locked.
+- The text editor's temporary files are deleted as soon as saving is complete.
+- Inconsistencies in applying the screenshot and overlay protection settings have been resolved.
+
+### Added
+
+- Grid view mode for files.
+- Support for animated GIF and WebP.
+- Support for Ultra HDR on compatible devices running Android 14 and later, except for images whose
+  metadata specifies a rotation.
+- Support for the Display P3 wide colour gamut.
+- Choice of how to view images that exceed the size permitted for standard viewing.
+- Support for local network access permissions on Android 17.
+
+### Improved
+
+- Management of offline copies when files are edited, renamed, moved or deleted.
+- Nextcloud connection management and handling of re-authentication.
+- Application of changed connection settings without restarting the app.
+- Navigation when choosing folders and moving files.
+- Zooming of images and PDF documents.
+- Colour reproduction quality when viewing images.
+- Diagnostics of WebDAV connection errors.
+- Descriptions of the security settings.
+- Licence information for third-party libraries.
+
+### Fixed
+
+- Errors when creating, adding and unlocking Nextcloud vaults.
+- Handling of cancelled authentication and repeated sign-in to Nextcloud.
+- Validation of WebDAV and S3 connection settings.
+- Updating of trusted self-signed WebDAV certificates.
+- Resumption of automatic photo upload after re-authentication.
+- Stability and correctness of image loading when browsing large folders.
+- Thumbnail display while scrolling.
+- Handling of image deletion errors.
+- Behaviour of the interface and file operations when the screen orientation changes.
+
+### Removed
+
+- Handling of `cryptomator://` URIs and of links to the Cryptomator licences page.
+- Request for a separate system font for emoji.
+- Support for Cryptomator Hub.
+
 ## 1.1.1 – 2026-10-09
 
 ### Changed

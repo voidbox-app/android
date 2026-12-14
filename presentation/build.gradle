@@ -26,7 +26,7 @@ android {
 
 		applicationId globalConfiguration["androidApplicationId"]
 		// Voidbox carries its own semantic version in VERSION (1.2.3 or 1.2.3-beta.4). The Cryptomator
-		// base it is built on is recorded in UPSTREAM_TAG and only named in the release notes.
+		// base it is built on is recorded in UPSTREAM_TAG.
 		def appVersion = rootProject.file("VERSION").text.trim()
 		def versionMatch = appVersion =~ /^(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)\.?(\d+)?)?$/
 		if (!versionMatch.matches()) {
