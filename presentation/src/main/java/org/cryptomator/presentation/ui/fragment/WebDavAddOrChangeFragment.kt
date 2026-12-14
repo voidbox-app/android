@@ -58,6 +58,19 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 		}
 		// the field restores its error itself after a configuration change; the button follows it
 		binding.copyRedirectAddressButton.isVisible = redirectAddress != null && binding.tilUrlPort.error != null
+		// the text was set without the watcher: by the saved connection above or by the restored view state
+		showHttpWarningIfRequired()
+	}
+
+	private fun showHttpWarningIfRequired() {
+		// a helper text set while the field shows an error would take the error's place; clearSignInRedirected() calls this again
+		if (binding.tilUrlPort.error == null) {
+			binding.tilUrlPort.helperText = if (WebDavAddOrChangePresenter.isHttpAddress(binding.urlPortEditText.text)) {
+				getString(R.string.screen_webdav_settings_msg_http_not_encrypted)
+			} else {
+				null
+			}
+		}
 	}
 
 	private fun showEditableCloudContent(webDavCloudModel: WebDavCloudModel?) {
@@ -103,6 +116,7 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 		binding.tilUrlPort.error = null
 		binding.tilUrlPort.isErrorEnabled = false
 		binding.copyRedirectAddressButton.isVisible = false
+		showHttpWarningIfRequired()
 	}
 
 	fun hideKeyboard() {

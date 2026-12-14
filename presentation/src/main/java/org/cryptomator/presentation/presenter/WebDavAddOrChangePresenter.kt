@@ -51,11 +51,7 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 		} else {
 			val urlPortWithoutTrailingSlash = if (urlPort.endsWith("/")) urlPort.substring(0, urlPort.length - 1) else urlPort
 			val encryptedPassword = encryptPassword(password)
-			if (cloudId == null && urlPortWithoutTrailingSlash[4] != 's') {
-				view?.showAskForHttpDialog(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
-			} else {
-				view?.onCheckUserInputSucceeded(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
-			}
+			view?.onCheckUserInputSucceeded(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
 		}
 	}
 
@@ -144,5 +140,13 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 
 	init {
 		unsubscribeOnDestroy(addOrChangeCloudConnectionUseCase, connectToWebDavUseCase)
+	}
+
+	companion object {
+
+		/** Whether the address as typed is a plain http one; spaces around it are ignored, as they are on "Connect". */
+		fun isHttpAddress(urlPort: CharSequence?): Boolean {
+			return urlPort?.trim()?.startsWith("http://", ignoreCase = true) == true
+		}
 	}
 }

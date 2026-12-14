@@ -231,8 +231,6 @@
 	<string name="dialog_accept_ssl_certificate_security_checkbox">ਇਹ ਸੁਰੱਖਿਆ ਖ਼ਤਰਾ ਹੋ ਸਕਦਾ ਹੈ। ਮੈਨੂੰ ਪਤਾ ਹੈ ਮੈਂ ਕੀ ਕਰ ਰਿਹਾ/ਰਹੀ ਹਾਂ।</string>
 	<string name="dialog_ask_ignore_battery_optimizations_title">ਬੈਟਰੀ ਅਨੁਕੂਲਣ ਨੂੰ ਅਸਮਰੱਥ ਕਰੋ</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">ਮੁੜ ਨਹੀਂ ਪੁੱਛਣਾ ਹੈ?</string>
-	<string name="dialog_http_security_checkbox">HTTPS ਲਈ ਬਦਲੋ</string>
-	<string name="dialog_http_security_title">HTTPS ਵਰਤਣਾ ਹੈ?</string>
 	<string name="dialog_no_screen_lock_title">ਸਕਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰਨਾ ਹੈ?</string>
 	<string name="dialog_no_screen_lock_checkbox">ਸਕਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰੋ</string>
 	<string name="dialog_debug_mode_disclaimer_title">ਧਿਆਨ ਦਿਓ</string>

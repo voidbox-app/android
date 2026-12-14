@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Huwag paganahin ang mga pag-optimize ng baterya</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Upang makakuha ng mga bagong larawan at video nang hindi tumatakbo sa background, kailangan naming mag-opt-out mula sa mga pag-optimize ng baterya. Ngunit huwag mag-alala, hindi kumukonsumo ng maraming enerhiya ang %1$s.\n\nPara ilapat ito, palitan ang \'Hindi na-optimize\' sa \'Lahat ng app\', piliin ang %1$s at piliin ang \'Huwag mag-optimize\' pagkatapos mag-tap \'%2$s\' sa dialog na ito.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Huwag magtanong ulit?</string>
-	<string name="dialog_http_security_hint">Ang pag-gamit ng HTTP ay hindi ligtas. Kung alam mo ang mga panganib, maaari kang tumuloy gamit ang HTTP.</string>
-	<string name="dialog_http_security_checkbox">Gawing HTTPS</string>
-	<string name="dialog_http_security_title">Gamiting ang HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Walang nakatakdang lock ng screen. Upang iimbak ang iyong mga kredensyal sa isang secure na paraan, magtakda ng isang pattern o password gamit ang OK.</string>
 	<string name="dialog_no_screen_lock_title">Itakda ang lock ng screen?</string>
 	<string name="dialog_no_screen_lock_checkbox">Itakda ang lock ng screen</string>

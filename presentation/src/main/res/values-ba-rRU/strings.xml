@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Батарея оптималләштереүҙе һүндереү</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Артҡы планда эшләмәйенсә яңы һүрәттәр һәм видеолар алыу өсөн батарея оптималләштереүҙе һүндереү кәрәк. Ләкин борсолмағыҙ, %1$s күп энергия ҡулланмай.\n\nУны ҡулланыу өсөн, \'Оптималләштерелмәгән\' тигәнде \'Бөтә ҡушымталар\' тип үҙгәртегеҙ, %1$s тигәнде һайлағыҙ һәм ошо диалогта \'%2$s\' тигәнде ҡуйып, \'Оптималләштермәҫкә\' тигәнде һайлағыҙ.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Башҡаса һорамаҫҡамы?</string>
-	<string name="dialog_http_security_hint">HTTP ҡулланыу хәүефһеҙ түгел. Уның урынына HTTPS ҡулланырға кәңәш итәбеҙ. Хәүефтәрҙе белһәгеҙ, HTTP менән дауам итә алаһығыҙ.</string>
-	<string name="dialog_http_security_checkbox">HTTPS ҡулланыу</string>
-	<string name="dialog_http_security_title">HTTPS ҡулланырғамы?</string>
 	<string name="dialog_no_screen_lock_hint">Экран биге ҡуйылмаған. Иҫәп яҙмаһы мәғлүмәттәрен ышаныслы һаҡлар өсөн ҡалып йәки серһүҙ ҡуйығыҙ.</string>
 	<string name="dialog_no_screen_lock_title">Экран биге ҡуйырғамы?</string>
 	<string name="dialog_no_screen_lock_checkbox">Экран биге ҡуйыу</string>

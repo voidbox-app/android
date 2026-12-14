@@ -263,9 +263,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Nonaktifkan optimalisasi baterai</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Untuk mengambil gambar dan video baru tanpa berjalan di latar belakang, kita perlu memilih untuk tidak ikut serta dalam pengoptimalan baterai. Namun jangan khawatir, %1$s tidak menghabiskan banyak energi.\n\nUntuk menerapkannya, ubah \'Tidak dioptimalkan\' menjadi \'Semua aplikasi\', pilih %1$s dan pilih \'Jangan optimalkan\' setelah mengetuk \'%2$s\' dalam dialog ini.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Jangan tanya lagi?</string>
-	<string name="dialog_http_security_hint">Penggunaan HTTP tidak aman. Kami menyarankan untuk menggunakan HTTPS sebagai gantinya. Jika Anda mengetahui risikonya, Anda dapat melanjutkan dengan HTTP.</string>
-	<string name="dialog_http_security_checkbox">Ubah ke HTTPS</string>
-	<string name="dialog_http_security_title">Gunakan HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Tidak ada kunci layar yang disetel. Untuk menyimpan kredensial Anda dengan cara yang aman, atur dengan OK pola atau kata sandi.</string>
 	<string name="dialog_no_screen_lock_title">Atur kunci layar?</string>
 	<string name="dialog_no_screen_lock_checkbox">Atur kunci layar</string>

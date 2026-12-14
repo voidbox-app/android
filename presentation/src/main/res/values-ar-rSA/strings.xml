@@ -269,9 +269,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_hint">لجلب المزيد من الصور والفيديوهات دون تشغيل في الخلفية، يجب أن يستثنى التطبيق من تحسينات البطارية. ولا داعي للقلق فـ%1$s لا يستهلك كثيرا من الطاقة.\n\n
 لفعل ذلك: اضغط %2$s وتوجه من \"التطبيقات غير المحسنة\" إلى \"جميع التطبيقات\"، ثم حدد %1$s واختر \"إلغاء التحسين\".</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">لا تسأل مرة أخرى؟</string>
-	<string name="dialog_http_security_hint">استخدام HTTP غير آمن. نوصي باستخدام HTTPS بدلاً من ذلك. إذا كنت تعرف المخاطر، يمكنك الاستمرار مع HTTP.</string>
-	<string name="dialog_http_security_checkbox">تغيير إلى HTTPS</string>
-	<string name="dialog_http_security_title">إستخدام HTTPS؟</string>
 	<string name="dialog_no_screen_lock_hint">لم يتم تعيين قفل الشاشة. لتخزين بيانات الاعتماد الخاصة بك بطريقة آمنة،الرجاء تعيين نمط أو كلمة مرور.</string>
 	<string name="dialog_no_screen_lock_title">تعيين قفل الشاشة؟</string>
 	<string name="dialog_no_screen_lock_checkbox">تعيين قفل الشاشة</string>

@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Desactivar optimitzacions de bateria</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Per recuperar imatges i vídeos nous sense executar-se en segon pla, hem de desactivar les optimitzacions de la bateria. Però no us preocupeu, %1$s no consumeix gaire energia.\n\nPer aplicar-lo, canvieu \"No optimitzat\" per \"Totes les aplicacions\", seleccioneu %1$s i trieu \"No optimitzar\" després de tocar \'%2$s\' en aquest diàleg.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">No m\'ho tornis a preguntar</string>
-	<string name="dialog_http_security_hint">L\'ús de HTTP no és segur. Recomanem fer servir HTTPS. Si ets conscient dels riscos, pots continuant fent servir HTTP.</string>
-	<string name="dialog_http_security_checkbox">Canvia a HTTPS</string>
-	<string name="dialog_http_security_title">Utilizar HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">No s\'ha establert bloqueig de pantalla. Per a guardar les teves credencials de forma segura, prem OK per a establir un patró o contrasenya.</string>
 	<string name="dialog_no_screen_lock_title">Establir bloqueig de pantalla?</string>
 	<string name="dialog_no_screen_lock_checkbox">Bloqueig de pantalla establert</string>

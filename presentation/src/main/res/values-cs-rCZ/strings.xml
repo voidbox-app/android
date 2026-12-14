@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Zakázat optimalizace výdrže baterie</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Abychom mohli načítat nové obrázky a videa, aniž by běžely na pozadí, musíme vypnout optimalizace baterie. Ale nebojte se, %1$s nespotřebovává mnoho energie.\n\nChcete-li ji použít, změňte možnost \"Neoptimalizovat\" na \"Všechny aplikace\", vyberte %1$s a po klepnutí na \"%2$s\" v tomto dialogovém okně vyberte možnost \"Neoptimalizovat\".</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Příště se neptat?</string>
-	<string name="dialog_http_security_hint">Použití HTTP je nezabezpečené. Doporučujeme použít HTTPS. Pokud znáte rizika, můžete pokračovat s HTTP.</string>
-	<string name="dialog_http_security_checkbox">Změnit na HTTPS</string>
-	<string name="dialog_http_security_title">Použít HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Není nastaven zámek obrazovky. Chcete-li vaše přihlašovací údaje uložit bezpečným způsobem, klikněte na OK a nastavte gesto nebo heslo.</string>
 	<string name="dialog_no_screen_lock_title">Nastavit zámek obrazovky?</string>
 	<string name="dialog_no_screen_lock_checkbox">Nastavit zámek obrazovky</string>

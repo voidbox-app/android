@@ -3,6 +3,7 @@ package org.cryptomator.presentation
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.params.provider.ValueSource
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
@@ -21,6 +22,22 @@ class SignInRedirectedStringsTest {
 		assertEquals(0, PLACEHOLDER.findAll(strings.getValue("error_sign_in_redirected_short")).count())
 		assertEquals(0, PLACEHOLDER.findAll(strings.getValue("error_sign_in_redirected_copy_address")).count())
 		assertEquals(0, PLACEHOLDER.findAll(strings.getValue("error_sign_in_redirected_address_copied")).count())
+	}
+
+	@ParameterizedTest(name = "{0}")
+	@CsvSource(
+		delimiter = '|',
+		value = [
+			"values|The connection is not encrypted. The password is sent as plain text.",
+			"values-ru-rRU|Соединение не защищено. Пароль передаётся открытым текстом.",
+			"values-uk-rUA|З\u2019єднання не захищене. Пароль передається відкритим текстом.",
+		]
+	)
+	fun testTheHttpWarningOfTheWebDavFormIsVerbatimWithoutPlaceholder(folder: String, text: String) {
+		val warning = strings(folder).getValue("screen_webdav_settings_msg_http_not_encrypted")
+
+		assertEquals(text, warning)
+		assertEquals(0, PLACEHOLDER.findAll(warning).count())
 	}
 
 	private fun strings(folder: String): Map<String, String> {

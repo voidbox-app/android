@@ -260,9 +260,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">השבת אופטימיזציה של הסוללה עבור אפליקציה זו</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">למשיכת תמונות וסרטים חדשים ללא הרצה ברקע, יש לבטל אופטומיזצית סוללה. אל תדאג, %1$s לא משתמש בהרבה אנרגיה.\n\nלביצוע שנה את הבחירה מ- ׳ללא אופטימיזציה׳ ל- ׳כל הישומים׳, בחר ב- %1$s וסמן ׳אל תבצע אופטימיזציה׳ לאחר הלחיצה על %2$s במסך זה.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">לא לשאול שוב?</string>
-	<string name="dialog_http_security_hint">HTTP הוא פרוטוקול לא מאובטח. אנו ממליצים להשתמש ב HTTPS במקום. אם אתה מבין את הסיכונים בכך, אתה יכול להמשיך להשתמש ב HTTP.</string>
-	<string name="dialog_http_security_checkbox">עבור ל-HTTPS</string>
-	<string name="dialog_http_security_title">להשתמש ב-HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">לא הוגדרה נעילת מסך. בכדי לשמור את פרטי ההתחברות באופן מאובטח, לחץ על OK בכדי ליצור תבנית או סיסמא.</string>
 	<string name="dialog_no_screen_lock_title">הגדר נעילת מסך?</string>
 	<string name="dialog_no_screen_lock_checkbox">הגדר נעילת מסך</string>

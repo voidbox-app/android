@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Tắt tối ưu pin</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Để truy xuất ảnh và video mới mà không chạy trong nền, chúng ta cần chọn không tham gia tối ưu hoá pin. Nhưng đừng lo, %1$s không tiêu tốn nhiều năng lượng.\n\nĐể áp dụng tính năng này, hãy thay đổi \'Không được tối ưu hoá \' thành \'Tất cả ứng dụng\', chọn %1$s và chọn \'Không tối ưu hoá\' sau khi nhấn vào \'%2$s\' trong hộp thoại này.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Không hỏi lại?</string>
-	<string name="dialog_http_security_hint">Việc sử dụng HTTP không an toàn. Chúng tôi khuyên bạn nên sử dụng HTTPS để thay thế. Nếu bạn biết những rủi ro, bạn có thể tiếp tục với HTTP.</string>
-	<string name="dialog_http_security_checkbox">Chuyển sang HTTPS</string>
-	<string name="dialog_http_security_title">Dùng HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Không có phương thức khoá màn hình nào được đặt. Để lưu trữ thông tin đăng nhập của bạn một cách an toàn, hãy đặt một Hình mở khóa hoặc Mật mã sau khi chọn OK.</string>
 	<string name="dialog_no_screen_lock_title">Đặt khoá màn hình?</string>
 	<string name="dialog_no_screen_lock_checkbox">Đặt khoá màn hình</string>

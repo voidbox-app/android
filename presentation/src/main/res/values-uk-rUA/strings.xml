@@ -163,6 +163,7 @@
 	<string name="screen_webdav_settings_msg_url_is_invalid">Неприпустима URL-адреса.</string>
 	<string name="screen_webdav_settings_msg_username_must_not_be_empty">Поле імені користувача не може бути порожнім.</string>
 	<string name="screen_webdav_settings_msg_password_must_not_be_empty">Пароль не може бути порожнім.</string>
+	<string name="screen_webdav_settings_msg_http_not_encrypted">З’єднання не захищене. Пароль передається відкритим текстом.</string>
 	<!-- ## screen: s3 settings -->
 	<string name="screen_s3_settings_display_name_label">Відображуване ім’я</string>
 	<string name="screen_s3_settings_access_key_label">Ключ доступу</string>
@@ -314,9 +315,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Вимкніть оптимізацію батареї</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Щоб отримувати нові фото та відео, не працюючи у фоновому режимі, потрібно вимкнути оптимізацію батареї. Але не хвилюйтеся, %1$s не споживає багато енергії.\n\nЩоб застосувати це, змініть «Не оптимізовані» на «Усі програми», виберіть %1$s і оберіть «Не оптимізувати» після натискання «%2$s» у цьому діалоговому вікні.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Не запитувати знову?</string>
-	<string name="dialog_http_security_hint">Використання HTTP є небезпечним. Ми рекомендуємо використовувати HTTPS. Якщо ви усвідомлюєте ризики, то можете продовжити з HTTP.</string>
-	<string name="dialog_http_security_checkbox">Змінити на HTTPS</string>
-	<string name="dialog_http_security_title">Використовувати HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Не встановлено блокування екрана. Щоб безпечно зберігати свої облікові дані, встановіть графічний ключ або пароль, натиснувши «Гаразд».</string>
 	<string name="dialog_no_screen_lock_title">Встановити блокування екрану?</string>
 	<string name="dialog_no_screen_lock_checkbox">Встановити блокування екрану</string>

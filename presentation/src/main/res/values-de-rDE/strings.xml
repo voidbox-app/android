@@ -268,9 +268,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Akkuoptimierungen deaktivieren</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Um neue Bilder und Videos abzurufen, ohne dass die App im Hintergrund ausgeführt wird, müssen wir die Batterie-Optimierung deaktivieren. Aber keine Sorge, %1$s verbraucht nicht viel Energie.\n\nUm das zu tun, gehe zu den Einstellungen, wähle \'Alle Apps\' und ändere die Einstellung von %1$s von \'Optimierung an\' zu \'Nicht optimieren\', nachdem du \'%2$s\' in diesem Dialog ausgewählt hast.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Nicht erneut fragen?</string>
-	<string name="dialog_http_security_hint">Die Verwendung von HTTP ist unsicher. Wir empfehlen stattdessen die Verwendung von HTTPS. Wenn du dir der Risiken bewusst bist, kannst du mit HTTP fortfahren.</string>
-	<string name="dialog_http_security_checkbox">Zu HTTPS ändern</string>
-	<string name="dialog_http_security_title">HTTPS nutzen?</string>
 	<string name="dialog_no_screen_lock_hint">Kein Sperrbildschirm ist gesetzt. Um deine Passwörter sicher speichern zu können, setze bitte mit OK ein Muster oder ein Passwort.</string>
 	<string name="dialog_no_screen_lock_title">Sperrbildschirm setzen?</string>
 	<string name="dialog_no_screen_lock_checkbox">Sperrbildschirm setzen</string>

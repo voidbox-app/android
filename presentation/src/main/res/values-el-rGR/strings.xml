@@ -263,9 +263,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Απενεργοποιήστε τις βελτιστοποιήσεις μπαταρίας</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Για να ανακτήσετε νέες εικόνες και βίντεο χωρίς να τρέξετε στο παρασκήνιο, πρέπει να εξαιρεθούμε από τις βελτιστοποιήσεις της μπαταρίας. Αλλά μην ανησυχείτε, %1$s δεν καταναλώνουν πολλή ενέργεια.\n\nΓια να το εφαρμόσετε, αλλάξτε το \'Μη βελτιστοποιημένο\' σε \'Όλες οι εφαρμογές\', επιλέξτε %1$s και επιλέξτε \'Να μην βελτιστοποιείται\' μετά το πάτημα \'%2$s\' σε αυτό το διάλογο.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Να μην ερωτηθώ ξανά;</string>
-	<string name="dialog_http_security_hint">Η χρήση του HTTP είναι μη ασφαλής. Σας συνιστούμε να χρησιμοποιήσετε το HTTPS αντ \'αυτού. Αν γνωρίζετε τους κινδύνους, μπορείτε να συνεχίσετε με το HTTP.</string>
-	<string name="dialog_http_security_checkbox">Αλλαγή σε HTTPS</string>
-	<string name="dialog_http_security_title">Χρήση HTTPS;</string>
 	<string name="dialog_no_screen_lock_hint">Δεν έχει οριστεί κλείδωμα οθόνης. Για να αποθηκεύσετε τα στοιχεία σας με ασφαλή τρόπο, ορίστε με OK ένα μοτίβο ή κωδικό πρόσβασης.</string>
 	<string name="dialog_no_screen_lock_title">Ορισμός κλειδώματος οθόνης;</string>
 	<string name="dialog_no_screen_lock_checkbox">Ορισμός κλειδώματος οθόνης</string>

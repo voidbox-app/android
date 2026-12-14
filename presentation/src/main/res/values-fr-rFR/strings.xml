@@ -268,9 +268,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Désactiver les optimisations de la batterie</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Pour récupérer les nouvelles photos et vidéos sans que l\'application ne fonctionne en arrière-plan, nous devons l\'exclure des optimisations de la batterie. Mais ne vous inquiétez pas, %1$s ne consomme pas beaucoup d\'énergie.\n\nPour ce faire, remplacez \"Non optimisé\" par \"Toutes les applications\", sélectionnez %1$s et choisissez \"Ne pas optimiser\" après avoir cliqué sur \"%2$s\" dans cette boîte de dialogue.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ne plus demander ?</string>
-	<string name="dialog_http_security_hint">L\'utilisation du HTTP n\'est pas sûre. Nous recommandons d\'utiliser plutôt le HTTPS. Si vous connaissez les risques, vous pouvez continuer à utiliser HTTP.</string>
-	<string name="dialog_http_security_checkbox">Passage au HTTPS</string>
-	<string name="dialog_http_security_title">Utiliser le HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Aucun verrouillage de l\'écran n\'est activé. Pour stocker vos informations d\'identification de manière sécurisée, définissez un schéma ou un mot de passe avec OK.</string>
 	<string name="dialog_no_screen_lock_title">Régler le verrouillage de l\'écran?</string>
 	<string name="dialog_no_screen_lock_checkbox">Régler le verrouillage de l\'écran</string>

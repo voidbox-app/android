@@ -268,9 +268,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Desativar otimizações de bateria</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Para recuperar novas fotos e vídeos sem executar em segundo plano, precisamos desativar as otimizações de bateria. Não se preocupe, %1$s não consome muita energia.\n\nPara aplicar, altere \"não otimizado\" para \"todos os aplicativos\", selecione %1$s e escolha \"não otimizar\" depois de tocar em \"%2$s\" nesta caixa de diálogo.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Não perguntar novamente?</string>
-	<string name="dialog_http_security_hint">O uso de HTTP não é seguro. Ao invés dele, recomendamos usar o HTTPS. Se você está ciente dos riscos, pode continuar com o HTTP.</string>
-	<string name="dialog_http_security_checkbox">Mudar para HTTPS</string>
-	<string name="dialog_http_security_title">Usar HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Nenhum bloqueio de tela configurado. Para armazenar suas credenciais de forma segura, configure com OK um padrão ou senha.</string>
 	<string name="dialog_no_screen_lock_title">Definir bloqueio de tela?</string>
 	<string name="dialog_no_screen_lock_checkbox">Definir bloqueio de tela</string>

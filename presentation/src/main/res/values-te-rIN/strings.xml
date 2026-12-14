@@ -176,9 +176,6 @@
 	<string name="dialog_accept_ssl_certificate_hint">SSL ప్రమాణపత్రం చెల్లదు. మీరు దానిని ఎలాగైనా విశ్వసించాలనుకుంటున్నారా?</string>
 	<string name="dialog_accept_ssl_certificate_details">వివరాలు</string>
 	<string name="dialog_accept_ssl_certificate_security_checkbox">ఇది భద్రతాపరమైన ప్రమాదం కావచ్చు. నేను ఏమి చేస్తున్నానో నాకు తెలుసు.</string>
-	<string name="dialog_http_security_hint">HTTP వినియోగం అసురక్షితమైనది. బదులుగా HTTPSని ఉపయోగించమని మేము సిఫార్సు చేస్తున్నాము. మీకు ప్రమాదాలు తెలిస్తే, మీరు HTTPతో కొనసాగవచ్చు.</string>
-	<string name="dialog_http_security_checkbox">HTTPSకి మార్చండి</string>
-	<string name="dialog_http_security_title">HTTPSని ఉపయోగించాలా?</string>
 	<string name="dialog_no_screen_lock_hint">స్క్రీన్ లాక్ సెట్ చేయబడలేదు. మీ ఆధారాలను సురక్షిత మార్గంలో నిల్వ చేయడానికి, సరే నమూనా లేదా పాస్‌వర్డ్‌తో సెట్ చేయండి.</string>
 	<string name="dialog_no_screen_lock_title">స్క్రీన్ లాక్‌ని సెట్ చేయాలా?</string>
 	<string name="dialog_no_screen_lock_checkbox">స్క్రీన్ లాక్‌ని సెట్ చేయండి</string>

@@ -260,9 +260,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Lemaza uboreshaji wa betri</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Ili kurejesha picha na video mpya bila kufanya kazi chinichini, tunahitaji kuchagua kutoka kwa uboreshaji wa betri. Lakini usijali, %1$s haitumii nishati nyingi.\n\nIli kuitumia, badilisha \'Haijaboreshwa\' hadi \'Programu zote\', chagua %1$s na uchague \'Usiboresha\' baada ya kugonga. \'%2$s\' katika kidirisha hiki.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Je, si kuuliza tena?</string>
-	<string name="dialog_http_security_hint">Matumizi ya HTTP ni salama. Tunapendekeza kutumia HTTPS badala yake. Ikiwa unajua hatari, unaweza kuendelea na HTTP.</string>
-	<string name="dialog_http_security_checkbox">Badilisha hadi HTTPS</string>
-	<string name="dialog_http_security_title">Tumia HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Hakuna kufuli ya skrini iliyowekwa. Ili kuhifadhi hati zako za utambulisho kwa njia salama, weka na Sawa muundo au neno la siri.</string>
 	<string name="dialog_no_screen_lock_title">Weka kufuli skrini?</string>
 	<string name="dialog_no_screen_lock_checkbox">Weka kufuli skrini</string>

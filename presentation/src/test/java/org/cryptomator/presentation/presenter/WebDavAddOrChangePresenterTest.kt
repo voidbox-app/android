@@ -21,9 +21,12 @@ import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.ui.activity.view.WebDavAddOrChangeView
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.presentation.workflow.PermissionsResult
+import org.cryptomator.util.crypto.CredentialCryptor
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.Mockito
 import org.mockito.kotlin.any
@@ -141,6 +144,47 @@ class WebDavAddOrChangePresenterTest {
 		inTest.webDavLocalNetworkPermissionResult(PermissionsResult(mock(), false), cloud)
 
 		verify(connectToWebDavUseCase, never()).withCloud(any())
+	}
+
+	@ParameterizedTest(name = "{0} connects with {1}")
+	@CsvSource(
+		"'http://192.168.178.20/webdav/', 'http://192.168.178.20/webdav'",
+		"'https://192.168.178.20/webdav/', 'https://192.168.178.20/webdav'",
+		"'HTTP://dav.example.com:8080', 'HTTP://dav.example.com:8080'",
+	)
+	fun testValidInputOfANewConnectionConnectsWithTheAddressAsTyped(urlPort: String, connectedUrl: String) {
+		val cryptor = mock<CredentialCryptor>()
+		whenever(cryptor.encrypt("secret")).thenReturn("encryptedSecret")
+		whenever(view.context()).thenReturn(mock())
+		Mockito.mockStatic(CredentialCryptor::class.java).use { cryptors ->
+			cryptors.`when`<CredentialCryptor> { CredentialCryptor.getInstance(any()) }.thenReturn(cryptor)
+
+			inTest.checkUserInput(urlPort, "alice", "secret", null, null)
+		}
+
+		verify(view).onCheckUserInputSucceeded(connectedUrl, "alice", "encryptedSecret", null, null)
+	}
+
+	@ParameterizedTest(name = "{0} is an http address: {1}")
+	@CsvSource(
+		"'http://dav.example.com', true",
+		"'HTTP://dav.example.com', true",
+		"'Http://dav.example.com:8080/webdav', true",
+		"'  http://dav.example.com', true",
+		"'https://dav.example.com', false",
+		"'HTTPS://dav.example.com', false",
+		"'', false",
+		"'dav.example.com', false",
+		"'http:/dav.example.com', false",
+		"'httpx://dav.example.com', false",
+	)
+	fun testHttpAddress(urlPort: String, http: Boolean) {
+		assertEquals(http, WebDavAddOrChangePresenter.isHttpAddress(urlPort))
+	}
+
+	@Test
+	fun testNoTextIsNoHttpAddress() {
+		assertEquals(false, WebDavAddOrChangePresenter.isHttpAddress(null))
 	}
 
 	private fun connectResultHandler(cloudId: Long? = null): ResultHandler<Void> {

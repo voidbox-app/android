@@ -263,9 +263,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Inaktivera batterioptimering</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">För att hämta nya bilder och videor utan att köra i bakgrunden måste batterioptimeringar stängas av för appen. Men oroa dig inte, %1$s förbrukar inte mycket energi.\n\nFör att göra ändringen, ändra \'Inte optimerad\' till \'Alla appar\', välj %1$s och välj \"Optimera inte\" efter att du tryckt på \"%2$s\" i denna dialogruta.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Visa inte igen?</string>
-	<string name="dialog_http_security_hint">Användning av HTTP är osäkert. Vi rekommenderar att du använder HTTPS istället. Om du känner till riskerna kan du fortsätta med HTTP.</string>
-	<string name="dialog_http_security_checkbox">Ändra till HTTPS</string>
-	<string name="dialog_http_security_title">Använd HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Inget skärmlås är inställt. För att lagra dina uppgifter på ett säkert sätt, välj OK för att ange ett mönster eller lösenord.</string>
 	<string name="dialog_no_screen_lock_title">Ange skärmlås?</string>
 	<string name="dialog_no_screen_lock_checkbox">Ställ in skärmlås</string>
