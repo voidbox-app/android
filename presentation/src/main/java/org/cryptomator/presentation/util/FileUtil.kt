@@ -27,6 +27,9 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 	private var decryptedFileStorage: File = File(context.cacheDir, "decrypted")
 
 	fun cleanup() {
+		// Temporary: thumbnails stored by the 1.x versions are not used any more. These lines can go once nobody
+		// updates from a 1.x version.
+		File(context.cacheDir, THUMBNAILS_OF_1_X).takeIf { it.exists() }?.deleteRecursively()
 		cleanupDir(context.cacheDir)
 	}
 
@@ -239,6 +242,7 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 		private const val MILLISECONDS_PER_HOUR = 60 * 60 * 1000L
 		private const val CLEANUP_AFTER_MILLISECONDS = 5 * MILLISECONDS_PER_HOUR
 		private const val AUTO_UPLOAD_IMAGE__FILE_NAMES = "autoUploadImageFileNames"
+		private const val THUMBNAILS_OF_1_X = "thumbnails"
 
 		private fun getSimpleFileName(fileName: String): String {
 			val extensionSeparatorIndex = fileName.lastIndexOf(".")

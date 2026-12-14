@@ -18,7 +18,7 @@ Everything stays in the app's private storage:
   Keystore;
 - vault passwords only if you turn on biometric unlock, encrypted with a Keystore key that needs
   your fingerprint or face;
-- thumbnails, encrypted with a key of their vault;
+- thumbnails, encrypted the same way as the files of their vault;
 - files you keep offline, as the encrypted files from the cloud;
 - a decrypted copy of a file while it is open in a viewer that needs one, deleted when the viewer
   closes.
