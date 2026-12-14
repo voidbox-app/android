@@ -17,7 +17,8 @@ GitHub pre-release.
 
 1. Every change for the release is squash-merged into `master` through a pull request, and CI
    is green.
-2. A pull request bumps `VERSION` and adds the release notes to `CHANGELOG.md`; merge it.
+2. A pull request bumps `VERSION` and adds the release notes to `CHANGELOG.md`; merge it. The
+   release description on GitHub is taken from this version's section in `CHANGELOG.md`.
 3. Run **Actions → Release → Run workflow** (or `gh workflow run release.yml`). It builds the
    release APK from `master`, signs it with the Voidbox key and publishes the release
    `v<VERSION>` with `voidbox-<VERSION>.apk` and its `.sha256` checksum. A version that already has
