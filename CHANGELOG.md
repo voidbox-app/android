@@ -2,6 +2,13 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
+## 2.0.1-beta.1 – 2026-12-15
+
+### Fixed
+
+- An APK packaging issue that caused Google Play Protect to block installation.
+- The APK size has been reduced from 44.8 MB to 22.6 MB by compressing DEX files.
+
 ## 2.0.0 – 2026-12-15
 
 ### Compatibility
