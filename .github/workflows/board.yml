@@ -20,6 +20,8 @@ jobs:
       ISSUE_ID: ${{ github.event.issue.node_id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Move the issue to Rejected
         run: |
