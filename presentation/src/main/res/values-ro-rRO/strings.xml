@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Dezactivați funcția de optimizare a bateriei</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Pentru a prelua imagini și videoclipuri noi fără a rula în fundal, trebuie să modificam setările pentru optimizarea bateriei. Dar nu vă faceți griji, %1$s nu consumă multă energie.\n\nPentru a aplica, schimbați \'Neoptimizat\' la \'Toate aplicațiile\', selectează %1$s și alege \'Nu optimiza\' după apăsarea \'%2$s\' în acest chenar.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Nu mai întreba asta în viitor?</string>
-	<string name="dialog_http_security_hint">Utilizarea HTTP este nesigură. Vă recomandăm să utilizați HTTPS în schimb. Dacă cunoașteți riscurile, puteți continua cu HTTP.</string>
-	<string name="dialog_http_security_checkbox">Schimbare la HTTPS</string>
-	<string name="dialog_http_security_title">Folosiți HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Nu este setată nicio blocare a ecranului. Pentru a stoca acreditările într-un mod sigur, setați cu OK un model sau o parolă.</string>
 	<string name="dialog_no_screen_lock_title">Setați blocarea ecranului?</string>
 	<string name="dialog_no_screen_lock_checkbox">Setați blocarea ecranului</string>

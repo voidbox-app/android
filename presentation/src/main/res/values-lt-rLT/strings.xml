@@ -118,7 +118,6 @@
 	<string name="action_progress_moving">Perkeliama&#8230;</string>
 	<string name="dialog_lock_vault">Užrakinti</string>
 	<string name="dialog_accept_ssl_certificate_details">Išsamiau</string>
-	<string name="dialog_http_security_title">Naudoti HTTPS?</string>
 	<string name="dialog_debug_mode_disclaimer_title">Dėmesio</string>
 	<string name="dialog_debug_mode_positive_button">Įjungti</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Dėmesio</string>

@@ -268,9 +268,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Batterij optimalisaties uitschakelen</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Om nieuwe foto\'s en video\'s op te halen zonder in de achtergrond te draaien, schakel je best de batterij optimalisatie uit. Maak je geen zorgen, %1$s verbruikt niet veel energie.\n\nOm toe te passen, wijzig \'Niet geoptimaliseerd\' naar \'Alle apps\', selecteer %1$s en kies \'Niet optimaliseren\' na \'%2$s\' in dit dialoogvenster.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Niet opnieuw vragen?</string>
-	<string name="dialog_http_security_hint">Het gebruik van HTTP is onveilig. We raden aan om in plaats daarvan HTTPS te gebruiken. Als u de risico\'s weet, kunt u doorgaan met HTTP.</string>
-	<string name="dialog_http_security_checkbox">Verander naar HTTPS</string>
-	<string name="dialog_http_security_title">HTTPS gebruiken?</string>
 	<string name="dialog_no_screen_lock_hint">Er is geen schermvergrendeling ingesteld. Om uw gegevens veilig op te slaan, klik OK om een patroon of wachtwoord in te stellen.</string>
 	<string name="dialog_no_screen_lock_title">Schermvergrendeling instellen?</string>
 	<string name="dialog_no_screen_lock_checkbox">Schermvergrendeling instellen</string>

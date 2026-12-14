@@ -4,7 +4,9 @@ import android.widget.Toast
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.di.PerView
+import org.cryptomator.domain.exception.NotFoundException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
 import org.cryptomator.generator.Callback
@@ -14,6 +16,7 @@ import org.cryptomator.presentation.model.CloudModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.ProgressStateModel
 import org.cryptomator.presentation.ui.activity.view.WebDavAddOrChangeView
+import org.cryptomator.presentation.util.AddressClipboard
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.presentation.workflow.PermissionsResult
@@ -49,11 +52,7 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 		} else {
 			val urlPortWithoutTrailingSlash = if (urlPort.endsWith("/")) urlPort.substring(0, urlPort.length - 1) else urlPort
 			val encryptedPassword = encryptPassword(password)
-			if (cloudId == null && urlPortWithoutTrailingSlash[4] != 's') {
-				view?.showAskForHttpDialog(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
-			} else {
-				view?.onCheckUserInputSucceeded(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
-			}
+			view?.onCheckUserInputSucceeded(urlPortWithoutTrailingSlash, username, encryptedPassword, cloudId, certificate)
 		}
 	}
 
@@ -102,11 +101,20 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 					view?.showProgress(ProgressModel.COMPLETED)
 					if (ExceptionUtil.contains(e, LocalNetworkPermissionMissingException::class.java)) {
 						requestLocalNetworkPermission(PermissionsResultCallbacks.webDavLocalNetworkPermissionResult(cloud))
+					} else if (ExceptionUtil.contains(e, WebDavSignInRedirectedException::class.java)) {
+						view?.showSignInRedirected(ExceptionUtil.extract(e, WebDavSignInRedirectedException::class.java).get().redirectOrigin)
+					} else if (ExceptionUtil.contains(e, NotFoundException::class.java)) {
+						// the connection check only requests the entered URL itself, so this means its path does not exist
+						view?.showMessage(R.string.error_webdav_path_not_found)
 					} else if (!authenticationExceptionHandler.handleAuthenticationExceptionOfUnsavedConnection(this@WebDavAddOrChangePresenter, e, ActivityResultCallbacks.handledAuthenticationWebDavCloud())) {
 						super.onError(e)
 					}
 				}
 			})
+	}
+
+	fun onCopyRedirectAddressClicked(address: String) {
+		AddressClipboard.copy(context(), address)
 	}
 
 	@Callback
@@ -136,5 +144,13 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 
 	init {
 		unsubscribeOnDestroy(addOrChangeCloudConnectionUseCase, connectToWebDavUseCase)
+	}
+
+	companion object {
+
+		/** Whether the address as typed is a plain http one; spaces around it are ignored, as they are on "Connect". */
+		fun isHttpAddress(urlPort: CharSequence?): Boolean {
+			return urlPort?.trim()?.startsWith("http://", ignoreCase = true) == true
+		}
 	}
 }

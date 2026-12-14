@@ -263,9 +263,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">停用電池效能優化設定</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">要在不在背景運行的情況下檢索新圖片和影片，需要選擇關閉電池優化。不過不用擔心， %1$s 不會消耗太多電量。\n\n要應用，請把「未最佳化」改為「所有應用程式」。在此對話框中選擇「%2$s」後，選擇「%1$s」再選擇「不最佳化」。</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">不再詢問？</string>
-	<string name="dialog_http_security_hint">HTTP 並不安全。我們推薦使用 HTTPS 來取代。如果您瞭解風險，您可以使用 HTTP 繼續。</string>
-	<string name="dialog_http_security_checkbox">更改為 HTTPS</string>
-	<string name="dialog_http_security_title">使用 HTTPS？</string>
 	<string name="dialog_no_screen_lock_hint">未設定螢幕鎖定。若要安全地儲存您的憑據，請設置鎖定模式或密碼。</string>
 	<string name="dialog_no_screen_lock_title">設定螢幕鎖定？</string>
 	<string name="dialog_no_screen_lock_checkbox">設定螢幕鎖定</string>

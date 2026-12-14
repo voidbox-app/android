@@ -268,9 +268,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Akkumulátor-optimalizálás kikapcsolása</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Az új képek és videók lekérdezéséhez anélkül, hogy a háttérben futna, ki kell kapcsolnunk az akkumulátor optimalizálását. De ne aggódj, a %1$s nem fogyaszt sok energiát.\n\nAz alkalmazáshoz állítsd át a \"Nem optimalizált\" opciót \"Minden alkalmazás\"-ra, válaszd ki a %1$s-t, és a \"%2$s\" megérintése után válaszd ki a \"Nem optimalizál\" opciót ebben a párbeszédpanelben.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ne kérdezze újra?</string>
-	<string name="dialog_http_security_hint">A HTTP használata nem biztonságos, helyette a HTTPS használata ajánlott. Ha ismeri a kockázatot, folytathatja HTTP-vel is.</string>
-	<string name="dialog_http_security_checkbox">Váltson HTTPS-re</string>
-	<string name="dialog_http_security_title">HTTPS használata</string>
 	<string name="dialog_no_screen_lock_hint">Nincs beállítva zárolási képernyő. A hitelesítő adatok biztonságos tárolásához az OK-ra kattintva állítson be mintát vagy jelszót.</string>
 	<string name="dialog_no_screen_lock_title">Képernyőzár beállítása?</string>
 	<string name="dialog_no_screen_lock_checkbox">Képernyőzár beállítása</string>

@@ -254,7 +254,6 @@
 	<string name="dialog_accept_ssl_certificate_security_checkbox">To bi bilo lahko nevarno. Vem kaj delam.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_title">Onemogoči optimizacije baterije</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ne sprašuj več</string>
-	<string name="dialog_http_security_title">Uporabi HTTPS?</string>
 	<string name="dialog_debug_mode_disclaimer_title">Pozor</string>
 	<string name="dialog_debug_mode_positive_button">Omogoči</string>
 	<string name="dialog_disable_app_obscured_disclaimer_title">Pozor</string>

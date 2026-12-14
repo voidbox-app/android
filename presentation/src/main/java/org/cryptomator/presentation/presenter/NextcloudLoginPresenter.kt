@@ -34,6 +34,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import okhttp3.FormBody
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -71,9 +72,13 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 
 	private var hadAttempt = false
 
-	private class LoginFlow(val loginUrl: String, val pollEndpoint: String, val pollToken: String)
+	// a flow started at an https address only accepts https addresses from the server
+	private class LoginFlow(val loginUrl: String, val pollEndpoint: String, val pollToken: String, val httpsOnly: Boolean)
 
 	private class Credentials(val server: String, val loginName: String, val appPassword: String)
+
+	// ends the flow at once instead of polling on
+	private class SignInRefusedException(message: String) : Exception(message)
 
 	// credentials are null for an attempt taken over by a recreated screen: its app password cannot be revoked
 	private class SignInAttempt(val encryptedPassword: String, val credentials: Credentials?) {
@@ -105,7 +110,7 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 					requestLocalNetworkPermission(PermissionsResultCallbacks.nextcloudLocalNetworkPermissionResult(server))
 				} else {
 					Timber.tag("NextcloudLogin").e(e, "Login flow could not be started")
-					view?.showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+					view?.showError(if (e is SignInRefusedException) SIGN_IN_REFUSED_MESSAGE else R.string.screen_nextcloud_login_msg_server_unreachable)
 				}
 			})
 	}
@@ -128,8 +133,13 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 				authenticate(cloud)
 			}, { e ->
 				view?.showIdle()
-				Timber.tag("NextcloudLogin").e(e, "Login flow did not complete")
-				view?.showError(R.string.screen_nextcloud_login_msg_timeout)
+				if (e is SignInRefusedException) {
+					Timber.tag("NextcloudLogin").e(e, "Login flow refused")
+					view?.showError(SIGN_IN_REFUSED_MESSAGE)
+				} else {
+					Timber.tag("NextcloudLogin").e(e, "Login flow did not complete")
+					view?.showError(R.string.screen_nextcloud_login_msg_timeout)
+				}
 			})
 	}
 
@@ -183,22 +193,40 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 	}
 
 	private fun initiate(http: OkHttpClient, server: String): LoginFlow {
+		val httpsOnly = server.toHttpUrl().isHttps
+		// a redirect that changes the scheme is not followed and comes back as the answer
+		val client = if (httpsOnly) http.newBuilder().followSslRedirects(false).build() else http
 		val request = Request.Builder() //
 			.url("$server/index.php/login/v2") //
 			.header("User-Agent", USER_AGENT) //
 			.post(ByteArray(0).toRequestBody(null)) //
 			.build()
-		http.newCall(request).execute().use { response ->
+		client.newCall(request).execute().use { response ->
+			if (response.isRedirect) {
+				throw SignInRefusedException("Login flow request answered with a redirect that is not followed (HTTP ${response.code})")
+			}
 			if (!response.isSuccessful) {
 				throw IOException("Login flow request failed with HTTP ${response.code}")
 			}
 			val json = JSONObject(response.body?.string() ?: throw IOException("Empty login flow response"))
 			val poll = json.getJSONObject("poll")
-			return LoginFlow(json.getString("login"), poll.getString("endpoint"), poll.getString("token"))
+			// the browser is given only an http or https address, in the form it was checked in
+			val loginUrl = json.getString("login").toHttpUrlOrNull() ?: throw SignInRefusedException("Login address is not an http or https address")
+			val loginFlow = LoginFlow(loginUrl.toString(), poll.getString("endpoint"), poll.getString("token"), httpsOnly)
+			if (httpsOnly && !(loginUrl.isHttps && isHttps(loginFlow.pollEndpoint))) {
+				throw SignInRefusedException("Login flow of an https address names an http address")
+			}
+			return loginFlow
 		}
 	}
 
+	private fun isHttps(url: String): Boolean {
+		return url.toHttpUrlOrNull()?.isHttps == true
+	}
+
 	private fun pollUntilApproved(loginFlow: LoginFlow): Credentials {
+		// the poll token goes to the endpoint the server named and nowhere else
+		val client = http.newBuilder().followRedirects(false).build()
 		val deadline = System.currentTimeMillis() + POLL_TIMEOUT_MS
 		var lastFailure: String? = null
 		while (System.currentTimeMillis() < deadline) {
@@ -209,9 +237,16 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 					.header("User-Agent", USER_AGENT) //
 					.post(FormBody.Builder().add("token", loginFlow.pollToken).build()) //
 					.build()
-				http.newCall(request).execute().use { response ->
+				client.newCall(request).execute().use { response ->
 					if (response.isSuccessful) {
-						return parseCredentials(response.body?.string() ?: throw IOException("Empty poll response"))
+						val credentials = parseCredentials(response.body?.string() ?: throw IOException("Empty poll response"))
+						if (loginFlow.httpsOnly && !isHttps(credentials.server)) {
+							throw SignInRefusedException("Login flow of an https address returned a server over http")
+						}
+						return credentials
+					}
+					if (response.isRedirect) {
+						throw SignInRefusedException("Poll answered with a redirect (HTTP ${response.code})")
 					}
 					// 404 means "not approved yet". Anything else is not final either: Nextcloud throttles
 					// frequent polls (429) and proxies hiccup, so back off and keep polling until the deadline.
@@ -372,5 +407,7 @@ class NextcloudLoginPresenter @Inject internal constructor( //
 
 		// Nextcloud keeps a login flow token for 20 minutes.
 		private const val POLL_TIMEOUT_MS = 20L * 60L * 1000L
+
+		private val SIGN_IN_REFUSED_MESSAGE = R.string.screen_nextcloud_login_msg_server_unreachable
 	}
 }

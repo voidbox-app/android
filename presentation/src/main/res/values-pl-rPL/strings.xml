@@ -263,9 +263,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Wyłącz optymalizację baterii</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Aby pobrać nowe zdjęcia i filmy bez uruchamiania w tle, należy wyłączyć optymalizację baterii. Ale nie martw się, %1$s nie zużywa zbyt dużo energii.\n\nAby go zastosować, zmień \'Niezoptymalizowane\' na \'Wszystkie aplikacje\', wybierz %1$s i wybierz \'Nie optymalizuj\' po kliknięciu \'%2$s\' w tym oknie.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Nie pytać ponownie?</string>
-	<string name="dialog_http_security_hint">Używanie HTTP jest niezabezpieczone. Zamiast tego zalecamy używanie HTTPS. Jeśli znasz ryzyko, możesz kontynuować używając HTTP.</string>
-	<string name="dialog_http_security_checkbox">Zmień na HTTPS</string>
-	<string name="dialog_http_security_title">Używać HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Nie ustawiono blokady ekranu. Aby przechowywać dane logowania w bezpieczny sposób, ustaw wzór lub hasło.</string>
 	<string name="dialog_no_screen_lock_title">Ustawić blokadę ekranu?</string>
 	<string name="dialog_no_screen_lock_checkbox">Ustaw blokadę ekranu</string>

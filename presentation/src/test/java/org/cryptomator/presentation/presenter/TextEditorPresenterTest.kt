@@ -1,8 +1,11 @@
 package org.cryptomator.presentation.presenter
 
 import android.net.Uri
+import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.CloudFolder
+import org.cryptomator.domain.usecases.ProgressAwareResultHandler
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.ui.activity.view.TextEditorView
@@ -16,12 +19,15 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.mockito.kotlin.any
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
+import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import java.io.File
+import java.io.IOException
 
 class TextEditorPresenterTest {
 
@@ -110,5 +116,72 @@ class TextEditorPresenterTest {
 
 		verify(uploadFilesUseCase).unsubscribe()
 		verify(fileCacheUtils).deleteTmpFile(saveFile)
+	}
+
+	@Test
+	fun `the plaintext file a save uploads from is kept while the save runs`() {
+		startSave()
+
+		verify(fileCacheUtils, never()).deleteTmpFile(any())
+	}
+
+	@Test
+	fun `the plaintext file a save uploads from is deleted once the save succeeded`() {
+		val save = startSave()
+
+		save.onSuccess(emptyList())
+		save.onFinished()
+
+		verify(fileCacheUtils).deleteTmpFile(saveFile)
+	}
+
+	@Test
+	fun `the plaintext file a save uploads from is deleted when the save failed`() {
+		val save = startSave()
+
+		save.onError(IOException())
+		save.onFinished()
+
+		verify(fileCacheUtils).deleteTmpFile(saveFile)
+	}
+
+	@Test
+	fun `a lock after a finished save does not delete its plaintext file again`() {
+		val save = startSave()
+		save.onSuccess(emptyList())
+		save.onFinished()
+
+		inTest.discardAfterLock()
+
+		verify(fileCacheUtils, times(1)).deleteTmpFile(saveFile)
+	}
+
+	@Test
+	fun `each of two saves deletes only its own plaintext file when it ends`() {
+		val firstSave = startSave()
+		val secondSaveFile = mock<Uri>()
+		whenever(tmpFileBuilder.create()).thenReturn(secondSaveFile)
+		val secondSave = startSave(saveCount = 2)
+
+		firstSave.onSuccess(emptyList())
+		firstSave.onFinished()
+
+		verify(fileCacheUtils).deleteTmpFile(saveFile)
+		verify(fileCacheUtils, never()).deleteTmpFile(secondSaveFile)
+
+		secondSave.onSuccess(emptyList())
+		secondSave.onFinished()
+
+		verify(fileCacheUtils).deleteTmpFile(secondSaveFile)
+		verify(fileCacheUtils, times(1)).deleteTmpFile(saveFile)
+	}
+
+	private fun startSave(saveCount: Int = 1): ProgressAwareResultHandler<List<CloudFile>, UploadState> {
+		inTest.existingTextFileContent.set("the text")
+		whenever(view.textFileContent).thenReturn("the text, edited $saveCount")
+		inTest.saveChanges()
+		val handler = argumentCaptor<ProgressAwareResultHandler<List<CloudFile>, UploadState>>()
+		verify(upload, times(saveCount)).run(handler.capture())
+		return handler.lastValue
 	}
 }

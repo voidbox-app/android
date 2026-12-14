@@ -13,26 +13,32 @@ import org.cryptomator.data.cloud.okhttplogging.HttpLoggingInterceptor
 import org.cryptomator.data.util.LocalNetworkAccess
 import org.cryptomator.data.util.NetworkTimeout
 import org.cryptomator.domain.WebDavCloud
+import org.cryptomator.domain.exception.FatalBackendException
 import org.cryptomator.domain.exception.UnableToDecryptWebdavPasswordException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.crypto.CredentialCryptor
 import org.cryptomator.util.crypto.FatalCryptoException
 import org.cryptomator.util.file.LruFileCacheUtil
 import java.io.IOException
+import java.net.HttpURLConnection
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import okhttp3.Authenticator
 import okhttp3.Cache
 import okhttp3.CacheControl
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import timber.log.Timber
 
-internal class WebDavCompatibleHttpClient(cloud: WebDavCloud, context: Context) {
+internal class WebDavCompatibleHttpClient(private val cloud: WebDavCloud, context: Context) {
 
+	private val configuredUrl: HttpUrl = cloud.url().toHttpUrlOrNull() ?: throw FatalBackendException("Cloud url shouldn't be null")
 	private val webDavRedirectHandler: WebDavRedirectHandler
 	private val uploadRedirectHandler: WebDavRedirectHandler
 
@@ -47,17 +53,38 @@ internal class WebDavCompatibleHttpClient(cloud: WebDavCloud, context: Context) 
 	 */
 	@Throws(IOException::class)
 	fun executeUpload(requestBuilder: Request.Builder, cancelled: () -> Boolean): Response {
-		return uploadRedirectHandler.executeFollowingRedirects(requestBuilder.build(), cancelled)
+		return failIfSignInRedirected(cloud, configuredUrl, uploadRedirectHandler.executeFollowingRedirects(requestBuilder.build(), cancelled))
 	}
 
 	@Throws(IOException::class)
 	private fun execute(request: Request): Response {
-		return webDavRedirectHandler.executeFollowingRedirects(request)
+		return failIfSignInRedirected(cloud, configuredUrl, webDavRedirectHandler.executeFollowingRedirects(request))
 	}
 
 	companion object {
 
 		private const val UPLOAD_RESPONSE_TIMEOUT_MINUTES = 10L
+
+		/**
+		 * A challenge that [ConfiguredHostAuthenticator] leaves unanswered ends the request with 401 although the
+		 * password may be right, so it is reported as a redirected sign-in: the configured address has to be changed,
+		 * not the password. Both use the same rule, [mayReceiveCredentials].
+		 */
+		@Throws(WebDavSignInRedirectedException::class)
+		fun failIfSignInRedirected(cloud: WebDavCloud, configuredUrl: HttpUrl, response: Response): Response {
+			val url = response.request.url
+			val leftUnanswered = !mayReceiveCredentials(configuredUrl, url)
+			if (response.code == HttpURLConnection.HTTP_UNAUTHORIZED && leftUnanswered) {
+				response.close()
+				throw WebDavSignInRedirectedException(cloud, originOf(url))
+			}
+			return response
+		}
+
+		/** Scheme, host and a non-default port; path, query and user info are left out. */
+		fun originOf(url: HttpUrl): String {
+			return HttpUrl.Builder().scheme(url.scheme).host(url.host).port(url.port).build().toString().removeSuffix("/")
+		}
 
 		private fun httpClientFor(webDavCloud: WebDavCloud, context: Context, useLruCache: Boolean, lruCacheSize: Int): OkHttpClient {
 			val authCache: Map<String, CachingAuthenticator> = ConcurrentHashMap()
@@ -122,13 +149,18 @@ internal class WebDavCompatibleHttpClient(cloud: WebDavCloud, context: Context) 
 
 		private fun httpAuthenticator(context: Context, webDavCloud: WebDavCloud, authCache: Map<String, CachingAuthenticator>): Authenticator {
 			val credentials = Credentials(webDavCloud.username(), decryptPassword(context, webDavCloud.password()))
+			val configuredUrl = webDavCloud.url().toHttpUrlOrNull() ?: throw FatalBackendException("Cloud url shouldn't be null")
+			return httpAuthenticator(configuredUrl, credentials, authCache)
+		}
+
+		fun httpAuthenticator(configuredUrl: HttpUrl, credentials: Credentials, authCache: Map<String, CachingAuthenticator>): Authenticator {
 			val basicAuthenticator = BasicAuthenticator(credentials, StandardCharsets.UTF_8)
 			val digestAuthenticator = DigestAuthenticator(credentials, StandardCharsets.UTF_8)
 			val authenticator = DispatchingAuthenticator.Builder() //
 				.with("digest", digestAuthenticator) //
 				.with("basic", basicAuthenticator) //
 				.build()
-			return CachingAuthenticatorDecorator(authenticator, authCache)
+			return ConfiguredHostAuthenticator(configuredUrl, CachingAuthenticatorDecorator(authenticator, authCache))
 		}
 
 		@Throws(UnableToDecryptWebdavPasswordException::class)

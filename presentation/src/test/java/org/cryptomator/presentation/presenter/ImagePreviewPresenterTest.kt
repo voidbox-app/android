@@ -4,13 +4,18 @@ import android.net.Uri
 import io.reactivex.schedulers.Schedulers
 import org.cryptomator.data.repository.DispatchingCloudContentRepository
 import org.cryptomator.domain.CloudFile
+import org.cryptomator.domain.CloudNode
 import org.cryptomator.domain.exception.MissingCryptorException
 import org.cryptomator.domain.exception.NetworkConnectionException
 import org.cryptomator.domain.executor.PostExecutionThread
 import org.cryptomator.domain.executor.ThreadExecutor
+import org.cryptomator.domain.usecases.ResultHandler
+import org.cryptomator.domain.usecases.cloud.DeleteNodesUseCase
 import org.cryptomator.generator.Unsubscribable
+import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.ImagePreviewFile
+import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.mappers.CloudFileModelMapper
 import org.cryptomator.presentation.ui.activity.view.ImagePreviewView
 import org.cryptomator.presentation.util.FileIcon
@@ -23,7 +28,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.doAnswer
+import org.mockito.kotlin.inOrder
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.times
@@ -260,6 +267,59 @@ class ImagePreviewPresenterTest {
 		assertEquals(uri, inTest.shownImageUri(named, listOf(neighbour, null, ImagePreviewFile(restoredCopy, uri))))
 		assertNull(inTest.shownImageUri(named, listOf(neighbour, ImagePreviewFile(restoredCopy, null))))
 		assertNull(inTest.shownImageUri(named, listOf(neighbour)))
+	}
+
+	/** The cloud confirms the deletion: the progress ends and the page goes. */
+	@Test
+	fun `an image's page goes once its deletion succeeded`() {
+		val deletion = deletionOf(page = 2)
+		verify(deletion.view).showProgress(ProgressModel.GENERIC)
+		verify(deletion.view, never()).onImageDeleted(any())
+
+		deletion.handler.onSuccess(listOf(mock<CloudFile>()))
+
+		verify(deletion.view).showProgress(ProgressModel.COMPLETED)
+		verify(deletion.view).onImageDeleted(2)
+
+		deletion.handler.onFinished()
+
+		verify(deletion.view, times(1)).showProgress(ProgressModel.COMPLETED)
+		verify(deletion.view, times(1)).onImageDeleted(2)
+		verifyNoInteractions(deletion.exceptionHandlers)
+	}
+
+	/** The deletion fails (no connection, no write access): the page stays, the progress ends, then the error shows. */
+	@Test
+	fun `an image whose deletion failed keeps its page and the error is shown`() {
+		val deletion = deletionOf(page = 2)
+		val failure = NetworkConnectionException()
+
+		deletion.handler.onError(failure)
+		deletion.handler.onFinished()
+
+		val inOrder = inOrder(deletion.view, deletion.exceptionHandlers)
+		inOrder.verify(deletion.view).showProgress(ProgressModel.COMPLETED)
+		inOrder.verify(deletion.exceptionHandlers).handle(deletion.view, failure)
+		verify(deletion.view, never()).onImageDeleted(any())
+	}
+
+	private class Deletion(val view: ImagePreviewView, val exceptionHandlers: ExceptionHandlers, val handler: ResultHandler<List<CloudNode?>?>)
+
+	/** Confirms the deletion of the image on [page] and returns the handler its result goes to. */
+	private fun deletionOf(page: Int): Deletion {
+		val launcher = mock<DeleteNodesUseCase.Launcher>()
+		val deleteNodesUseCase = mock<DeleteNodesUseCase> { on { withCloudNodes(any()) }.thenReturn(launcher) }
+		val exceptionHandlers = mock<ExceptionHandlers>()
+		val presenter = ImagePreviewPresenter(exceptionHandlers, mock(), mock(), mock(), mock(), mock(), mock(), deleteNodesUseCase, mock(), mock())
+		val view = mock<ImagePreviewView>()
+		presenter.view = view
+		val image = mock<CloudFileModel> { on { toCloudNode() }.thenReturn(mock<CloudFile>()) }
+
+		presenter.onDeleteImageConfirmed(ImagePreviewFile(image, null), page)
+
+		val handler = argumentCaptor<ResultHandler<List<CloudNode?>?>>()
+		verify(launcher).run(handler.capture())
+		return Deletion(view, exceptionHandlers, handler.firstValue)
 	}
 
 	private class DownloadedImage(val model: CloudFileModel, val cloudFile: CloudFile, val copy: File, val uri: Uri)

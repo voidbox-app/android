@@ -163,8 +163,6 @@
 	<string name="dialog_accept_ssl_certificate_title">SSL certificate ไม่ถูกต้อง</string>
 	<string name="dialog_accept_ssl_certificate_details">ราย​ละเอียด</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">ไม่ต้องถามอีก?</string>
-	<string name="dialog_http_security_checkbox">เปลี่ยนเป็น HTTPS</string>
-	<string name="dialog_http_security_title">ใช้ HTTPS?</string>
 	<string name="dialog_no_screen_lock_title">ตั้งค่าการล็อกหน้าจอ?</string>
 	<string name="dialog_no_screen_lock_checkbox">ตั้งค่าการล็อกหน้าจอ</string>
 	<string name="dialog_debug_mode_disclaimer_title">โปรดทราบ</string>

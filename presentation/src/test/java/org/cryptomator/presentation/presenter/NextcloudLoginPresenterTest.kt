@@ -22,6 +22,7 @@ import org.cryptomator.domain.exception.authentication.WebDavCertificateUntruste
 import org.cryptomator.domain.usecases.ResultHandler
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
+import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.ui.activity.view.NextcloudLoginView
@@ -35,6 +36,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.Timeout
 import org.mockito.MockedConstruction
 import org.mockito.MockedStatic
 import org.mockito.Mockito
@@ -53,6 +55,8 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import java.util.Collections
 import java.util.Base64
+import java.util.concurrent.atomic.AtomicInteger
+import okhttp3.FormBody
 import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Request
@@ -68,6 +72,7 @@ class NextcloudLoginPresenterTest {
 	private val addOrChangeCloudConnectionLauncher = mock<AddOrChangeCloudConnectionUseCase.Launcher>()
 	private val activity = mock<Activity>()
 	private val requests = mutableListOf<Request>()
+	private val intentArguments = mutableListOf<List<Any?>>()
 	private val authenticationExceptionHandler = mock<AuthenticationExceptionHandler>()
 	private val exceptionHandlers = mock<ExceptionHandlers>()
 	private val view = mock<NextcloudLoginView>()
@@ -237,7 +242,7 @@ class NextcloudLoginPresenterTest {
 		}
 		serving.start()
 		try {
-			withApprovedLogin(server = "http://127.0.0.1:${server.localPort}", revoke = { it.proceed(it.request()) }) {
+			withApprovedLogin(server = "http://127.0.0.1:${server.localPort}", start = "http://127.0.0.1:${server.localPort}", revoke = { it.proceed(it.request()) }) {
 				approvedConnectResultHandler().onSuccess(null)
 				storeResultHandler().onError(CloudAlreadyExistsException())
 
@@ -264,9 +269,180 @@ class NextcloudLoginPresenterTest {
 		verify(exceptionHandlers).handle(view, error)
 	}
 
+	@Test
+	fun testHttpsSignInPollsTheEndpointTheServerNamed() = withApprovedLogin(pollEndpoint = "https://login.example.com/login/v2/poll") {
+		val polls = pollRequests()
+		assertEquals(listOf("https://login.example.com/login/v2/poll"), polls.map { it.url.toString() })
+		assertEquals("pollToken", (polls[0].body as FormBody).value(0))
+		assertEquals("https://cloud.example.com/remote.php/dav/files/alice", approvedCloud().url())
+	}
 
+	@Test
+	fun testHttpsSignInRefusesAPollEndpointOverHttp() = withApprovedLogin(pollEndpoint = "http://cloud.example.com/login/v2/poll") { intents ->
+		assertTrue(pollRequests().isEmpty())
+		assertTrue(intents.constructed().isEmpty())
+		verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+		verify(view, never()).showWaitingForApproval()
+		verify(connectToWebDavUseCase, never()).withCloud(any())
+	}
 
+	@Test
+	fun testHttpsSignInRefusesAServerOverHttp() = withApprovedLogin(server = "http://cloud.example.com") {
+		assertEquals(1, pollRequests().size)
+		verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+		verify(connectToWebDavUseCase, never()).withCloud(any())
+		verify(addOrChangeCloudConnectionUseCase, never()).withCloud(any())
+		assertTrue(revokeRequests().isEmpty())
+	}
 
+	@Test
+	@Timeout(10)
+	fun testHttpsSignInRefusesAServerOverHttpAfterRepeatedPolls() {
+		var polls = 0
+		withApprovedLogin(server = "http://cloud.example.com", poll = { if (polls++ == 0) respond(it.request(), "[]", 404) else respond(it.request(), "credentials") }) {
+			assertEquals(2, pollRequests().size)
+			verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+			verify(connectToWebDavUseCase, never()).withCloud(any())
+			assertTrue(revokeRequests().isEmpty())
+		}
+	}
+
+	@Test
+	fun testHttpsSignInRefusesALoginPageOverHttp() = withApprovedLogin(loginUrl = "http://cloud.example.com/login/v2/flow/abc") { intents ->
+		assertTrue(pollRequests().isEmpty())
+		assertTrue(intents.constructed().isEmpty())
+		verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+		verify(view, never()).showWaitingForApproval()
+	}
+
+	@Test
+	fun testBrowserOpensTheLoginPageInTheCheckedForm() = withApprovedLogin(loginUrl = " HTTPS://Cloud.Example.com/login/v2/flow/abc") {
+		assertEquals(listOf(Intent.ACTION_VIEW, "https://cloud.example.com/login/v2/flow/abc"), intentArguments.single().map { it.toString() })
+		assertEquals(1, pollRequests().size)
+		verify(view, never()).showError(any<Int>())
+	}
+
+	@Test
+	fun testHttpSignInRefusesALoginPageOfAnotherScheme() = withApprovedLogin(
+		server = "http://cloud.example.com",
+		start = "http://cloud.example.com",
+		pollEndpoint = "http://cloud.example.com/login/v2/poll",
+		loginUrl = "intent://cloud.example.com/login/v2/flow/abc#Intent;scheme=http;end"
+	) { intents ->
+		assertTrue(pollRequests().isEmpty())
+		assertTrue(intents.constructed().isEmpty())
+		verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+		verify(view, never()).showWaitingForApproval()
+	}
+
+	@Test
+	fun testSignInAtAnHttpAddressCompletes() = withApprovedLogin(server = "http://cloud.example.com", start = "http://cloud.example.com", pollEndpoint = "http://cloud.example.com/login/v2/poll", loginUrl = "http://cloud.example.com/login/v2/flow/abc") {
+		assertEquals(listOf("http://cloud.example.com/login/v2/poll"), pollRequests().map { it.url.toString() })
+		assertEquals("http://cloud.example.com/remote.php/dav/files/alice", approvedCloud().url())
+		approvedConnectResultHandler().onSuccess(null)
+		storeResultHandler().onSuccess(null)
+
+		verify(activity).setResult(Activity.RESULT_OK)
+		verify(view).finish()
+	}
+
+	// The tests below use OkHttp's own redirect handling against loopback servers without TLS. For an https sign-in the
+	// start or poll request is moved to such a server below the scheme checks, so the hops seen there are plain http.
+
+	@Test
+	@Timeout(10)
+	fun testHttpsSignInDoesntFollowAStartRedirectThatChangesTheScheme() {
+		val target = LocalServer("HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\nflow")
+		val start = LocalServer("HTTP/1.1 308 Permanent Redirect\r\nLocation: https://127.0.0.1:${target.port}/index.php/login/v2\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+		try {
+			withApprovedLogin(startAnswer = { it.proceed(it.request().newBuilder().url("http://127.0.0.1:${start.port}/index.php/login/v2").build()) }) { intents ->
+				assertEquals(listOf("POST /index.php/login/v2"), start.hits.toList())
+				assertEquals(0, target.connections.get())
+				assertTrue(pollRequests().isEmpty())
+				assertTrue(intents.constructed().isEmpty())
+				verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+			}
+		} finally {
+			start.close()
+			target.close()
+		}
+	}
+
+	@Test
+	@Timeout(10)
+	fun testHttpsSignInFollowsAStartRedirectOnTheSameScheme() {
+		val start = LocalServer { path ->
+			if (path == "/index.php/login/v2") {
+				"HTTP/1.1 307 Temporary Redirect\r\nLocation: /nextcloud/index.php/login/v2\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+			} else {
+				"HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\nflow"
+			}
+		}
+		try {
+			withApprovedLogin(startAnswer = { it.proceed(it.request().newBuilder().url("http://127.0.0.1:${start.port}/index.php/login/v2").build()) }) {
+				assertEquals(listOf("POST /index.php/login/v2", "POST /nextcloud/index.php/login/v2"), start.hits.toList())
+				assertEquals(1, pollRequests().size)
+				assertEquals("https://cloud.example.com/remote.php/dav/files/alice", approvedCloud().url())
+				verify(view, never()).showError(any<Int>())
+			}
+		} finally {
+			start.close()
+		}
+	}
+
+	@Test
+	@Timeout(10)
+	fun testHttpSignInFollowsAStartRedirectToHttps() {
+		val target = LocalServer("HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\nflow")
+		val start = LocalServer("HTTP/1.1 308 Permanent Redirect\r\nLocation: https://127.0.0.1:${target.port}/index.php/login/v2\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+		try {
+			withApprovedLogin(start = "http://127.0.0.1:${start.port}", startAnswer = { it.proceed(it.request()) }) {
+				assertEquals(listOf("POST /index.php/login/v2"), start.hits.toList())
+				// the TLS handshake with the plain loopback server fails after the connection is made
+				assertEquals(1, target.connections.get())
+			}
+		} finally {
+			start.close()
+			target.close()
+		}
+	}
+
+	@Test
+	@Timeout(10)
+	fun testPollRedirectIsNotFollowed() {
+		// the redirect target would approve the login at once
+		val elsewhere = LocalServer("HTTP/1.1 200 OK\r\nContent-Length: 11\r\nConnection: close\r\n\r\ncredentials")
+		val pollServer = LocalServer("HTTP/1.1 307 Temporary Redirect\r\nLocation: http://localhost:${elsewhere.port}/login/v2/poll\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+		try {
+			withApprovedLogin(start = "http://127.0.0.1:${pollServer.port}", pollEndpoint = "http://127.0.0.1:${pollServer.port}/login/v2/poll", poll = { it.proceed(it.request()) }) {
+				assertEquals(listOf("POST /login/v2/poll token=pollToken"), pollServer.hits.toList())
+				assertTrue(elsewhere.hits.isEmpty())
+				verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+				verify(connectToWebDavUseCase, never()).withCloud(any())
+			}
+		} finally {
+			pollServer.close()
+			elsewhere.close()
+		}
+	}
+
+	@Test
+	@Timeout(10)
+	fun testHttpsSignInDoesntFollowAPollRedirect() {
+		val elsewhere = LocalServer("HTTP/1.1 200 OK\r\nContent-Length: 11\r\nConnection: close\r\n\r\ncredentials")
+		val pollServer = LocalServer("HTTP/1.1 307 Temporary Redirect\r\nLocation: http://localhost:${elsewhere.port}/login/v2/poll\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+		try {
+			withApprovedLogin(poll = { it.proceed(it.request().newBuilder().url("http://127.0.0.1:${pollServer.port}/login/v2/poll").build()) }) {
+				assertEquals(listOf("POST /login/v2/poll token=pollToken"), pollServer.hits.toList())
+				assertEquals(0, elsewhere.connections.get())
+				verify(view).showError(R.string.screen_nextcloud_login_msg_server_unreachable)
+				verify(connectToWebDavUseCase, never()).withCloud(any())
+			}
+		} finally {
+			pollServer.close()
+			elsewhere.close()
+		}
+	}
 
 	@Test
 	fun testSecondLoginWithoutCancelIsntDisturbedByTheFirst() = withApprovedLogin {
@@ -523,7 +699,16 @@ class NextcloudLoginPresenterTest {
 
 
 	// signs in to a server that approves every login at once with a new app password; the revoke answer is up to the test
-	private fun withApprovedLogin(server: String = "https://cloud.example.com", revoke: (Interceptor.Chain) -> Response = { respond(it.request(), "") }, test: (MockedConstruction<Intent>) -> Unit) {
+	private fun withApprovedLogin(
+		server: String = "https://cloud.example.com",
+		start: String = "https://cloud.example.com",
+		pollEndpoint: String = "https://cloud.example.com/login/v2/poll",
+		loginUrl: String = "https://cloud.example.com/login/v2/flow/abc",
+		startAnswer: (Interceptor.Chain) -> Response = { respond(it.request(), "flow") },
+		poll: (Interceptor.Chain) -> Response = { respond(it.request(), "credentials") },
+		revoke: (Interceptor.Chain) -> Response = { respond(it.request(), "") },
+		test: (MockedConstruction<Intent>) -> Unit
+	) {
 		RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
 		RxAndroidPlugins.setInitMainThreadSchedulerHandler { Schedulers.trampoline() }
 		RxAndroidPlugins.setMainThreadSchedulerHandler { Schedulers.trampoline() }
@@ -532,9 +717,9 @@ class NextcloudLoginPresenterTest {
 		whenever(view.context()).thenReturn(context)
 		val cryptor = mock<CredentialCryptor>()
 		whenever(cryptor.encrypt(any<String>())).thenAnswer { "encrypted-" + it.getArgument<String>(0) }
-		val poll = mock<JSONObject>()
-		whenever(poll.getString("endpoint")).thenReturn("https://cloud.example.com/login/v2/poll")
-		whenever(poll.getString("token")).thenReturn("pollToken")
+		val pollAnswer = mock<JSONObject>()
+		whenever(pollAnswer.getString("endpoint")).thenReturn(pollEndpoint)
+		whenever(pollAnswer.getString("token")).thenReturn("pollToken")
 		val appPasswords = ArrayDeque(listOf("firstAppPassword", "secondAppPassword"))
 		Mockito.mockConstruction(LocalNetworkAccess::class.java) { interceptor, _ ->
 			whenever(interceptor.intercept(any())).thenAnswer { invocation ->
@@ -542,8 +727,8 @@ class NextcloudLoginPresenterTest {
 				val request = chain.request()
 				requests.add(request)
 				when (request.url.encodedPath) {
-					"/index.php/login/v2" -> respond(request, "flow")
-					"/login/v2/poll" -> respond(request, "credentials")
+					"/index.php/login/v2" -> startAnswer(chain)
+					"/login/v2/poll" -> poll(chain)
 					else -> revoke(chain)
 				}
 			}
@@ -551,8 +736,8 @@ class NextcloudLoginPresenterTest {
 			Mockito.mockConstruction(JSONObject::class.java) { json, construction ->
 				when (construction.arguments()[0]) {
 					"flow" -> {
-						whenever(json.getString("login")).thenReturn("https://cloud.example.com/login/v2/flow/abc")
-						whenever(json.getJSONObject("poll")).thenReturn(poll)
+						whenever(json.getString("login")).thenReturn(loginUrl)
+						whenever(json.getJSONObject("poll")).thenReturn(pollAnswer)
 					}
 					"credentials" -> {
 						whenever(json.getString("server")).thenReturn(server)
@@ -561,11 +746,14 @@ class NextcloudLoginPresenterTest {
 					}
 				}
 			}.use {
-				Mockito.mockStatic(Uri::class.java).use {
+				Mockito.mockStatic(Uri::class.java).use { uris ->
+					uris.`when`<Uri> { Uri.parse(any()) }.thenAnswer { invocation ->
+						mock<Uri>().also { uri -> whenever(uri.toString()).thenReturn(invocation.getArgument<String>(0)) }
+					}
 					Mockito.mockStatic(CredentialCryptor::class.java).use { cryptors ->
 						cryptors.`when`<CredentialCryptor> { CredentialCryptor.getInstance(any()) }.thenReturn(cryptor)
-						Mockito.mockConstruction(Intent::class.java).use { intents ->
-							inTest.startLogin("https://cloud.example.com")
+						Mockito.mockConstruction(Intent::class.java) { _, construction -> intentArguments.add(construction.arguments()) }.use { intents ->
+							inTest.startLogin(start)
 							test(intents)
 						}
 					}
@@ -574,11 +762,58 @@ class NextcloudLoginPresenterTest {
 		}
 	}
 
-	private fun respond(request: Request, body: String): Response {
-		return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK").body(body.toResponseBody()).build()
+	private fun respond(request: Request, body: String, code: Int = 200): Response {
+		return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(code).message("HTTP $code").body(body.toResponseBody()).build()
 	}
 
 	private fun revokeRequests(): List<Request> = requests.filter { it.method == "DELETE" }
+
+	private fun pollRequests(): List<Request> = requests.filter { it.url.encodedPath == "/login/v2/poll" }
+
+	// answers requests on the loopback address with the raw response for their path and remembers method, path and body
+	private class LocalServer(private val answer: (String) -> String) {
+
+		constructor(response: String) : this({ response })
+
+		private val socket = ServerSocket(0, 0, InetAddress.getLoopbackAddress())
+		val hits: MutableList<String> = Collections.synchronizedList(mutableListOf<String>())
+		val connections = AtomicInteger()
+		val port = socket.localPort
+
+		private val serving = Thread {
+			while (!socket.isClosed) {
+				try {
+					socket.accept().use { connection ->
+						connections.incrementAndGet()
+						connection.soTimeout = 500
+						val reader = connection.getInputStream().bufferedReader()
+						val lines = reader.lineSequence().takeWhile { it.isNotEmpty() }.toList()
+						val length = lines.firstOrNull { it.startsWith("Content-Length:", ignoreCase = true) }?.substringAfter(':')?.trim()?.toInt() ?: 0
+						val body = CharArray(length)
+						var read = 0
+						while (read < length) {
+							read += reader.read(body, read, length - read)
+						}
+						val requestLine = lines.first().split(" ")
+						hits.add("${requestLine[0]} ${requestLine[1]} ${String(body)}".trim())
+						connection.getOutputStream().write(answer(requestLine[1]).toByteArray())
+						connection.getOutputStream().flush()
+					}
+				} catch (e: Exception) {
+					// closed at the end of the test, or a connection that does not speak plain HTTP
+				}
+			}
+		}
+
+		init {
+			serving.start()
+		}
+
+		fun close() {
+			socket.close()
+			serving.join()
+		}
+	}
 
 	private fun basicAuthorization(appPassword: String) = "Basic " + Base64.getEncoder().encodeToString("alice:$appPassword".toByteArray())
 

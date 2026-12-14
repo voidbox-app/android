@@ -24,6 +24,11 @@
 	<string name="error_cloud_already_exists">Cloud already exists.</string>
 	<string name="error_activity_not_found">Please download an app that can open this file.</string>
 	<string name="error_server_not_found">Server not found.</string>
+	<string name="error_webdav_path_not_found">Wrong path in the URL. Check that the path is correct.</string>
+	<string name="error_sign_in_redirected">The server redirected the sign-in to:\n%1$s\nIf this is your address, enter it in the connection.</string>
+	<string name="error_sign_in_redirected_short">Sign-in redirected. Enter the server\'s final address.</string>
+	<string name="error_sign_in_redirected_copy_address">Copy address</string>
+	<string name="error_sign_in_redirected_address_copied">Address copied</string>
 	<string name="error_export_illegal_file_name">Export failed. Try to remove special characters from file names and export again.</string>
 	<string name="error_name_contains_invalid_characters">Can\'t contain special characters.</string>
 	<string name="error_names_contains_invalid_characters">File names can\'t contain special characters.</string>
@@ -216,6 +221,7 @@
 	<string name="screen_webdav_settings_msg_url_is_invalid">URL is invalid.</string>
 	<string name="screen_webdav_settings_msg_username_must_not_be_empty">Username can\'t be empty.</string>
 	<string name="screen_webdav_settings_msg_password_must_not_be_empty">Password can\'t be empty.</string>
+	<string name="screen_webdav_settings_msg_http_not_encrypted">The connection is not encrypted. The password is sent as plain text.</string>
 
 	<!-- ## screen: s3 settings -->
 	<string name="screen_s3_settings_title" translatable="false">@string/cloud_names_s3</string>
@@ -430,10 +436,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_neutral_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 	<string name="dialog_ask_ignore_battery_optimizations_negative_button" translatable="false">@string/dialog_button_cancel</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Don\'t ask again?</string>
-
-	<string name="dialog_http_security_hint">The usage of HTTP is insecure. We recommend to use HTTPS instead. If you know the risks, you can continue with HTTP.</string>
-	<string name="dialog_http_security_checkbox">Change to HTTPS</string>
-	<string name="dialog_http_security_title">Use HTTPS?</string>
 
 	<string name="dialog_no_screen_lock_hint">No screen lock is set. To store your credentials in a secure way, set with OK a pattern or password.</string>
 	<string name="dialog_no_screen_lock_title">Set screen lock?</string>

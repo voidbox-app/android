@@ -262,9 +262,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Deaktiver batterioptimaliseringer</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">For å kunne hente nye bilder eller videoer uten å kjøre i bakgrunnen, så trenger vi å velge vekk batterioptimaliseringer. Men ikke bekymre deg, %1$s bruker ikke mye strøm.\n\nFor å bekrefte det, endre \'Ikke optimalisert\' to \'Alle apps\', velg %1$s og velg \'Ikke optimaliser\' etter å ha trykket på \'%2$s\' i dialogen.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ikke spør igjen?</string>
-	<string name="dialog_http_security_hint">Bruk av HTTP er usikker. Vi anbefaler å bruke HTTPS i stedet. Hvis du er klar over risikoen, kan du fortsette med HTTP.</string>
-	<string name="dialog_http_security_checkbox">Endre til HTTPS</string>
-	<string name="dialog_http_security_title">Bruk HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Ingen skjermlås er satt. For å lagre dine innloggingsopplysninger på en sikker måte, sett med OK et mønster eller passord.</string>
 	<string name="dialog_no_screen_lock_title">Sett skjermlås?</string>
 	<string name="dialog_no_screen_lock_checkbox">Sett skjermlås</string>

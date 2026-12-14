@@ -23,10 +23,12 @@ import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMis
 import org.cryptomator.domain.exception.authentication.WebDavCertificateUntrustedAuthenticationException
 import org.cryptomator.domain.exception.authentication.WebDavNotSupportedException
 import org.cryptomator.domain.exception.authentication.WebDavServerNotFoundException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.exception.authentication.WrongCredentialsException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
 import org.cryptomator.domain.usecases.cloud.GetUsernameUseCase
+import org.cryptomator.domain.usecases.cloud.UseCloudConnectionForThisSessionUseCase
 import org.cryptomator.generator.Callback
 import org.cryptomator.generator.InstanceState
 import org.cryptomator.presentation.R
@@ -63,6 +65,7 @@ class AuthenticateCloudPresenter @Inject constructor( //
 	private val addOrChangeCloudConnectionUseCase: AddOrChangeCloudConnectionUseCase,  //
 	private val getCloudsUseCase: GetCloudsUseCase, //
 	private val getUsernameUseCase: GetUsernameUseCase,  //
+	private val useCloudConnectionForThisSessionUseCase: UseCloudConnectionForThisSessionUseCase,  //
 	private val addExistingVaultWorkflow: AddExistingVaultWorkflow,  //
 	private val createNewVaultWorkflow: CreateNewVaultWorkflow
 ) : Presenter<AuthenticateCloudView>(exceptionHandlers) {
@@ -411,6 +414,10 @@ class AuthenticateCloudPresenter @Inject constructor( //
 					view?.showMessage(R.string.screen_cloud_error_webdav_not_supported)
 					finish()
 				}
+				ExceptionUtil.contains(e, WebDavSignInRedirectedException::class.java) -> {
+					view?.showMessage(R.string.error_sign_in_redirected_short)
+					finish()
+				}
 			}
 		}
 
@@ -434,13 +441,35 @@ class AuthenticateCloudPresenter @Inject constructor( //
 			} else {
 				withStoredConnection(cloud) { storedCloud ->
 					val storedWebDavCloud = storedCloud as WebDavCloud
+					// the certificate was presented by the server the error came from: if the connection points elsewhere now,
+					// it is not used and the next request asks again
+					if (storedWebDavCloud.url() != cloud.url() || storedWebDavCloud.username() != cloud.username()) {
+						finish()
+						return@withStoredConnection
+					}
 					val webDavCloudWithAcceptedCert = WebDavCloud.aCopyOf(storedWebDavCloud) //
 						.withCertificate(acceptedCertificate) //
 						.build()
 					// a connection the system trusts stays that way: a stored certificate would be the only one accepted
 					// from then on, and nothing but deleting the connection removes it
 					if (storedWebDavCloud.certificate() == null) {
-						finishWithAcceptedCertificate(webDavCloudWithAcceptedCert)
+						useCloudConnectionForThisSessionUseCase //
+							.withCloud(webDavCloudWithAcceptedCert) //
+							.run(object : DefaultResultHandler<Boolean>() {
+								override fun onSuccess(used: Boolean) {
+									// not used when the connection was changed or deleted meanwhile: the next request asks again
+									if (used) {
+										finishWithAcceptedCertificate(webDavCloudWithAcceptedCert)
+									} else {
+										finish()
+									}
+								}
+
+								override fun onError(e: Throwable) {
+									super.onError(e)
+									finish()
+								}
+							})
 						return@withStoredConnection
 					}
 					addOrChangeCloudConnectionUseCase //
@@ -616,6 +645,6 @@ class AuthenticateCloudPresenter @Inject constructor( //
 	}
 
 	init {
-		unsubscribeOnDestroy(addOrChangeCloudConnectionUseCase, getCloudsUseCase, getUsernameUseCase)
+		unsubscribeOnDestroy(addOrChangeCloudConnectionUseCase, getCloudsUseCase, getUsernameUseCase, useCloudConnectionForThisSessionUseCase)
 	}
 }

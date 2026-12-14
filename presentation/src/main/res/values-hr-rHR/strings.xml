@@ -260,9 +260,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Onemogući optimizacije baterije</string>
 	<string name="dialog_ask_ignore_battery_optimizations_hint">Da bismo dohvatili nove slike i videozapise bez rada u pozadini, moramo isključiti optimizaciju baterije. Ali ne brinite, %1$s ne troši puno energije.\n\nDa biste to primijenili, promijenite \"Nije optimizirano\" u \"Sve aplikacije\", odaberite %1$s i nakon dodira odaberite \"Nemoj optimizirati\" \'%2$s\' u ovom dijaloškom okviru.</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ne pitati ponovno?</string>
-	<string name="dialog_http_security_hint">Korištenje HTTP-a je nesigurno. Preporučamo korištenje HTTPS-a umjesto toga. Ako znate rizike, možemo nastaviti s HTTP-om.</string>
-	<string name="dialog_http_security_checkbox">Promijeni u HTTPS</string>
-	<string name="dialog_http_security_title">Koristiti HTTPS?</string>
 	<string name="dialog_no_screen_lock_hint">Zaključavanje zaslona nije postavljeno. Da biste svoje vjerodajnice pohranili na siguran način, postavite s OK uzorak ili lozinku.</string>
 	<string name="dialog_no_screen_lock_title">Postaviti zaključavanje zaslona?</string>
 	<string name="dialog_no_screen_lock_checkbox">Postaviti zaključavanje zaslona</string>
