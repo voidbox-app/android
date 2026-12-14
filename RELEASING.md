@@ -36,31 +36,27 @@ organization's projects. Without it the release is published and the board is le
 
 ## Following Cryptomator
 
-Voidbox is based on [cryptomator/android](https://github.com/cryptomator/android); the Cryptomator
-version it is built on is recorded in `UPSTREAM_TAG`. Voidbox changes a large part of the app, so
-a Cryptomator update can conflict with it or merge cleanly and still break it. Updates are
-never taken over automatically; Voidbox follows Cryptomator with a delay.
+Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/android) and
+uses its cryptographic implementation and vault format without modification. Voidbox does
+not introduce its own cryptographic mechanisms.
+
+Voidbox is developed as an independent project. Cryptomator releases are not merged in full;
+upstream changes are integrated selectively and with a delay.
 
 When Cryptomator publishes a new version:
 
-1. **Decide.** Read its release notes. Security fixes are always taken over; features only if
-   Voidbox wants them; changes to parts Voidbox has removed are skipped.
-2. **Merge on a branch.** From `master`, on a branch `upstream/<tag>`:
+1. **Review and prioritise.** Review the changes and decide which to integrate, defer or skip.
+   Priority is given to security fixes and changes to cryptographic components and the vault
+   format. Other changes are considered according to the project's development priorities.
+   Changes to components removed from Voidbox are skipped.
+2. **Port.** Integrate each change through a separate pull request referencing the original
+   Cryptomator pull request or commit. Use `git cherry-pick -x` where the code matches upstream;
+   otherwise, port the change manually.
+3. **Verify.** Apply the standard testing requirements: run the unit tests and verify the
+   affected functionality on a device or emulator.
 
-   ```bash
-   git fetch upstream tag <tag> --no-tags
-   git merge --no-ff <tag> -m "Merge Cryptomator <tag>"
-   ```
+The [`UPSTREAM_TAG`](UPSTREAM_TAG) file records the base Cryptomator version. It is updated
+only when the codebase moves in full to a new Cryptomator base version, not when individual
+changes are integrated.
 
-   Resolve conflicts in favour of Voidbox's behaviour, then write the tag into `UPSTREAM_TAG`.
-3. **Check.** Run the unit tests, then use the app on a phone or an emulator: unlock a vault,
-   browse, upload, download, open images, video, audio and PDF, thumbnails, offline copies,
-   Nextcloud sign-in.
-4. **Pull request** listing what came in and what was checked, with screenshots. Merge it with
-   a merge commit, never squash: squashing drops Cryptomator's history and makes every later
-   update conflict.
-5. **Release** as `-beta.N` first; after a check on a real device, as a regular release.
-
-`master` is never rebased onto Cryptomator. When a full merge stops being practical, individual
-fixes are ported with `git cherry-pick -x <commit>`, which records the Cryptomator commit they
-come from.
+The `master` branch is never rebased onto Cryptomator.
