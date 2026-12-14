@@ -67,9 +67,27 @@ jobs:
           "$tools/apksigner" sign --ks release.jks --ks-key-alias voidbox \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
             --out "voidbox-${{ steps.version.outputs.version }}.apk" "$unsigned"
-          "$tools/apksigner" verify --print-certs "voidbox-${{ steps.version.outputs.version }}.apk"
+          certs=$("$tools/apksigner" verify --print-certs "voidbox-${{ steps.version.outputs.version }}.apk")
+          echo "$certs"
           sha256sum "voidbox-${{ steps.version.outputs.version }}.apk" > "voidbox-${{ steps.version.outputs.version }}.apk.sha256"
           rm -f release.jks
+
+          # Append the checksum and the certificate digest of the first signer to the notes.
+          checksum=$(cut -d ' ' -f 1 < "voidbox-${{ steps.version.outputs.version }}.apk.sha256")
+          fingerprint=$(echo "$certs" | awk '/certificate SHA-256 digest:/ { print tolower($NF); exit }' | tr -d ':')
+          if ! [[ "$checksum" =~ ^[0-9a-f]{64}$ && "$fingerprint" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "could not read the APK checksum or the signing certificate digest" >&2
+            exit 1
+          fi
+          {
+            echo
+            echo "### Release verification"
+            echo
+            echo "- APK SHA-256 checksum: \`$checksum\`"
+            echo "- Signing certificate SHA-256 fingerprint: \`$fingerprint\`"
+            echo
+            echo "Verification instructions are available in [Verifying release signatures](https://github.com/voidbox-app/android#verifying-release-signatures)."
+          } >> "$RUNNER_TEMP/release-notes.md"
 
       - name: Publish release
         if: steps.version.outputs.skip != 'true'
