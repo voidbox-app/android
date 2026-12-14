@@ -1,6 +1,6 @@
 name: Board
 
-# An issue closed as a duplicate or as not planned goes to the Rejected column of the project board.
+# An issue closed as a duplicate or as not planned goes to the Not planned column of the project board.
 
 on:
   issues:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  rejected:
+  not-planned:
     if: github.event.issue.state_reason != 'completed'
     runs-on: ubuntu-latest
     env:
@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Move the issue to Rejected
+      - name: Move the issue to Not planned
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::PROJECT_TOKEN is not set, the board was not updated"
@@ -40,5 +40,5 @@ jobs:
               }
             }' --jq ".data.node.projectItems.nodes[] | select(.project.number == $PROJECT_NUMBER and .project.owner.login == \"$PROJECT_OWNER\") | .id")
           if [ -n "$item" ]; then
-            .github/scripts/board-status.sh Rejected "$item"
+            .github/scripts/board-status.sh "Not planned" "$item"
           fi
