@@ -4,7 +4,6 @@ import android.net.Uri
 import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.ParentFolderIsNullException
-import org.cryptomator.domain.usecases.cloud.DataSource
 import org.cryptomator.domain.usecases.cloud.UploadFile
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
 import org.cryptomator.domain.usecases.cloud.UploadState
@@ -32,7 +31,7 @@ class TextEditorPresenter @Inject constructor( //
 
 	private val textFile = AtomicReference<CloudFileModel>()
 
-	// the plaintext files written for saving, which the upload reads from; deleted when the vault is locked
+	// the plaintext files written for saving; each is deleted when its save ends or the vault is locked
 	private val saveFiles = mutableListOf<Uri>()
 	private var closedByLock = false
 
@@ -70,15 +69,15 @@ class TextEditorPresenter @Inject constructor( //
 		}
 		view?.let {
 			it.showProgress(ProgressModel.GENERIC)
-			val uri = fileCacheUtils.tmpFile() //
+			val saveFile = fileCacheUtils.tmpFile() //
 				.withContent(it.textFileContent) //
 				.create()
-			saveFiles += uri
-			uploadFile(textFile.get().name, UriBasedDataSource.from(uri))
+			saveFiles += saveFile
+			uploadFile(textFile.get().name, saveFile)
 		}
 	}
 
-	private fun uploadFile(fileName: String, dataSource: DataSource) {
+	private fun uploadFile(fileName: String, saveFile: Uri) {
 		textFile.get().parent?.let {
 			uploadFilesUseCase //
 				.withParent(it.toCloudNode()) //
@@ -86,12 +85,15 @@ class TextEditorPresenter @Inject constructor( //
 					listOf( //
 						UploadFile.anUploadFile() //
 							.withFileName(fileName) //
-							.withDataSource(dataSource) //
+							.withDataSource(UriBasedDataSource.from(saveFile)) //
 							.thatIsReplacing(true) //
 							.build() //
 					)
 				).run(object : DefaultProgressAwareResultHandler<List<CloudFile?>, UploadState>() {
 					override fun onFinished() {
+						// the upload has read the file by now, also when saving failed
+						fileCacheUtils.deleteTmpFile(saveFile)
+						saveFiles -= saveFile
 						view?.showProgress(ProgressModel.COMPLETED)
 						view?.finish()
 						view?.showMessage(R.string.screen_text_editor_save_success)
