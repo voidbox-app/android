@@ -2,7 +2,7 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
-## 2.0.1-beta.1 – 2026-12-15
+## 2.0.1 – 2026-12-15
 
 ### Fixed
 
