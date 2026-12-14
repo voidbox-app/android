@@ -17,7 +17,6 @@ import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.system.ErrnoException
 import android.system.Os
-import androidx.annotation.RequiresApi
 import androidx.exifinterface.media.ExifInterface
 import com.github.panpf.zoomimage.subsampling.internal.ExifOrientationHelper
 import com.github.panpf.zoomimage.util.IntSizeCompat
@@ -61,7 +60,6 @@ internal class ImageInput(private val contentResolver: ContentResolver, private 
 	 * into the trace. The source made from a URI prints the URI; from API 31 on the decoder gets a source
 	 * that prints nothing about the file.
 	 */
-	@RequiresApi(Build.VERSION_CODES.P)
 	fun decoderSource(): ImageDecoder.Source = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 		ImageDecoder.createSource(DescriptorOpener())
 	} else {
@@ -92,9 +90,8 @@ internal fun readIntoDirectBuffer(channel: ReadableByteChannel, size: Int): Byte
 }
 
 /**
- * Decodes the preview a page shows at fit: `ImageDecoder` first (API 28 and later), `BitmapFactory` when that
- * refuses (some large progressive JPEGs), below API 28, and for a PNG with an EXIF orientation (see
- * [PreviewGeometry.leaveToSecondPath]). Never RGB_565; the EXIF orientation is applied (for HEIF the container
+ * Decodes the preview a page shows at fit: `ImageDecoder` first, `BitmapFactory` when that refuses (some large
+ * progressive JPEGs) and for a PNG with an EXIF orientation (see [PreviewGeometry.leaveToSecondPath]). Never RGB_565; the EXIF orientation is applied (for HEIF the container
  * rotation alone, as the platform applies it); a cut-off file shows the part that decoded. An image the platform
  * reports as animated is decoded as a [Preview.Animation] on the first path; the second path shows its first frame.
  * Before any pixel is decoded, [HeavyImageRule] decides from the header whether the image is heavy (see [decode]).
@@ -144,9 +141,7 @@ internal class ImagePreviewDecoder {
 			}
 		}
 		val compressed = choice == HeavyChoice.COMPRESSED
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-			decodeWithImageDecoder(input, screen, compressed, isCancelled)?.let { return it }
-		}
+		decodeWithImageDecoder(input, screen, compressed, isCancelled)?.let { return it }
 		if (isCancelled() || bounds == null) {
 			return null
 		}
@@ -199,7 +194,6 @@ internal class ImagePreviewDecoder {
 	 * example because its first frame does not decode) is shown as a still image: its first frame, as the platform
 	 * decodes it into a bitmap.
 	 */
-	@RequiresApi(Build.VERSION_CODES.P)
 	private fun decodeWithImageDecoder(input: ImageInput, screen: PixelSize, compressed: Boolean, isCancelled: () -> Boolean): Preview? {
 		try {
 			return decodeStillWithImageDecoder(input, screen, playAnimated = true, compressed, isCancelled)
@@ -216,7 +210,6 @@ internal class ImagePreviewDecoder {
 	}
 
 	/** Throws [Animated] for an animated image when [playAnimated] is set. */
-	@RequiresApi(Build.VERSION_CODES.P)
 	private fun decodeStillWithImageDecoder(input: ImageInput, screen: PixelSize, playAnimated: Boolean, compressed: Boolean, isCancelled: () -> Boolean): Preview? {
 		var original = PixelSize(0, 0)
 		var tilesSupported = false
@@ -258,7 +251,6 @@ internal class ImagePreviewDecoder {
 	 * `AnimatedImageDrawable.cpp`, on its own thread). The allocator does not apply to animations
 	 * (`ImageDecoder.checkState`).
 	 */
-	@RequiresApi(Build.VERSION_CODES.P)
 	private fun decodeAnimation(input: ImageInput, size: PixelSize, screen: PixelSize, isCancelled: () -> Boolean): Preview.Animation? {
 		return try {
 			if (isCancelled()) {
@@ -438,18 +430,14 @@ internal fun ColorSpace?.isWideGamutForOutput(): Boolean {
  * The orientation of a HEIF from its container rotation alone: the value the platform HEIF decoder turns by. The
  * EXIF tag is not read; the platform decoder ignores it. Throws when the rotation cannot be read or is absent.
  */
-internal fun readHeifOrientation(open: () -> ParcelFileDescriptor): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+internal fun readHeifOrientation(open: () -> ParcelFileDescriptor): Int =
 	PreviewGeometry.orientationForRotation(readContainerRotation(open)) ?: throw IOException()
-} else {
-	throw IOException()
-}
 
 /**
  * `MediaMetadataRetriever`'s image rotation, read through a data source over the app's own read-only descriptor.
  * The retriever gets neither the descriptor nor a name of the file. Retriever, data source and descriptor are
  * freed before this returns, on every path.
  */
-@RequiresApi(Build.VERSION_CODES.P)
 private fun readContainerRotation(open: () -> ParcelFileDescriptor): String? = open().use { descriptor ->
 	// statSize is -1 for anything that is not a regular file
 	val size = descriptor.statSize

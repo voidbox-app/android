@@ -251,6 +251,18 @@ kover {
 			excludes {
 				classes("*.BuildConfig", "*.R", "*.R\$*", "*_Factory", "*_Factory\$*", "*_MembersInjector", "*Dagger*", "*.databinding.*")
 				annotatedBy("javax.annotation.processing.Generated", "javax.annotation.Generated")
+				// screens only draw and wire UI and are checked on devices, not by unit tests; logic under ui stays counted
+				classes(
+					"org.cryptomator.presentation.ui.activity.*",
+					"org.cryptomator.presentation.ui.fragment.*",
+					"org.cryptomator.presentation.ui.bottomsheet.*",
+					"org.cryptomator.presentation.ui.layout.*",
+					"org.cryptomator.presentation.ui.snackbar.*",
+					"org.cryptomator.presentation.ui.dialog.*Dialog", "org.cryptomator.presentation.ui.dialog.*Dialog\$*",
+					"org.cryptomator.presentation.ui.adapter.*Adapter", "org.cryptomator.presentation.ui.adapter.*Adapter\$*",
+					"org.cryptomator.presentation.ui.adapter.BrowseFilesGridCell*", "org.cryptomator.presentation.ui.adapter.BrowseFilesLayout*",
+					"org.cryptomator.presentation.ui.adapter.MiddleCutTextView*", "org.cryptomator.presentation.ui.adapter.VaultsMoveListener*"
+				)
 			}
 		}
 	}

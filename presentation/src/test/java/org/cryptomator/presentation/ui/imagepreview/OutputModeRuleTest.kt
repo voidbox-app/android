@@ -12,11 +12,10 @@ class OutputModeRuleTest {
 	 */
 	@ParameterizedTest
 	@CsvSource(
-		// the API levels: gain maps from 34, a colour mode change while the window is shown from 29
+		// the API level: gain maps from 34
 		"34, true, false, -, true, false, HDR",
 		"33, true, false, -, false, false, ORDINARY",
-		"29, false, true, -, false, true, WIDE_COLOR",
-		"28, false, true, -, false, false, ORDINARY",
+		"30, false, true, -, false, true, WIDE_COLOR",
 		// tiles that keep the gain map and the colour space; HDR before wide colour
 		"34, true, true, NONE, true, true, HDR",
 		"34, true, false, PLATFORM, true, false, HDR",

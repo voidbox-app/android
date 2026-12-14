@@ -3,7 +3,6 @@ package org.cryptomator.presentation.util
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.media.MediaMetadataRetriever
-import android.os.Build
 import org.cryptomator.data.repository.DispatchingCloudContentRepository
 import org.cryptomator.domain.exception.BackendException
 import org.cryptomator.domain.repository.RandomAccessContent
@@ -67,11 +66,7 @@ class VaultMedia @Inject constructor(private val cloudContentRepository: Dispatc
 	}
 
 	private fun MediaMetadataRetriever.frameAt(timeUs: Long, box: Int): Bitmap? {
-		return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-			getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, box, box)
-		} else {
-			getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-		}
+		return getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, box, box)
 	}
 
 	// black or a single colour, judged on an 8x8 downscale

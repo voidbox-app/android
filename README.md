@@ -5,7 +5,7 @@
 <h1 align="center">Voidbox</h1>
 
 <p align="center">
-  <b>Open-source file encryption for cloud storage.</b>
+  <b>Open-source personal digital vault for Android.</b>
 </p>
 
 <p align="center">
@@ -23,93 +23,118 @@
   <a href="PRIVACY.md">Privacy</a>
 </p>
 
-Voidbox for Android keeps your documents, photos and videos private in the cloud you already use.
-Every file is encrypted on your phone before it leaves it, so your provider only ever stores data
-it cannot read.
+Voidbox is an open-source personal digital vault for Android. It keeps files encrypted, both their contents and their names, and lets you organise them and work with their contents directly inside the app. The encrypted files can be stored on the device or in the cloud.
 
-Free, with no ads, no tracking and no account.
+Voidbox is built on the cryptographic architecture of [Cryptomator](https://github.com/cryptomator). The application is free, distributed under the [GPLv3](LICENSE.txt), requires no registration, contains no ads and does not collect user data.
+
+## Interface
+
+<p align="center">
+  <img src="docs/screenshots.png" width="900" alt="Voidbox screens: the vault list, a folder shown as a grid, the same folder shown as a list, and a photo in full screen">
+</p>
+
+<p align="center">
+  <img src="docs/how-it-works.gif" width="900" alt="Unlocking a vault, browsing files with thumbnails and playing a video from the cloud">
+</p>
+
+## Project goal
+
+The goal of Voidbox is to build a personal digital vault that combines the highest achievable level of confidentiality and security with accessibility to everyone.
+
+Modern cloud services have largely solved the problems of data availability and storage, but not the problem of confidentiality. A compromised account, a lost device or unauthorised access to the storage infrastructure can still lead to the disclosure of personal information.
+
+Voidbox focuses not on where data is stored, but on how it is stored and processed. The confidentiality of data should not depend on the chosen storage location or on trust in its provider.
+
+The project is developing towards a self-contained environment in which users can not only store their data in encrypted form but also work with it, while keeping its presence in unencrypted form outside the vault to a minimum.
+
+## Principles
+
+* **Proven cryptography.** Voidbox relies on Cryptomator's cryptographic implementation. The project does not develop encryption mechanisms of its own and remains compatible with the original vault format.
+* **Minimisation of unencrypted data.** The project aims to prevent decrypted file contents from being saved to persistent storage and to limit how long they remain in device memory.
+* **Control over data.** Decrypted files may leave the application only through explicit user action.
+* **Network transparency.** Network communication is limited to the storage services the user has chosen. The app contains no telemetry, no analytics and no automatic crash reporting. See [PRIVACY.md](PRIVACY.md) for details.
+* **Provider independence.** Users decide for themselves where their data is stored. The app does not tie vaults to any particular cloud service.
+* **Openness.** The source code is available for independent study, verification and audit.
+* **Security first.** Security takes precedence over backward compatibility. The minimum required Android version will be raised as the project and the platform's security mechanisms evolve.
 
 ## Features
 
-**Private by design**
-- File contents and names are encrypted on the device with AES-256.
-- Nothing leaves the phone except encrypted files, and only to the cloud you chose.
-- Thumbnails and offline copies are stored encrypted too.
+* Creating and managing encrypted vaults.
+* Compatibility with the Cryptomator vault format.
+* Support for local storage, Nextcloud, WebDAV and S3-compatible services.
+* Built-in viewing of images, video, audio and PDF files.
+* Built-in text file editor.
+* Streaming media playback with in-memory decryption. If the server does not support partial downloads, the whole file is downloaded.
+* Offline access, with files kept in encrypted form.
+* Vault contents shown as a list or a grid.
+* Automatic upload of photos and videos.
+* Biometric authentication using Android Keystore.
+* Automatic vault locking.
 
-**Your cloud, your choice**
-- Nextcloud, with sign-in through your browser.
-- Any WebDAV server and any S3-compatible storage.
-- A folder on the phone, or any app that provides documents.
-
-**Made for photos and videos**
-- Photos, video, audio, PDF and text open right in the app.
-- Videos start playing at once: they stream from the cloud and are decrypted in memory, without a
-  full download and without a decrypted copy on the disk.
-- Thumbnails for photos and, if you like, for videos.
-
-**Ready when you are offline**
-- Keep chosen files on the phone, still encrypted, and open them without a connection.
-
-**And the essentials**
-- Automatic photo upload, biometric unlock and automatic locking.
-
-## How it works
-
-<p align="center">
-  <img src="docs/how-it-works.gif" width="900" alt="Unlocking a vault, browsing files with thumbnails and playing a video straight from the cloud">
-</p>
-
-## Screenshots
-
-<p align="center">
-  <img src="docs/screenshots.png" width="900" alt="Voidbox in light and dark themes: vault list, files with thumbnails, choosing a cloud and settings">
-</p>
-
-## Download
-
-| Source | |
-|---|---|
-| [GitHub Releases](https://github.com/voidbox-app/android/releases/latest) | Signed APK with a SHA-256 checksum |
-| [Obtainium](https://obtainium.imranr.dev) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/voidbox-app/android) for automatic updates |
-| F-Droid | Coming soon |
-
-Voidbox runs on Android 8.0 and newer.
+Support for more cloud services is planned. For services without direct integration, third-party clients that synchronise local folders can be used.
 
 ## Voidbox and Cryptomator
 
-Voidbox is built on [Cryptomator for Android](https://github.com/cryptomator/android) and keeps its
-vault format, so existing vaults open in Voidbox. On top of it, Voidbox adds its own design,
-streaming playback, offline copies and thumbnails, and makes every feature available for free.
+Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/android), an open-source project with a long development history and an [independent audit of its cryptographic libraries](https://cryptomator.org/audits/2017-11-27%20crypto%20cure53.pdf) (Cure53, 2017).
 
-Cryptomator updates are reviewed and taken over by hand, so Voidbox follows Cryptomator with a
-short delay. The Cryptomator version it is based on is recorded in [UPSTREAM_TAG](UPSTREAM_TAG).
+Voidbox preserves Cryptomator's original encryption mechanisms and vault format without modifying its cryptographic implementation. File contents are protected using AES-256 encryption, while file and directory names are encrypted using AES-SIV. Further technical details are available in the [Cryptomator security architecture](https://docs.cryptomator.org/security/architecture/).
 
-Voidbox is an independent project, not affiliated with Skymatic GmbH. Cryptomator is their
-trademark.
+The main focus of Voidbox development is building functionality around the existing cryptographic architecture: working with vault contents directly inside the app, extending file handling capabilities, and minimising the presence of unencrypted data on the device.
+
+Changes from the original project are integrated selectively and with a delay relative to upstream. Priority is given to security fixes and to changes in the cryptographic components and the vault format. The base Cryptomator version is specified in the [UPSTREAM_TAG](UPSTREAM_TAG) file.
+
+Voidbox is an independent project and is not affiliated with Skymatic GmbH. Cryptomator is a trademark of Skymatic GmbH.
+
+## Installation
+
+Voidbox is available for Android 11 and later.
+
+| Source | Description |
+|---|---|
+| [GitHub Releases](https://github.com/voidbox-app/android/releases/latest) | Signed APKs with SHA-256 checksums |
+| [Obtainium](https://obtainium.imranr.dev) | Installation and automatic updates directly from GitHub: [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/voidbox-app/android) |
+| F-Droid | Publication planned |
 
 ## For developers
 
-Build the app with JDK 21 and the Android SDK; no API keys are needed:
+Building the project requires JDK 21 and the Android SDK. No additional API keys are needed.
+
+Build the app:
 
 ```bash
 ./gradlew :presentation:assembleDebug
 ```
 
-Run the unit tests of all modules with coverage:
+Run the unit tests and generate a coverage report:
 
 ```bash
 ./gradlew :presentation:koverXmlReportDebug
 ```
 
-Releases are signed with a certificate whose SHA-256 fingerprint is
-`4ddc28a5aaac5f276996d02205185bc34945a90467d35945ba854165bcbe0ca3`. Check a download with
-`apksigner verify --print-certs voidbox-<version>.apk` and the published `.sha256` checksum.
+### Verifying release signatures
+
+Official Voidbox builds are signed with a certificate that has the following SHA-256 fingerprint:
+
+```
+4ddc28a5aaac5f276996d02205185bc34945a90467d35945ba854165bcbe0ca3
+```
+
+To verify an APK signature, use:
+
+```bash
+apksigner verify --print-certs voidbox-<version>.apk
+```
+
+APK checksums are published with each release.
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md),
-and report security issues privately as described in [SECURITY.md](SECURITY.md).
+The project is open to community contributions. Feature proposals, bug fixes, and improvements to the architecture, documentation and test coverage are welcome.
+
+Contribution guidelines are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Vulnerabilities should be reported privately, as described in the project's security policy: [SECURITY.md](SECURITY.md).
 
 ## License
 
-Voidbox is free software under the [GNU General Public License v3.0](LICENSE.txt).
+Voidbox is distributed under the [GNU General Public License v3.0](LICENSE.txt).

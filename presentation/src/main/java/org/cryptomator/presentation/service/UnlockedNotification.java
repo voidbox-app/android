@@ -41,17 +41,15 @@ class UnlockedNotification {
 	public UnlockedNotification(Service service, AutolockTimeout autolockTimeout) {
 		this.service = service;
 
-		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-			NotificationManager notificationManager = (NotificationManager) service.getSystemService(Context.NOTIFICATION_SERVICE);
-			if (notificationManager != null) {
-				NotificationChannel notificationChannel = new NotificationChannel( //
-						NOTIFICATION_CHANNEL_ID, //
-						NOTIFICATION_CHANNEL_NAME, //
-						IMPORTANCE_LOW);
-				notificationManager.createNotificationChannel(notificationChannel);
-			} else {
-				Timber.tag("UnlockedNotification").e("Failed to get notification service for creating notification channel");
-			}
+		NotificationManager notificationManager = (NotificationManager) service.getSystemService(Context.NOTIFICATION_SERVICE);
+		if (notificationManager != null) {
+			NotificationChannel notificationChannel = new NotificationChannel( //
+					NOTIFICATION_CHANNEL_ID, //
+					NOTIFICATION_CHANNEL_NAME, //
+					IMPORTANCE_LOW);
+			notificationManager.createNotificationChannel(notificationChannel);
+		} else {
+			Timber.tag("UnlockedNotification").e("Failed to get notification service for creating notification channel");
 		}
 
 		this.builder = new NotificationCompat.Builder(service, NOTIFICATION_CHANNEL_ID) //

@@ -4,7 +4,6 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.UriPermission
 import android.net.Uri
-import android.os.Build
 import android.provider.DocumentsContract
 import androidx.documentfile.provider.DocumentFile
 import org.cryptomator.data.cloud.local.LocalStorageAccessFrameworkNodeFactory.file
@@ -244,26 +243,11 @@ internal class LocalStorageAccessFrameworkImpl(private val context: Context, pri
 	@Throws(NoSuchCloudFileException::class)
 	private fun rename(source: LocalStorageAccessNode, name: String): LocalStorageAccessNode {
 		source.parent?.let { parent ->
-			var newUri = try {
+			val newUri = try {
 				requireNotNull(source.uri)
 				DocumentsContract.renameDocument(contentResolver(), source.uri!!, name)
 			} catch (e: FileNotFoundException) {
-				/* Bug in Android 9 see #460 TLDR; In this renameDocument-method, Android 9 throws
-					a `FileNotFoundException` although the file exists and is also renamed. */
-				if (Build.VERSION.SDK_INT != Build.VERSION_CODES.P) {
-					throw NoSuchCloudFileException(source.name)
-				}
-				null
-			}
-
-			/* Bug in Android 9 see #460 TLDR; In this renameDocument-method, Android 9 throws
-				a `FileNotFoundException` although the file exists and is also renamed. */
-			if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
-				newUri = try {
-					listFilesWithNameFilter(parent, name).getOrNull(0)?.uri
-				} catch (e: BackendException) {
-					throw FatalBackendException("Failed to list file while move of ${source.name}", e)
-				} ?: throw FatalBackendException("Failed to list file while move of ${source.name} for unkown reason")
+				throw NoSuchCloudFileException(source.name)
 			}
 
 			requireNotNull(newUri)
