@@ -85,6 +85,10 @@ android {
 		resources {
 			excludes += ['META-INF/jersey-module-version', 'META-INF/NOTICE.md', 'META-INF/DEPENDENCIES', 'META-INF/INDEX.LIST', 'META-INF/**/MANIFEST.MF']
 		}
+		// Stores dex files compressed in the APK; Google Play Protect blocks the installation of the APK otherwise
+		dex {
+			useLegacyPackaging true
+		}
 	}
 
 	dependenciesInfo {
