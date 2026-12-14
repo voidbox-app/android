@@ -120,7 +120,7 @@ dependencies {
 	implementation dependencies.appcompat
 	implementation dependencies.recyclerView
 	implementation dependencies.design
-	implementation dependencies.scaleImageView
+	implementation dependencies.zoomImageView
 	implementation dependencies.media3Exoplayer
 	implementation dependencies.media3Ui
 	implementation dependencies.recyclerViewFastScroll
@@ -134,6 +134,8 @@ dependencies {
 	implementation dependencies.androidxPreference
 	implementation dependencies.androidxBiometric
 	implementation dependencies.androidxLocalBroadcastManager
+	implementation dependencies.androidxLifecycleRuntime
+	implementation dependencies.androidxExifInterface
 
 	// rest
 	implementation dependencies.rxJava
@@ -141,6 +143,8 @@ dependencies {
 	compileOnly dependencies.javaxAnnotation
 	implementation dependencies.zxcvbn
 	implementation dependencies.rxBinding
+	implementation dependencies.okio
+	implementation dependencies.kotlinxCoroutinesAndroid
 
 	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 

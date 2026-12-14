@@ -10,6 +10,8 @@ import org.cryptomator.presentation.presenter.PdfPreviewPresenter
 import org.cryptomator.presentation.ui.activity.view.PdfPreviewView
 import org.cryptomator.presentation.ui.adapter.PdfPagesAdapter
 import org.cryptomator.presentation.util.PdfPages
+import org.cryptomator.presentation.util.VaultLockWatcher
+import org.cryptomator.presentation.util.requestCollectionAfterLock
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -23,13 +25,24 @@ class PdfPreviewActivity : BaseActivity<ActivityPdfPreviewBinding>(ActivityPdfPr
 	@InjectIntent
 	lateinit var pdfPreviewIntent: PdfPreviewIntent
 
+	@Inject
+	lateinit var vaultLockWatcher: VaultLockWatcher
+
 	private var pages: PdfPages? = null
+	private var closedByLock = false
 
 	override fun setupView() {
 		val file = pdfPreviewIntent.pdfFile()
 		binding.mtToolbar.toolbar.title = file.name
 		setSupportActionBar(binding.mtToolbar.toolbar)
 		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+		vaultLockWatcher.start(file) { closeAfterLock() }
+		// no announcement comes for a lock that happened before, e.g. a viewer restored after process death while
+		// another vault is unlocked; checked before the decrypted copy is opened
+		if (vaultLockWatcher.isVaultLocked(file)) {
+			closeAfterLock()
+			return
+		}
 		val pdfPages = try {
 			presenter.openPages(file)
 		} catch (e: Exception) {
@@ -59,12 +72,41 @@ class PdfPreviewActivity : BaseActivity<ActivityPdfPreviewBinding>(ActivityPdfPr
 		return true
 	}
 
+	override fun vaultExpectedToBeUnlocked() {
+		closeAfterLock()
+	}
+
+	/**
+	 * The PDF's vault is locked. Detaching the adapter clears every page view now (PdfPagesAdapter.onViewRecycled), then
+	 * closing the pages recycles their bitmaps and closes the renderer, instead of when the finished activity is
+	 * destroyed. The decrypted copy is deleted in onDestroy as on every close.
+	 */
+	private fun closeAfterLock() {
+		if (closedByLock) {
+			return
+		}
+		closedByLock = true
+		vaultLockWatcher.stop()
+		// the file's name and page count do not stay visible while the viewer closes
+		binding.mtToolbar.toolbar.apply { title = null; subtitle = null }
+		binding.pager.adapter = null
+		pages?.close()
+		pages = null
+		finish()
+	}
+
 	override fun onDestroy() {
+		vaultLockWatcher.stop()
+		// the views let go of the page bitmaps before closing the pages recycles them
+		binding.pager.adapter = null
 		pages?.close()
 		pages = null
 		if (isFinishing) {
 			presenter.deleteDecryptedCopy(pdfPreviewIntent.pdfFile())
 		}
 		super.onDestroy()
+		if (closedByLock) {
+			requestCollectionAfterLock()
+		}
 	}
 }

@@ -6,6 +6,7 @@ import org.cryptomator.presentation.ui.activity.ImagePreviewActivity;
 @Intent(ImagePreviewActivity.class)
 public interface ImagePreviewIntent {
 
-	String withImagePreviewFiles();
+	/** The key of the image list in ImagePreviewLists; the list itself stays in memory. */
+	String imageListKey();
 
 }

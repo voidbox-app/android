@@ -298,14 +298,6 @@
 		<Preference
 			android:layout="@layout/preference_license_text"
 			android:summary="Apache License v2"
-			android:title="Subsampling Scale Image View (David Morrissey)">
-			<intent
-				android:action="android.intent.action.VIEW"
-				android:data="https://github.com/cryptomator/subsampling-scale-image-view" />
-		</Preference>
-		<Preference
-			android:layout="@layout/preference_license_text"
-			android:summary="Apache License v2"
 			android:title="Timber (Jake Wharton)">
 			<intent
 				android:action="android.intent.action.VIEW"
@@ -318,6 +310,14 @@
 			<intent
 				android:action="android.intent.action.VIEW"
 				android:data="https://repo1.maven.org/maven2/stax/stax/1.2.0/" />
+		</Preference>
+		<Preference
+			android:layout="@layout/preference_license_text"
+			android:summary="Apache License v2"
+			android:title="ZoomImage (panpf)">
+			<intent
+				android:action="android.intent.action.VIEW"
+				android:data="https://github.com/panpf/zoomimage" />
 		</Preference>
 		<Preference
 			android:layout="@layout/preference_license_text"

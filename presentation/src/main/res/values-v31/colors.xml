@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- The dark scheme's dynamic primary pair, the same system colors as Material's m3_sys_color_dynamic_dark_primary
+	     and m3_sys_color_dynamic_dark_on_primary in its values-v31 (wallpaper palette tones 80 and 20). -->
+	<color name="voidbox_dynamic_dark_primary">@android:color/system_accent1_200</color>
+	<color name="voidbox_dynamic_dark_on_primary">@android:color/system_accent1_800</color>
+</resources>

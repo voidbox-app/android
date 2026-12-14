@@ -13,6 +13,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import org.cryptomator.data.cloud.crypto.Cryptors;
 import org.cryptomator.presentation.util.FileUtil;
 import org.cryptomator.presentation.util.FolderListingCache;
+import org.cryptomator.presentation.util.ImagePreviewLists;
 import org.cryptomator.presentation.util.ThumbnailCache;
 import org.cryptomator.util.LockTimeout;
 import org.cryptomator.util.SharedPreferencesHandler;
@@ -27,6 +28,11 @@ import timber.log.Timber;
 public class CryptorsService extends Service {
 
 	public static final String SCREEN_AND_VAULT_LOCKED = "CRYPTOMATOR_SCREEN_AND_VAULT_LOCKED";
+	/**
+	 * Sent on every change of the unlocked vaults, whatever caused it: a vault locked or unlocked, "Lock all", the
+	 * auto-lock timeout, screen off, the app removed from recents. Receivers check the vaults they show.
+	 */
+	public static final String UNLOCKED_VAULTS_CHANGED = "CRYPTOMATOR_UNLOCKED_VAULTS_CHANGED";
 	private static final String ACTION_LOCK_ALL = "CRYPTOMATOR_LOCK_ALL";
 	private final Cryptors.Default cryptors = new Cryptors.Default();
 	private final AutolockTimeout autolockTimeout = new AutolockTimeout();
@@ -62,6 +68,7 @@ public class CryptorsService extends Service {
 	private FileUtil fileUtil;
 	private ThumbnailCache thumbnailCache;
 	private FolderListingCache folderListingCache;
+	private ImagePreviewLists imagePreviewLists;
 
 	public static Intent lockAllIntent(Context context) {
 		Intent lockAllIntent = new Intent(context, CryptorsService.class);
@@ -130,6 +137,16 @@ public class CryptorsService extends Service {
 	}
 
 	private void onUnlockCountChanged(int unlocked) {
+		try {
+			updateForUnlockCount(unlocked);
+		} finally {
+			// also when the updates above fail: screens that show a vault's content must hear of every lock.
+			// May run on any thread (the auto-lock runs on the worker); receivers get it on the main thread.
+			LocalBroadcastManager.getInstance(this).sendBroadcast(new Intent(UNLOCKED_VAULTS_CHANGED));
+		}
+	}
+
+	private void updateForUnlockCount(int unlocked) {
 		if (thumbnailCache != null) {
 			if (unlocked == 0) {
 				thumbnailCache.clearMemory();
@@ -142,6 +159,13 @@ public class CryptorsService extends Service {
 				folderListingCache.clear();
 			} else {
 				folderListingCache.evictLockedVaults();
+			}
+		}
+		if (imagePreviewLists != null) {
+			if (unlocked == 0) {
+				imagePreviewLists.clear();
+			} else {
+				imagePreviewLists.evictLockedVaults();
 			}
 		}
 		if (unlocked == 0) {
@@ -224,6 +248,10 @@ public class CryptorsService extends Service {
 
 		public void setFolderListingCache(FolderListingCache cache) {
 			folderListingCache = cache;
+		}
+
+		public void setImagePreviewLists(ImagePreviewLists lists) {
+			imagePreviewLists = lists;
 		}
 	}
 

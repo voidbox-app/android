@@ -40,6 +40,17 @@
 	<color name="voidbox_outline">#747775</color>
 	<color name="voidbox_outline_variant">#C4C7C5</color>
 
+	<!-- Dark scheme values in both modes, for surfaces that are always dark (the image viewer). -->
+	<color name="voidbox_dark_primary">#8AB4F8</color>
+	<color name="voidbox_dark_on_primary">#062E6F</color>
+	<color name="voidbox_dark_on_surface">#E3E3E3</color>
+	<color name="voidbox_dark_on_surface_variant">#C4C7C5</color>
+	<!-- The dark scheme's dynamic primary pair, read only through AppTheme.DynamicColors, which is applied only where
+	     dynamic colors are available; values-v31 and values-v34 point at the system colors Material's dynamic dark
+	     scheme uses there. This default is the Voidbox fallback. -->
+	<color name="voidbox_dynamic_dark_primary">@color/voidbox_dark_primary</color>
+	<color name="voidbox_dynamic_dark_on_primary">@color/voidbox_dark_on_primary</color>
+
 
 	<!-- Legacy names still referenced by notifications, drawables and views. -->
 	<color name="colorPrimary">#1A73E8</color>

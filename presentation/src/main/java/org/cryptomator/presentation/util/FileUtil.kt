@@ -7,7 +7,6 @@ import androidx.core.content.FileProvider
 import org.cryptomator.domain.exception.FatalBackendException
 import org.cryptomator.presentation.model.AutoUploadFilesStore
 import org.cryptomator.presentation.model.CloudFileModel
-import org.cryptomator.presentation.model.ImagePreviewFilesStore
 import org.cryptomator.util.file.LruFileCacheUtil
 import org.cryptomator.util.file.MimeType
 import org.cryptomator.util.file.MimeTypes
@@ -125,41 +124,6 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 		}
 	}
 
-	fun storeImagePreviewFiles(imagePreviewFilesStore: ImagePreviewFilesStore?): String? {
-		decryptedFileStorage.mkdir()
-		val file = File(decryptedFileStorage, IMAGE_PREVIEW__FILE_NAMES)
-		try {
-			ObjectOutputStream(FileOutputStream(file.path)).use { out ->
-				out.writeObject(imagePreviewFilesStore)
-				out.close()
-				return file.path
-			}
-		} catch (e: IOException) {
-			Timber //
-				.tag("FileUtil") //
-				.e(e, "Failed to store image preview file list for PreviewActivity")
-			throw FatalBackendException(e)
-		}
-	}
-
-	fun getImagePreviewFiles(path: String): ImagePreviewFilesStore {
-		try {
-			ObjectInputStream(FileInputStream(path)).use { objectInputStream ->
-				return objectInputStream.readObject() as ImagePreviewFilesStore
-			}
-		} catch (e: ClassNotFoundException) {
-			Timber //
-				.tag("FileUtil") //
-				.e(e, "Failed to read image preview file from list for PreviewActivity")
-			throw FatalBackendException(e)
-		} catch (e: IOException) {
-			Timber
-				.tag("FileUtil")
-				.e(e, "Failed to read image preview file from list for PreviewActivity")
-			throw FatalBackendException(e)
-		}
-	}
-
 	fun addImageToAutoUploads(path: String): AutoUploadFilesStore {
 		val paths = getAutoUploadFilesStore().uris + path
 		return addImageToAutoUploads(paths)
@@ -274,7 +238,6 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 
 		private const val MILLISECONDS_PER_HOUR = 60 * 60 * 1000L
 		private const val CLEANUP_AFTER_MILLISECONDS = 5 * MILLISECONDS_PER_HOUR
-		private const val IMAGE_PREVIEW__FILE_NAMES = "imagePreviewFilenames"
 		private const val AUTO_UPLOAD_IMAGE__FILE_NAMES = "autoUploadImageFileNames"
 
 		private fun getSimpleFileName(fileName: String): String {

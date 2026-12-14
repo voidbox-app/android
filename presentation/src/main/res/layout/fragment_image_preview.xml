@@ -3,7 +3,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent">
 
-	<com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
+	<org.cryptomator.presentation.ui.imagepreview.VaultImageView
 		android:id="@+id/image_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent" />
@@ -15,5 +15,67 @@
 		android:layout_height="wrap_content"
 		android:layout_centerInParent="true" />
 
+	<!-- the viewer is always black, so the message takes the dark theme with Voidbox's dark on-surface value -->
+	<TextView
+		android:id="@+id/error_message"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_centerInParent="true"
+		android:gravity="center"
+		android:padding="@dimen/global_padding"
+		android:text="@string/screen_image_preview_error"
+		android:textAppearance="?attr/textAppearanceBodyLarge"
+		android:textColor="?attr/colorOnSurface"
+		android:theme="@style/AppTheme.ViewerOverlay"
+		android:visibility="gone" />
+
+	<!-- an image too heavy to decode without asking; the same family as the message above, not clickable, so a tap
+	     or a swipe outside the buttons still reaches the image view and the pager. The buttons keep their 4dp insets
+	     (a 48dp touch target): 20dp of margin plus the inset give 24dp of visible space below the size line, and the
+	     two insets give 8dp between the buttons -->
+	<LinearLayout
+		android:id="@+id/heavy_placeholder"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_centerInParent="true"
+		android:gravity="center_horizontal"
+		android:orientation="vertical"
+		android:paddingHorizontal="@dimen/global_padding"
+		android:theme="@style/AppTheme.ViewerOverlay"
+		android:visibility="gone">
+
+		<TextView
+			android:id="@+id/heavy_message"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:breakStrategy="balanced"
+			android:gravity="center"
+			android:hyphenationFrequency="none"
+			android:textAppearance="?attr/textAppearanceBodyLarge"
+			android:textColor="?attr/colorOnSurface" />
+
+		<TextView
+			android:id="@+id/heavy_size"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="4dp"
+			android:gravity="center"
+			android:textAppearance="?attr/textAppearanceBodyMedium"
+			android:textColor="?attr/colorOnSurfaceVariant" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/heavy_main_action"
+			style="@style/Widget.Material3.Button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="20dp" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/heavy_second_action"
+			style="@style/Widget.Material3.Button.TextButton"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content" />
+
+	</LinearLayout>
 
 </RelativeLayout>

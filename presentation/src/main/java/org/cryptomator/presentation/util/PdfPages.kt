@@ -14,6 +14,9 @@ import java.util.concurrent.Executors
 /**
  * Renders the pages of a PDF with the platform's PdfRenderer. Rendering runs on one background
  * thread (the renderer is not thread-safe) and finished pages stay in a size-bounded cache.
+ * Closing recycles the cached pages, so the views must have dropped them before (the viewer
+ * detaches its adapter first). A page dropped from the cache earlier is left to the garbage
+ * collector, since a view may still show it.
  */
 class PdfPages(file: File) : Closeable {
 
@@ -48,7 +51,14 @@ class PdfPages(file: File) : Closeable {
 					page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
 				}
 			}
-			cache.put(index, bitmap)
+			// under the cache's lock, so close() either finds the page in the cache or this sees it closed
+			synchronized(cache) {
+				if (closed) {
+					bitmap.recycle()
+					return@execute
+				}
+				cache.put(index, bitmap)
+			}
 			mainThread.post {
 				if (!closed) {
 					onRendered(bitmap)
@@ -65,7 +75,10 @@ class PdfPages(file: File) : Closeable {
 			descriptor.close()
 		}
 		executor.shutdown()
-		cache.evictAll()
+		val pages = synchronized(cache) {
+			cache.snapshot().values.also { cache.evictAll() }
+		}
+		pages.forEach { it.recycle() }
 	}
 
 	companion object {

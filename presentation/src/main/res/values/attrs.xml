@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- the dark scheme's primary pair for the always-dark viewer, set in AppTheme.Base and AppTheme.DynamicColors -->
+	<attr name="viewerColorPrimary" format="color" />
+	<attr name="viewerColorOnPrimary" format="color" />
+</resources>
