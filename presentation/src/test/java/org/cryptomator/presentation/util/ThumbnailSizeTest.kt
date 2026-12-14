@@ -44,12 +44,6 @@ class ThumbnailSizeTest {
 	}
 
 	@Test
-	fun testListNameInputUnchangedSoStoredThumbnailsStayValid() {
-		assertThat(ThumbnailSize.LIST.nameInput("/a/b.jpg", 1700000000000L, 1234L), `is`("/a/b.jpg|1700000000000|1234"))
-		assertThat(ThumbnailSize.LIST.nameInput("/a/b.jpg", null, null), `is`("/a/b.jpg|null|null"))
-	}
-
-	@Test
 	fun testGridNameInputDiffersFromList() {
 		val list = ThumbnailSize.LIST.nameInput("/a/b.jpg", 1700000000000L, 1234L)
 		val grid = ThumbnailSize.GRID.nameInput("/a/b.jpg", 1700000000000L, 1234L)

@@ -21,11 +21,11 @@ enum class ThumbnailSize(val px: Int) {
 	}
 
 	/**
-	 * What the stored name of a thumbnail is hashed from. The list set keeps the input it always had, so thumbnails
-	 * stored before the grid existed stay valid; the grid set adds its size, so the two sets never share a name.
+	 * What identifies a thumbnail and what its stored name is made from. The grid set adds its size, so the two
+	 * sets never share a name.
 	 */
 	fun nameInput(path: String, modified: Long?, size: Long?): String {
-		val legacy = "$path|$modified|$size"
-		return if (this == LIST) legacy else "$legacy|$px"
+		val file = "$path|$modified|$size"
+		return if (this == LIST) file else "$file|$px"
 	}
 }
