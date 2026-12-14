@@ -17,6 +17,7 @@
 	<string name="error_cloud_already_exists">Облако уже существует.</string>
 	<string name="error_activity_not_found">Скачайте приложение, которое может открыть этот файл.</string>
 	<string name="error_server_not_found">Сервер не найден.</string>
+	<string name="error_webdav_path_not_found">Неверный путь в URL. Проверьте правильность указанного пути.</string>
 	<string name="error_sign_in_redirected">Сервер перенаправил вход на адрес:\n%1$s\nЕсли это ваш адрес, укажите его в подключении.</string>
 	<string name="error_sign_in_redirected_short">Вход перенаправлен. Укажите конечный адрес сервера.</string>
 	<string name="error_sign_in_redirected_copy_address">Скопировать адрес</string>

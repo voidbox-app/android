@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import org.cryptomator.domain.WebDavCloud
+import org.cryptomator.domain.exception.NotFoundException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.exception.authentication.WebDavCertificateUntrustedAuthenticationException
 import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
@@ -95,6 +96,17 @@ class WebDavAddOrChangePresenterTest {
 		verify(view).showSignInRedirected(ADDRESS)
 		verify(authenticationExceptionHandler, never()).handleAuthenticationExceptionOfUnsavedConnection(any(), any(), any())
 		verify(exceptionHandlers, never()).handle(any(), any())
+		verify(addOrChangeCloudConnectionUseCase, never()).withCloud(any())
+		verify(view, never()).finish()
+	}
+
+	@Test
+	fun testMissingPathOfTheAddressIsShownAsItsOwnMessage() {
+		connectResultHandler().onError(NotFoundException())
+
+		verify(view).showMessage(R.string.error_webdav_path_not_found)
+		verify(exceptionHandlers, never()).handle(any(), any())
+		verify(authenticationExceptionHandler, never()).handleAuthenticationExceptionOfUnsavedConnection(any(), any(), any())
 		verify(addOrChangeCloudConnectionUseCase, never()).withCloud(any())
 		verify(view, never()).finish()
 	}

@@ -4,6 +4,7 @@ import android.widget.Toast
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.di.PerView
+import org.cryptomator.domain.exception.NotFoundException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
@@ -102,6 +103,9 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 						requestLocalNetworkPermission(PermissionsResultCallbacks.webDavLocalNetworkPermissionResult(cloud))
 					} else if (ExceptionUtil.contains(e, WebDavSignInRedirectedException::class.java)) {
 						view?.showSignInRedirected(ExceptionUtil.extract(e, WebDavSignInRedirectedException::class.java).get().redirectOrigin)
+					} else if (ExceptionUtil.contains(e, NotFoundException::class.java)) {
+						// the connection check only requests the entered URL itself, so this means its path does not exist
+						view?.showMessage(R.string.error_webdav_path_not_found)
 					} else if (!authenticationExceptionHandler.handleAuthenticationExceptionOfUnsavedConnection(this@WebDavAddOrChangePresenter, e, ActivityResultCallbacks.handledAuthenticationWebDavCloud())) {
 						super.onError(e)
 					}

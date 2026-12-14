@@ -24,6 +24,7 @@
 	<string name="error_cloud_already_exists">Cloud already exists.</string>
 	<string name="error_activity_not_found">Please download an app that can open this file.</string>
 	<string name="error_server_not_found">Server not found.</string>
+	<string name="error_webdav_path_not_found">Wrong path in the URL. Check that the path is correct.</string>
 	<string name="error_sign_in_redirected">The server redirected the sign-in to:\n%1$s\nIf this is your address, enter it in the connection.</string>
 	<string name="error_sign_in_redirected_short">Sign-in redirected. Enter the server\'s final address.</string>
 	<string name="error_sign_in_redirected_copy_address">Copy address</string>
