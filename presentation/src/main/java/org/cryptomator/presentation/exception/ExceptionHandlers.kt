@@ -35,6 +35,7 @@ class ExceptionHandlers @Inject constructor(private val context: Context, defaul
 
 	private fun setupHandlers() {
 		staticHandler(LocalNetworkPermissionMissingException::class.java, R.string.permission_snackbar_local_network)
+		exceptionHandlers.add(SignInRedirectedExceptionHandler())
 		staticHandler(AuthenticationException::class.java, R.string.error_authentication_failed)
 		staticHandler(NetworkConnectionException::class.java, R.string.error_no_network_connection)
 		staticHandler(InvalidPassphraseException::class.java, R.string.error_invalid_passphrase)

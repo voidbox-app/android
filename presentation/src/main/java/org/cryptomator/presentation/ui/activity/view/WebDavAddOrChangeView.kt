@@ -6,4 +6,6 @@ interface WebDavAddOrChangeView : View {
 
 	fun showAskForHttpDialog(urlPort: String, username: String, password: String, cloudId: Long?, certificate: String?)
 
+	fun showSignInRedirected(address: String)
+
 }

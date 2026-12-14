@@ -2,7 +2,10 @@ package org.cryptomator.presentation.ui.fragment
 
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import org.cryptomator.generator.Fragment
+import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.FragmentSetupWebdavBinding
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.presenter.WebDavAddOrChangePresenter
@@ -19,12 +22,25 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 
 	private var cloudId: Long? = null
 	private var certificate: String? = null
+	private var urlPortWatcherAdded = false
+	private var redirectAddress: String? = null
 
 	private val webDavCloudModel: WebDavCloudModel?
 		get() = arguments?.getSerializable(ARG_WEBDAV_CLOUD) as? WebDavCloudModel
 
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		redirectAddress = savedInstanceState?.getString(REDIRECT_ADDRESS)
+	}
+
+	override fun onSaveInstanceState(outState: Bundle) {
+		super.onSaveInstanceState(outState)
+		outState.putString(REDIRECT_ADDRESS, redirectAddress)
+	}
+
 	override fun setupView() {
 		binding.createCloudButton.setOnClickListener { createCloud() }
+		binding.copyRedirectAddressButton.setOnClickListener { redirectAddress?.let { webDavAddOrChangePresenter.onCopyRedirectAddressClicked(it) } }
 		binding.createCloudButton.setOnEditorActionListener { _, actionId, _ ->
 			if (actionId == EditorInfo.IME_ACTION_DONE) {
 				createCloud()
@@ -33,7 +49,15 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 		}
 
 		binding.urlPortEditText.text?.length?.let { binding.urlPortEditText.setSelection(it) }
+		// before the watcher: setting the values of a saved connection is no edit of the user
 		showEditableCloudContent(webDavCloudModel)
+		// binding lives as long as this fragment instance, which may create its view more than once: one watcher only
+		if (!urlPortWatcherAdded) {
+			binding.urlPortEditText.doAfterTextChanged { clearSignInRedirected() }
+			urlPortWatcherAdded = true
+		}
+		// the field restores its error itself after a configuration change; the button follows it
+		binding.copyRedirectAddressButton.isVisible = redirectAddress != null && binding.tilUrlPort.error != null
 	}
 
 	private fun showEditableCloudContent(webDavCloudModel: WebDavCloudModel?) {
@@ -64,7 +88,21 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 		val username = binding.userNameEditText.text.toString().trim()
 		val password = binding.passwordEditText.text.toString().trim()
 
+		clearSignInRedirected()
 		webDavAddOrChangePresenter.checkUserInput(urlPort, username, password, cloudId, certificate)
+	}
+
+	fun showSignInRedirected(address: String) {
+		redirectAddress = address
+		binding.tilUrlPort.error = getString(R.string.error_sign_in_redirected, address)
+		binding.copyRedirectAddressButton.isVisible = true
+	}
+
+	private fun clearSignInRedirected() {
+		redirectAddress = null
+		binding.tilUrlPort.error = null
+		binding.tilUrlPort.isErrorEnabled = false
+		binding.copyRedirectAddressButton.isVisible = false
 	}
 
 	fun hideKeyboard() {
@@ -74,6 +112,7 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 	companion object {
 
 		private const val ARG_WEBDAV_CLOUD = "WEBDAV_CLOUD"
+		private const val REDIRECT_ADDRESS = "redirectAddress"
 
 		fun newInstance(cloudModel: WebDavCloudModel?): WebDavAddOrChangeFragment {
 			val result = WebDavAddOrChangeFragment()

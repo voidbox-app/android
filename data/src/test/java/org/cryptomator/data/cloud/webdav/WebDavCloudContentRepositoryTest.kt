@@ -5,7 +5,11 @@ import org.cryptomator.data.cloud.webdav.network.ConnectionHandlerHandlerImpl
 import org.cryptomator.data.util.LocalNetworkAccessDeniedException
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.exception.FatalBackendException
+import org.cryptomator.domain.exception.UnauthorizedException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
+import org.cryptomator.domain.exception.authentication.WrongCredentialsException
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
@@ -23,5 +27,20 @@ class WebDavCloudContentRepositoryTest {
 		whenever(connectionHandler.get(any(), any())).thenAnswer { throw FatalBackendException(LocalNetworkAccessDeniedException("192.168.178.20")) }
 
 		assertThrows(LocalNetworkPermissionMissingException::class.java) { inTest.exists(inTest.resolve(cloud, "/vault")) }
+	}
+
+	@Test
+	fun testRedirectedSignInIsNotReportedAsWrongCredentials() {
+		whenever(connectionHandler.get(any(), any())).thenAnswer { throw WebDavSignInRedirectedException(cloud, "https://www.example.com") }
+
+		val thrown = assertThrows(WebDavSignInRedirectedException::class.java) { inTest.exists(inTest.resolve(cloud, "/vault")) }
+		assertEquals("https://www.example.com", thrown.redirectOrigin)
+	}
+
+	@Test
+	fun testRejectedCredentialsAreReportedAsWrongCredentials() {
+		whenever(connectionHandler.get(any(), any())).thenAnswer { throw UnauthorizedException() }
+
+		assertThrows(WrongCredentialsException::class.java) { inTest.exists(inTest.resolve(cloud, "/vault")) }
 	}
 }

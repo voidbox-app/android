@@ -6,6 +6,7 @@
 	android:padding="@dimen/activity_vertical_margin">
 
 	<com.google.android.material.textfield.TextInputLayout
+		android:id="@+id/til_url_port"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content">
 
@@ -22,6 +23,16 @@
 
 
 	</com.google.android.material.textfield.TextInputLayout>
+
+	<!-- the start margin lines the label up with the field's error text -->
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/copy_redirect_address_button"
+		style="@style/Widget.Material3.Button.TextButton"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="4dp"
+		android:text="@string/error_sign_in_redirected_copy_address"
+		android:visibility="gone" />
 
 	<com.google.android.material.textfield.TextInputLayout
 		android:layout_width="match_parent"

@@ -11,6 +11,8 @@ import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.exception.authentication.WebDavServerNotFoundException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
+import org.cryptomator.domain.exception.authentication.WrongCredentialsException
 import org.cryptomator.domain.usecases.ResultHandler
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
@@ -151,6 +153,30 @@ class AuthenticateCloudPresenterTest {
 		verify(view).showMessage(eq(R.string.permission_snackbar_local_network), anyVararg())
 		verify(view).finish()
 		verify(addOrChangeCloudConnectionUseCase, never()).withCloud(any())
+	}
+
+	@Test
+	fun testRedirectedSignInShowsTheShortMessageAndFinishesWithoutFailingTheAuthentication() {
+		whenever(intent.error()).thenReturn(WebDavSignInRedirectedException(cloud, "https://www.example.com"))
+
+		inTest.resumed()
+
+		verify(view).showMessage(eq(R.string.error_sign_in_redirected_short), anyVararg())
+		verify(view).finish()
+		// the message of failed authentication is shown from the UI thread
+		verify(activity, never()).runOnUiThread(any())
+		verify(addOrChangeCloudConnectionUseCase, never()).withCloud(any())
+	}
+
+	@Test
+	fun testWrongCredentialsStillFailTheAuthentication() {
+		whenever(intent.error()).thenReturn(WrongCredentialsException(cloud))
+
+		inTest.resumed()
+
+		verify(activity).runOnUiThread(any())
+		verify(view).finish()
+		verify(view, never()).showMessage(eq(R.string.error_sign_in_redirected_short), anyVararg())
 	}
 
 	private fun presenter(): AuthenticateCloudPresenter {

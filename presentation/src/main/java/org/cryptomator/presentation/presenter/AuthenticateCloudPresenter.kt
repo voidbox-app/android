@@ -23,6 +23,7 @@ import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMis
 import org.cryptomator.domain.exception.authentication.WebDavCertificateUntrustedAuthenticationException
 import org.cryptomator.domain.exception.authentication.WebDavNotSupportedException
 import org.cryptomator.domain.exception.authentication.WebDavServerNotFoundException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.exception.authentication.WrongCredentialsException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.GetCloudsUseCase
@@ -411,6 +412,10 @@ class AuthenticateCloudPresenter @Inject constructor( //
 				}
 				ExceptionUtil.contains(e, WebDavNotSupportedException::class.java) -> {
 					view?.showMessage(R.string.screen_cloud_error_webdav_not_supported)
+					finish()
+				}
+				ExceptionUtil.contains(e, WebDavSignInRedirectedException::class.java) -> {
+					view?.showMessage(R.string.error_sign_in_redirected_short)
 					finish()
 				}
 			}

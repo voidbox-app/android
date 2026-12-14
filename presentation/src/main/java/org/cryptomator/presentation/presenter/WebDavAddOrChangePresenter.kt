@@ -5,6 +5,7 @@ import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
+import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
 import org.cryptomator.generator.Callback
@@ -14,6 +15,7 @@ import org.cryptomator.presentation.model.CloudModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.ProgressStateModel
 import org.cryptomator.presentation.ui.activity.view.WebDavAddOrChangeView
+import org.cryptomator.presentation.util.AddressClipboard
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.presentation.workflow.PermissionsResult
@@ -102,11 +104,17 @@ class WebDavAddOrChangePresenter @Inject internal constructor( //
 					view?.showProgress(ProgressModel.COMPLETED)
 					if (ExceptionUtil.contains(e, LocalNetworkPermissionMissingException::class.java)) {
 						requestLocalNetworkPermission(PermissionsResultCallbacks.webDavLocalNetworkPermissionResult(cloud))
+					} else if (ExceptionUtil.contains(e, WebDavSignInRedirectedException::class.java)) {
+						view?.showSignInRedirected(ExceptionUtil.extract(e, WebDavSignInRedirectedException::class.java).get().redirectOrigin)
 					} else if (!authenticationExceptionHandler.handleAuthenticationExceptionOfUnsavedConnection(this@WebDavAddOrChangePresenter, e, ActivityResultCallbacks.handledAuthenticationWebDavCloud())) {
 						super.onError(e)
 					}
 				}
 			})
+	}
+
+	fun onCopyRedirectAddressClicked(address: String) {
+		AddressClipboard.copy(context(), address)
 	}
 
 	@Callback

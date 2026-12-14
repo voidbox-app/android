@@ -17,6 +17,10 @@
 	<string name="error_cloud_already_exists">Хмарне сховище вже додано.</string>
 	<string name="error_activity_not_found">Будь ласка, завантажте додаток, що може відкрити цей файл.</string>
 	<string name="error_server_not_found">Сервер не знайдено.</string>
+	<string name="error_sign_in_redirected">Сервер перенаправив вхід на адресу %1$s\u2060. Якщо це ваша адреса, вкажіть її в підключенні.</string>
+	<string name="error_sign_in_redirected_short">Вхід перенаправлено. Вкажіть кінцеву адресу сервера.</string>
+	<string name="error_sign_in_redirected_copy_address">Скопіювати адресу</string>
+	<string name="error_sign_in_redirected_address_copied">Адресу скопійовано</string>
 	<string name="error_export_illegal_file_name">Не вдалося експортувати. Спробуйте видалити спеціальні символи з імен файлів та експортувати знову.</string>
 	<string name="error_name_contains_invalid_characters">Не може містити спеціальні символи.</string>
 	<string name="error_names_contains_invalid_characters">Назва файлу не може містити спеціальні символи.</string>

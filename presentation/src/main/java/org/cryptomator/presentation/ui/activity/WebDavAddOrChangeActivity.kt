@@ -50,6 +50,10 @@ class WebDavAddOrChangeActivity : BaseActivity<ActivityLayoutBinding>(ActivityLa
 		webDavAddOrChangePresenter.authenticate(username, password, url, cloudId, certificate)
 	}
 
+	override fun showSignInRedirected(address: String) {
+		webDavAddOrChangeFragment().showSignInRedirected(address)
+	}
+
 	private fun webDavAddOrChangeFragment(): WebDavAddOrChangeFragment = getCurrentFragment(R.id.fragment_container) as WebDavAddOrChangeFragment
 
 }

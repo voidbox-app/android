@@ -18,15 +18,19 @@ internal class ConfiguredHostAuthenticator(private val configuredUrl: HttpUrl, p
 
 	@Throws(IOException::class)
 	override fun authenticate(route: Route?, response: Response): Request? {
-		return if (mayReceiveCredentials(response.request.url)) {
+		return if (mayReceiveCredentials(configuredUrl, response.request.url)) {
 			delegate.authenticate(route, response)
 		} else {
 			null
 		}
 	}
+}
 
-	private fun mayReceiveCredentials(url: HttpUrl): Boolean {
-		val downgraded = configuredUrl.isHttps && !url.isHttps
-		return url.host == configuredUrl.host && !downgraded
-	}
+/**
+ * Whether a challenge received for [url] is answered with the credentials of the server at [configuredUrl]: only for
+ * the configured host, and not over http when the configured address uses https. The port is not compared.
+ */
+internal fun mayReceiveCredentials(configuredUrl: HttpUrl, url: HttpUrl): Boolean {
+	val downgraded = configuredUrl.isHttps && !url.isHttps
+	return url.host == configuredUrl.host && !downgraded
 }

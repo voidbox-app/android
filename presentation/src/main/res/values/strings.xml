@@ -24,6 +24,10 @@
 	<string name="error_cloud_already_exists">Cloud already exists.</string>
 	<string name="error_activity_not_found">Please download an app that can open this file.</string>
 	<string name="error_server_not_found">Server not found.</string>
+	<string name="error_sign_in_redirected">The server redirected the sign-in to %1$s\u2060. If this is your address, enter it in the connection.</string>
+	<string name="error_sign_in_redirected_short">Sign-in redirected. Enter the server\'s final address.</string>
+	<string name="error_sign_in_redirected_copy_address">Copy address</string>
+	<string name="error_sign_in_redirected_address_copied">Address copied</string>
 	<string name="error_export_illegal_file_name">Export failed. Try to remove special characters from file names and export again.</string>
 	<string name="error_name_contains_invalid_characters">Can\'t contain special characters.</string>
 	<string name="error_names_contains_invalid_characters">File names can\'t contain special characters.</string>

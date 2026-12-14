@@ -17,6 +17,10 @@
 	<string name="error_cloud_already_exists">Облако уже существует.</string>
 	<string name="error_activity_not_found">Скачайте приложение, которое может открыть этот файл.</string>
 	<string name="error_server_not_found">Сервер не найден.</string>
+	<string name="error_sign_in_redirected">Сервер перенаправил вход на адрес %1$s\u2060. Если это ваш адрес, укажите его в подключении.</string>
+	<string name="error_sign_in_redirected_short">Вход перенаправлен. Укажите конечный адрес сервера.</string>
+	<string name="error_sign_in_redirected_copy_address">Скопировать адрес</string>
+	<string name="error_sign_in_redirected_address_copied">Адрес скопирован</string>
 	<string name="error_export_illegal_file_name">Ошибка экспорта. Попробуйте удалить спецсимволы из имён файлов и экспортировать снова.</string>
 	<string name="error_name_contains_invalid_characters">Не может содержать спецсимволы.</string>
 	<string name="error_names_contains_invalid_characters">В имени файла не может быть спецсимволов.</string>
