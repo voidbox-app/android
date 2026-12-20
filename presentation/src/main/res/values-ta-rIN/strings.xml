@@ -146,9 +146,6 @@
 	<string name="dialog_no_screen_lock_checkbox">திரைப்பூட்டை அமை</string>
 	<string name="dialog_no_biometric_auth_set_up_title">கைப்பேசியில் அடிப்படை அங்கீகாரம் எதுவும் அமைக்கப்படவில்லை</string>
 	<string name="dialog_debug_mode_disclaimer_title">கவனிக்க</string>
-	<string name="dialog_debug_mode_positive_button">இயக்கு</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">கவனிக்க</string>
-	<string name="dialog_disable_app_obscured_positive_button">முடக்கு</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">மூடு</string>
 	<string name="dialog_sym_link_back_button">பின் செல்</string>
 	<!-- # error reports -->

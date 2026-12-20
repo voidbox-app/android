@@ -172,6 +172,11 @@
 		<item name="alertDialogStyle">@style/AppTheme.DialogBackground</item>
 	</style>
 
+	<!-- hero icon and title centred above the message -->
+	<style name="AppTheme.Dialog.Centered" parent="ThemeOverlay.Material3.MaterialAlertDialog.Centered">
+		<item name="alertDialogStyle">@style/AppTheme.DialogBackground</item>
+	</style>
+
 	<style name="AppTheme.DialogBackground" parent="MaterialAlertDialog.Material3">
 		<item name="backgroundTint">@color/voidbox_dialog</item>
 	</style>

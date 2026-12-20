@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:id="@+id/debug_mode_strip"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:background="?attr/colorError"
+	android:gravity="center_vertical"
+	android:minHeight="@dimen/debug_mode_strip_min_height"
+	android:orientation="horizontal"
+	android:paddingStart="@dimen/debug_mode_strip_padding_horizontal"
+	android:paddingTop="@dimen/debug_mode_strip_padding_vertical"
+	android:paddingEnd="@dimen/debug_mode_strip_padding_horizontal"
+	android:paddingBottom="@dimen/debug_mode_strip_padding_vertical"
+	android:visibility="gone">
+
+	<ImageView
+		android:layout_width="@dimen/debug_mode_strip_icon_size"
+		android:layout_height="@dimen/debug_mode_strip_icon_size"
+		android:importantForAccessibility="no"
+		android:src="@drawable/ic_bug_report"
+		app:tint="?attr/colorOnError" />
+
+	<TextView
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/debug_mode_strip_icon_gap"
+		android:layout_weight="1"
+		android:text="@string/debug_mode_strip"
+		android:textAppearance="?attr/textAppearanceLabelLarge"
+		android:textColor="?attr/colorOnError" />
+
+</LinearLayout>

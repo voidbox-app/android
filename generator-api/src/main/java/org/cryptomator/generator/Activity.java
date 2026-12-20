@@ -12,4 +12,6 @@ public @interface Activity {
 
 	boolean secure() default true;
 
+	boolean debugModeStrip() default true;
+
 }

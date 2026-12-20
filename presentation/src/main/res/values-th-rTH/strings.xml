@@ -166,9 +166,6 @@
 	<string name="dialog_no_screen_lock_title">ตั้งค่าการล็อกหน้าจอ?</string>
 	<string name="dialog_no_screen_lock_checkbox">ตั้งค่าการล็อกหน้าจอ</string>
 	<string name="dialog_debug_mode_disclaimer_title">โปรดทราบ</string>
-	<string name="dialog_debug_mode_positive_button">เปิดใช้งาน</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">โปรดทราบ</string>
-	<string name="dialog_disable_app_obscured_positive_button">ปิดการใช้งาน</string>
 	<string name="dialog_app_is_obscured_info_title">แอปพลิเคชันถูกปิดบัง</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">ปิด</string>
 	<string name="dialog_confirm_delete_multiple_title">ลบ %1$d รายการ?</string>

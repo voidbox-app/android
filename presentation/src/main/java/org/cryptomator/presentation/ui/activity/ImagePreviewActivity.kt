@@ -38,7 +38,7 @@ import org.cryptomator.presentation.util.VaultLockWatcher
 import org.cryptomator.presentation.util.requestCollectionAfterLock
 import javax.inject.Inject
 
-@Activity
+@Activity(debugModeStrip = false)
 class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityImagePreviewBinding::inflate), ImagePreviewView, ConfirmDeleteCloudNodeDialog.Callback {
 
 	@Inject

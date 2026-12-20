@@ -234,9 +234,6 @@
 	<string name="dialog_no_screen_lock_title">ਸਕਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰਨਾ ਹੈ?</string>
 	<string name="dialog_no_screen_lock_checkbox">ਸਕਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰੋ</string>
 	<string name="dialog_debug_mode_disclaimer_title">ਧਿਆਨ ਦਿਓ</string>
-	<string name="dialog_debug_mode_positive_button">ਸਮਰੱਥ</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">ਧਿਆਨ ਦਿਓ</string>
-	<string name="dialog_disable_app_obscured_positive_button">ਅਸਮਰੱਥ</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">ਬੰਦ ਕਰੋ</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_message">ਕੀ ਤੁਸੀਂ ਇਸ ਕਲਾਉਡ ਕਨੈਕਸ਼ਨ ਨੂੰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
 	<string name="dialog_delete_cloud_connection_with_vaults_hint">ਇਹ ਕਾਰਵਾਈ ਕਲਾਉਡ ਕਨੈਕਸ਼ਨ ਅਤੇ ਇਸ ਕਲਾਉਡ ਵਿਚਲੇ ਸਭ ਵਾਲਟਾਂ ਨੂੰ ਹਟਾਏਗੀ।</string>

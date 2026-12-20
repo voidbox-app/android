@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Atur kunci layar</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Tidak ada autentikasi dasar yang disetel dalam sistem</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Daftarkan setidaknya satu jari/wajah untuk menggunakan layanan ini.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Dalam mode ini, data sensitif dapat ditulis ke file log di perangkat Anda (misalnya, nama dan lokasi file). Kata sandi, cookie, dll secara eksplisit dikecualikan.\n\nJangan lupa untuk menonaktifkan mode debug sesegera mungkin.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Perhatian</string>
-	<string name="dialog_debug_mode_positive_button">Aktifkan</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Karena adanya bug pada aplikasi Microsoft, berkas yang akan diedit harus dibagikan dengan aplikasi ini di folder media publik di perangkat Anda. Setelah Voidbox dilanjutkan, berkas yang dapat diakses publik akan dihapus lagi, namun Voidbox tidak dapat memengaruhi apa yang terjadi pada berkas ini untuk sementara. Pastikan Anda mengetahui perilaku ini saat mengaktifkan opsi ini. Ini hanya berlaku untuk jenis berkas Microsoft.\n\nVoidbox akan dimulai ulang setelah aktivasi.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Pengaturan ini adalah fitur keamanan untuk mencegah aplikasi lain mengelabui pengguna melakukan hal-hal yang tidak ingin mereka lakukan.\n\nDengan menonaktifkan, Anda mengonfirmasi bahwa telah menyadari akan bahaya tersebut.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Perhatian</string>
-	<string name="dialog_disable_app_obscured_positive_button">Matikan</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikasi terhalang</string>
 	<string name="dialog_app_is_obscured_info_hint">Aplikasi lain menampilkan sesuatu di atas tampilan Voidbox (misal, Filter cahaya biru atau aplikasi mode malam). Untuk alasan keamanan, Voidbox dinonaktifkan.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Tutup</string>

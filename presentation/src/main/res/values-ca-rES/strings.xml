@@ -267,13 +267,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Bloqueig de pantalla establert</string>
 	<string name="dialog_no_biometric_auth_set_up_title">No s\'ha configurat autenticació bàsica al sistema</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Enregistra com a mínim un dit/rostre per a fer servir aquest servei.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">En aquest mode, informació sensible pot ser escrita en un arxiu de registre al teu dispositiu (per exemple, noms d\'arxius i rutes). Contrasenyes, galetes, etc. són explícitament excloses.\n\nRecorda desactivar el mode de depuració tan aviat com sigui possible.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Atenció</string>
-	<string name="dialog_debug_mode_positive_button">Activa</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">A causa d\'un error en les aplicacions de Microsoft, el fitxer que s\'editarà s\'ha de compartir amb aquestes aplicacions en una carpeta de mitjans públics al dispositiu. Quan es reprengui Voidbox, el fitxer d\'accés públic s\'elimina novament, però Voidbox no pot influir en el que va passar amb aquest fitxer mentrestant. Assegureu-vos de conèixer aquest comportament en activar aquesta opció. Això només s\'aplicarà als tipus de fitxers de Microsoft.\n\nVoidbox es reiniciarà després de l\'activació.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Aquesta configuració és una funció de seguretat que evita que altres aplicacions enganyin els usuaris perquè facin coses que no volen fer.\n\nEn desactivar-la, confirmeu que en compreneu els riscos.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Atenció</string>
-	<string name="dialog_disable_app_obscured_positive_button">Desactiva</string>
 	<string name="dialog_app_is_obscured_info_title">Alguna cosa està superposada a l\'aplicació</string>
 	<string name="dialog_app_is_obscured_info_hint">Una altra aplicació mostra alguna cosa a sobre de Voidbox (p. ex., un filtre de llum blava o una aplicació de mode nocturn). Per motius de seguretat, Voidbox s\'ha desactivat.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Tanca</string>

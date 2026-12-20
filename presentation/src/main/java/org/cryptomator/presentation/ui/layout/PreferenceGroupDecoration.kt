@@ -16,11 +16,15 @@ import org.cryptomator.presentation.R
 /**
  * Draws Material 3 list groups behind the preference rows: the rows of one category share a
  * surfaceContainer block with 20dp corners at its ends, 4dp corners and 2dp gaps between rows.
+ * A danger zone row in its dangerous state is drawn in errorContainer.
  */
 class PreferenceGroupDecoration(private val screen: PreferenceScreen, view: View) : RecyclerView.ItemDecoration() {
 
 	private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 		color = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainer)
+	}
+	private val dangerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+		color = MaterialColors.getColor(view, com.google.android.material.R.attr.colorErrorContainer)
 	}
 	private val outer = view.resources.getDimension(R.dimen.list_group_corner)
 	private val inner = view.resources.getDimension(R.dimen.list_group_inner_corner)
@@ -41,7 +45,7 @@ class PreferenceGroupDecoration(private val screen: PreferenceScreen, view: View
 			rect.set(child.left.toFloat(), child.top + gap, child.right.toFloat(), child.bottom - gap)
 			path.reset()
 			path.addRoundRect(rect, floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom), Path.Direction.CW)
-			canvas.drawPath(path, paint)
+			canvas.drawPath(path, if ((rows[position] as? DangerSwitchPreference)?.isDangerous == true) dangerPaint else paint)
 		}
 	}
 

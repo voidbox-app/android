@@ -6,6 +6,7 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
 import androidx.core.content.ContextCompat
@@ -20,10 +21,9 @@ import org.cryptomator.presentation.ui.activity.BiometricAuthSettingsActivity
 import org.cryptomator.presentation.ui.activity.CloudSettingsActivity
 import org.cryptomator.presentation.ui.activity.LicensesActivity
 import org.cryptomator.presentation.ui.activity.SettingsActivity
-import org.cryptomator.presentation.ui.dialog.DebugModeDisclaimerDialog
-import org.cryptomator.presentation.ui.dialog.DisableAppWhenObscuredDisclaimerDialog
-import org.cryptomator.presentation.ui.dialog.DisableSecureScreenDisclaimerDialog
+import org.cryptomator.presentation.ui.dialog.DangerWarningDialog
 import org.cryptomator.presentation.ui.dialog.MicrosoftWorkaroundDisclaimerDialog
+import org.cryptomator.presentation.ui.layout.DangerSwitchPreference
 import org.cryptomator.presentation.ui.layout.PreferenceFragmentCompatLayout
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.file.LruFileCacheUtil
@@ -53,6 +53,7 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		addPreferencesFromResource(R.xml.preferences)
 		isBiometricAuthenticationNotAvailableRemovePreference()
 		showSendErrorReport(sharedPreferencesHandler.debugMode())
+		setupDangerZone()
 		setupAppVersion()
 		setupLruCacheSize()
 	}
@@ -62,11 +63,10 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		true
 	}
 
-	// "on" is stored only on "Enable" (activateDebugMode), so nothing records if the process dies behind the dialog
+	// for "on" this runs only after the warning is confirmed
 	private val debugModeChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		val enabled = TRUE == newValue
-		onDebugModeChanged(enabled)
-		!enabled
+		showSendErrorReport(TRUE == newValue)
+		true
 	}
 
 	private val clearCacheClickListener = Preference.OnPreferenceClickListener {
@@ -89,13 +89,9 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		true
 	}
 
-	private val disableAppWhenObscuredChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		onDisableAppWhenObscuredChanged(TRUE == newValue)
-		true
-	}
-
-	private val disableSecureScreenChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		onDisableSecureScreenChanged(TRUE == newValue)
+	// posted: this runs before the new value is stored
+	private val windowProtectionChangedListener = Preference.OnPreferenceChangeListener { _, _ ->
+		view?.post { (activity as? SettingsActivity)?.applyWindowProtection() }
 		true
 	}
 
@@ -175,8 +171,8 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.onPreferenceClickListener = sendErrorReportClickListener
 		(findPreference(LRU_CACHE_CLEAR_ITEM_KEY) as Preference?)?.onPreferenceClickListener = clearCacheClickListener
 		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as Preference?)?.onPreferenceChangeListener = debugModeChangedListener
-		(findPreference(SharedPreferencesHandler.DISABLE_APP_WHEN_OBSCURED) as Preference?)?.onPreferenceChangeListener = disableAppWhenObscuredChangedListener
-		(findPreference(SharedPreferencesHandler.SECURE_SCREEN) as Preference?)?.onPreferenceChangeListener = disableSecureScreenChangedListener
+		(findPreference(SharedPreferencesHandler.SECURE_SCREEN) as Preference?)?.onPreferenceChangeListener = windowProtectionChangedListener
+		(findPreference(SharedPreferencesHandler.DISABLE_APP_WHEN_OBSCURED) as Preference?)?.onPreferenceChangeListener = windowProtectionChangedListener
 		(findPreference(SharedPreferencesHandler.SCREEN_STYLE_MODE) as Preference?)?.onPreferenceChangeListener = screenStyleModeChangedListener
 		(findPreference(SharedPreferencesHandler.PHOTO_UPLOAD) as Preference?)?.onPreferenceChangeListener = useAutoPhotoUploadChangedListener
 		(findPreference(SharedPreferencesHandler.USE_LRU_CACHE) as Preference?)?.onPreferenceChangeListener = useLruChangedListener
@@ -189,49 +185,28 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		(findPreference(SharedPreferencesHandler.LICENSES_ACTIVITY) as Preference?)?.intent = Intent(context, LicensesActivity::class.java)
 	}
 
-	fun activateDebugMode() {
-		sharedPreferencesHandler.setDebugMode(true)
-		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as SwitchPreferenceCompat?)?.isChecked = true
-		showSendErrorReport(true)
+	private fun setupDangerZone() {
+		warnBeforeDanger(SharedPreferencesHandler.SECURE_SCREEN, R.string.dialog_secure_screen_warning_title, R.string.dialog_disable_secure_screen_disclaimer_hint, R.string.dialog_protection_turn_off)
+		warnBeforeDanger(SharedPreferencesHandler.DISABLE_APP_WHEN_OBSCURED, R.string.dialog_app_obscured_warning_title, R.string.dialog_disable_app_obscured_disclaimer_hint, R.string.dialog_protection_turn_off)
+		warnBeforeDanger(SharedPreferencesHandler.DEBUG_MODE, R.string.dialog_debug_mode_warning_title, R.string.dialog_debug_mode_warning_message, R.string.dialog_debug_mode_turn_on)
+	}
+
+	private fun warnBeforeDanger(key: String, @StringRes title: Int, @StringRes message: Int, @StringRes confirmButton: Int) {
+		(findPreference(key) as DangerSwitchPreference?)?.onDangerRequested = {
+			activity().showDialog(DangerWarningDialog.newInstance(key, title, message, confirmButton))
+		}
+	}
+
+	fun confirmDanger(key: String) {
+		(findPreference(key) as DangerSwitchPreference?)?.confirmDanger()
 	}
 
 	private fun showSendErrorReport(debugMode: Boolean) {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.isVisible = debugMode
 	}
 
-	fun disableAppWhenObscured() {
-		sharedPreferencesHandler.setDisableAppWhenObscured(true)
-		(findPreference(SharedPreferencesHandler.DISABLE_APP_WHEN_OBSCURED) as SwitchPreferenceCompat?)?.isChecked = true
-	}
-
-	fun secureScreen() {
-		sharedPreferencesHandler.setSecureScreen(true)
-		(findPreference(SharedPreferencesHandler.SECURE_SCREEN) as SwitchPreferenceCompat?)?.isChecked = true
-	}
-
 	private fun onSendErrorReportClicked() {
 		activity().presenter().onSendErrorReportClicked()
-	}
-
-	private fun onDebugModeChanged(enabled: Boolean) {
-		if (enabled) {
-			activity().showDialog(DebugModeDisclaimerDialog.newInstance())
-		} else {
-			// the logger follows the value androidx stores when this returns true
-			showSendErrorReport(false)
-		}
-	}
-
-	private fun onDisableAppWhenObscuredChanged(enabled: Boolean) {
-		if (!enabled) {
-			activity().showDialog(DisableAppWhenObscuredDisclaimerDialog.newInstance())
-		}
-	}
-
-	private fun onDisableSecureScreenChanged(enabled: Boolean) {
-		if (!enabled) {
-			activity().showDialog(DisableSecureScreenDisclaimerDialog.newInstance())
-		}
 	}
 
 	private fun onUseAutoPhotoUploadChanged(enabled: Boolean) {

@@ -8,6 +8,15 @@
 	<dimen name="list_group_corner">20dp</dimen>
 	<dimen name="list_group_inner_corner">4dp</dimen>
 
+	<dimen name="debug_mode_strip_min_height">32dp</dimen>
+	<dimen name="debug_mode_strip_padding_vertical">6dp</dimen>
+	<dimen name="debug_mode_strip_padding_horizontal">16dp</dimen>
+	<dimen name="debug_mode_strip_icon_size">18sp</dimen>
+	<dimen name="debug_mode_strip_icon_gap">8dp</dimen>
+
+	<!-- Material 3 dialog: space between the title and the supporting text -->
+	<dimen name="dialog_title_message_gap">16dp</dimen>
+
 	<!-- file browser: room below the last row or cell for the floating button -->
 	<dimen name="browse_files_bottom_padding">88dp</dimen>
 

@@ -19,7 +19,7 @@ import org.cryptomator.presentation.util.VaultLockWatcher
 import org.cryptomator.presentation.util.requestCollectionAfterLock
 import javax.inject.Inject
 
-@Activity
+@Activity(debugModeStrip = false)
 class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBinding::inflate),
 	TextEditorView,
 	UnsavedChangesDialog.Callback,

@@ -34,6 +34,8 @@ import org.cryptomator.presentation.presenter.InstanceStates
 import org.cryptomator.presentation.presenter.Presenter
 import org.cryptomator.presentation.ui.activity.view.View
 import org.cryptomator.presentation.ui.dialog.GenericProgressDialog
+import org.cryptomator.presentation.ui.layout.DebugModeStripLayout
+import org.cryptomator.presentation.ui.layout.DebugModeSubscription
 import org.cryptomator.presentation.ui.snackbar.SnackbarAction
 import org.cryptomator.util.SharedPreferencesHandler
 import java.lang.String.format
@@ -58,6 +60,8 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 	private var currentDialog: DialogFragment? = null
 	private var closeDialogOnResume: Boolean = false
 
+	private var debugModeSubscription: DebugModeSubscription? = null
+
 	/**
 	 * Get the Main Application component for dependency injection.
 	 *
@@ -77,7 +81,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		this.activityComponent = initializeDagger()
 
 		javaClass.getAnnotation(Activity::class.java)?.let {
-			setContentView(binding.root)
+			setContentView(contentView(it))
 
 			Activities.setIntent(this)
 			this.presenter = Activities.initializePresenter(this)
@@ -99,6 +103,15 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		} ?: Timber.tag("BaseActivity").e("Failed to initialize Activity because config is null")
 	}
 
+	private fun contentView(config: Activity): android.view.View {
+		if (!config.debugModeStrip) {
+			return binding.root
+		}
+		val layout = DebugModeStripLayout(this, binding.root)
+		debugModeSubscription = DebugModeSubscription(sharedPreferencesHandler) { layout.showStrip(it) }.also { it.start() }
+		return layout
+	}
+
 	override fun onStart() {
 		super.onStart()
 		logLifecycle("onStart")
@@ -113,15 +126,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		super.onResume()
 		logLifecycleAsInfo("onResume")
 
-		// not using android extensions to access activityRootVIew because the view might be from different layouts with different type
-		findViewById<android.view.View>(R.id.activity_root_view)?.filterTouchesWhenObscured = sharedPreferencesHandler.disableAppWhenObscured()
-
-		val config = javaClass.getAnnotation(Activity::class.java)
-		if (config?.secure == true && sharedPreferencesHandler.secureScreen() && !BuildConfig.DEBUG) {
-			window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-		} else {
-			window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-		}
+		applyWindowProtection()
 
 		if (closeDialogOnResume) {
 			closeDialog()
@@ -134,6 +139,18 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 	}
 
 	internal open fun vaultExpectedToBeUnlocked() {
+	}
+
+	fun applyWindowProtection() {
+		// not using android extensions to access activityRootVIew because the view might be from different layouts with different type
+		findViewById<android.view.View>(R.id.activity_root_view)?.filterTouchesWhenObscured = sharedPreferencesHandler.disableAppWhenObscured()
+
+		val config = javaClass.getAnnotation(Activity::class.java)
+		if (config?.secure == true && sharedPreferencesHandler.secureScreen() && !BuildConfig.DEBUG) {
+			window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+		} else {
+			window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+		}
 	}
 
 	override fun onResumeFragments() {
@@ -156,6 +173,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 	public override fun onDestroy() {
 		super.onDestroy()
 		logLifecycle("onDestroy")
+		debugModeSubscription?.stop()
 		presenter?.destroy()
 	}
 

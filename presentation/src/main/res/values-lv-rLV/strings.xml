@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Iestatīt ekrāna aizslēgšanu</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Sistēmā nav iestatīta pamata autentificēšana</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Jāpievieno vismaz viens pirkstu nospiedums / seja, lai izmantotu šo pakalpojumu.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Ar atkļūdošanu jūtīgi dati var tikt ierakstīti žurnāla datnē šajā ierīcē (piemēram, datņu nosaukumi un ceļi). Paroles, sīkdatnes utt. noteikti netiek iekļautas.\n\nJāatceras atspējot atkļūdošanu, tiklīdz tas ir iespējams.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Uzmanību</string>
-	<string name="dialog_debug_mode_positive_button">Iespējot</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Kļūdas Microsoft lietotnēs dēļ labojamā datne ir jākopīgo ar šīm lietotnēm ierīcē esošā publiskā datu nesēju mapē. Pēc Voidbox atsākšanas publiski pieejamā datne tiek izdzēsta, bet Voidbox nevar ietekmēt, kas šajā laikā ir noticis ar šo datni. Jāapzinās šāda uzvedība, kad šī iespēja tiek aktivēta. Tas attieksies tikai uz Microsoft datņu veidiem.\n\nVoidbox pēc aktivēšanas atkārtoti palaidīsies.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Šis iestatījums ir drošības iespēja un liedz citām lietotnēm ar viltu pamudināt lietotājus veikt darbības, kuras viņi nevēlas darīt.\n\nAr atspējošanu tiek apliecināts, ka tiek apzināti riski.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Uzmanību</string>
-	<string name="dialog_disable_app_obscured_positive_button">Atspējot</string>
 	<string name="dialog_app_is_obscured_info_title">Lietotne ir aizsegta</string>
 	<string name="dialog_app_is_obscured_info_hint">Cita lietotne kaut ko attēlo virs Voidbox (piemēram, zilās gaismas aizturēšanas vai nakts krāsu lietotne). Drošības iemeslu dēļ Voidbox ir atspējota.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Aizvērt</string>

@@ -269,13 +269,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Ekran kilidini ayarla</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Sistemde temel kimlik doğrulama kurulumu yok</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Bu hizmeti kullanmak için en az bir parmağınızı/yüzünüzü kaydedin.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Bu modda, hassas veriler cihazınızdaki bir günlük dosyasına (örn. dosya adları ve yolları) yazılabilir. Parolalar, tanımlama vb. bilgiler hariç tutulmuştur.\n\nHata ayıklama modunu mümkün olan en kısa sürede devre dışı bırakmayı unutmayın.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Dikkat</string>
-	<string name="dialog_debug_mode_positive_button">Etkinleştir</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Microsoft uygulamalarındaki bir hata nedeniyle, düzenlenecek dosyanın cihazınızdaki herkese açık bir medya klasöründe bu uygulamalarla paylaşılması gerekir. Voidbox yeniden başlatıldıktan sonra, herkese açık dosya tekrar silinir, ancak Voidbox bu arada bu dosyaya ne olduğunu etkileyemez. Bu seçeneği etkinleştirirken bu davranışın farkında olduğunuzdan emin olun. Bu sadece Microsoft dosya türleri için geçerli olacaktır.\n\nVoidbox aktivasyondan sonra yeniden başlayacaktır.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Bu ayar bir güvenlik özelliğidir ve diğer uygulamaların kullanıcıları yapmak istemedikleri şeyleri yapmaları için kandırmasını önler.\n\nDevre dışı bırakarak risklerin farkında olduğunuzu onaylamış olursunuz.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Dikkat</string>
-	<string name="dialog_disable_app_obscured_positive_button">Devre dışı bırak</string>
 	<string name="dialog_app_is_obscured_info_title">Uygulama gizlendi</string>
 	<string name="dialog_app_is_obscured_info_hint">Başka bir uygulama Voidbox\'ın üzerinde bir şey görüntülüyor (örneğin, mavi ışık filtresi veya gece modu uygulaması). Güvenlik nedeniyle Voidbox devre dışı bırakılmıştır.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Kapat</string>

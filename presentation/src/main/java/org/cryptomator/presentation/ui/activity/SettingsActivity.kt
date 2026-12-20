@@ -7,9 +7,7 @@ import org.cryptomator.presentation.databinding.ActivitySettingsBinding
 import org.cryptomator.presentation.presenter.SettingsPresenter
 import org.cryptomator.presentation.ui.activity.view.SettingsView
 import org.cryptomator.presentation.ui.dialog.AskIgnoreBatteryOptimizationsDialog
-import org.cryptomator.presentation.ui.dialog.DebugModeDisclaimerDialog
-import org.cryptomator.presentation.ui.dialog.DisableAppWhenObscuredDisclaimerDialog
-import org.cryptomator.presentation.ui.dialog.DisableSecureScreenDisclaimerDialog
+import org.cryptomator.presentation.ui.dialog.DangerWarningDialog
 import org.cryptomator.presentation.ui.dialog.MicrosoftWorkaroundDisclaimerDialog
 import org.cryptomator.presentation.ui.fragment.SettingsFragment
 import javax.inject.Inject
@@ -18,9 +16,7 @@ import javax.inject.Inject
 class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsBinding::inflate),
 	SettingsView,
 	AskIgnoreBatteryOptimizationsDialog.Callback,
-	DebugModeDisclaimerDialog.Callback,
-	DisableAppWhenObscuredDisclaimerDialog.Callback,
-	DisableSecureScreenDisclaimerDialog.Callback,
+	DangerWarningDialog.Callback,
 	MicrosoftWorkaroundDisclaimerDialog.Callback {
 
 	@Inject
@@ -46,32 +42,11 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 		presenter.onAskIgnoreBatteryOptimizationsRejected(askAgain);
 	}
 
-	override fun onDisclaimerAccepted() {
-		settingsFragment().activateDebugMode()
-	}
-
-	override fun onDisclaimerRejected() {
-		// nothing is stored before accept
+	override fun onDangerConfirmed(preferenceKey: String) {
+		settingsFragment().confirmDanger(preferenceKey)
 	}
 
 	private fun settingsFragment(): SettingsFragment = supportFragmentManager.findFragmentByTag("SettingsFragment") as SettingsFragment
-
-
-	override fun onDisableAppObscuredDisclaimerAccepted() {
-		// do nothing, everything set accordingly
-	}
-
-	override fun onDisableAppObscuredDisclaimerRejected() {
-		settingsFragment().disableAppWhenObscured()
-	}
-
-	override fun onDisableSecureScreenDisclaimerAccepted() {
-		// do nothing, everything set accordingly
-	}
-
-	override fun onDisableSecureScreenDisclaimerRejected() {
-		settingsFragment().secureScreen()
-	}
 
 	fun grantLocalStoragePermissionForAutoUpload() {
 		presenter.grantLocalStoragePermissionForAutoUpload()
