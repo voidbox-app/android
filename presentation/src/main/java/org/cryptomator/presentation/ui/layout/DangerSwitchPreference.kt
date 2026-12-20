@@ -11,7 +11,7 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.materialswitch.MaterialSwitch
 import org.cryptomator.presentation.R
 
-class DangerSwitchPreference(context: Context, attrs: AttributeSet?) : SwitchPreferenceCompat(context, attrs) {
+class DangerSwitchPreference(context: Context, attrs: AttributeSet?) : SwitchPreferenceCompat(context, attrs), RowBackground {
 
 	private val rule: ConfirmBeforeDanger
 
@@ -24,8 +24,11 @@ class DangerSwitchPreference(context: Context, attrs: AttributeSet?) : SwitchPre
 		attributes.recycle()
 	}
 
-	val isDangerous: Boolean
+	private val isDangerous: Boolean
 		get() = rule.isDangerous(isChecked)
+
+	override val rowBackgroundAttr: Int?
+		get() = if (isDangerous) com.google.android.material.R.attr.colorErrorContainer else null
 
 	override fun onClick() {
 		rule.request(!isChecked, { onDangerRequested?.invoke() }, ::store)

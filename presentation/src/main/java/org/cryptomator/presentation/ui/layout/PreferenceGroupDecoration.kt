@@ -13,19 +13,23 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
 import org.cryptomator.presentation.R
 
+/** A preference whose row is drawn in another colour than the group's. */
+interface RowBackground {
+
+	/** The theme colour attribute of the row's background, or null for the group's surfaceContainer. */
+	val rowBackgroundAttr: Int?
+}
+
 /**
  * Draws Material 3 list groups behind the preference rows: the rows of one category share a
  * surfaceContainer block with 20dp corners at its ends, 4dp corners and 2dp gaps between rows.
- * A danger zone row in its dangerous state is drawn in errorContainer.
  */
-class PreferenceGroupDecoration(private val screen: PreferenceScreen, view: View) : RecyclerView.ItemDecoration() {
+class PreferenceGroupDecoration(private val screen: PreferenceScreen, private val view: View) : RecyclerView.ItemDecoration() {
 
 	private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 		color = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainer)
 	}
-	private val dangerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-		color = MaterialColors.getColor(view, com.google.android.material.R.attr.colorErrorContainer)
-	}
+	private val rowPaints = HashMap<Int, Paint>()
 	private val outer = view.resources.getDimension(R.dimen.list_group_corner)
 	private val inner = view.resources.getDimension(R.dimen.list_group_inner_corner)
 	private val gap = view.resources.displayMetrics.density
@@ -45,7 +49,14 @@ class PreferenceGroupDecoration(private val screen: PreferenceScreen, view: View
 			rect.set(child.left.toFloat(), child.top + gap, child.right.toFloat(), child.bottom - gap)
 			path.reset()
 			path.addRoundRect(rect, floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom), Path.Direction.CW)
-			canvas.drawPath(path, if ((rows[position] as? DangerSwitchPreference)?.isDangerous == true) dangerPaint else paint)
+			canvas.drawPath(path, paintFor(rows[position]))
+		}
+	}
+
+	private fun paintFor(row: Preference): Paint {
+		val attr = (row as? RowBackground)?.rowBackgroundAttr ?: return paint
+		return rowPaints.getOrPut(attr) {
+			Paint(Paint.ANTI_ALIAS_FLAG).apply { color = MaterialColors.getColor(view, attr) }
 		}
 	}
 
