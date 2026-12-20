@@ -1,11 +1,23 @@
 package org.cryptomator.presentation.logging
 
 import android.content.Context
-import android.util.Log
 import org.cryptomator.util.SharedPreferencesHandler
+import java.io.File
+import java.util.function.Consumer
 import timber.log.Timber
 
-class ReleaseLogger(context: Context) : Timber.Tree() {
+class ReleaseLogger internal constructor(private val logsDir: File, debugMode: Boolean) : Timber.Tree() {
+
+	constructor(context: Context) : this(Logfiles.logsDir(context), SharedPreferencesHandler(context))
+
+	private constructor(logsDir: File, preferences: SharedPreferencesHandler) : this(logsDir, preferences.debugMode()) {
+		this.preferences = preferences
+		preferences.addDebugModeChangedListener(onDebugModeChanged)
+	}
+
+	// the preferences hold both weakly
+	private var preferences: SharedPreferencesHandler? = null
+	private val onDebugModeChanged = Consumer<Boolean> { setDebugMode(it) }
 
 	private val priorityNames = charArrayOf( //
 		'?',  //
@@ -17,10 +29,17 @@ class ReleaseLogger(context: Context) : Timber.Tree() {
 		'E',  //
 		'A' //
 	)
-	private val log: LogRotator
+
+	// a thread that passed isLoggable before debug mode was turned off must not write after the deletion
+	private val lock = Any()
+
+	@Volatile
+	private var debugMode: Boolean = debugMode
+
+	private var rotator: LogRotator? = null
 
 	override fun isLoggable(tag: String?, priority: Int): Boolean {
-		return debugMode || priority >= LOG_LEVEL_WHEN_DEBUG_IS_DISABLED
+		return debugMode
 	}
 
 	override fun log(priority: Int, tag: String?, message: String, throwable: Throwable?) {
@@ -33,7 +52,17 @@ class ReleaseLogger(context: Context) : Timber.Tree() {
 		if (throwable != null) {
 			line.append("\nErrorCode: ").append(GeneratedErrorCode.of(throwable))
 		}
-		log.log(line.toString())
+		synchronized(lock) {
+			if (!debugMode) {
+				return
+			}
+			try {
+				val current = rotator ?: LogRotator(logsDir).also { rotator = it }
+				current.log(line.toString())
+			} catch (e: IllegalStateException) {
+				// dropped rather than failing the caller
+			}
+		}
 	}
 
 	private fun validPriority(priority: Int): Int {
@@ -42,21 +71,26 @@ class ReleaseLogger(context: Context) : Timber.Tree() {
 		} else 0
 	}
 
-	companion object {
-
-		private const val LOG_LEVEL_WHEN_DEBUG_IS_DISABLED = Log.INFO
-
-		@Volatile
-		private var debugMode: Boolean = false
-
-		fun updateDebugMode(debugMode: Boolean) {
-			Companion.debugMode = debugMode
-			Timber.tag("Logging").i(if (debugMode) "Debug mode enabled" else "Debug mode disabled")
+	internal fun setDebugMode(enabled: Boolean) {
+		synchronized(lock) {
+			if (debugMode == enabled) {
+				return
+			}
+			debugMode = enabled
+			if (!enabled) {
+				rotator?.close()
+				rotator = null
+				Logfiles.deleteAll(logsDir)
+			}
+		}
+		if (enabled) {
+			Timber.tag("Logging").i("Debug mode enabled")
 		}
 	}
 
 	init {
-		debugMode = SharedPreferencesHandler(context).debugMode()
-		log = LogRotator(context)
+		if (!debugMode) {
+			Logfiles.deleteAll(logsDir)
+		}
 	}
 }

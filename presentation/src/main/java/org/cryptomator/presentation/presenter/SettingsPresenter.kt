@@ -13,7 +13,6 @@ import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.logging.Logfiles
-import org.cryptomator.presentation.logging.ReleaseLogger
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.service.PhotoContentJob
 import org.cryptomator.presentation.ui.activity.view.SettingsView
@@ -49,17 +48,13 @@ class SettingsPresenter @Inject internal constructor(
 		CreateErrorReportArchiveTask().execute()
 	}
 
-	fun onDebugModeChanged(enabled: Boolean) {
-		ReleaseLogger.updateDebugMode(enabled)
-	}
-
-	private fun sendErrorReport(attachment: File) {
+	private fun sendErrorReport(attachment: File?) {
 		// no fixed recipient: the share sheet lets the user pick where the archive goes
-		EmailBuilder.anEmail() //
+		val email = EmailBuilder.anEmail() //
 			.withSubject(context().getString(R.string.error_report_subject)) //
-			.withBody(errorReportEmailBody()) //
-			.attach(attachment) //
-			.send(activity())
+			.withBody(errorReportEmailBody())
+		attachment?.let { email.attach(it) }
+		email.send(activity())
 	}
 
 	private fun errorReportEmailBody(): String {
@@ -122,10 +117,14 @@ class SettingsPresenter @Inject internal constructor(
 
 	private inner class CreateErrorReportArchiveTask : AsyncTask<Void?, IOException?, File?>() {
 
+		@Volatile
+		private var failed = false
+
 		override fun doInBackground(vararg params: Void?): File? {
 			return try {
 				createErrorReportArchive()
 			} catch (e: IOException) {
+				failed = true
 				publishProgress(e)
 				null
 			}
@@ -137,21 +136,28 @@ class SettingsPresenter @Inject internal constructor(
 		}
 
 		override fun onPostExecute(attachment: File?) {
-			attachment?.let { sendErrorReport(it) }
+			if (!failed) {
+				sendErrorReport(attachment)
+			}
 			view?.showProgress(ProgressModel.COMPLETED)
 		}
 	}
 
+	/** Null when there is no log file; nothing is created then. */
 	@Throws(IOException::class)
-	private fun createErrorReportArchive(): File {
+	internal fun createErrorReportArchive(): File? {
+		val logfiles = Logfiles.existingLogfiles(context())
+		if (logfiles.isEmpty()) {
+			return null
+		}
 		val logfileArchive = prepareLogfileArchive()
-		createZipArchive(logfileArchive, Logfiles.logfiles(context()))
+		createZipArchive(logfileArchive, logfiles)
 		return logfileArchive
 	}
 
 	@Throws(IOException::class)
 	private fun prepareLogfileArchive(): File {
-		val logsDir = File(activity().cacheDir, "logs")
+		val logsDir = Logfiles.logsDir(context())
 		if (!logsDir.exists() && !logsDir.mkdirs()) {
 			throw IOException("Failed to create logs directory")
 		}
@@ -163,7 +169,7 @@ class SettingsPresenter @Inject internal constructor(
 	@Throws(IOException::class)
 	private fun createZipArchive(target: File, entries: Iterable<File>) {
 		ZipOutputStream(FileOutputStream(target)).use { logs ->
-			Logfiles.existingLogfiles(activity()).forEach { logfile ->
+			entries.forEach { logfile ->
 				addLogfile(logs, logfile)
 			}
 		}

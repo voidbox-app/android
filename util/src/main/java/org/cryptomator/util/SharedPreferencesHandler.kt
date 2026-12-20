@@ -19,6 +19,8 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 
 	private val lockTimeoutChangedListeners = WeakHashMap<Consumer<LockTimeout>, Void>()
 
+	private val debugModeChangedListeners = WeakHashMap<Consumer<Boolean>, Void>()
+
 	init {
 		defaultSharedPreferences.registerOnSharedPreferenceChangeListener(this)
 	}
@@ -47,6 +49,12 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 	fun addLockTimeoutChangedListener(listener: Consumer<LockTimeout>) {
 		lockTimeoutChangedListeners[listener] = null
 		listener.accept(lockTimeout)
+	}
+
+	/** Held weakly, as this handler is by the preferences: the caller keeps both. */
+	fun addDebugModeChangedListener(listener: Consumer<Boolean>) {
+		debugModeChangedListeners[listener] = null
+		listener.accept(debugMode())
 	}
 
 	fun debugMode(): Boolean {
@@ -181,6 +189,13 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 				val lockTimeout = lockTimeout
 				lockTimeoutChangedListeners.keys.forEach { listener ->
 					listener.accept(lockTimeout)
+				}
+			}
+			// null: all preferences were cleared
+			DEBUG_MODE, null -> {
+				val debugMode = debugMode()
+				debugModeChangedListeners.keys.forEach { listener ->
+					listener.accept(debugMode)
 				}
 			}
 		}

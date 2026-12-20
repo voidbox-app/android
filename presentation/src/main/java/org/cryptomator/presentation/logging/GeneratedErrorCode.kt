@@ -1,5 +1,8 @@
 package org.cryptomator.presentation.logging
 
+import java.util.Collections
+import java.util.IdentityHashMap
+
 internal object GeneratedErrorCode {
 
 	private const val A_PRIME = Int.MAX_VALUE
@@ -24,9 +27,10 @@ internal object GeneratedErrorCode {
 	}
 
 	private fun traceCode(throwable: Throwable?): Int {
+		val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
 		var e: Throwable? = throwable
 		var result = -0x596764e6
-		while (e != null) {
+		while (e != null && seen.add(e)) {
 			result = result * A_PRIME + originCode(e)
 			e.stackTrace.forEach { element ->
 				result = result * A_PRIME + element.className.hashCode()

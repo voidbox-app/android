@@ -52,6 +52,7 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		sharedPreferencesHandler = SharedPreferencesHandler(activity())
 		addPreferencesFromResource(R.xml.preferences)
 		isBiometricAuthenticationNotAvailableRemovePreference()
+		showSendErrorReport(sharedPreferencesHandler.debugMode())
 		setupAppVersion()
 		setupLruCacheSize()
 	}
@@ -61,9 +62,11 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		true
 	}
 
+	// "on" is stored only on "Enable" (activateDebugMode), so nothing records if the process dies behind the dialog
 	private val debugModeChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		onDebugModeChanged(TRUE == newValue)
-		true
+		val enabled = TRUE == newValue
+		onDebugModeChanged(enabled)
+		!enabled
 	}
 
 	private val clearCacheClickListener = Preference.OnPreferenceClickListener {
@@ -186,9 +189,14 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		(findPreference(SharedPreferencesHandler.LICENSES_ACTIVITY) as Preference?)?.intent = Intent(context, LicensesActivity::class.java)
 	}
 
-	fun deactivateDebugMode() {
-		sharedPreferencesHandler.setDebugMode(false)
-		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as SwitchPreferenceCompat?)?.isChecked = false
+	fun activateDebugMode() {
+		sharedPreferencesHandler.setDebugMode(true)
+		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as SwitchPreferenceCompat?)?.isChecked = true
+		showSendErrorReport(true)
+	}
+
+	private fun showSendErrorReport(debugMode: Boolean) {
+		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.isVisible = debugMode
 	}
 
 	fun disableAppWhenObscured() {
@@ -209,7 +217,8 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		if (enabled) {
 			activity().showDialog(DebugModeDisclaimerDialog.newInstance())
 		} else {
-			activity().presenter().onDebugModeChanged(false)
+			// the logger follows the value androidx stores when this returns true
+			showSendErrorReport(false)
 		}
 	}
 
