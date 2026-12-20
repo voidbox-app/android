@@ -2,6 +2,7 @@ package org.cryptomator.presentation.ui.activity.view
 
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.SharedFileModel
+import org.cryptomator.presentation.model.UploadResultModel
 import org.cryptomator.presentation.model.VaultModel
 
 interface SharedFilesView : View {
@@ -14,6 +15,7 @@ interface SharedFilesView : View {
 	fun showReplaceDialog(existingFiles: List<String>, size: Int)
 	fun showChosenLocation(folder: CloudFolderModel)
 	fun showUploadDialog(uploadingFiles: Int)
+	fun showUploadResult(result: UploadResultModel)
 	fun setUploadEnabled(enabled: Boolean)
 
 }

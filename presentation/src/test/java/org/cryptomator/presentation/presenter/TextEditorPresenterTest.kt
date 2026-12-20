@@ -1,10 +1,10 @@
 package org.cryptomator.presentation.presenter
 
 import android.net.Uri
-import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.CloudFolder
 import org.cryptomator.domain.usecases.ProgressAwareResultHandler
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
@@ -129,7 +129,7 @@ class TextEditorPresenterTest {
 	fun `the plaintext file a save uploads from is deleted once the save succeeded`() {
 		val save = startSave()
 
-		save.onSuccess(emptyList())
+		save.onSuccess(UploadResult(emptyList(), emptyList()))
 		save.onFinished()
 
 		verify(fileCacheUtils).deleteTmpFile(saveFile)
@@ -148,7 +148,7 @@ class TextEditorPresenterTest {
 	@Test
 	fun `a lock after a finished save does not delete its plaintext file again`() {
 		val save = startSave()
-		save.onSuccess(emptyList())
+		save.onSuccess(UploadResult(emptyList(), emptyList()))
 		save.onFinished()
 
 		inTest.discardAfterLock()
@@ -163,24 +163,24 @@ class TextEditorPresenterTest {
 		whenever(tmpFileBuilder.create()).thenReturn(secondSaveFile)
 		val secondSave = startSave(saveCount = 2)
 
-		firstSave.onSuccess(emptyList())
+		firstSave.onSuccess(UploadResult(emptyList(), emptyList()))
 		firstSave.onFinished()
 
 		verify(fileCacheUtils).deleteTmpFile(saveFile)
 		verify(fileCacheUtils, never()).deleteTmpFile(secondSaveFile)
 
-		secondSave.onSuccess(emptyList())
+		secondSave.onSuccess(UploadResult(emptyList(), emptyList()))
 		secondSave.onFinished()
 
 		verify(fileCacheUtils).deleteTmpFile(secondSaveFile)
 		verify(fileCacheUtils, times(1)).deleteTmpFile(saveFile)
 	}
 
-	private fun startSave(saveCount: Int = 1): ProgressAwareResultHandler<List<CloudFile>, UploadState> {
+	private fun startSave(saveCount: Int = 1): ProgressAwareResultHandler<UploadResult, UploadState> {
 		inTest.existingTextFileContent.set("the text")
 		whenever(view.textFileContent).thenReturn("the text, edited $saveCount")
 		inTest.saveChanges()
-		val handler = argumentCaptor<ProgressAwareResultHandler<List<CloudFile>, UploadState>>()
+		val handler = argumentCaptor<ProgressAwareResultHandler<UploadResult, UploadState>>()
 		verify(upload, times(saveCount)).run(handler.capture())
 		return handler.lastValue
 	}

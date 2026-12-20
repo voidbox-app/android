@@ -3,6 +3,7 @@ package org.cryptomator.data.cloud.s3
 import android.content.Context
 import android.net.ConnectivityManager
 import org.cryptomator.data.cloud.okhttplogging.HttpLoggingInterceptor
+import org.cryptomator.data.util.ConnectionLossRetry
 import org.cryptomator.data.util.LocalNetworkAccess
 import org.cryptomator.data.util.NetworkTimeout
 import org.cryptomator.domain.S3Cloud
@@ -32,6 +33,9 @@ class S3Client private constructor() {
 				.connectTimeout(NetworkTimeout.CONNECTION.timeout, NetworkTimeout.CONNECTION.unit) //
 				.readTimeout(NetworkTimeout.READ.timeout, NetworkTimeout.READ.unit) //
 				.writeTimeout(NetworkTimeout.WRITE.timeout, NetworkTimeout.WRITE.unit) //
+				// before ConnectionLossRetry, which looks at the type of the failure itself: wrapped, a failed connect would not be seen
+				.addInterceptor(KeepsFailureForMinio()) //
+				.addInterceptor(ConnectionLossRetry(context)) //
 				.addInterceptor(LocalNetworkAccess(context)) //
 				.addInterceptor(httpLoggingInterceptor(context))
 

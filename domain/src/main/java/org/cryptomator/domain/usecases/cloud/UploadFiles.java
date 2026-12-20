@@ -7,10 +7,14 @@ import org.cryptomator.domain.CloudFolder;
 import org.cryptomator.domain.exception.BackendException;
 import org.cryptomator.domain.exception.CancellationException;
 import org.cryptomator.domain.exception.FatalBackendException;
+import org.cryptomator.domain.exception.MissingCryptorException;
+import org.cryptomator.domain.exception.authentication.AuthenticationException;
+import org.cryptomator.domain.exception.authentication.WebDavServerNotFoundException;
 import org.cryptomator.domain.repository.CloudContentRepository;
 import org.cryptomator.domain.usecases.ProgressAware;
 import org.cryptomator.generator.Parameter;
 import org.cryptomator.generator.UseCase;
+import org.cryptomator.util.ExceptionUtil;
 
 import java.io.Closeable;
 import java.io.File;
@@ -20,6 +24,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+
+import timber.log.Timber;
 
 import static java.io.File.createTempFile;
 
@@ -55,7 +61,7 @@ class UploadFiles {
 		cancelled = true;
 	}
 
-	public List<CloudFile> execute(ProgressAware<UploadState> progressAware) throws BackendException {
+	public UploadResult execute(ProgressAware<UploadState> progressAware) throws BackendException {
 		cancelled = false;
 		try {
 			return upload(progressAware);
@@ -68,12 +74,61 @@ class UploadFiles {
 		}
 	}
 
-	private List<CloudFile> upload(ProgressAware<UploadState> progressAware) throws BackendException {
-		List<CloudFile> uploadedFiles = new ArrayList<>();
-		for (UploadFile file : files) {
-			uploadedFiles.add(upload(file, progressAware));
+	private UploadResult upload(ProgressAware<UploadState> progressAware) throws BackendException {
+		List<CloudFile> uploaded = new ArrayList<>();
+		List<FailedUpload> failed = new ArrayList<>();
+		FailedUpload failureOfPreviousFile = null;
+		for (int i = 0; i < files.size(); i++) {
+			UploadFile file = files.get(i);
+			try {
+				uploaded.add(upload(file, progressAware));
+				failureOfPreviousFile = null;
+			} catch (Exception e) {
+				if (files.size() == 1 || cancelled || endsUpload(e)) {
+					throw rethrowable(e);
+				}
+				Timber.tag("UploadFiles").w(e, "A file of %d wasn't uploaded", files.size());
+				UploadFailure failure = UploadFailure.of(e);
+				if (failure.getKind().stopsUpload()) {
+					if (lostWithTheNetwork(failureOfPreviousFile, failure)) {
+						failed.remove(failureOfPreviousFile);
+						failed.add(new FailedUpload(failureOfPreviousFile.getFileName(), failure));
+					}
+					for (UploadFile notUploaded : files.subList(i, files.size())) {
+						failed.add(new FailedUpload(notUploaded.getFileName(), failure));
+					}
+					break;
+				}
+				failureOfPreviousFile = new FailedUpload(file.getFileName(), failure);
+				failed.add(failureOfPreviousFile);
+			}
 		}
-		return uploadedFiles;
+		return new UploadResult(uploaded, failed);
+	}
+
+	private static boolean lostWithTheNetwork(FailedUpload failureOfPreviousFile, UploadFailure failure) {
+		return failure.getKind() == UploadFailure.Kind.NO_NETWORK //
+				&& failureOfPreviousFile != null //
+				&& failureOfPreviousFile.getFailure().getKind() == UploadFailure.Kind.CONNECTION_BROKE;
+	}
+
+	private boolean endsUpload(Exception e) {
+		return ExceptionUtil.contains(e, CancellationException.class) //
+				|| ExceptionUtil.contains(e, MissingCryptorException.class) //
+				|| lostSignIn(e);
+	}
+
+	// a server that isn't found is reported as a failed sign-in as well, but says nothing about the sign-in
+	private boolean lostSignIn(Exception e) {
+		return ExceptionUtil.contains(e, AuthenticationException.class) //
+				&& !ExceptionUtil.contains(e, WebDavServerNotFoundException.class);
+	}
+
+	private RuntimeException rethrowable(Exception e) throws BackendException {
+		if (e instanceof BackendException) {
+			throw (BackendException) e;
+		}
+		return e instanceof RuntimeException ? (RuntimeException) e : new FatalBackendException(e);
 	}
 
 	private CloudFile upload(UploadFile uploadFile, ProgressAware<UploadState> progressAware) throws BackendException {
@@ -100,15 +155,24 @@ class UploadFiles {
 
 	private File copyDataToFile(DataSource dataSource) {
 		File dir = context.getCacheDir();
+		File target;
 		try {
-			File target = createTempFile("upload", "tmp", dir);
+			target = createTempFile("upload", "tmp", dir);
+		} catch (IOException e) {
+			throw new FatalBackendException(e);
+		}
+		try {
 			InputStream in = CancelAwareDataSource.wrap(dataSource, cancelledFlag).open(context);
 			OutputStream out = new FileOutputStream(target);
 			copy(in, out);
 			dataSource.modifiedDate(context).ifPresent(value -> target.setLastModified(value.getTime()));
 			return target;
 		} catch (IOException e) {
+			target.delete();
 			throw new FatalBackendException(e);
+		} catch (RuntimeException e) {
+			target.delete();
+			throw e;
 		}
 	}
 

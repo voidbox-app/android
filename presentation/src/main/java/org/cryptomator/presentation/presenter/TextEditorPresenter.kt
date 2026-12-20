@@ -1,11 +1,11 @@
 package org.cryptomator.presentation.presenter
 
 import android.net.Uri
-import org.cryptomator.domain.CloudFile
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.ParentFolderIsNullException
 import org.cryptomator.domain.usecases.cloud.UploadFile
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.generator.InstanceState
 import org.cryptomator.presentation.R
@@ -89,7 +89,7 @@ class TextEditorPresenter @Inject constructor( //
 							.thatIsReplacing(true) //
 							.build() //
 					)
-				).run(object : DefaultProgressAwareResultHandler<List<CloudFile?>, UploadState>() {
+				).run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
 					override fun onFinished() {
 						// the upload has read the file by now, also when saving failed
 						fileCacheUtils.deleteTmpFile(saveFile)

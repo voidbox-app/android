@@ -116,6 +116,7 @@ class CryptomatorApp : Application(), HasComponent<ApplicationComponent> {
 					applicationComponent.cloudContentRepository(),  //
 					applicationComponent.fileUtil(),  //
 					applicationComponent.contentResolverUtil(),  //
+					applicationComponent.networkConnectionCheck(),  //
 					Companion.applicationContext
 				)
 			}

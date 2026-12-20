@@ -39,7 +39,7 @@ class BrowseFilesPresenterTest {
 			getCloudListUseCase, mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(),
 			mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(),
 			mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(),
-			mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock()
+			mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock()
 		)
 		presenter.view = view
 	}
