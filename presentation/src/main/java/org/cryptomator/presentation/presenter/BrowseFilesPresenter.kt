@@ -38,8 +38,10 @@ import org.cryptomator.domain.usecases.cloud.MoveFoldersUseCase
 import org.cryptomator.domain.usecases.cloud.Progress
 import org.cryptomator.domain.usecases.cloud.RenameFileUseCase
 import org.cryptomator.domain.usecases.cloud.RenameFolderUseCase
+import org.cryptomator.domain.usecases.cloud.UploadFailure
 import org.cryptomator.domain.usecases.cloud.UploadFile
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.domain.usecases.vault.AssertUnlockedUseCase
 import org.cryptomator.generator.Callback
@@ -64,6 +66,7 @@ import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper
 import org.cryptomator.presentation.model.mappers.CloudNodeModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressStateModelMapper
+import org.cryptomator.presentation.model.mappers.UploadResultModelMapper
 import org.cryptomator.presentation.service.OpenWritableFileNotification
 import org.cryptomator.presentation.ui.activity.view.BrowseFilesView
 import org.cryptomator.presentation.ui.dialog.ExportCloudFilesDialog
@@ -146,6 +149,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	private val mimeTypes: MimeTypes,  //
 	private val progressStateModelMapper: ProgressStateModelMapper,  //
 	private val progressModelMapper: ProgressModelMapper,  //
+	private val uploadResultModelMapper: UploadResultModelMapper,  //
 	private val shareFileHelper: ShareFileHelper,  //
 	private val downloadFileUtil: DownloadFileUtil,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
@@ -497,17 +501,25 @@ class BrowseFilesPresenter @Inject constructor( //
 			uploadFilesUseCase //
 				.withParent(it.toCloudNode())
 				.andFiles(files) //
-				.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, UploadState>() {
+				.run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
 					override fun onProgress(progress: Progress<UploadState>) {
+						if (progress.isOverallComplete) {
+							// comes right before the result, which decides whether the dialog closes or shows the failed files
+							return
+						}
 						view?.showProgress(progressModelMapper.toModel(progress))
 						if (progress.isCompleteAndHasState && progress.state().isUpload) {
 							onUploadFileCompleted(progress.state().file().name)
 						}
 					}
 
-					override fun onSuccess(files: List<CloudFile>) {
-						files.forEach { file -> addOrUpdateCloudNodeInView(cloudFileModelMapper.toModel(file)) }
-						onFileUploadCompleted()
+					override fun onSuccess(result: UploadResult) {
+						result.uploaded.forEach { file -> addOrUpdateCloudNodeInView(cloudFileModelMapper.toModel(file)) }
+						if (result.failed.isEmpty()) {
+							onFileUploadCompleted()
+						} else {
+							onSomeFilesNotUploaded(result)
+						}
 					}
 
 					override fun onError(e: Throwable) {
@@ -525,6 +537,38 @@ class BrowseFilesPresenter @Inject constructor( //
 
 	private fun onUploadFileCompleted(name: String) {
 		filesForUpload.remove(name)
+	}
+
+	/**
+	 * The files that already exist in the cloud go to the replace dialog, and only they are left to upload. The other
+	 * failed files are shown as the result first; the replace dialog follows once the user has closed it.
+	 */
+	private fun onSomeFilesNotUploaded(result: UploadResult) {
+		val (alreadyExisting, others) = result.failed.partition { it.failure.kind == UploadFailure.Kind.ALREADY_EXISTS }
+		// only the files the replace dialog asks about are left to upload
+		val namesOfExisting = alreadyExisting.map { it.fileName }.filter { filesForUpload.containsKey(it) }
+		filesForUpload.keys.retainAll(namesOfExisting.toSet())
+		// what was asked about before this upload has been answered
+		existingFilesForUpload.clear()
+		namesOfExisting.forEach { addToExistingFiles(it) }
+		if (others.isEmpty()) {
+			onFileUploadError()
+			askToReplaceExistingFiles()
+		} else {
+			view?.showUploadResult(uploadResultModelMapper.toModel(result.uploaded.size, result.uploaded.size + result.failed.size, others))
+		}
+	}
+
+	fun onUploadResultClosed() {
+		askToReplaceExistingFiles()
+	}
+
+	private fun askToReplaceExistingFiles() {
+		if (::existingFilesForUpload.isInitialized && existingFilesForUpload.isNotEmpty() && uploadLocation != null) {
+			view?.showReplaceDialog(ArrayList(existingFilesForUpload.keys), filesForUpload.size)
+		} else {
+			uploadLocation = null
+		}
 	}
 
 	private fun onCloudNodeAlreadyExists(fileNameAlreadyExists: String) {
@@ -883,13 +927,13 @@ class BrowseFilesPresenter @Inject constructor( //
 					uploadFilesUseCase //
 						.withParent(openedCloudFilesParent.toCloudNode()) //
 						.andFiles(listOf(createUploadFile(openedCloudFile.name, uriToOpenedFile, true))) //
-						.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, UploadState>() {
+						.run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
 							override fun onProgress(progress: Progress<UploadState>) {
 								view?.showProgress(progressModelMapper.toModel(progress))
 							}
 
-							override fun onSuccess(files: List<CloudFile>) {
-								files.forEach { file ->
+							override fun onSuccess(result: UploadResult) {
+								result.uploaded.forEach { file ->
 									addOrUpdateCloudNodeInView(cloudFileModelMapper.toModel(file))
 								}
 								deleteFileIfMicrosoftWorkaround(openFileType, uriToOpenedFile)
@@ -1474,9 +1518,9 @@ class BrowseFilesPresenter @Inject constructor( //
 		uploadFilesUseCase //
 			.withParent(parent.toCloudNode()) //
 			.andFiles(listOf(createUploadFile(fileName, tmpFileUri, false))) //
-			.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, UploadState>() {
-				override fun onSuccess(cloudFile: List<CloudFile>) {
-					val cloudFileModel = cloudFileModelMapper.toModel(cloudFile[0])
+			.run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
+				override fun onSuccess(result: UploadResult) {
+					val cloudFileModel = cloudFileModelMapper.toModel(result.uploaded[0])
 					addOrUpdateCloudNodeInView(cloudFileModel)
 					onOpenWithTextFileClicked(cloudFileModel, newlyCreated = true, internalEditor = true)
 					view?.closeDialog()

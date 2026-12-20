@@ -6,6 +6,7 @@ import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.model.UploadResultModel
 import org.cryptomator.presentation.util.ThumbnailSize
 
 interface BrowseFilesView : View {
@@ -25,6 +26,7 @@ interface BrowseFilesView : View {
 	fun showFileTypeNotSupportedDialog(file: CloudFileModel)
 	fun showReplaceDialog(existingFiles: List<String>, size: Int)
 	fun showUploadDialog(uploadingFiles: Int)
+	fun showUploadResult(result: UploadResultModel)
 	fun renderedCloudNodes(): List<CloudNodeModel<*>>
 	fun hasExcludedFolder(): Boolean
 	fun navigateTo(folder: CloudFolderModel)

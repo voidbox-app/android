@@ -14,6 +14,7 @@ import org.cryptomator.domain.usecases.cloud.GetRootFolderUseCase
 import org.cryptomator.domain.usecases.cloud.Progress
 import org.cryptomator.domain.usecases.cloud.UploadFile
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.domain.usecases.vault.GetVaultListUseCase
 import org.cryptomator.generator.Callback
@@ -30,6 +31,7 @@ import org.cryptomator.presentation.model.SharedFileModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressModelMapper
+import org.cryptomator.presentation.model.mappers.UploadResultModelMapper
 import org.cryptomator.presentation.ui.activity.view.SharedFilesView
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileNameValidator.Companion.isInvalidName
@@ -51,6 +53,7 @@ class SharedFilesPresenter @Inject constructor( //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val progressModelMapper: ProgressModelMapper,  //
+	private val uploadResultModelMapper: UploadResultModelMapper,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<SharedFilesView>(exceptionMappings) {
 
@@ -220,21 +223,40 @@ class SharedFilesPresenter @Inject constructor( //
 		uploadFilesUseCase //
 			.withParent(folder) //
 			.andFiles(files) //
-			.run(object : DefaultProgressAwareResultHandler<List<CloudFile>, UploadState>() {
+			.run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
+				private var result: UploadResult? = null
+
 				override fun onProgress(progress: Progress<UploadState>) {
+					if (progress.isOverallComplete) {
+						// comes right before the result, which decides whether the dialog closes or shows the failed files
+						return
+					}
 					view?.showProgress(progressModelMapper.toModel(progress))
 				}
 
+				override fun onSuccess(result: UploadResult) {
+					this.result = result
+				}
+
 				override fun onFinished() {
-					onFileUploadCompleted()
+					onFileUploadCompleted(result)
 				}
 			})
 	}
 
-	private fun onFileUploadCompleted() {
+	private fun onFileUploadCompleted(result: UploadResult?) {
 		deleteTmpFileIfPresent()
+		if (result != null && result.failed.isNotEmpty()) {
+			// the screen is closed once the user has seen the result
+			view?.showUploadResult(uploadResultModelMapper.toModel(result.uploaded.size, result.uploaded.size + result.failed.size, result.failed))
+			return
+		}
 		view?.showProgress(ProgressModel.COMPLETED)
 		view?.showMessage(context().getString(R.string.screen_share_files_msg_success))
+		view?.finish()
+	}
+
+	fun onUploadResultClosed() {
 		view?.finish()
 	}
 

@@ -9,6 +9,24 @@
 	<string name="error_no_network_connection">Нет подключения к сети</string>
 	<string name="error_invalid_passphrase">Неверный пароль</string>
 	<string name="error_file_or_folder_exists">Файл или папка уже существует.</string>
+	<string name="error_reason_file_too_large">Файл слишком большой для сервера.</string>
+	<string name="error_reason_no_space_on_server">На сервере нет свободного места.</string>
+	<string name="error_reason_server_timeout">Сервер не ответил вовремя.</string>
+	<string name="error_reason_server_refused">Сервер отклонил запрос: %1$d, %2$s.</string>
+	<string name="error_reason_server_refused_unknown_status">Сервер отклонил запрос: %1$d.</string>
+	<string name="http_status_400">неверный запрос</string>
+	<string name="http_status_403">доступ запрещён</string>
+	<string name="http_status_404">не найдено</string>
+	<string name="http_status_405">метод не разрешён</string>
+	<string name="http_status_409">конфликт</string>
+	<string name="http_status_412">условие не выполнено</string>
+	<string name="http_status_423">заблокировано</string>
+	<string name="http_status_429">слишком много запросов</string>
+	<string name="http_status_500">внутренняя ошибка сервера</string>
+	<string name="http_status_501">не поддерживается</string>
+	<string name="http_status_502">ошибка шлюза</string>
+	<string name="http_status_503">сервис недоступен</string>
+	<string name="http_status_504">шлюз не ответил вовремя</string>
 	<string name="error_vault_version_not_supported">Версия хранилища %1$s не поддерживается. Это хранилище было создано либо в устаревшей, либо в более новой версии Voidbox.</string>
 	<string name="error_vault_config_file_missing_due_to_format_999">Файл %1$s отсутствует в папке хранилища. Убедитесь, что этот файл существует в папке хранилища в облаке.</string>
 	<string name="error_vault_already_exists">Хранилище уже существует.</string>
@@ -273,6 +291,19 @@
 	<string name="dialog_delete_vault_hint">Это действие только уберёт хранилище из списка, но не удалит его физически.</string>
 	<string name="dialog_upload_file_title">Отправка&#8230;</string>
 	<string name="dialog_upload_file_remaining">Файл %1$d из %2$d</string>
+	<plurals name="dialog_upload_result_title">
+		<item quantity="one">%1$d файл не отправлен</item>
+		<item quantity="few">%1$d файла не отправлены</item>
+		<item quantity="many">%1$d файлов не отправлено</item>
+		<item quantity="other">%1$d файлов не отправлено</item>
+	</plurals>
+	<plurals name="dialog_upload_result_summary">
+		<item quantity="one">Отправлено %1$d из %2$d файла.</item>
+		<item quantity="few">Отправлено %1$d из %2$d файлов.</item>
+		<item quantity="many">Отправлено %1$d из %2$d файлов.</item>
+		<item quantity="other">Отправлено %1$d из %2$d файлов.</item>
+	</plurals>
+	<string name="dialog_upload_result_show_more">Показать ещё %1$d</string>
 	<string name="dialog_export_file_title">Экспорт (%1$d/%2$d)</string>
 	<string name="dialog_progress_please_wait">Подождите&#8230;</string>
 	<string name="dialog_progress_creating_folder">Создание папки&#8230;</string>

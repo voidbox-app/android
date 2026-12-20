@@ -14,6 +14,7 @@ import org.cryptomator.domain.exception.NoSuchBucketException
 import org.cryptomator.domain.exception.NoSuchCloudFileException
 import org.cryptomator.domain.exception.ParentFolderIsNullException
 import org.cryptomator.domain.exception.RandomAccessNotSupportedException
+import org.cryptomator.domain.exception.ServerRefusedException
 import org.cryptomator.domain.exception.authentication.WrongCredentialsException
 import org.cryptomator.domain.repository.RandomAccessContent
 import org.cryptomator.domain.usecases.ProgressAware
@@ -25,6 +26,7 @@ import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.net.HttpURLConnection
 import java.util.Date
 import java.util.LinkedList
 import io.minio.BucketExistsArgs
@@ -38,6 +40,7 @@ import io.minio.RemoveObjectsArgs
 import io.minio.SourceObject
 import io.minio.StatObjectArgs
 import io.minio.errors.ErrorResponseException
+import io.minio.errors.ServerException
 import io.minio.messages.DeleteRequest
 import timber.log.Timber
 
@@ -257,7 +260,9 @@ internal class S3Impl(private val cloud: S3Cloud, private val client: MinioClien
 
 					return S3CloudNodeFactory.file(file.parent, file.name, size, lastModified)
 				} catch (e: ErrorResponseException) {
-					throw handleApiError(e, file.path)
+					throw handleUploadError(e, file.path)
+				} catch (e: ServerException) {
+					throw ServerRefusedException(e.statusCode(), e)
 				}
 			}
 		} ?: throw FatalBackendException("InputStream shouldn't bee null")
@@ -381,6 +386,16 @@ internal class S3Impl(private val cloud: S3Cloud, private val client: MinioClien
 				FatalBackendException(e)
 			}
 		}
+	}
+
+	private fun handleUploadError(e: ErrorResponseException, name: String): Exception {
+		val error = handleApiError(e, name)
+		if (error !is FatalBackendException) {
+			return error
+		}
+		// S3 refuses a file that is too large with the status of a bad request
+		val status = if (e.errorResponse().code() == S3CloudApiErrorCodes.ENTITY_TOO_LARGE.value) HttpURLConnection.HTTP_ENTITY_TOO_LARGE else e.response()?.code
+		return status?.let { ServerRefusedException(it, e) } ?: error
 	}
 
 	fun logout() {

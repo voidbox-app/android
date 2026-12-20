@@ -12,6 +12,7 @@ import org.cryptomator.presentation.databinding.ActivityLayoutBinding
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.ProgressModel.Companion.COMPLETED
 import org.cryptomator.presentation.model.SharedFileModel
+import org.cryptomator.presentation.model.UploadResultModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.presenter.SharedFilesPresenter
 import org.cryptomator.presentation.ui.activity.view.SharedFilesView
@@ -154,6 +155,10 @@ class SharedFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		showDialog(UploadCloudFileDialog.newInstance(uploadingFiles))
 	}
 
+	override fun showUploadResult(result: UploadResultModel) {
+		UploadCloudFileDialog.showResultIn(this, result)
+	}
+
 	override fun onReplacePositiveClicked() {
 		presenter.onReplaceExistingFilesPressed()
 	}
@@ -185,5 +190,9 @@ class SharedFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 
 	override fun onUploadCanceled() {
 		presenter.onUploadCanceled()
+	}
+
+	override fun onUploadResultClosed() {
+		presenter.onUploadResultClosed()
 	}
 }

@@ -12,6 +12,7 @@ import android.system.OsConstants;
 
 import androidx.annotation.Nullable;
 
+import org.cryptomator.data.util.NetworkConnectionCheck;
 import org.cryptomator.domain.Cloud;
 import org.cryptomator.domain.CloudFile;
 import org.cryptomator.domain.CloudFolder;
@@ -58,6 +59,7 @@ public class AutoUploadService extends Service {
 	private CloudContentRepository cloudContentRepository;
 	private ContentResolverUtil contentResolverUtil;
 	private FileUtil fileUtil;
+	private NetworkConnectionCheck networkConnectionCheck;
 	private List<UploadFile> uploadFiles;
 	private CloudFolder parent;
 	private Context context;
@@ -174,6 +176,11 @@ public class AutoUploadService extends Service {
 		Set<String> uploadedCloudFileNames = new HashSet<>();
 
 		for (UploadFile file : uploadFiles) {
+			if (wifiRequiredButGone()) {
+				// the setting is asked for before the upload starts only; the files left wait for the next start
+				Timber.tag("AutoUploadService").i("Wi-Fi is gone, stopping the upload");
+				break;
+			}
 			try {
 				CloudFile uploadedFile = upload(file, progressAware);
 				notification.updateFinishedFile();
@@ -195,6 +202,10 @@ public class AutoUploadService extends Service {
 
 		fileUtil.removeImagesFromAutoUploads(uploadedCloudFileNames);
 		notification.showUploadFinished(uploadedCloudFileNames.size());
+	}
+
+	private boolean wifiRequiredButGone() {
+		return new SharedPreferencesHandler(context).autoPhotoUploadOnlyUsingWifi() && !networkConnectionCheck.checkWifiOnAndConnected();
 	}
 
 	private CloudFile upload(UploadFile uploadFile, ProgressAware<UploadState> progressAware) throws BackendException {
@@ -277,7 +288,8 @@ public class AutoUploadService extends Service {
 		Binder() {
 		}
 
-		public void init(CloudContentRepository myCloudContentRepository, FileUtil myFileUtil, ContentResolverUtil myContentResolverUtil, Context myContext) {
+		public void init(CloudContentRepository myCloudContentRepository, FileUtil myFileUtil, ContentResolverUtil myContentResolverUtil, NetworkConnectionCheck myNetworkConnectionCheck, Context myContext) {
+			networkConnectionCheck = myNetworkConnectionCheck;
 			cloudContentRepository = myCloudContentRepository;
 			fileUtil = myFileUtil;
 			contentResolverUtil = myContentResolverUtil;

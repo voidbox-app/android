@@ -11,6 +11,7 @@ import org.cryptomator.domain.exception.ForbiddenException
 import org.cryptomator.domain.exception.NotFoundException
 import org.cryptomator.domain.exception.ParentFolderDoesNotExistException
 import org.cryptomator.domain.exception.RandomAccessNotSupportedException
+import org.cryptomator.domain.exception.ServerRefusedException
 import org.cryptomator.domain.exception.TypeMismatchException
 import org.cryptomator.domain.exception.UnauthorizedException
 import org.xmlpull.v1.XmlPullParserException
@@ -214,7 +215,7 @@ internal class WebDavClient(private val httpClient: WebDavCompatibleHttpClient) 
 						HttpURLConnection.HTTP_FORBIDDEN -> throw ForbiddenException()
 						HttpURLConnection.HTTP_BAD_METHOD -> throw TypeMismatchException()
 						HttpURLConnection.HTTP_CONFLICT, HttpURLConnection.HTTP_NOT_FOUND -> throw ParentFolderDoesNotExistException()
-						else -> throw FatalBackendException("Response code isn't between 200 and 300: " + response.code)
+						else -> throw ServerRefusedException(response.code)
 					}
 				}
 			}
