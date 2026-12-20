@@ -265,11 +265,7 @@
 	<string name="dialog_no_screen_lock_checkbox">Weka kufuli skrini</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Hakuna uhalalishaji wa msingi uliosanidiwa katika mfumo</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Jiandikishe angalau kidole kimoja / uso ili kutumia huduma hii.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Katika hali hii, data nyeti inaweza kuandikwa kwa faili ya kumbukumbu kwenye kifaa chako (kwa mfano, majina ya faili na njia). Nywila, vidakuzi, n.k. zimetengwa wazi.\n\nKukumbuka ili kuzima hali ya utatuzi haraka iwezekanavyo.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Makini</string>
-	<string name="dialog_debug_mode_positive_button">Wezesha</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Makini</string>
-	<string name="dialog_disable_app_obscured_positive_button">Lemaza</string>
 	<string name="dialog_app_is_obscured_info_title">Programu imefichwa</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Funga</string>
 	<string name="dialog_vaults_removed_during_migration_title">Tafadhali ongeza tena kuba kwa %1s wingu</string>

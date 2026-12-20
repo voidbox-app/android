@@ -31,7 +31,7 @@ import timber.log.Timber
 /** In-app video and audio player over a streamed source or the decrypted copy. */
 // seek increments and controller visibility are still marked unstable in Media3 1.4
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-@Activity
+@Activity(debugModeStrip = false)
 class MediaPreviewActivity : BaseActivity<ActivityMediaPreviewBinding>(ActivityMediaPreviewBinding::inflate), MediaPreviewView {
 
 	@Inject

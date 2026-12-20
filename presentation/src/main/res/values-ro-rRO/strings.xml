@@ -267,13 +267,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Setați blocarea ecranului</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Nicio autentificare de bază configurată în sistem</string>
 	<string name="dialog_no_biometric_auth_set_up_message">E nevoie de cel puțin un deget sau o față pentru a utiliza acest serviciu.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">În acest mod, datele sensibile pot fi scrise într-un fișier jurnal de pe dispozitivul dumneavoastră (de exemplu, nume de fișiere și căi de fișiere). Parolele, cookie-urile etc. sunt excluse în mod explicit.\n\nNu uitați să dezactivați modul de depanare cât mai curând posibil.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Atenție</string>
-	<string name="dialog_debug_mode_positive_button">Activează</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Din cauza unei erori în aplicațiile Microsoft, fișierul care urmează să fie editat trebuie să fie partajat cu aceste aplicații într-un folder media public de pe dispozitivul dvs. După ce Voidbox este repornit, fişierul accesibil publicului este şters din nou, dar Voidbox nu poate influenţa ceea ce s-a întâmplat cu acest fişier între timp. Asigurați-vă că sunteți conștient de acest comportament atunci când activați această opțiune. Acest comportament se aplica doar tipurilor de fișiere Microsoft.\n\nVoidbox va reporni după activare.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Aceasta setare este o caracteristica de securitate si previne alte aplicatii sa pacaleasca utilizatorii sa faca lucruri pe care nu ar trebui sa le faca. \n\nPrin dezactivare, confirmati ca sunteti  constient de aceste riscuri.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Atenție</string>
-	<string name="dialog_disable_app_obscured_positive_button">Dezactivează</string>
 	<string name="dialog_app_is_obscured_info_title">Aplicația este ascunsă</string>
 	<string name="dialog_app_is_obscured_info_hint">O altă aplicație afișează ceva deasupra Voidbox (de exemplu, un filtru de lumină albastră sau o aplicație pentru modul de noapte). Din motive de siguranța, Voidbox este dezactivat.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Închide</string>

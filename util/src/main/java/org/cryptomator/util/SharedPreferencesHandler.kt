@@ -57,31 +57,20 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		listener.accept(debugMode())
 	}
 
-	fun debugMode(): Boolean {
-		return defaultSharedPreferences.getValue(DEBUG_MODE, false)
+	fun removeDebugModeChangedListener(listener: Consumer<Boolean>) {
+		debugModeChangedListeners.remove(listener)
 	}
 
-	fun setDebugMode(enabled: Boolean) {
-		defaultSharedPreferences //
-			.setValue(DEBUG_MODE, enabled)
+	fun debugMode(): Boolean {
+		return defaultSharedPreferences.getValue(DEBUG_MODE, false)
 	}
 
 	fun disableAppWhenObscured(): Boolean {
 		return defaultSharedPreferences.getValue(DISABLE_APP_WHEN_OBSCURED, true)
 	}
 
-	fun setDisableAppWhenObscured(enabled: Boolean) {
-		defaultSharedPreferences //
-			.setValue(DISABLE_APP_WHEN_OBSCURED, enabled)
-	}
-
 	fun secureScreen(): Boolean {
 		return defaultSharedPreferences.getValue(SECURE_SCREEN, true)
-	}
-
-	fun setSecureScreen(enabled: Boolean) {
-		defaultSharedPreferences //
-			.setValue(SECURE_SCREEN, enabled)
 	}
 
 	fun lockOnScreenOff(): Boolean {

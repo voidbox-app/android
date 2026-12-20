@@ -16,7 +16,7 @@ import javax.inject.Inject
 import timber.log.Timber
 
 /** In-app PDF viewer on the platform renderer: pages swipe horizontally and zoom like photos. */
-@Activity
+@Activity(debugModeStrip = false)
 class PdfPreviewActivity : BaseActivity<ActivityPdfPreviewBinding>(ActivityPdfPreviewBinding::inflate), PdfPreviewView {
 
 	@Inject

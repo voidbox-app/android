@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">设置屏幕锁定</string>
 	<string name="dialog_no_biometric_auth_set_up_title">系统中未设置基本身份验证</string>
 	<string name="dialog_no_biometric_auth_set_up_message">注册至少一个指纹/面部以使用此服务</string>
-	<string name="dialog_debug_mode_disclaimer_hint">在此模式下，敏感数据可能会写入您设备上的日志文件 (例如文件名和路径)。密码、cookies等除外。\n\n请记得要尽快关闭调试模式。</string>
 	<string name="dialog_debug_mode_disclaimer_title">请注意</string>
-	<string name="dialog_debug_mode_positive_button">启用</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">由于 Microsoft 应用中的 bug，要将文件共享到公共文件夹中才能对其进行编辑。一旦 Voidbox 继续运行，可公开访问的相应文件将再次被删除，但 Voidbox 无法影响此文件在此期间发生的情况。请确保您在激活此选项时了解此行为。该问题仅适用于 Microsoft 文件类型\n\nVoidbox 将在激活选项后重新启动</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">此设置是一项安全功能，可防止其他应用程序诱骗用户进行他们不希望进行的操作。\n\n禁用此设置，即表示您确认已了解风险。</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">请注意</string>
-	<string name="dialog_disable_app_obscured_positive_button">关闭</string>
 	<string name="dialog_app_is_obscured_info_title">应用被遮盖</string>
 	<string name="dialog_app_is_obscured_info_hint">另一个应用正在 Voidbox 上显示某些内容(例如蓝光滤镜或夜间模式应用)。出于安全原因，Voidbox 已停用。</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">关闭</string>

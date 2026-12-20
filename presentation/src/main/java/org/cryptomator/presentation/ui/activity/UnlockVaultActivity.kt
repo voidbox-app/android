@@ -18,7 +18,7 @@ import org.cryptomator.presentation.ui.fragment.UnlockVaultFragment
 import org.cryptomator.presentation.util.BiometricAuthentication
 import javax.inject.Inject
 
-@Activity
+@Activity(debugModeStrip = false)
 class UnlockVaultActivity : BaseActivity<ActivityUnlockVaultBinding>(ActivityUnlockVaultBinding::inflate), //
 	UnlockVaultView, //
 	EnterPasswordDialog.Callback, //

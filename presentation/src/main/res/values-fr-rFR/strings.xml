@@ -273,13 +273,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Régler le verrouillage de l\'écran</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Aucune authentification de base n\'est configurée dans le système</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Inscrivez au moins un doigt/visage pour utiliser ce service.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Dans ce mode, les données sensibles peuvent être écrites dans un fichier journal sur votre appareil (par exemple, les noms de fichiers et les chemins d\'accès). Les mots de passe, cookies, etc. sont explicitement exclus.\n\nN\'oubliez pas de désactiver le mode de débogage dès que possible.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Avertissement</string>
-	<string name="dialog_debug_mode_positive_button">Activer</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">En raison d\'un bug dans les appli Microsoft, le fichier à modifier doit être partagé avec ces appli dans un dossier média public sur votre appareil. Après le rechargement de Voidbox, le fichier accessible au public est à nouveau supprimé, mais Voidbox ne peut pas contrôler ce qui est arrivé à ce fichier entre-temps. Assurez-vous d\'être au courant de ce comportement lors de l\'activation de cette option. Cela ne s\'appliquera qu\'aux types de fichiers Microsoft.\n\nVoidbox redémarrera après l\'activation.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Ce paramètre est une fonction de sécurité qui empêche les autres applications de manipuler les utilisateurs et de les inciter à faire des choses qu\'ils ne souhaitent pas faire.\n\n En le désactivant, vous confirmez que vous êtes conscient des risques.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Avertissement</string>
-	<string name="dialog_disable_app_obscured_positive_button">Désactiver</string>
 	<string name="dialog_app_is_obscured_info_title">\'application est masquée</string>
 	<string name="dialog_app_is_obscured_info_hint">Une autre application affiche quelque chose par-dessus Voidbox (par exemple, un filtre de lumière bleue ou une application de mode nocturne). Pour des raisons de sécurité, Voidbox est désactivé.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Fermer</string>

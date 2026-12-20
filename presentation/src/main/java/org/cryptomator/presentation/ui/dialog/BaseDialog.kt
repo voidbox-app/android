@@ -35,6 +35,10 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 	protected abstract fun setupDialog(builder: AlertDialog.Builder): android.app.Dialog
 	protected abstract fun setupView()
 
+	/** A theme overlay for this dialog; 0 keeps the app's dialog theme. */
+	protected open val themeOverlay: Int
+		get() = 0
+
 	fun show(fragmentManager: FragmentManager) {
 		show(fragmentManager, javaClass.simpleName)
 	}
@@ -65,7 +69,7 @@ abstract class BaseDialog<Callback, VB : ViewBinding>(val bindingFactory: (Layou
 		val inflater = LayoutInflater.from(context)
 		binding = bindingFactory(inflater, null, false)
 
-		val builder = MaterialAlertDialogBuilder(requireActivity())
+		val builder = MaterialAlertDialogBuilder(requireActivity(), themeOverlay)
 		builder.setView(binding.root)
 		setupDialog(builder)
 

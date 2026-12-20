@@ -267,13 +267,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Itakda ang lock ng screen</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Walang naka-set up na basic authentication sa system</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Mag-enroll ng kahit isang daliri/mukha para gamitin ang serbisyong ito.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Sa mode na ito, maaaring isulat ang sensitibong data sa isang log file sa iyong device (hal., mga filename at path). Ang mga password, cookies, atbp. ay tahasang hindi kasama.\n\nTandaang i-disable ang debug mode sa lalong madaling panahon.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Atensyon</string>
-	<string name="dialog_debug_mode_positive_button">I-enable</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Dahil sa isang bug sa mga Microsoft app, ang file na ie-edit ay dapat na ibahagi sa mga app na ito sa isang pampublikong media folder sa iyong device. Pagkatapos maipagpatuloy ang Voidbox, ang file na naa-access ng publiko ay tatanggalin muli, ngunit hindi maimpluwensyahan ng Voidbox kung ano ang nangyari sa file na ito pansamantala. Tiyaking alam mo ang gawi na ito kapag ina-activate ang opsyong ito. Malalapat lang ito sa mga uri ng file ng Microsoft.\n\nMagre-restart ang Voidbox pagkatapos ma-activate.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Ang setting na ito ay isang feature na panseguridad at pinipigilan ang iba pang app na linlangin ang mga user sa paggawa ng mga bagay na hindi nila gustong gawin.\n\nSa pamamagitan ng hindi pagpapagana, kinukumpirma mo na ikaw ay  alam sa mga panganib.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Atensyon</string>
-	<string name="dialog_disable_app_obscured_positive_button">Huwag paganahin</string>
 	<string name="dialog_app_is_obscured_info_title">Nakakubli ang app</string>
 	<string name="dialog_app_is_obscured_info_hint">Ang isa pang app ay nagpapakita ng isang bagay sa ibabaw ng Voidbox (hal., isang asul na light filter o night mode app). Para sa mga kadahilanang pangseguridad, naka-disable ang Voidbox.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Isara</string>

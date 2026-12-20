@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Establecer bloqueo de pantalla</string>
 	<string name="dialog_no_biometric_auth_set_up_title">No hay autenticación básica configurada en el sistema</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Registre al menos un dedo/rostro para usar este servicio.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">En este modo, los datos sensibles pueden ser escritos en un archivo de registro de su dispositivo (por ejemplo, nombres de archivos y rutas). Las contraseñas, las cookies, etc., se excluyen explícitamente.\n\nRecuerde desactivar el modo de depuración tan pronto como sea posible.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Aviso</string>
-	<string name="dialog_debug_mode_positive_button">Activar</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Debido a un error en las aplicaciones de Microsoft, el archivo que se va a editar debe compartirse con estas aplicaciones en una carpeta de medios públicos en su dispositivo. Una vez que se reanude Voidbox, el archivo de acceso público se elimina nuevamente, pero Voidbox no puede influir en lo que sucedió con este archivo mientras tanto. Asegúrese de conocer este comportamiento al activar esta opción. Esto solo se aplicará a los tipos de archivos de Microsoft.\n\nVoidbox se reiniciará después de la activación.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Esta opción es una función de seguridad y evita que otras aplicaciones engañen a los usuarios para que hagan cosas que no quieren hacer.\n\nAl desactivarla, confirma que es consciente de los riesgos.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Aviso</string>
-	<string name="dialog_disable_app_obscured_positive_button">Desactivar</string>
 	<string name="dialog_app_is_obscured_info_title">La aplicación está oscura</string>
 	<string name="dialog_app_is_obscured_info_hint">Otra aplicación está mostrando algo sobre Voidbox (por ejemplo, un filtro de luz azul o una aplicación en modo nocturno). Por razones de seguridad, Voidbox está desactivado.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Cerrar</string>

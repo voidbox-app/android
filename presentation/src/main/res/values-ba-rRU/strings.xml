@@ -267,12 +267,8 @@
 	<string name="dialog_no_screen_lock_checkbox">Экран биге ҡуйыу</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Системала нигеҙ аутентиклау ҡоролмаған</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Был хеҙмәттән файҙаланыу өсөн, кәм тигәндә, бер бармаҡ эҙен йәки йөҙҙө теркәгеҙ.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Был режимда нескә мәғлүмәттәрҙең (мәҫәлән, файл исемдәре, юлдар) йыһаздың журнал файлына яҙылыуы ихтимал. Серһүҙҙәр, cookie-файлдар һ.б. тура алып ташлана.\n\nЯйлау (debug) режимын тиҙ арала ябырға онотмағыҙ.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Иғтибар</string>
-	<string name="dialog_debug_mode_positive_button">Ғәмәлгә индер</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Microsoft ҡушымталарындағы хата арҡаһында, төҙәтеләсәк файл йыһазығыҙҙағы дөйөм медиа папкала был ҡушымталар араһында уртаҡлашылырға тейеш. Voidbox кире асылғандан һуң, уртаҡ файл яңынан юйыла, әммә Voidbox был файл менән ни булыуына йоғонто яһай алмай. Был параметрҙы активлаштырғанда был хәл тураһында белеүегеҙҙе тикшерегеҙ. Был Microsoft файл төрҙәренә генә ҡағыла.\n\nАктивлаштырғандан һуң Voidbox яңынан асыла.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Иғтибар</string>
-	<string name="dialog_disable_app_obscured_positive_button">Һүндер</string>
 	<string name="dialog_app_is_obscured_info_title">Ҡушымта йәшерелгән</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Яп</string>
 	<string name="dialog_vaults_removed_during_migration_title">%1s болото өсөн һаҡлағыстарҙы яңынан өҫтәү</string>

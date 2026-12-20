@@ -265,11 +265,7 @@
 	<string name="dialog_no_screen_lock_checkbox">Postaviti zaključavanje zaslona</string>
 	<string name="dialog_no_biometric_auth_set_up_title">U sustavu nije postavljena osnovna provjera autentikacije</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Prijavite barem jedan prst/lice za korištenje ove usluge.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">U ovom načinu, osjetljivi podaci mogu biti zapisani u log datoteku na Vašem uređaju (npr. datoteke i putanje). Lozinke, kolačići itd. su izričito isključeni.\n\nZapamtite da isključite način za otklanjanje pogrešaka čim prije je to moguće.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Pažnja</string>
-	<string name="dialog_debug_mode_positive_button">Omogući</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Pažnja</string>
-	<string name="dialog_disable_app_obscured_positive_button">Onemogući</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikacija je zaklonjena</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zatvori</string>
 	<string name="dialog_vaults_removed_during_migration_title">Ponovno dodajte trezore za %1s oblak</string>

@@ -267,12 +267,8 @@
 	<string name="dialog_no_screen_lock_checkbox">Đặt khoá màn hình</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Không có thiết lập xác thực cơ bản trong hệ thống</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Đăng ký ít nhất một vân tay/khuôn mặt để sử dụng dịch vụ này.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Ở chế độ này, dữ liệu nhạy cảm có thể được ghi vào tệp nhật ký trên thiết bị của bạn (ví dụ: tên tệp và đường dẫn). Mật khẩu, cookie, v.v. được loại trừ rõ ràng.\n\nHãy nhớ tắt chế độ gỡ lỗi càng sớm càng tốt.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Chú ý</string>
-	<string name="dialog_debug_mode_positive_button">Bật</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Do lỗi trong các ứng dụng của Microsoft, tệp cần chỉnh sửa phải được chia sẻ với các ứng dụng này trong thư mục phương tiện công cộng trên thiết bị của bạn. Sau khi Voidbox được tiếp tục, tệp có thể truy cập công khai sẽ bị xoá một lần nữa, nhưng Voidbox không thể tác động đến những gì đã xảy ra với tệp này trong lúc ấy. Đảm bảo rằng bạn biết hành vi này khi kích hoạt tuỳ chọn này. Điều này sẽ chỉ áp dụng cho các loại tệp của Microsoft.\n\nVoidbox sẽ khởi động lại sau khi kích hoạt.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Chú ý</string>
-	<string name="dialog_disable_app_obscured_positive_button">Tắt</string>
 	<string name="dialog_app_is_obscured_info_title">Ứng dụng bị che khuất</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Đóng</string>
 	<string name="dialog_vaults_removed_during_migration_title">Vui lòng thêm lại vault cho đám mây %1s</string>

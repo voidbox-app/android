@@ -182,9 +182,6 @@
 	<string name="dialog_no_biometric_auth_set_up_title">సిస్టమ్‌లో ప్రాథమిక ప్రమాణీకరణ సెటప్ చేయబడదు</string>
 	<string name="dialog_no_biometric_auth_set_up_message">ఈ సేవను ఉపయోగించడానికి కనీసం ఒక వేలు/ముఖాన్ని నమోదు చేయండి.</string>
 	<string name="dialog_debug_mode_disclaimer_title">శ్రద్ధ వహించండి</string>
-	<string name="dialog_debug_mode_positive_button">ప్రారంభించు</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">శ్రద్ధ వహించండి</string>
-	<string name="dialog_disable_app_obscured_positive_button">డిసేబుల్</string>
 	<string name="dialog_app_is_obscured_info_title">యాప్ అస్పష్టంగా ఉంది</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">దాన్ని మూసివేయండి</string>
 	<string name="dialog_vaults_removed_during_migration_title">దయచేసి %1s క్లౌడ్ కోసం వాల్ట్‌లను మళ్లీ జోడించండి</string>

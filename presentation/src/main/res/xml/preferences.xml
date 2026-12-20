@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:id="@+id/activity_root_view">
 
 	<PreferenceCategory
@@ -13,18 +14,6 @@
 		<androidx.preference.PreferenceScreen
 			android:key="biometricAuthentication"
 			android:title="@string/screen_settings_biometric_auth" />
-
-		<SwitchPreferenceCompat
-			android:defaultValue="true"
-			android:key="disableAppWhenObscured"
-			android:summary="@string/screen_settings_block_app_when_obscured_summary"
-			android:title="@string/screen_settings_block_app_when_obscured" />
-
-		<SwitchPreferenceCompat
-			android:defaultValue="true"
-			android:key="secureScreen"
-			android:summary="@string/screen_settings_secure_screen_summary"
-			android:title="@string/screen_settings_secure_screen" />
 
 		<ListPreference
 			android:defaultValue="MODE_NIGHT_FOLLOW_SYSTEM"
@@ -161,16 +150,38 @@
 				android:data="@string/screen_settings_support_uri" />
 		</androidx.preference.PreferenceScreen>
 
-		<SwitchPreferenceCompat
+	</PreferenceCategory>
+
+	<org.cryptomator.presentation.ui.layout.DangerPreferenceCategory android:title="@string/screen_settings_section_danger_zone">
+
+		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
+			android:defaultValue="true"
+			android:key="secureScreen"
+			android:summary="@string/screen_settings_secure_screen_summary"
+			android:title="@string/screen_settings_secure_screen"
+			app:dangerWhenChecked="false" />
+
+		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
+			android:defaultValue="true"
+			android:key="disableAppWhenObscured"
+			android:summary="@string/screen_settings_block_app_when_obscured_summary"
+			android:title="@string/screen_settings_block_app_when_obscured"
+			app:dangerWhenChecked="false" />
+
+		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
 			android:defaultValue="false"
 			android:key="debugMode"
-			android:title="@string/screen_settings_debug_mode_label" />
+			android:summaryOff="@string/screen_settings_debug_mode_summary_off"
+			android:summaryOn="@string/screen_settings_debug_mode_summary_on"
+			android:title="@string/screen_settings_debug_mode_label"
+			app:dangerWhenChecked="true" />
 
 		<androidx.preference.PreferenceScreen
 			android:key="sendErrorReport"
+			android:summary="@string/screen_settings_error_report_summary"
 			android:title="@string/screen_settings_error_report_label" />
 
-	</PreferenceCategory>
+	</org.cryptomator.presentation.ui.layout.DangerPreferenceCategory>
 
 	<PreferenceCategory android:title="@string/screen_settings_advanced_settings">
 

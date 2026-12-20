@@ -273,13 +273,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Képernyőzár beállítása</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Nincs beállítva hitelesítés a rendszerben</string>
 	<string name="dialog_no_biometric_auth_set_up_message">A funkció használatához tároljon legalább egy biometrikus adatot.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Ebben a módban érzékeny adatok kerülhetnek az eszközön lévő naplófájlba (pl. fájlnevek és -útvonalak). Ez jelszavakra és sütikre nem vonatkozik.\n\n Ne felejtse el minél hamarabb kikapcsolni a fejlesztői módot.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Figyelem</string>
-	<string name="dialog_debug_mode_positive_button">Engedélyezés</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">A Microsoft-alkalmazások egy hibája miatt a szerkesztendő fájlt meg kell osztani ezekkel az alkalmazásokkal az eszközön lévő nyilvános médiamappában. Miután a Voidbox végzett, a nyilvánosan elérhető fájl ismét törlődik, de a Voidboxnak nincs befolyása arra, hogy mi történik időközben ezzel a fájlal. Győződjön meg róla, hogy tisztában van ezzel a viselkedéssel, amikor bekapcsolja ezt az opciót. Ez csak a Microsoft fájltípusokra vonatkozik.\n\nAz bekapcsolás után a Voidbox újraindul.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Ez a beállítás egy biztonsági funkció, amely megakadályozza, hogy más alkalmazások megtévesszék a felhasználókat, és olyan dolgokat tegyenek, amelyeket nem akarnak.\n\nA letiltással megerősíti, hogy tisztában van a kockázatokkal.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Figyelem</string>
-	<string name="dialog_disable_app_obscured_positive_button">Letiltás</string>
 	<string name="dialog_app_is_obscured_info_title">Az app el van takarva</string>
 	<string name="dialog_app_is_obscured_info_hint">Egy másik alkalmazás jelenít meg valamit a Voidbox fölött (pl. egy kékfényszűrő vagy éjszakai mód alkalmazás). Biztonsági okokból a Voidbox le van tiltva.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Bezár</string>

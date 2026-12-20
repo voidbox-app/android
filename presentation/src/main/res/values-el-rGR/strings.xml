@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Ορισμός κλειδώματος οθόνης</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Δεν έχει ρυθμιστεί βασικός έλεγχος ταυτότητας στο σύστημα</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Εγγράψτε τουλάχιστον ένα δάχτυλο/πρόσωπο για να χρησιμοποιήσετε αυτήν την υπηρεσία.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">Σε αυτή τη λειτουργία, μπορεί να γραφτούν ευαίσθητα δεδομένα σε ένα αρχείο καταγραφής στη συσκευή σας (π.χ. ονόματα αρχείων και διαδρομές). Οι κωδικοί πρόσβασης, τα cookies κλπ. αποκλείονται ρητά.\n\nΘυμηθείτε να απενεργοποιήσετε τη λειτουργία εντοπισμού σφαλμάτων το συντομότερο δυνατό.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Προσοχή</string>
-	<string name="dialog_debug_mode_positive_button">Ενεργοποίηση</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Λόγω σφάλματος στις εφαρμογές της Microsoft, το αρχείο που θα επεξεργαστεί πρέπει να μοιραστεί με αυτές τις εφαρμογές σε ένα δημόσιο φάκελο μέσων στη συσκευή σας. Μετά την επανέναρξη του Voidbox, το δημόσιο προσβάσιμο αρχείο διαγράφεται και πάλι, αλλά το Voidbox δεν μπορεί να επηρεάσει τι συνέβη σε αυτό το αρχείο εν τω μεταξύ. Βεβαιωθείτε ότι έχετε επίγνωση αυτής της συμπεριφοράς κατά την ενεργοποίηση αυτής της επιλογής. Αυτό θα ισχύει μόνο για τύπους αρχείων Microsoft.\n\nΤο Voidbox θα κάνει επανεκκίνηση μετά την ενεργοποίηση.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">Αυτή η ρύθμιση είναι μια λειτουργία ασφαλείας και αποτρέπει άλλες εφαρμογές από το να ξεγελάσουν τους χρήστες να κάνουν πράγματα που δεν θέλουν να κάνουν.\n\nΜε την απενεργοποίηση, επιβεβαιώνετε ότι γνωρίζετε τους κινδύνους.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Προσοχή</string>
-	<string name="dialog_disable_app_obscured_positive_button">Απενεργοποίηση</string>
 	<string name="dialog_app_is_obscured_info_title">Η εφαρμογή αποκρύπτεται</string>
 	<string name="dialog_app_is_obscured_info_hint">Μια άλλη εφαρμογή εμφανίζει κάτι πάνω από το Voidbox (π.χ. ένα φίλτρο μπλε φωτός ή μια εφαρμογή νυχτερινής λειτουργίας). Για λόγους ασφαλείας, το Voidbox είναι απενεργοποιημένο.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Κλείσιμο</string>

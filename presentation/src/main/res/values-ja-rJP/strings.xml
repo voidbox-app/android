@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">画面ロックを設定</string>
 	<string name="dialog_no_biometric_auth_set_up_title">システムに基本的な認証が設定されていません</string>
 	<string name="dialog_no_biometric_auth_set_up_message">このサービスを利用するには少なくとも 1 つの指紋/顔を登録してください。</string>
-	<string name="dialog_debug_mode_disclaimer_hint">このモードでは、デバイスのログファイルに機密情報が書き込まれることがあります(例: ファイル名やパス)。パスワードや cookie 等は除外されます。\n\n できるだけ早くデバッグ モードを無効化をすることを忘れないでください。</string>
 	<string name="dialog_debug_mode_disclaimer_title">注意</string>
-	<string name="dialog_debug_mode_positive_button">有効にする</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">このオプションを有効にする場合には以下の挙動を必ずご確認ください。Microsoft アプリのバグを回避するため、編集するファイルはデバイス上の公開メディアフォルダを通してアプリに共有する必要があります。編集を終えて Voidbox に戻った際に公開メディアフォルダ上のファイルは削除されますが、その間ファイルは他アプリからもアクセス可能なままとなります。本回避策は Microsoft のファイルタイプのみに適用されます。\n\nオプションを有効化した後に Voidbox は再起動します。</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">この設定はセキュリティのための機能であり、ユーザーが他のアプリに騙されて望まない操作をしてしまうことを防ぎます。\n\n無効にするにはリスクを承知してください。</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">注意</string>
-	<string name="dialog_disable_app_obscured_positive_button">無効</string>
 	<string name="dialog_app_is_obscured_info_title">アプリが重なっています</string>
 	<string name="dialog_app_is_obscured_info_hint">他のアプリケーションが Voidbox の上に何かを表示しています（例: ブルーライトフィルターやナイトモードアプリ）。このため、セキュリティの観点から Voidbox が無効化されています。</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">閉じる</string>

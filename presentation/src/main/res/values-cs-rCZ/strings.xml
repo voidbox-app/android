@@ -267,12 +267,8 @@
 	<string name="dialog_no_screen_lock_checkbox">Nastavit zámek obrazovky</string>
 	<string name="dialog_no_biometric_auth_set_up_title">V systému není nastavena žádná základní autentizace</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Pro použití této služby registrujte alespoň jeden prst/obličej.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">V tomto režimu mohou být citlivé údaje zapsány do souboru protokolu na vašem zařízení (např. názvy souborů a cesty). Hesla, soubory cookie atd. jsou výslovně vyloučeny.\n\nNezapomeňte co nejdříve vypnout režim ladění.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Upozornění</string>
-	<string name="dialog_debug_mode_positive_button">Povolit</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Kvůli chybě v aplikacích společnosti Microsoft musí být upravovaný soubor sdílen s těmito aplikacemi ve veřejné složce médií v zařízení. Po obnovení činnosti aplikace Voidbox se veřejně přístupný soubor opět odstraní, ale aplikace Voidbox nemůže ovlivnit, co se s tímto souborem mezitím stalo. Při aktivaci této možnosti se ujistěte, že jste si tohoto chování vědomi. Toto se týká pouze typů souborů společnosti Microsoft.\n\nVoidbox se po aktivaci znovu spustí.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Upozornění</string>
-	<string name="dialog_disable_app_obscured_positive_button">Zakázat</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikace je překrytá</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zavřít</string>
 	<string name="dialog_vaults_removed_during_migration_title">Prosím znovu přidejte trezory pro %1s cloud</string>

@@ -268,13 +268,9 @@
 	<string name="dialog_no_screen_lock_checkbox">Ustaw blokadę ekranu</string>
 	<string name="dialog_no_biometric_auth_set_up_title">Brak konfiguracji podstawowego uwierzytelnienia w systemie</string>
 	<string name="dialog_no_biometric_auth_set_up_message">Zapisz co najmniej jeden odcisk palca/wizerunek twarzy, aby korzystać z tej usługi.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">W tym trybie poufne dane mogą być zapisywane do pliku dziennika na urządzeniu (np. nazwy plików i ścieżki). Hasła, ciasteczka itp. są wykluczone.\n\nPamiętaj, aby wyłączyć tryb debugowania tak szybko, jak to możliwe.</string>
 	<string name="dialog_debug_mode_disclaimer_title">Uwaga</string>
-	<string name="dialog_debug_mode_positive_button">Włącz</string>
 	<string name="dialog_microsoft_workaround_disclaimer_hint">Z powodu błędu w aplikacjach firmy Microsoft, plik do edycji musi być udostępniony tym aplikacjom w folderze mediów publicznych na Twoim urządzeniu. Po wznowieniu działania Voidbox ponownie usuwa publicznie dostępny plik, ale Voidbox nie może wpływać na to, co w międzyczasie stało się z tym plikiem. Upewnij się, że jesteś świadomy tego zachowania podczas aktywowania tej opcji. To będzie dotyczyć tylko typów plików firmy Microsoft.\n\nVoidbox uruchomi się ponownie po aktywacji.</string>
 	<string name="dialog_disable_app_obscured_disclaimer_hint">To zabezpieczenie uniemożliwia innym aplikacjom nakłonienie użytkowników do wykonania niezamierzonych działań.\n\nWyłączając je potwierdzasz, że jesteś świadomy ryzyka.</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Uwaga</string>
-	<string name="dialog_disable_app_obscured_positive_button">Wyłącz</string>
 	<string name="dialog_app_is_obscured_info_title">Aplikacja jest zasłonięta inną</string>
 	<string name="dialog_app_is_obscured_info_hint">Inna aplikacja jest wyświetlana nad Voidboxem (na przykład filtr niebieskiego światła, tryb nocny). Ze względów bezpieczeństwa Voidbox jest wyłączony.</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zamknij</string>

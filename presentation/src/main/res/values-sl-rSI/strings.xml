@@ -255,8 +255,6 @@
 	<string name="dialog_ask_ignore_battery_optimizations_title">Onemogoči optimizacije baterije</string>
 	<string name="dialog_ask_ignore_battery_optimizations_checkbox">Ne sprašuj več</string>
 	<string name="dialog_debug_mode_disclaimer_title">Pozor</string>
-	<string name="dialog_debug_mode_positive_button">Omogoči</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">Pozor</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">Zapri</string>
 	<string name="dialog_confirm_delete_multiple_title">Izbriši %1$d stvari?</string>
 	<string name="dialog_confirm_delete_multiple_message">Ali ste prepričani, da želite te datoteke izbrisati?</string>

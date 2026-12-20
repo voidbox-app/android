@@ -265,11 +265,7 @@
 	<string name="dialog_no_screen_lock_checkbox">הגדר נעילת מסך</string>
 	<string name="dialog_no_biometric_auth_set_up_title">לא הוגדר אימות בסיסי במערכת</string>
 	<string name="dialog_no_biometric_auth_set_up_message">בכדי להשתמש בשירות זה חייבת להיות מוגדרת לפחות זיהוי ביומטרי אחד של אצבע/פנים.</string>
-	<string name="dialog_debug_mode_disclaimer_hint">במצב זה, מידע רגיש עשוי להכתב לקובץ לוג על מכשירך (כגון שמות קבצים ותיקיות). סיסמאות, עוגיות וכו׳ מוחרגים.\n\nזכור לבטל את מצב ניפוי התקלות בהקדם האפשרי.</string>
 	<string name="dialog_debug_mode_disclaimer_title">שים לב</string>
-	<string name="dialog_debug_mode_positive_button">הפעל</string>
-	<string name="dialog_disable_app_obscured_disclaimer_title">שים לב</string>
-	<string name="dialog_disable_app_obscured_positive_button">כבה</string>
 	<string name="dialog_app_is_obscured_info_title">אפליקציה אחרת מציגה מעל Voidbox</string>
 	<string name="dialog_app_is_obscured_info_neutral_button">סגור</string>
 	<string name="dialog_vaults_removed_during_migration_title">נא הוסף מחדש את הכספות עבור הענן %1s</string>

@@ -3,4 +3,11 @@
 	<!-- the dark scheme's primary pair for the always-dark viewer, set in AppTheme.Base and AppTheme.DynamicColors -->
 	<attr name="viewerColorPrimary" format="color" />
 	<attr name="viewerColorOnPrimary" format="color" />
+
+	<declare-styleable name="DangerSwitchPreference">
+		<!-- true: on is the dangerous state (debug mode); false: off is (a protection) -->
+		<attr name="dangerWhenChecked" format="boolean" />
+	</declare-styleable>
+
+	<item name="danger_switch_default_tints" type="id" />
 </resources>
