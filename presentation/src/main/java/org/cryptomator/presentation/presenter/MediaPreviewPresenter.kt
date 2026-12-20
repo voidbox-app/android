@@ -5,6 +5,7 @@ import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.BackendException
 import org.cryptomator.domain.repository.RandomAccessContent
 import org.cryptomator.presentation.exception.ExceptionHandlers
+import org.cryptomator.presentation.logging.forLog
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.ui.activity.view.MediaPreviewView
 import org.cryptomator.presentation.util.FileUtil
@@ -38,7 +39,7 @@ class MediaPreviewPresenter @Inject constructor( //
 	fun deleteDecryptedCopy(file: CloudFileModel) {
 		val decrypted = fileUtil.fileFor(file)
 		if (decrypted.exists() && !decrypted.delete()) {
-			Timber.tag("MediaPreview").w("Failed to delete the decrypted copy of %s", file.name)
+			Timber.tag("MediaPreview").w("Failed to delete the decrypted copy of %s", file.forLog())
 		}
 	}
 }

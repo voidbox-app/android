@@ -1,21 +1,18 @@
 package org.cryptomator.presentation.logging
 
-import android.content.Context
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.PrintWriter
 
-internal class LogRotator(context: Context) {
+internal class LogRotator(private val logsDir: File) {
 
-	private val context: Context
 	private val logfiles: List<File>
 
 	@Volatile
 	private var logfile: Logfile
 
 	private fun createLogDirIfMissing() {
-		val logsDir = Logfiles.logsDir(context)
 		check(!(!logsDir.exists() && !logsDir.mkdirs())) { "Creating logs dir failed" }
 	}
 
@@ -34,6 +31,10 @@ internal class LogRotator(context: Context) {
 
 	fun log(message: String?) {
 		logfile().log(message)
+	}
+
+	fun close() {
+		logfile.close()
 	}
 
 	private fun logfile(): Logfile {
@@ -84,6 +85,10 @@ internal class LogRotator(context: Context) {
 			writer.println(message)
 		}
 
+		fun close() {
+			writer.close()
+		}
+
 		init {
 			writer = open(logfiles[this.index], deleteIfPresent)
 		}
@@ -91,9 +96,8 @@ internal class LogRotator(context: Context) {
 
 	init {
 		check(Logfiles.NUMBER_OF_LOGFILES >= 2) { "LogRotator needs at least two logfiles" }
-		this.context = context
 		createLogDirIfMissing()
-		logfiles = Logfiles.logfiles(context)
+		logfiles = Logfiles.logfiles(logsDir)
 		logfile = Logfile(indexOfNewestLogfile())
 	}
 }

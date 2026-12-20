@@ -29,7 +29,6 @@ class DeleteNodes {
 				cloudContentRepository.delete(cloudNode);
 			} catch (NoSuchCloudFileException e) {
 				Timber.tag("DeleteNodes").i("Skipped node deletion: Not found");
-				Timber.tag("DeleteNodes").v(e, "Skipped deletion of %s: Not found", cloudNode.getPath());
 			}
 		}
 		return cloudNodes;

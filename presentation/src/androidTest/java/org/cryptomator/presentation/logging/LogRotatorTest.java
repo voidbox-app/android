@@ -26,7 +26,7 @@ public class LogRotatorTest {
 
 	public LogRotatorTest() {
 		this.context = InstrumentationRegistry.getTargetContext();
-		this.inTest = new LogRotator(context);
+		this.inTest = new LogRotator(Logfiles.INSTANCE.logsDir(context));
 	}
 
 	@Test

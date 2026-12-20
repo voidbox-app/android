@@ -20,7 +20,11 @@ object Logfiles {
 
 	@JvmStatic
 	fun logfiles(context: Context): List<File> {
-		return (0 until NUMBER_OF_LOGFILES).mapTo(ArrayList(NUMBER_OF_LOGFILES)) { logfile(context, it) }
+		return logfiles(logsDir(context))
+	}
+
+	internal fun logfiles(logsDir: File): List<File> {
+		return (0 until NUMBER_OF_LOGFILES).mapTo(ArrayList(NUMBER_OF_LOGFILES)) { File(logsDir, logfileName(it)) }
 	}
 
 	fun logsDir(context: Context): File {
@@ -31,8 +35,11 @@ object Logfiles {
 		return logfiles(context).filterTo(ArrayList(NUMBER_OF_LOGFILES)) { it.exists() }
 	}
 
-	private fun logfile(context: Context, index: Int): File {
-		return File(logsDir(context), logfileName(index))
+	/**
+	 * Deletes the logs directory with everything in it: the log files and the archive made for sending them.
+	 */
+	internal fun deleteAll(logsDir: File) {
+		logsDir.deleteRecursively()
 	}
 
 	private fun logfileName(index: Int): String {

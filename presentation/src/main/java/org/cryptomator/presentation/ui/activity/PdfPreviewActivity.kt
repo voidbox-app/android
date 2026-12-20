@@ -6,6 +6,7 @@ import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityPdfPreviewBinding
 import org.cryptomator.presentation.intent.PdfPreviewIntent
+import org.cryptomator.presentation.logging.forLog
 import org.cryptomator.presentation.presenter.PdfPreviewPresenter
 import org.cryptomator.presentation.ui.activity.view.PdfPreviewView
 import org.cryptomator.presentation.ui.adapter.PdfPagesAdapter
@@ -47,7 +48,7 @@ class PdfPreviewActivity : BaseActivity<ActivityPdfPreviewBinding>(ActivityPdfPr
 			presenter.openPages(file)
 		} catch (e: Exception) {
 			// a password-protected or damaged file; the platform renderer reports both as exceptions
-			Timber.tag("PdfPreview").e(e, "Could not open %s", file.name)
+			Timber.tag("PdfPreview").e(e, "Could not open %s", file.forLog())
 			showError(getString(R.string.screen_pdf_preview_error))
 			finish()
 			return

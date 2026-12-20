@@ -50,7 +50,6 @@ class PhotoContentJob : JobService() {
 								val dir = it.getString(PROJECTION_DATA)
 								fileUtil.addImageToAutoUploads(dir)
 								Timber.tag("PhotoContentJob").i("Added file to UploadList")
-								Timber.tag("PhotoContentJob").d(String.format("Added file to UploadList %s", dir))
 
 								filesCaptured = true
 							} catch (e: FatalBackendException) {
