@@ -28,8 +28,7 @@ import org.cryptomator.presentation.ui.activity.StaysOnRecreation
 import org.cryptomator.presentation.util.ResourceHelper
 
 /**
- * Shows the progress of an upload. If some of its files failed, it stays open and turns into the result: how many files
- * failed, how many were uploaded and which files failed, by reason.
+ * Shows the progress of an upload. If some of its files failed, it stays open and turns into the result.
  */
 @Dialog
 class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Callback, DialogUploadLoadingBinding>(DialogUploadLoadingBinding::inflate), StaysOnRecreation {
@@ -45,7 +44,6 @@ class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Call
 
 		fun onUploadCanceled()
 
-		/** The user has seen which files failed. */
 		fun onUploadResultClosed()
 	}
 
@@ -254,9 +252,6 @@ class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Call
 		private const val FILES_OF_FOLDED_GROUP = 3
 		private const val MOST_FILES_KEPT_IN_STATE = 500
 
-		/**
-		 * Turns the upload dialog the screen shows into the result, or shows the result in a new one.
-		 */
 		fun showResultIn(activity: BaseActivity<*>, result: UploadResultModel) {
 			val uploadDialog = activity.currentDialog() as? UploadCloudFileDialog ?: newInstance(result.total).also { activity.showDialog(it) }
 			uploadDialog.showResult(result)

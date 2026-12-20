@@ -15,8 +15,6 @@ import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 
 /**
- * Why one file of an upload wasn't uploaded.
- *
  * @param statusCode the HTTP status the server refused the file with for [Kind.SERVER_REFUSED], otherwise unused
  */
 data class UploadFailure(val kind: Kind, val statusCode: Int = 0) {

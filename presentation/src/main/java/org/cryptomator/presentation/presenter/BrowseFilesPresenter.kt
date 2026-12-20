@@ -545,7 +545,6 @@ class BrowseFilesPresenter @Inject constructor( //
 	 */
 	private fun onSomeFilesNotUploaded(result: UploadResult) {
 		val (alreadyExisting, others) = result.failed.partition { it.failure.kind == UploadFailure.Kind.ALREADY_EXISTS }
-		// only the files the replace dialog asks about are left to upload
 		val namesOfExisting = alreadyExisting.map { it.fileName }.filter { filesForUpload.containsKey(it) }
 		filesForUpload.keys.retainAll(namesOfExisting.toSet())
 		// what was asked about before this upload has been answered

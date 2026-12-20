@@ -1,8 +1,5 @@
 package org.cryptomator.domain.exception;
 
-/**
- * The server answered a request with an HTTP status that says it didn't carry it out.
- */
 public class ServerRefusedException extends FatalBackendException {
 
 	private final int statusCode;

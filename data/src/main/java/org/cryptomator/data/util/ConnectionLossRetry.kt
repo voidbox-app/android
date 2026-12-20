@@ -84,9 +84,6 @@ class ConnectionLossRetry internal constructor(
 		return e is UnknownHostException || e is ConnectException
 	}
 
-	/**
-	 * The connection usually fails a moment before the system reports the network as lost, hence the wait.
-	 */
 	private fun networkWasLost(networkAtStart: Any?, call: Call): Boolean {
 		return waitUntil(LOSS_REPORT_WAIT_MS, call) {
 			val network = activeNetwork()
