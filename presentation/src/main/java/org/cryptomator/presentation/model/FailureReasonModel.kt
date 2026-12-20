@@ -5,12 +5,7 @@ import org.cryptomator.presentation.R
 import java.io.Serializable
 import java.net.HttpURLConnection
 
-/**
- * Why an operation failed, as far as the user is told. The text is built by the app; neither the text of an exception
- * nor the answer of a server is shown.
- *
- * @param statusCode the HTTP status of the server's answer for [Kind.SERVER_REFUSED], otherwise unused
- */
+// the text is built by the app; neither the text of an exception nor the answer of a server is shown
 data class FailureReasonModel(val kind: Kind, val statusCode: Int = 0) : Serializable {
 
 	enum class Kind {

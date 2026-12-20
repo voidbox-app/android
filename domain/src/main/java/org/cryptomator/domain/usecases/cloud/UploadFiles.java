@@ -61,12 +61,6 @@ class UploadFiles {
 		cancelled = true;
 	}
 
-	/**
-	 * A file that fails doesn't stop the files after it, unless the failure concerns all of them: the upload was
-	 * cancelled, the vault was locked, the sign-in was lost or the connection to the server failed. After a failed
-	 * connection the remaining files are reported as failed; the other three end the upload with the exception, as does
-	 * the failure of the only file.
-	 */
 	public UploadResult execute(ProgressAware<UploadState> progressAware) throws BackendException {
 		cancelled = false;
 		try {
@@ -112,10 +106,6 @@ class UploadFiles {
 		return new UploadResult(uploaded, failed);
 	}
 
-	/**
-	 * The file in work failed with a broken connection that wasn't reported as a missing network, and the file directly
-	 * after it found the network missing: both failed for the same reason.
-	 */
 	private static boolean lostWithTheNetwork(FailedUpload failureOfPreviousFile, UploadFailure failure) {
 		return failure.getKind() == UploadFailure.Kind.NO_NETWORK //
 				&& failureOfPreviousFile != null //
@@ -134,7 +124,6 @@ class UploadFiles {
 				&& !ExceptionUtil.contains(e, WebDavServerNotFoundException.class);
 	}
 
-	// code written in Kotlin may throw checked exceptions that aren't declared
 	private RuntimeException rethrowable(Exception e) throws BackendException {
 		if (e instanceof BackendException) {
 			throw (BackendException) e;
@@ -182,7 +171,6 @@ class UploadFiles {
 			target.delete();
 			throw new FatalBackendException(e);
 		} catch (RuntimeException e) {
-			// a cancelled or failed copy must not leave a part of the file behind
 			target.delete();
 			throw e;
 		}

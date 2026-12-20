@@ -341,12 +341,8 @@ class DispatchingCloudContentRepository @Inject constructor(
 		} ?: throw IllegalStateException("CloudNode's cloud shouldn't be null")
 	}
 
-	/**
-	 * A write that loses the network on its way rarely fails as such: the HTTP client connects anew and reports the
-	 * failed connect, or the connection breaks before the system reports the loss. If the device has no network by the
-	 * time the failure arrives, it is reported as no network. An answer of the server, a failed sign-in, a cancellation
-	 * reported as `CancellationException` and a missing local file keep their own failure.
-	 */
+	// a write that loses the network rarely fails as such: the HTTP client connects anew and reports the failed
+	// connect, or the connection breaks before the system reports the loss
 	private fun noNetworkIfGone(cloud: Cloud, e: Exception): Exception {
 		val transportFailure = ExceptionUtil.contains(e, IOException::class.java) && NOT_TRANSPORT_FAILURES.none { ExceptionUtil.contains(e, it) }
 		return if (transportFailure && cloud.requiresNetwork() && !networkConnectionCheck.isPresent) NoNetworkException(e) else e

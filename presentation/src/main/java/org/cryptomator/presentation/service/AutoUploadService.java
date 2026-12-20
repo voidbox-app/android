@@ -177,7 +177,6 @@ public class AutoUploadService extends Service {
 
 		for (UploadFile file : uploadFiles) {
 			if (wifiRequiredButGone()) {
-				// the setting is asked for before the upload starts only; the files left wait for the next start
 				Timber.tag("AutoUploadService").i("Wi-Fi is gone, stopping the upload");
 				break;
 			}

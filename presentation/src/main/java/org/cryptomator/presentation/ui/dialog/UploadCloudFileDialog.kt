@@ -27,9 +27,6 @@ import org.cryptomator.presentation.ui.activity.BaseActivity
 import org.cryptomator.presentation.ui.activity.StaysOnRecreation
 import org.cryptomator.presentation.util.ResourceHelper
 
-/**
- * Shows the progress of an upload. If some of its files failed, it stays open and turns into the result.
- */
 @Dialog
 class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Callback, DialogUploadLoadingBinding>(DialogUploadLoadingBinding::inflate), StaysOnRecreation {
 
@@ -62,7 +59,6 @@ class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Call
 		outState.putSerializable(STATE_UNFOLDED_GROUPS, HashSet(unfoldedGroups))
 	}
 
-	/** A result has to stay until the user has seen it, also when the screen is created anew. */
 	override fun staysOnRecreation(): Boolean = result != null
 
 	fun showResult(result: UploadResultModel) {
@@ -173,7 +169,6 @@ class UploadCloudFileDialog : BaseProgressErrorDialog<UploadCloudFileDialog.Call
 	}
 
 	override fun setupDialog(builder: AlertDialog.Builder): android.app.Dialog {
-		// leaves room for the list of failed files, above all in landscape
 		verticalInset = resources.getDimensionPixelSize(R.dimen.dialog_upload_vertical_inset)
 		(builder as? MaterialAlertDialogBuilder)?.setBackgroundInsetTop(verticalInset)?.setBackgroundInsetBottom(verticalInset)
 		return builder //

@@ -504,7 +504,6 @@ class BrowseFilesPresenter @Inject constructor( //
 				.run(object : DefaultProgressAwareResultHandler<UploadResult, UploadState>() {
 					override fun onProgress(progress: Progress<UploadState>) {
 						if (progress.isOverallComplete) {
-							// comes right before the result, which decides whether the dialog closes or shows the failed files
 							return
 						}
 						view?.showProgress(progressModelMapper.toModel(progress))
@@ -539,15 +538,10 @@ class BrowseFilesPresenter @Inject constructor( //
 		filesForUpload.remove(name)
 	}
 
-	/**
-	 * The files that already exist in the cloud go to the replace dialog, and only they are left to upload. The other
-	 * failed files are shown as the result first; the replace dialog follows once the user has closed it.
-	 */
 	private fun onSomeFilesNotUploaded(result: UploadResult) {
 		val (alreadyExisting, others) = result.failed.partition { it.failure.kind == UploadFailure.Kind.ALREADY_EXISTS }
 		val namesOfExisting = alreadyExisting.map { it.fileName }.filter { filesForUpload.containsKey(it) }
 		filesForUpload.keys.retainAll(namesOfExisting.toSet())
-		// what was asked about before this upload has been answered
 		existingFilesForUpload.clear()
 		namesOfExisting.forEach { addToExistingFiles(it) }
 		if (others.isEmpty()) {

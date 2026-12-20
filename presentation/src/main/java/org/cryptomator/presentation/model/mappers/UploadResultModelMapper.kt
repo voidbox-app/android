@@ -13,9 +13,6 @@ import javax.inject.Inject
 
 class UploadResultModelMapper @Inject constructor(private val fileUtil: FileUtil) {
 
-	/**
-	 * @param total all files of the upload; more than [uploaded] and [failed] together if some are still to be asked about
-	 */
 	fun toModel(uploaded: Int, total: Int, failed: List<FailedUpload>): UploadResultModel {
 		return UploadResultModel(uploaded, total, failed.map {
 			FailedUploadModel(it.fileName, FileIcon.fileIconFor(it.fileName, fileUtil).iconResource, reasonOf(it.failure))
@@ -33,7 +30,6 @@ class UploadResultModelMapper @Inject constructor(private val fileUtil: FileUtil
 				UploadFailure.Kind.SERVER_TIMEOUT -> FailureReasonModel(Kind.SERVER_TIMEOUT)
 				UploadFailure.Kind.SERVER_REFUSED -> refusedWith(failure.statusCode)
 				UploadFailure.Kind.ALREADY_EXISTS -> FailureReasonModel(Kind.ALREADY_EXISTS)
-				// no text of their own, the generic one is shown
 				UploadFailure.Kind.SERVER_NOT_REACHED, UploadFailure.Kind.CONNECTION_BROKE, UploadFailure.Kind.OTHER -> FailureReasonModel(Kind.UNKNOWN)
 			}
 		}

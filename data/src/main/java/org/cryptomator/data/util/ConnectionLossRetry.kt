@@ -15,24 +15,6 @@ import okhttp3.Request
 import okhttp3.Response
 import timber.log.Timber
 
-/**
- * Repeats a request that failed because the device lost its network, once a network is back.
- *
- * A failure counts as a lost network only if the system reports it: the network the request started on is gone or
- * replaced. The connection usually fails a moment before the system reports the loss, so a failure is held for up to a
- * second to learn of it. A request that fails while its network stays up is not repeated: an unreachable server or a
- * server that drops the connection fails as without this interceptor, that second later.
- *
- * The request is sent again from its first byte. Requests that change something other than the content of one resource
- * are repeated only if they failed before they reached the server, as the server may have carried them out already.
- *
- * It waits for the network in pauses that double, [PAUSES_MS], and looks for a network after each. The pauses are
- * counted per request: a repeat that fails goes on with the next pause, so a request waits for a network for their sum
- * at most.
- *
- * @param activeNetwork the network connections go through at the moment, `null` if there is none
- * @param pause blocks for the given milliseconds
- */
 class ConnectionLossRetry internal constructor(
 	private val activeNetwork: () -> Any?,
 	private val pause: (Long) -> Unit
@@ -72,10 +54,8 @@ class ConnectionLossRetry internal constructor(
 		return NOT_CAUSED_BY_NETWORK.none { ExceptionUtil.contains(e, it) }
 	}
 
-	/**
-	 * OkHttp sends a request again by itself after some failures and keeps the earlier ones as suppressed: a request
-	 * that failed to connect in the end may have reached the server in an attempt before.
-	 */
+	// OkHttp repeats some failed attempts by itself and keeps them as suppressed: an earlier one may have reached the
+	// server
 	private fun failedBeforeReachingServer(e: IOException): Boolean {
 		return isConnectFailure(e) && e.suppressed.all { isConnectFailure(it) }
 	}
@@ -103,17 +83,11 @@ class ConnectionLossRetry internal constructor(
 		return false
 	}
 
-	/**
-	 * @return `false` if the call was cancelled or the thread was interrupted meanwhile
-	 */
 	private fun pauseFor(durationMs: Long, call: Call): Boolean {
 		waitUntil(durationMs, call) { false }
 		return !call.isCanceled() && !Thread.currentThread().isInterrupted
 	}
 
-	/**
-	 * @return `false` if [condition] wasn't met in time, the call was cancelled or the thread was interrupted
-	 */
 	private fun waitUntil(timeoutMs: Long, call: Call, condition: () -> Boolean): Boolean {
 		var waitedMs = 0L
 		while (true) {
@@ -141,9 +115,11 @@ class ConnectionLossRetry internal constructor(
 		val PAUSES_MS = listOf(2_000L, 4_000L, 8_000L, 16_000L)
 
 		private const val POLL_MS = 200L
+		// the system reports a lost network a moment after the connection fails
 		private const val LOSS_REPORT_WAIT_MS = 1_000L
 
-		// repeating them leaves the same state on the server
+		// repeating them leaves the same state on the server; other requests may have been carried out by the server
+		// already
 		private val METHODS_SAFE_TO_REPEAT = setOf("GET", "HEAD", "OPTIONS", "PROPFIND", "PUT")
 
 		private val NOT_CAUSED_BY_NETWORK = listOf(

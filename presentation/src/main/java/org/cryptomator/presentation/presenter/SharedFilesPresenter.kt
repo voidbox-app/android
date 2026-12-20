@@ -228,7 +228,6 @@ class SharedFilesPresenter @Inject constructor( //
 
 				override fun onProgress(progress: Progress<UploadState>) {
 					if (progress.isOverallComplete) {
-						// comes right before the result, which decides whether the dialog closes or shows the failed files
 						return
 					}
 					view?.showProgress(progressModelMapper.toModel(progress))
@@ -247,7 +246,6 @@ class SharedFilesPresenter @Inject constructor( //
 	private fun onFileUploadCompleted(result: UploadResult?) {
 		deleteTmpFileIfPresent()
 		if (result != null && result.failed.isNotEmpty()) {
-			// the screen is closed once the user has seen the result
 			view?.showUploadResult(uploadResultModelMapper.toModel(result.uploaded.size, result.uploaded.size + result.failed.size, result.failed))
 			return
 		}
