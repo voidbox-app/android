@@ -135,8 +135,8 @@ open class CryptoImplVaultFormat7 : CryptoImplDecorator {
 		val dirIdInfo = getCachingAwareDirIdInfo(cryptoFolder)
 			?: when (cryptoFolder.dirFile) {
 				null -> {
-					Timber.tag("CryptoFs").e("Dir-file of folder is null")
-					throw FatalBackendException("Dir-file of folder is null")
+					Timber.tag("CryptoFs").e(String.format("Dir-file of folder is null %s", cryptoFolder.path))
+					throw FatalBackendException(String.format("Dir-file of folder is null %s", cryptoFolder.path))
 				}
 				else -> {
 					Timber.tag("CryptoFs").e("No dir file exists in %s", cryptoFolder.dirFile.path)

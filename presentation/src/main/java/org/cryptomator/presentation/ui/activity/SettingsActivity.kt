@@ -48,11 +48,10 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 
 	override fun onDisclaimerAccepted() {
 		settingsFragment().activateDebugMode()
-		presenter.onDebugModeChanged(true)
 	}
 
 	override fun onDisclaimerRejected() {
-		settingsFragment().deactivateDebugMode()
+		// nothing is stored before accept
 	}
 
 	private fun settingsFragment(): SettingsFragment = supportFragmentManager.findFragmentByTag("SettingsFragment") as SettingsFragment

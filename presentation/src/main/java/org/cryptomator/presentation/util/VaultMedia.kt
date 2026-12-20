@@ -6,7 +6,6 @@ import android.media.MediaMetadataRetriever
 import org.cryptomator.data.repository.DispatchingCloudContentRepository
 import org.cryptomator.domain.exception.BackendException
 import org.cryptomator.domain.repository.RandomAccessContent
-import org.cryptomator.presentation.logging.forLog
 import org.cryptomator.presentation.model.CloudFileModel
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -27,7 +26,7 @@ class VaultMedia @Inject constructor(private val cloudContentRepository: Dispatc
 		return try {
 			open(file).use { content -> content.openStream(0, 1).use { it.read() >= 0 } }
 		} catch (e: Exception) {
-			Timber.tag("VaultMedia").i(e, "%s cannot be streamed, downloading instead", file.forLog())
+			Timber.tag("VaultMedia").i(e, "%s cannot be streamed, downloading instead", file.name)
 			false
 		}
 	}

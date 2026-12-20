@@ -289,8 +289,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		} else {
 			showToastMessage(formattedMessage)
 		}
-		// the arguments can carry file names, so only the text before they are filled in goes to the log
-		Timber.tag("Message").i(message)
+		Timber.tag("Message").i(formattedMessage)
 	}
 
 	override fun showProgress(progress: ProgressModel) {
@@ -323,8 +322,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		} else {
 			showToastMessage(message)
 		}
-		// a text put together by the caller can carry a file name; the error behind it is logged where it is handled
-		Timber.tag("Message").w("Error shown")
+		Timber.tag("Message").w(message)
 	}
 
 	override fun showSnackbar(messageId: Int, action: SnackbarAction) {

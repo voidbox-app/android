@@ -52,7 +52,6 @@ import org.cryptomator.presentation.intent.BrowseFilesIntent
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings
 import org.cryptomator.presentation.intent.IntentBuilder
 import org.cryptomator.presentation.intent.Intents
-import org.cryptomator.presentation.logging.forLog
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.CloudModel
@@ -719,7 +718,7 @@ class BrowseFilesPresenter @Inject constructor( //
 				if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get(), request.size)
 				loadNextThumbnail()
 			}, { e ->
-				Timber.tag("Thumbnails").w(e, "No frame for %s", file.forLog())
+				Timber.tag("Thumbnails").w(e, "No frame for %s", file.name)
 				loadNextThumbnail()
 			}))
 	}
@@ -734,11 +733,11 @@ class BrowseFilesPresenter @Inject constructor( //
 					thumbnailLoads.add(Single.fromCallable { Optional.ofNullable(thumbnailCache.decodeAndStore(file, sink.toByteArray(), request.size)) } //
 						.subscribeOn(Schedulers.io()) //
 						.observeOn(AndroidSchedulers.mainThread()) //
-						.subscribe({ thumbnail -> if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get(), request.size) }, { e -> Timber.tag("Thumbnails").w(e, "Could not decode %s", file.forLog()) }))
+						.subscribe({ thumbnail -> if (thumbnail.isPresent) view?.showThumbnail(file, thumbnail.get(), request.size) }, { e -> Timber.tag("Thumbnails").w(e, "Could not decode %s", file.name) }))
 				}
 
 				override fun onError(e: Throwable) {
-					Timber.tag("Thumbnails").w(e, "Could not fetch %s", file.forLog())
+					Timber.tag("Thumbnails").w(e, "Could not fetch %s", file.name)
 				}
 
 				override fun onFinished() {

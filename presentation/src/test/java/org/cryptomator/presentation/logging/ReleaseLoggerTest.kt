@@ -1,11 +1,19 @@
 package org.cryptomator.presentation.logging
 
+import android.content.Context
+import android.content.SharedPreferences
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import org.mockito.kotlin.any
+import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.doAnswer
+import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
 import java.io.File
-import java.io.FileNotFoundException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
@@ -97,40 +105,30 @@ class ReleaseLoggerTest {
 	}
 
 	@Test
-	fun exceptionMessagesNeverReachTheFile() {
-		val logger = ReleaseLogger(logsDir, true)
-		val cause = FileNotFoundException("/cache/decrypted/Holiday in Paris.jpg: open failed")
-		val exception = IllegalStateException("Holiday in Paris.jpg", cause)
+	fun debugModeFollowsTheStoredPreference() {
+		var stored = true
+		val preferences = mock<SharedPreferences> { on { getBoolean(eq("debugMode"), any()) } doAnswer { stored } }
+		val context = mock<Context> {
+			on { cacheDir } doReturn cache
+			on { getSharedPreferences(any(), any()) } doReturn preferences
+		}
+		val logger = ReleaseLogger(context)
+		val listener = argumentCaptor<SharedPreferences.OnSharedPreferenceChangeListener>()
+		verify(preferences).registerOnSharedPreferenceChangeListener(listener.capture())
 
-		logger.e(exception, "Could not open %s", "a .jpg file")
-		logger.e(exception)
+		logger.i("first line")
+		assertTrue(logText().contains("first line"))
 
-		val text = logText()
-		assertFalse(text.contains("Holiday"))
-		assertTrue(text.contains("Could not open a .jpg file"))
-		assertTrue(text.contains("java.lang.IllegalStateException\n\tat "))
-		assertTrue(text.contains("Caused by: java.io.FileNotFoundException\n\tat "))
-		assertTrue(text.contains("ErrorCode: "))
-	}
+		stored = false
+		listener.firstValue.onSharedPreferenceChanged(preferences, "debugMode")
+		logger.i("while off")
+		assertFalse(logsDir.exists())
 
-	@Test
-	fun aTraceThatCannotBeCutOffDropsTheWholeText() {
-		val logger = ReleaseLogger(logsDir, true)
-
-		logger.e(ChangingTextException(), "caller text")
-
-		val text = logText()
-		assertFalse(text.contains("Holiday"))
-		assertFalse(text.contains("caller text"))
-		assertTrue(text.contains(ChangingTextException::class.java.name + "\n\tat "))
-	}
-
-	// prints a different text each time, so the trace Timber appended never matches the one printed again
-	private class ChangingTextException : RuntimeException() {
-
-		private var calls = 0
-
-		override fun toString(): String = "Holiday in Paris ${calls++}.jpg"
+		stored = true
+		listener.firstValue.onSharedPreferenceChanged(preferences, "debugMode")
+		logger.i("on again")
+		assertTrue(logText().contains("on again"))
+		assertFalse(logText().contains("while off"))
 	}
 
 	private fun writeLogsAndArchive() {

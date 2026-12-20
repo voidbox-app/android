@@ -7,7 +7,8 @@ import org.junit.jupiter.api.Timeout
 class GeneratedErrorCodeTest {
 
 	@Test
-	@Timeout(5)
+	// a separate thread, so an endless loop fails instead of hanging the run
+	@Timeout(value = 5, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
 	fun aCircularCauseChainGetsACode() {
 		val first = IllegalStateException()
 		val second = IllegalArgumentException(first)

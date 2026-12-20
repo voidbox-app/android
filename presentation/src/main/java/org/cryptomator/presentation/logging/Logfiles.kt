@@ -35,9 +35,7 @@ object Logfiles {
 		return logfiles(context).filterTo(ArrayList(NUMBER_OF_LOGFILES)) { it.exists() }
 	}
 
-	/**
-	 * Deletes the logs directory with everything in it: the log files and the archive made for sending them.
-	 */
+	/** Also removes the archive made for sending the logs. */
 	internal fun deleteAll(logsDir: File) {
 		logsDir.deleteRecursively()
 	}

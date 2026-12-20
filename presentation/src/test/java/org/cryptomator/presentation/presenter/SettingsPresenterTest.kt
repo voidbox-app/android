@@ -3,6 +3,7 @@ package org.cryptomator.presentation.presenter
 import android.app.Activity
 import org.cryptomator.presentation.logging.Logfiles
 import org.cryptomator.presentation.ui.activity.view.SettingsView
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -12,6 +13,7 @@ import org.junit.jupiter.api.io.TempDir
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import java.io.File
+import java.util.zip.ZipFile
 
 class SettingsPresenterTest {
 
@@ -42,6 +44,7 @@ class SettingsPresenterTest {
 
 		val archive = inTest.createErrorReportArchive()
 
-		assertTrue(archive?.name == "logs.zip" && archive.length() > 0)
+		val entries = ZipFile(archive!!).use { zip -> zip.entries().toList().map { it.name } }
+		assertEquals(listOf("0.txt"), entries)
 	}
 }

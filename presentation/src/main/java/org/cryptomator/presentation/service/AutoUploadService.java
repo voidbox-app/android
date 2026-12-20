@@ -48,6 +48,7 @@ import java.util.Set;
 import timber.log.Timber;
 
 import static org.cryptomator.domain.usecases.cloud.UploadFile.anUploadFile;
+import static java.lang.String.format;
 
 public class AutoUploadService extends Service {
 
@@ -178,10 +179,13 @@ public class AutoUploadService extends Service {
 				notification.updateFinishedFile();
 				uploadedCloudFileNames.add(uploadedFile.getName());
 				Timber.tag("AutoUploadService").i("Uploaded file");
+				Timber.tag("AutoUploadService").v(format("Uploaded file %s", file.getFileName()));
 			} catch (CloudNodeAlreadyExistsException e) {
 				Timber.tag("AutoUploadService").i("Not uploading file because it already exists in the cloud");
+				Timber.tag("AutoUploadService").v(format("Not uploading file because it already exists in the cloud %s", file.getFileName()));
 			} catch (FileRemovedDuringUploadException e) {
 				Timber.tag("AutoUploadService").i("Not uploading file because it was removed during upload");
+				Timber.tag("AutoUploadService").v(format("Not uploading file because it was removed during upload %s", file.getFileName()));
 			} catch (Exception e) {
 				cancelled = true;
 				fileUtil.removeImagesFromAutoUploads(uploadedCloudFileNames);

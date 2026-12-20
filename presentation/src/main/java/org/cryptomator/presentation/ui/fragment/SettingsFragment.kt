@@ -62,8 +62,7 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		true
 	}
 
-	// turning debug mode on is stored only after the warning is confirmed (activateDebugMode), so the switch stays off
-	// behind the dialog and nothing records if the process dies while it is open
+	// "on" is stored only on "Enable" (activateDebugMode), so nothing records if the process dies behind the dialog
 	private val debugModeChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
 		val enabled = TRUE == newValue
 		onDebugModeChanged(enabled)
@@ -196,12 +195,6 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		showSendErrorReport(true)
 	}
 
-	fun deactivateDebugMode() {
-		sharedPreferencesHandler.setDebugMode(false)
-		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as SwitchPreferenceCompat?)?.isChecked = false
-		showSendErrorReport(false)
-	}
-
 	private fun showSendErrorReport(debugMode: Boolean) {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.isVisible = debugMode
 	}
@@ -224,8 +217,8 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		if (enabled) {
 			activity().showDialog(DebugModeDisclaimerDialog.newInstance())
 		} else {
+			// the logger follows the value androidx stores when this returns true
 			showSendErrorReport(false)
-			activity().presenter().onDebugModeChanged(false)
 		}
 	}
 

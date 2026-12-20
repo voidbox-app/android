@@ -13,7 +13,6 @@ import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.logging.Logfiles
-import org.cryptomator.presentation.logging.ReleaseLogger
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.service.PhotoContentJob
 import org.cryptomator.presentation.ui.activity.view.SettingsView
@@ -47,10 +46,6 @@ class SettingsPresenter @Inject internal constructor(
 		view?.showProgress(ProgressModel.GENERIC)
 		// no usecase here because the backend is not involved
 		CreateErrorReportArchiveTask().execute()
-	}
-
-	fun onDebugModeChanged(enabled: Boolean) {
-		ReleaseLogger.updateDebugMode(enabled)
 	}
 
 	private fun sendErrorReport(attachment: File?) {
@@ -148,7 +143,7 @@ class SettingsPresenter @Inject internal constructor(
 		}
 	}
 
-	/** Null when there is no log file: then neither the logs directory nor the archive is created. */
+	/** Null when there is no log file; nothing is created then. */
 	@Throws(IOException::class)
 	internal fun createErrorReportArchive(): File? {
 		val logfiles = Logfiles.existingLogfiles(context())
@@ -162,7 +157,7 @@ class SettingsPresenter @Inject internal constructor(
 
 	@Throws(IOException::class)
 	private fun prepareLogfileArchive(): File {
-		val logsDir = File(activity().cacheDir, "logs")
+		val logsDir = Logfiles.logsDir(context())
 		if (!logsDir.exists() && !logsDir.mkdirs()) {
 			throw IOException("Failed to create logs directory")
 		}

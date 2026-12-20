@@ -27,7 +27,7 @@ internal class Upgrade9To10 @Inject constructor(private val sharedPreferencesHan
 					}
 					if (vaultsToBeRemoved.isNotEmpty()) {
 						sharedPreferencesHandler.vaultsRemovedDuringMigration(Pair(CloudType.LOCAL.name, vaultsToBeRemoved))
-						Timber.tag("Upgrade9To10").i("Added %d vaults to the removeDuringMigrations", vaultsToBeRemoved.size)
+						Timber.tag("Upgrade9To10").i("Added %s to the removeDuringMigrations", vaultsToBeRemoved)
 					}
 				}
 
