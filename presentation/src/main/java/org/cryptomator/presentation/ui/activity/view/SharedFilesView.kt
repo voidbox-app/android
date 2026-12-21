@@ -15,5 +15,7 @@ interface SharedFilesView : View {
 	fun showChosenLocation(folder: CloudFolderModel)
 	fun showUploadDialog(uploadingFiles: Int)
 	fun setUploadEnabled(enabled: Boolean)
+	fun showChooseLocationWait(waiting: Boolean)
+	fun showSaveWait(waiting: Boolean)
 
 }

@@ -107,6 +107,7 @@
 	<string name="screen_vault_list_empty_body">A vault keeps your files encrypted in a cloud you choose. Create a new one or add a vault you already have.</string>
 	<string name="screen_vault_list_add_vault">Add vault</string>
 	<string name="screen_vault_list_change_password_successful">Password successfully changed</string>
+	<string name="unlock_wait_connecting">Connecting to the server</string>
 
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Vault</string>

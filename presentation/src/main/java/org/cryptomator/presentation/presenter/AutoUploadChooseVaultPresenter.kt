@@ -8,6 +8,7 @@ import org.cryptomator.domain.usecases.GetDecryptedCloudForVaultUseCase
 import org.cryptomator.domain.usecases.cloud.GetRootFolderUseCase
 import org.cryptomator.domain.usecases.vault.GetVaultListUseCase
 import org.cryptomator.generator.Callback
+import org.cryptomator.generator.InstanceState
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.intent.ChooseCloudNodeSettings
@@ -31,12 +32,23 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
+	private val unlockWait: UnlockWait,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<AutoUploadChooseVaultView>(exceptionMappings) {
 
-	private var selectedVault: VaultModel? = null
+	// kept for a re-creation by a theme, language or font-size change, or a process killed behind the unlock screen
+	@JvmField
+	@InstanceState
+	var selectedVault: VaultModel? = null
 	private var location: CloudFolderModel? = null
-	private var authenticationState: AuthenticationState? = null
+
+	@JvmField
+	@InstanceState
+	var authenticationState: AuthenticationState? = null
+
+	override fun resumed() {
+		unlockWait.attach()
+	}
 
 	fun displayVaults() {
 		getVaultListUseCase.run(object : DefaultResultHandler<List<Vault>>() {
@@ -52,6 +64,9 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 	}
 
 	fun onVaultSelected(vault: VaultModel?) {
+		if (vault == null || !unlockWait.isWaitingFor(vault)) {
+			unlockWait.cancel()
+		}
 		selectedVault = vault
 	}
 
@@ -61,6 +76,9 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 	}
 
 	fun onChooseLocationPressed() {
+		if (unlockWait.isWaiting) {
+			return
+		}
 		authenticate(selectedVault)
 	}
 
@@ -78,12 +96,14 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 			decryptedCloudFor(authenticatedVault)
 		} else {
 			if (!isPaused) {
-				requestActivityResult( //
-					ActivityResultCallbacks.vaultUnlockedAutoUpload(), //
-					Intents.unlockVaultIntent().withVaultModel(VaultModel(authenticatedVault)).withVaultAction(UnlockVaultIntent.VaultAction.UNLOCK)
-				)
+				unlockWait.start(VaultModel(authenticatedVault), UnlockVaultIntent.VaultAction.UNLOCK, ActivityResultCallbacks.vaultUnlockedAutoUpload())
 			}
 		}
+	}
+
+	@Callback(dispatchResultOkOnly = false)
+	fun unlockWaitAuthenticatedAutoUpload(result: ActivityResult, request: UnlockWait.Request) {
+		unlockWait.onAuthenticated(result, request)
 	}
 
 	@Callback
@@ -166,6 +186,7 @@ class AutoUploadChooseVaultPresenter @Inject constructor( //
 	}
 
 	init {
-		unsubscribeOnDestroy(getVaultListUseCase, getRootFolderUseCase, getDecryptedCloudForVaultUseCase)
+		unlockWait.setup(this, ActivityResultCallbacks::unlockWaitAuthenticatedAutoUpload) { vault -> view?.showChooseLocationWait(vault != null) }
+		unsubscribeOnDestroy(unlockWait, getVaultListUseCase, getRootFolderUseCase, getDecryptedCloudForVaultUseCase)
 	}
 }

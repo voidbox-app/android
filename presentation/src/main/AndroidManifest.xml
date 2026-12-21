@@ -81,6 +81,7 @@
 
 		<activity
 			android:name=".ui.activity.SharedFilesActivity"
+			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:excludeFromRecents="true"
 			android:exported="true"
 			android:taskAffinity=".share"
@@ -106,9 +107,11 @@
 		<!-- Settings -->
 		<activity
 			android:name=".ui.activity.AutoUploadChooseVaultActivity"
+			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:exported="false" />
 		<activity
 			android:name=".ui.activity.BiometricAuthSettingsActivity"
+			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:exported="false" />
 		<activity
 			android:name=".ui.activity.CloudConnectionListActivity"

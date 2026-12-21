@@ -8,5 +8,6 @@ interface AutoUploadChooseVaultView : View {
 	fun displayDialogUnableToUploadFiles()
 	fun displayVaults(vaults: List<VaultModel>)
 	fun showChosenLocation(location: CloudFolderModel)
+	fun showChooseLocationWait(waiting: Boolean)
 
 }

@@ -78,6 +78,7 @@
 	<string name="screen_vault_list_empty_body">Сховище зберігає ваші файли в зашифрованому вигляді в обраній хмарі. Створіть нове або додайте наявне сховище.</string>
 	<string name="screen_vault_list_add_vault">Додати сховище</string>
 	<string name="screen_vault_list_change_password_successful">Пароль успішно змінено</string>
+	<string name="unlock_wait_connecting">Підключення до сервера</string>
 	<!-- # screen: file browser -->
 	<string name="screen_file_browser_default_title">Сховище</string>
 	<string name="screen_file_browser_add_existing_vault_extra_text">Виберіть файл masterkey або vault</string>

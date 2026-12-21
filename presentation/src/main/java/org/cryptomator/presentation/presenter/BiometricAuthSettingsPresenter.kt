@@ -26,8 +26,13 @@ class BiometricAuthSettingsPresenter @Inject constructor( //
 	private val saveVaultUseCase: SaveVaultUseCase,  //
 	private val lockVaultUseCase: LockVaultUseCase,  //
 	exceptionMappings: ExceptionHandlers,  //
-	private val sharedPreferencesHandler: SharedPreferencesHandler
+	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
+	private val unlockWait: UnlockWait
 ) : Presenter<BiometricAuthSettingsView>(exceptionMappings) {
+
+	override fun resumed() {
+		unlockWait.attach()
+	}
 
 	fun loadVaultList() {
 		updateVaultListView()
@@ -45,6 +50,7 @@ class BiometricAuthSettingsPresenter @Inject constructor( //
 	}
 
 	fun updateVaultEntityWithChangedBiometricAuthSettings(vaultModel: VaultModel, useBiometricAuth: Boolean) {
+		unlockWait.cancel()
 		if (useBiometricAuth) {
 			verifyPassword(vaultModel)
 		} else {
@@ -55,23 +61,26 @@ class BiometricAuthSettingsPresenter @Inject constructor( //
 	private fun verifyPassword(vaultModel: VaultModel) {
 		Timber.tag("BiomtricAuthSettngsPres").i("Checking entered vault password")
 		if (vaultModel.isLocked) {
-			requestActivityResult( //
-				ActivityResultCallbacks.vaultUnlockedBiometricAuthPres(vaultModel), //
-				Intents.unlockVaultIntent().withVaultModel(vaultModel).withVaultAction(UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH)
-			)
+			startUnlockWait(vaultModel)
 		} else {
 			lockVaultUseCase
 				.withVault(vaultModel.toVault())
 				.run(object : DefaultResultHandler<Vault>() {
 					override fun onSuccess(vault: Vault) {
 						super.onSuccess(vault)
-						requestActivityResult( //
-							ActivityResultCallbacks.vaultUnlockedBiometricAuthPres(vaultModel), //
-							Intents.unlockVaultIntent().withVaultModel(vaultModel).withVaultAction(UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH)
-						)
+						startUnlockWait(vaultModel)
 					}
 				})
 		}
+	}
+
+	private fun startUnlockWait(vaultModel: VaultModel) {
+		unlockWait.start(vaultModel, UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH, ActivityResultCallbacks.vaultUnlockedBiometricAuthPres(vaultModel))
+	}
+
+	@Callback(dispatchResultOkOnly = false)
+	fun unlockWaitAuthenticatedBiometricAuthPres(result: ActivityResult, request: UnlockWait.Request) {
+		unlockWait.onAuthenticated(result, request)
 	}
 
 	@Callback
@@ -98,12 +107,15 @@ class BiometricAuthSettingsPresenter @Inject constructor( //
 			.run(object : ProgressCompletingResultHandler<Vault>() {
 				override fun onSuccess(vault: Vault) {
 					Timber.tag("BiomtricAuthSettngsPres").i("Saved updated vault successfully")
+					// the list keeps what is stored, so a wait that ends without a prompt shows the switch truthfully
+					view?.showSavedVault(VaultModel(vault))
 				}
 			})
 	}
 
 	fun switchedGeneralBiometricAuthSettings(isChecked: Boolean) {
 		sharedPreferencesHandler.changeUseBiometricAuthentication(isChecked)
+		unlockWait.cancel()
 		if (isChecked) {
 			loadVaultList()
 		} else {
@@ -139,6 +151,16 @@ class BiometricAuthSettingsPresenter @Inject constructor( //
 	}
 
 	init {
-		unsubscribeOnDestroy(getVaultListUseCase, saveVaultUseCase, lockVaultUseCase)
+		unlockWait.setup(this, ActivityResultCallbacks::unlockWaitAuthenticatedBiometricAuthPres, object : UnlockWait.Listener {
+			override fun onUnlockWaitChanged(vault: VaultModel?) {
+				view?.showUnlockWait(vault)
+			}
+
+			// the wait redraws only the icon tile, so the switch the user turned on must be reset to what is stored
+			override fun onUnlockWaitDropped(vault: VaultModel) {
+				view?.showStoredBiometricAuthState(vault)
+			}
+		})
+		unsubscribeOnDestroy(unlockWait, getVaultListUseCase, saveVaultUseCase, lockVaultUseCase)
 	}
 }

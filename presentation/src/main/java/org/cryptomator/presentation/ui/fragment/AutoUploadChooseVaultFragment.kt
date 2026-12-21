@@ -49,15 +49,19 @@ class AutoUploadChooseVaultFragment : BaseFragment<FragmentAutoUploadChooseVault
 			var preselectedVault = vaults[0]
 
 			val photoUploadVaultId = SharedPreferencesHandler(context()).photoUploadVault()
+			// a vault ticked before the screen was recreated stays ticked
+			val keptVaultId = presenter.selectedVault?.vaultId
 			vaults.forEach { vaultModel ->
-				if (vaultModel.vaultId == photoUploadVaultId) {
+				if (vaultModel.vaultId == (keptVaultId ?: photoUploadVaultId)) {
 					preselectedVault = vaultModel
 					return@forEach
 				}
 			}
 
 			locationsAdapter.setPreselectedVault(preselectedVault)
-			locationsAdapter.setPreselectedLocation(sharedPreferencesHandler.photoUploadVaultFolder())
+			if (keptVaultId == null || preselectedVault.vaultId == photoUploadVaultId) {
+				locationsAdapter.setPreselectedLocation(sharedPreferencesHandler.photoUploadVaultFolder())
+			}
 			presenter.onVaultSelected(preselectedVault)
 		}
 		locationsAdapter.addAll(vaults)
@@ -68,6 +72,10 @@ class AutoUploadChooseVaultFragment : BaseFragment<FragmentAutoUploadChooseVault
 		binding.locationsRecyclerView.setHasFixedSize(true)
 		binding.locationsRecyclerView.layoutManager = LinearLayoutManager(context())
 		binding.locationsRecyclerView.adapter = locationsAdapter
+	}
+
+	fun showChooseLocationWait(waiting: Boolean) {
+		locationsAdapter.showChooseLocationWait(waiting)
 	}
 
 	fun showChosenLocation(folder: CloudFolderModel) {

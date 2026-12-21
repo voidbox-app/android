@@ -36,6 +36,13 @@ class VaultsMoveListener(val adapter: VaultsAdapter) : ItemTouchHelper.Callback(
 	}
 
 
+	override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+		super.onSelectedChanged(viewHolder, actionState)
+		if (actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
+			adapter.onDragStarted()
+		}
+	}
+
 	override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
 		super.clearView(recyclerView, viewHolder)
 
@@ -54,5 +61,6 @@ class VaultsMoveListener(val adapter: VaultsAdapter) : ItemTouchHelper.Callback(
 
 		fun onRowMoved(fromPosition: Int, toPosition: Int)
 		fun onVaultMoved(fromPosition: Int, toPosition: Int)
+		fun onDragStarted()
 	}
 }

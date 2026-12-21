@@ -32,6 +32,19 @@
 				android:layout_height="24dp"
 				android:layout_gravity="center"
 				android:contentDescription="@null" />
+
+			<com.google.android.material.progressindicator.CircularProgressIndicator
+				android:id="@+id/unlock_wait_indicator"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_gravity="center"
+				android:contentDescription="@string/unlock_wait_connecting"
+				android:indeterminate="true"
+				android:visibility="gone"
+				app:indicatorColor="?attr/colorPrimary"
+				app:indicatorSize="24dp"
+				app:trackColor="@android:color/transparent"
+				app:trackThickness="3dp" />
 		</FrameLayout>
 
 		<LinearLayout

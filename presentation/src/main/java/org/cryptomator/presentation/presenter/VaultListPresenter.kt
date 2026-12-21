@@ -77,6 +77,7 @@ class VaultListPresenter @Inject constructor( //
 	private val authenticationExceptionHandler: AuthenticationExceptionHandler,  //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val sharedPreferencesHandler: SharedPreferencesHandler,  //
+	private val unlockWait: UnlockWait,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<VaultListView>(exceptionMappings) {
 
@@ -87,6 +88,7 @@ class VaultListPresenter @Inject constructor( //
 	}
 
 	override fun resumed() {
+		unlockWait.attach()
 		launchWelcomeFlowIfNeeded()
 	}
 
@@ -332,6 +334,7 @@ class VaultListPresenter @Inject constructor( //
 						view?.hideVaultCreationHint()
 					}
 					view?.renderVaultList(vaultModels)
+					showUnlockWait()
 				}
 			})
 		}
@@ -343,10 +346,15 @@ class VaultListPresenter @Inject constructor( //
 	}
 
 	fun onVaultLockClicked(vault: VaultModel) {
+		unlockWait.cancel()
 		lockVault(vault)
 	}
 
 	fun onVaultClicked(vault: VaultModel) {
+		if (unlockWait.isWaitingFor(vault)) {
+			return
+		}
+		unlockWait.cancel()
 		startVaultAction(vault, VaultAction.UNLOCK)
 	}
 
@@ -427,14 +435,20 @@ class VaultListPresenter @Inject constructor( //
 		view?.addOrUpdateVault(authenticatedVault)
 		if (authenticatedVault.isLocked) {
 			if (!isPaused) {
-				requestActivityResult( //
-					ActivityResultCallbacks.vaultUnlockedVaultList(), //
-					Intents.unlockVaultIntent().withVaultModel(authenticatedVault).withVaultAction(UnlockVaultIntent.VaultAction.UNLOCK)
-				)
+				unlockWait.start(authenticatedVault, UnlockVaultIntent.VaultAction.UNLOCK, ActivityResultCallbacks.vaultUnlockedVaultList())
 			}
 		} else {
 			browseFilesOf(authenticatedVault)
 		}
+	}
+
+	@Callback(dispatchResultOkOnly = false)
+	fun unlockWaitAuthenticatedVaultList(result: ActivityResult, request: UnlockWait.Request) {
+		unlockWait.onAuthenticated(result, request)
+	}
+
+	private fun showUnlockWait(vault: VaultModel? = unlockWait.visibleVault) {
+		view?.showUnlockWait(vault)
 	}
 
 	@Callback
@@ -496,19 +510,21 @@ class VaultListPresenter @Inject constructor( //
 	}
 
 	fun onChangePasswordClicked(vaultModel: VaultModel) {
-		Intents
-			.unlockVaultIntent()
-			.withVaultModel(vaultModel)
-			.withVaultAction(UnlockVaultIntent.VaultAction.CHANGE_PASSWORD)
-			.startActivity(this)
+		unlockWait.start(vaultModel, UnlockVaultIntent.VaultAction.CHANGE_PASSWORD, null)
 	}
 
 	fun onVaultSettingsClicked(vaultModel: VaultModel) {
+		unlockWait.cancel()
 		view?.showVaultSettingsDialog(vaultModel)
 	}
 
 	fun onCreateVaultClicked() {
+		unlockWait.cancel()
 		view?.showAddVaultBottomSheet()
+	}
+
+	fun onVaultDragStarted() {
+		unlockWait.cancel()
 	}
 
 	fun onRenameVaultClicked(vaultModel: VaultModel) {
@@ -543,7 +559,9 @@ class VaultListPresenter @Inject constructor( //
 	}
 
 	init {
+		unlockWait.setup(this, ActivityResultCallbacks::unlockWaitAuthenticatedVaultList) { vault -> showUnlockWait(vault) }
 		unsubscribeOnDestroy( //
+			unlockWait, //
 			deleteVaultUseCase,  //
 			renameVaultUseCase,  //
 			lockVaultUseCase,  //

@@ -2,15 +2,21 @@ package org.cryptomator.presentation.presenter;
 
 import android.app.Activity;
 
+import com.google.common.base.Optional;
+
+import org.cryptomator.data.cloud.crypto.CryptoCloud;
 import org.cryptomator.data.util.NetworkConnectionCheck;
 import org.cryptomator.domain.Cloud;
+import org.cryptomator.domain.CloudFolder;
 import org.cryptomator.domain.CloudType;
 import org.cryptomator.domain.OnedriveCloud;
+import org.cryptomator.domain.UnverifiedVaultConfig;
 import org.cryptomator.domain.Vault;
 import org.cryptomator.domain.usecases.GetDecryptedCloudForVaultUseCase;
 import org.cryptomator.domain.usecases.ResultHandler;
 import org.cryptomator.domain.usecases.cloud.GetRootFolderUseCase;
 import org.cryptomator.domain.usecases.vault.DeleteVaultUseCase;
+import org.cryptomator.domain.usecases.vault.GetUnverifiedVaultConfigUseCase;
 import org.cryptomator.domain.usecases.vault.GetVaultListUseCase;
 import org.cryptomator.domain.usecases.vault.ListCBCEncryptedPasswordVaultsUseCase;
 import org.cryptomator.domain.usecases.vault.LockVaultUseCase;
@@ -22,6 +28,7 @@ import org.cryptomator.domain.usecases.vault.SaveVaultsUseCase;
 import org.cryptomator.domain.usecases.vault.UnlockToken;
 import org.cryptomator.domain.usecases.vault.UpdateVaultParameterIfChangedRemotelyUseCase;
 import org.cryptomator.presentation.exception.ExceptionHandlers;
+import org.cryptomator.presentation.model.CloudFolderModel;
 import org.cryptomator.presentation.model.VaultModel;
 import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper;
 import org.cryptomator.presentation.ui.activity.view.VaultListView;
@@ -78,7 +85,13 @@ public class VaultListPresenterTest {
 			.withUnlocked(false) //
 			.build();
 
+	private static final Vault AN_UNLOCKED_VAULT_WITH_CLOUD = Vault.aCopyOf(AN_UNLOCKED_VAULT) //
+			.withCloud(A_CLOUD) //
+			.build();
+
 	private static final VaultModel AN_UNLOCKED_VAULT_MODEL = new VaultModel(AN_UNLOCKED_VAULT);
+
+	private static final VaultModel AN_UNLOCKED_VAULT_MODEL_WITH_CLOUD = new VaultModel(AN_UNLOCKED_VAULT_WITH_CLOUD);
 
 	private static final VaultModel ANOTHER_VAULT_MODEL_WITH_CLOUD = new VaultModel(ANOTHER_VAULT_WITH_CLOUD);
 
@@ -110,6 +123,8 @@ public class VaultListPresenterTest {
 	private NetworkConnectionCheck networkConnectionCheck = Mockito.mock(NetworkConnectionCheck.class);
 	private AuthenticationExceptionHandler authenticationExceptionHandler = Mockito.mock(AuthenticationExceptionHandler.class);
 	private SharedPreferencesHandler sharedPreferencesHandler = Mockito.mock(SharedPreferencesHandler.class);
+	private GetUnverifiedVaultConfigUseCase getUnverifiedVaultConfigUseCase = Mockito.mock(GetUnverifiedVaultConfigUseCase.class);
+	private GetUnverifiedVaultConfigUseCase.Launcher getUnverifiedVaultConfigLauncher = Mockito.mock(GetUnverifiedVaultConfigUseCase.Launcher.class);
 	private ExceptionHandlers exceptionMappings = Mockito.mock(ExceptionHandlers.class);
 	private VaultListPresenter inTest;
 
@@ -135,9 +150,69 @@ public class VaultListPresenterTest {
 				authenticationExceptionHandler, //
 				cloudNodeModelMapper, //
 				sharedPreferencesHandler, //
+				new UnlockWait(getUnverifiedVaultConfigUseCase, authenticationExceptionHandler), //
 				exceptionMappings);
 		when(vaultListView.activity()).thenReturn(activity);
+		when(getUnverifiedVaultConfigUseCase.withVault(Mockito.any())).thenReturn(getUnverifiedVaultConfigLauncher);
 		inTest.setView(vaultListView);
+	}
+
+	@Test
+	public void testTapOnALockedVaultShowsTheWaitAndASecondTapIsIgnored() {
+		inTest.onVaultClicked(ANOTHER_VAULT_MODEL_WITH_CLOUD);
+
+		verify(vaultListView).showUnlockWait(ANOTHER_VAULT_MODEL_WITH_CLOUD);
+		verify(getUnverifiedVaultConfigLauncher).run(Mockito.any());
+
+		inTest.onVaultClicked(ANOTHER_VAULT_MODEL_WITH_CLOUD);
+
+		verify(getUnverifiedVaultConfigLauncher, times(1)).run(Mockito.any());
+		verify(getUnverifiedVaultConfigUseCase, never()).unsubscribe();
+		verify(vaultListView, never()).showUnlockWait(null);
+	}
+
+	@Test
+	public void testTapOnAnUnlockedVaultDuringAWaitEndsTheWaitAndOpensItsFiles() {
+		GetDecryptedCloudForVaultUseCase.Launcher decryptedCloudLauncher = Mockito.mock(GetDecryptedCloudForVaultUseCase.Launcher.class);
+		GetRootFolderUseCase.Launcher rootFolderLauncher = Mockito.mock(GetRootFolderUseCase.Launcher.class);
+		CryptoCloud decryptedCloud = Mockito.mock(CryptoCloud.class);
+		CloudFolder root = Mockito.mock(CloudFolder.class);
+		CloudFolderModel rootModel = Mockito.mock(CloudFolderModel.class);
+		when(getDecryptedCloudForVaultUseCase.withVault(AN_UNLOCKED_VAULT_WITH_CLOUD)).thenReturn(decryptedCloudLauncher);
+		when(getRootFolderUseCase.withCloud(decryptedCloud)).thenReturn(rootFolderLauncher);
+		when(root.getCloud()).thenReturn(decryptedCloud);
+		when(decryptedCloud.getVault()).thenReturn(AN_UNLOCKED_VAULT_WITH_CLOUD);
+		when(cloudNodeModelMapper.toModel(root)).thenReturn(rootModel);
+		inTest.onVaultClicked(ANOTHER_VAULT_MODEL_WITH_CLOUD);
+		ArgumentCaptor<ResultHandler<Optional<UnverifiedVaultConfig>>> pendingDownload = ArgumentCaptor.forClass(ResultHandler.class);
+		verify(getUnverifiedVaultConfigLauncher).run(pendingDownload.capture());
+
+		inTest.onVaultClicked(AN_UNLOCKED_VAULT_MODEL_WITH_CLOUD);
+
+		verify(getUnverifiedVaultConfigUseCase).unsubscribe();
+		verify(vaultListView).showUnlockWait(null);
+		ArgumentCaptor<ResultHandler<Cloud>> decryptedCloudHandler = ArgumentCaptor.forClass(ResultHandler.class);
+		verify(decryptedCloudLauncher).run(decryptedCloudHandler.capture());
+		decryptedCloudHandler.getValue().onSuccess(decryptedCloud);
+		ArgumentCaptor<ResultHandler<CloudFolder>> rootFolderHandler = ArgumentCaptor.forClass(ResultHandler.class);
+		verify(rootFolderLauncher).run(rootFolderHandler.capture());
+		rootFolderHandler.getValue().onSuccess(root);
+		verify(vaultListView).navigateToVaultContent(AN_UNLOCKED_VAULT_MODEL_WITH_CLOUD, rootModel);
+
+		// the waiting vault's file arriving late opens no prompt over the files
+		pendingDownload.getValue().onSuccess(Optional.absent());
+		verify(activity, never()).startActivityForResult(Mockito.any(), Mockito.anyInt());
+	}
+
+	@Test
+	public void testVaultMenuEndsTheWait() {
+		inTest.onVaultClicked(ANOTHER_VAULT_MODEL_WITH_CLOUD);
+
+		inTest.onVaultSettingsClicked(AN_UNLOCKED_VAULT_MODEL);
+
+		verify(getUnverifiedVaultConfigUseCase).unsubscribe();
+		verify(vaultListView).showUnlockWait(null);
+		verify(vaultListView).showVaultSettingsDialog(AN_UNLOCKED_VAULT_MODEL);
 	}
 
 	@Test
