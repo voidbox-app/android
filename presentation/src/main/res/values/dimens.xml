@@ -58,4 +58,5 @@
 	<!-- folder chooser toolbar: cross and Up as two 48dp targets, 4dp from the start edge -->
 	<dimen name="folder_chooser_toolbar_target">48dp</dimen>
 	<dimen name="folder_chooser_toolbar_start_padding">4dp</dimen>
+	<dimen name="dialog_upload_vertical_inset">48dp</dimen>
 </resources>

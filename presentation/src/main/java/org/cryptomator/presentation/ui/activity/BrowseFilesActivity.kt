@@ -36,6 +36,7 @@ import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.ProgressModel.Companion.COMPLETED
+import org.cryptomator.presentation.model.UploadResultModel
 import org.cryptomator.presentation.model.comparator.CloudNodeModelDateNewestFirstComparator
 import org.cryptomator.presentation.model.comparator.CloudNodeModelDateOldestFirstComparator
 import org.cryptomator.presentation.model.comparator.CloudNodeModelNameAZComparator
@@ -497,6 +498,10 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		showDialog(UploadCloudFileDialog.newInstance(uploadingFiles))
 	}
 
+	override fun showUploadResult(result: UploadResultModel) {
+		UploadCloudFileDialog.showResultIn(this, result)
+	}
+
 	override fun renderedCloudNodes(): List<CloudNodeModel<*>> = browseFilesFragment().renderedCloudNodes()
 
 	override fun onCreateFolderClick(folderName: String) {
@@ -766,6 +771,10 @@ class BrowseFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 
 	override fun onUploadCanceled() {
 		browseFilesPresenter.onUploadCanceled()
+	}
+
+	override fun onUploadResultClosed() {
+		browseFilesPresenter.onUploadResultClosed()
 	}
 
 	override fun onQueryTextSubmit(query: String?): Boolean {

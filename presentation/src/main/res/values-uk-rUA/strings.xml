@@ -9,6 +9,24 @@
 	<string name="error_no_network_connection">Відсутнє з’єднання з мережею</string>
 	<string name="error_invalid_passphrase">Невірний пароль</string>
 	<string name="error_file_or_folder_exists">Файл чи папка вже існує.</string>
+	<string name="error_reason_file_too_large">Файл завеликий для сервера.</string>
+	<string name="error_reason_no_space_on_server">На сервері немає вільного місця.</string>
+	<string name="error_reason_server_timeout">Сервер не відповів вчасно.</string>
+	<string name="error_reason_server_refused">Сервер відхилив запит: %1$d, %2$s.</string>
+	<string name="error_reason_server_refused_unknown_status">Сервер відхилив запит: %1$d.</string>
+	<string name="http_status_400">неправильний запит</string>
+	<string name="http_status_403">доступ заборонено</string>
+	<string name="http_status_404">не знайдено</string>
+	<string name="http_status_405">метод не дозволено</string>
+	<string name="http_status_409">конфлікт</string>
+	<string name="http_status_412">умову не виконано</string>
+	<string name="http_status_423">заблоковано</string>
+	<string name="http_status_429">забагато запитів</string>
+	<string name="http_status_500">внутрішня помилка сервера</string>
+	<string name="http_status_501">не підтримується</string>
+	<string name="http_status_502">помилка шлюзу</string>
+	<string name="http_status_503">сервіс недоступний</string>
+	<string name="http_status_504">шлюз не відповів вчасно</string>
 	<string name="error_vault_version_not_supported">Версія сховища %1$s не підтримується. Це сховище було створено за допомогою старішої або новішої версії Voidbox.</string>
 	<string name="error_vault_config_file_missing_due_to_format_999">У папці вашого сховища відсутній файл «%1$s». Переконайтеся, що цей файл існує в папці вашого сховища в хмарі.</string>
 	<string name="error_vault_already_exists">Сховище вже існує.</string>
@@ -298,6 +316,19 @@
 	<string name="dialog_delete_vault_hint">Ця дія тільки прибере сховище з цього списку, але не видалить його.</string>
 	<string name="dialog_upload_file_title">Завантаження&#8230;</string>
 	<string name="dialog_upload_file_remaining">Файл %1$d з %2$d</string>
+	<plurals name="dialog_upload_result_title">
+		<item quantity="one">%1$d файл не завантажено</item>
+		<item quantity="few">%1$d файли не завантажено</item>
+		<item quantity="many">%1$d файлів не завантажено</item>
+		<item quantity="other">%1$d файлів не завантажено</item>
+	</plurals>
+	<plurals name="dialog_upload_result_summary">
+		<item quantity="one">Завантажено %1$d з %2$d файлу.</item>
+		<item quantity="few">Завантажено %1$d з %2$d файлів.</item>
+		<item quantity="many">Завантажено %1$d з %2$d файлів.</item>
+		<item quantity="other">Завантажено %1$d з %2$d файлів.</item>
+	</plurals>
+	<string name="dialog_upload_result_show_more">Показати ще %1$d</string>
 	<string name="dialog_export_file_title">Експортування (%1$d/%2$d)</string>
 	<string name="dialog_progress_please_wait">Будь ласка, зачекайте&#8230;</string>
 	<string name="dialog_progress_creating_folder">Створення папки&#8230;</string>

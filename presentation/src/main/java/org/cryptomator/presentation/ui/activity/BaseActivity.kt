@@ -128,7 +128,7 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 
 		applyWindowProtection()
 
-		if (closeDialogOnResume) {
+		if (closeDialogOnResume && (currentDialog as? StaysOnRecreation)?.staysOnRecreation() != true) {
 			closeDialog()
 		}
 		closeDialogOnResume = false

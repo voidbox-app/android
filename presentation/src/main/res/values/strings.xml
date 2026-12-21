@@ -16,6 +16,24 @@
 	<string name="error_no_network_connection">No network connection</string>
 	<string name="error_invalid_passphrase">Wrong password</string>
 	<string name="error_file_or_folder_exists">A file or folder already exists.</string>
+	<string name="error_reason_file_too_large">The file is too large for the server.</string>
+	<string name="error_reason_no_space_on_server">No space left on the server.</string>
+	<string name="error_reason_server_timeout">The server did not answer in time.</string>
+	<string name="error_reason_server_refused">The server refused the request: %1$d, %2$s.</string>
+	<string name="error_reason_server_refused_unknown_status">The server refused the request: %1$d.</string>
+	<string name="http_status_400">bad request</string>
+	<string name="http_status_403">access forbidden</string>
+	<string name="http_status_404">not found</string>
+	<string name="http_status_405">method not allowed</string>
+	<string name="http_status_409">conflict</string>
+	<string name="http_status_412">precondition failed</string>
+	<string name="http_status_423">locked</string>
+	<string name="http_status_429">too many requests</string>
+	<string name="http_status_500">internal server error</string>
+	<string name="http_status_501">not supported</string>
+	<string name="http_status_502">bad gateway</string>
+	<string name="http_status_503">service unavailable</string>
+	<string name="http_status_504">gateway timeout</string>
 	<string name="error_vault_version_not_supported">Vault version %1$s is unsupported. This vault has been created with an older or newer version of Voidbox.</string>
 	<string name="error_vault_config_file_missing_due_to_format_999">%1$s file is missing in your vault folder. Make sure that this file exists in your vault folder in the cloud.</string>
 	<string name="error_vault_already_exists">Vault already exists.</string>
@@ -411,6 +429,16 @@
 	<string name="dialog_upload_file_title">Uploading&#8230;</string>
 	<string name="dialog_upload_file_cancel_button" translatable="false">@string/dialog_button_cancel</string>
 	<string name="dialog_upload_file_remaining">File %1$d of %2$d</string>
+	<plurals name="dialog_upload_result_title">
+		<item quantity="one">%1$d file not uploaded</item>
+		<item quantity="other">%1$d files not uploaded</item>
+	</plurals>
+	<plurals name="dialog_upload_result_summary">
+		<item quantity="one">%1$d of %2$d file uploaded.</item>
+		<item quantity="other">%1$d of %2$d files uploaded.</item>
+	</plurals>
+	<string name="dialog_upload_result_show_more">Show %1$d more</string>
+	<string name="dialog_upload_result_positive_button" translatable="false">@string/dialog_unable_to_share_positive_button</string>
 
 	<string name="dialog_export_file_title">Exporting (%1$d/%2$d)</string>
 	<string name="dialog_export_file_cancel_button" translatable="false">@string/dialog_button_cancel</string>

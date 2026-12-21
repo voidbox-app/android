@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.exception.NetworkConnectionException
+import org.cryptomator.domain.exception.NoNetworkException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,7 +15,7 @@ class NetworkConnectionCheck @Inject internal constructor(private val context: C
 	@Throws(NetworkConnectionException::class)
 	fun assertConnectionIsPresent(cloud: Cloud) {
 		if (cloud.requiresNetwork() && !isPresent) {
-			throw NetworkConnectionException()
+			throw NoNetworkException()
 		}
 	}
 

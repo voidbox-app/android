@@ -10,6 +10,7 @@ import com.burgstaller.okhttp.digest.Credentials
 import com.burgstaller.okhttp.digest.DigestAuthenticator
 import com.google.common.net.HttpHeaders
 import org.cryptomator.data.cloud.okhttplogging.HttpLoggingInterceptor
+import org.cryptomator.data.util.ConnectionLossRetry
 import org.cryptomator.data.util.LocalNetworkAccess
 import org.cryptomator.data.util.NetworkTimeout
 import org.cryptomator.domain.WebDavCloud
@@ -95,6 +96,7 @@ internal class WebDavCompatibleHttpClient(private val cloud: WebDavCloud, contex
 				.readTimeout(NetworkTimeout.READ.timeout, NetworkTimeout.READ.unit) //
 				.writeTimeout(NetworkTimeout.WRITE.timeout, NetworkTimeout.WRITE.unit) //
 				.followRedirects(false) //
+				.addInterceptor(ConnectionLossRetry(context)) //
 				.addInterceptor(LocalNetworkAccess(context)) //
 				.addInterceptor(httpLoggingInterceptor(context)) //
 				.authenticator(httpAuthenticator(context, webDavCloud, authCache)) //

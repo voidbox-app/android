@@ -14,8 +14,13 @@ import org.cryptomator.domain.LocalStorageCloud
 import org.cryptomator.domain.S3Cloud
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.WebDavCloud
+import org.cryptomator.domain.exception.CancellationException
+import org.cryptomator.domain.exception.CloudNodeAlreadyExistsException
+import org.cryptomator.domain.exception.FatalBackendException
+import org.cryptomator.domain.exception.NoNetworkException
 import org.cryptomator.domain.exception.NoSuchBucketException
 import org.cryptomator.domain.exception.NotFoundException
+import org.cryptomator.domain.exception.ServerRefusedException
 import org.cryptomator.domain.exception.authentication.NoAuthenticationProvidedException
 import org.cryptomator.domain.exception.authentication.WrongCredentialsException
 import org.cryptomator.domain.repository.CloudContentRepository
@@ -26,13 +31,19 @@ import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.MethodSource
 import org.mockito.kotlin.any
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.same
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.net.ConnectException
 
 class DispatchingCloudContentRepositoryTest {
 
@@ -45,6 +56,7 @@ class DispatchingCloudContentRepositoryTest {
 	private val storedCloud = webDavCloud("newPassword")
 
 	private val cryptoCloudContentRepositoryFactory = mock<CryptoCloudContentRepositoryFactory>()
+	private val networkConnectionCheck = mock<NetworkConnectionCheck>()
 
 	private lateinit var inTest: DispatchingCloudContentRepository
 
@@ -54,7 +66,7 @@ class DispatchingCloudContentRepositoryTest {
 		whenever(factory.supports(any())).thenReturn(true)
 		whenever(factory.cloudContentRepositoryFor(any())).thenReturn(repositoryOfUsedCloud)
 		whenever(factory.cloudContentRepositoryFor(same(storedCloud))).thenReturn(repositoryOfStoredCloud)
-		inTest = DispatchingCloudContentRepository(factories, mock<NetworkConnectionCheck>(), cryptoCloudContentRepositoryFactory)
+		inTest = DispatchingCloudContentRepository(factories, networkConnectionCheck, cryptoCloudContentRepositoryFactory)
 	}
 
 	@Test
@@ -82,6 +94,50 @@ class DispatchingCloudContentRepositoryTest {
 
 		verify(repositoryOfStoredCloud).resolve(usedCloud, "/vault")
 		verify(factory, never()).cloudContentRepositoryFor(same(usedCloud))
+	}
+
+	@Test
+	fun testWriteThatFailsToReachTheServerWhenTheNetworkIsGoneFailsForTheMissingNetwork() {
+		val failure = FatalBackendException(ConnectException("Failed to connect"))
+		failingWrite(failure)
+		whenever(networkConnectionCheck.isPresent).thenReturn(false)
+
+		val thrown = assertThrows(NoNetworkException::class.java) { write() }
+
+		assertSame(failure, thrown.cause)
+	}
+
+	@Test
+	fun testWriteThatFailsToReachTheServerWhileTheNetworkIsPresentKeepsItsFailure() {
+		val failure = FatalBackendException(ConnectException("Failed to connect"))
+		failingWrite(failure)
+		whenever(networkConnectionCheck.isPresent).thenReturn(true)
+
+		val thrown = assertThrows(FatalBackendException::class.java) { write() }
+
+		assertSame(failure, thrown)
+	}
+
+	@ParameterizedTest
+	@MethodSource("failuresThatKeepTheirOwnReason")
+	fun testWriteFailureWithItsOwnReasonIsKeptWhenTheNetworkIsGone(failure: Exception) {
+		failingWrite(failure)
+		whenever(networkConnectionCheck.isPresent).thenReturn(false)
+
+		val thrown = assertThrows(Exception::class.java) { write() }
+
+		assertSame(failure, thrown)
+	}
+
+	@Test
+	fun testWriteWithAFailedSignInRemovesTheRepositoryWhenTheNetworkIsGone() {
+		failingWrite(WrongCredentialsException(usedCloud).apply { initCause(IOException()) })
+		whenever(networkConnectionCheck.isPresent).thenReturn(false)
+
+		assertThrows(WrongCredentialsException::class.java) { write() }
+		inTest.resolve(usedCloud, "/vault")
+
+		verify(factory, times(2)).cloudContentRepositoryFor(same(usedCloud))
 	}
 
 	@Test
@@ -593,6 +649,14 @@ class DispatchingCloudContentRepositoryTest {
 		return repository
 	}
 
+	private val fileToWrite = mock<CloudFile> { on { cloud } doReturn usedCloud }
+
+	private fun failingWrite(failure: Exception) {
+		whenever(repositoryOfUsedCloud.write(same(fileToWrite), any(), any(), any(), any())).thenThrow(failure)
+	}
+
+	private fun write() = inTest.write(fileToWrite, mock(), mock(), false, 1L)
+
 	private fun webDavCloud(password: String): WebDavCloud {
 		return WebDavCloud.aWebDavCloudCloud() //
 			.withId(3L) //
@@ -637,5 +701,19 @@ class DispatchingCloudContentRepositoryTest {
 			.withS3Region("eu-central-1") //
 			.withDisplayName("S3") //
 			.build()
+	}
+
+	companion object {
+
+		// each with an IOException in its chain, which alone would count as a transport failure
+		@JvmStatic
+		fun failuresThatKeepTheirOwnReason(): List<Exception> = listOf(
+			NoNetworkException(IOException()),
+			WrongCredentialsException(mock<Cloud>()).apply { initCause(IOException()) },
+			ServerRefusedException(500, IOException()),
+			CloudNodeAlreadyExistsException("a").apply { initCause(IOException()) },
+			CancellationException(IOException("Canceled")),
+			FatalBackendException(FileNotFoundException())
+		)
 	}
 }

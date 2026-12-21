@@ -59,8 +59,8 @@ class UploadFileTest {
 
 		val result = inTest.execute(progressAware)
 
-		MatcherAssert.assertThat(result.size, CoreMatchers.`is`(1))
-		MatcherAssert.assertThat(result[0], CoreMatchers.`is`(resultFile))
+		MatcherAssert.assertThat(result.uploaded.size, CoreMatchers.`is`(1))
+		MatcherAssert.assertThat(result.uploaded[0], CoreMatchers.`is`(resultFile))
 	}
 
 	@ParameterizedTest
@@ -84,8 +84,8 @@ class UploadFileTest {
 
 			val result = inTest.execute(progressAware)
 
-			MatcherAssert.assertThat(result.size, CoreMatchers.`is`(1))
-			MatcherAssert.assertThat(result[0], CoreMatchers.`is`(resultFile))
+			MatcherAssert.assertThat(result.uploaded.size, CoreMatchers.`is`(1))
+			MatcherAssert.assertThat(result.uploaded[0], CoreMatchers.`is`(resultFile))
 			MatcherAssert.assertThat(capturedStreamData.toByteArray(), CoreMatchers.`is`(bytes(85, fileSize)))
 		}
 	}

@@ -3,6 +3,7 @@ package org.cryptomator.data.cloud.s3
 enum class S3CloudApiErrorCodes(val value: String) {
 	ACCESS_DENIED("AccessDenied"), //
 	ACCOUNT_PROBLEM("AccountProblem"), //
+	ENTITY_TOO_LARGE("EntityTooLarge"), //
 	INTERNAL_ERROR("InternalError"), //
 	INVALID_ACCESS_KEY_ID("InvalidAccessKeyId"), //
 	INVALID_BUCKET_NAME("InvalidBucketName"), //

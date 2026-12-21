@@ -3,6 +3,7 @@ package org.cryptomator.presentation.presenter
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import org.cryptomator.data.cloud.crypto.CryptoCloud
 import org.cryptomator.domain.Cloud
 import org.cryptomator.domain.CloudFolder
@@ -10,17 +11,24 @@ import org.cryptomator.domain.CloudNode
 import org.cryptomator.domain.CloudType
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.usecases.GetDecryptedCloudForVaultUseCase
+import org.cryptomator.domain.usecases.ProgressAwareResultHandler
 import org.cryptomator.domain.usecases.ResultHandler
+import org.cryptomator.domain.usecases.cloud.FailedUpload
 import org.cryptomator.domain.usecases.cloud.GetCloudListUseCase
 import org.cryptomator.domain.usecases.cloud.GetRootFolderUseCase
+import org.cryptomator.domain.usecases.cloud.UploadFailure
 import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
+import org.cryptomator.domain.usecases.cloud.UploadResult
+import org.cryptomator.domain.usecases.cloud.UploadState
 import org.cryptomator.domain.usecases.vault.GetUnverifiedVaultConfigUseCase
 import org.cryptomator.domain.usecases.vault.GetVaultListUseCase
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.model.CloudFolderModel
+import org.cryptomator.presentation.model.UploadResultModel
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.model.mappers.CloudFolderModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressModelMapper
+import org.cryptomator.presentation.model.mappers.UploadResultModelMapper
 import org.cryptomator.presentation.ui.activity.BrowseFilesActivity
 import org.cryptomator.presentation.ui.activity.view.SharedFilesView
 import org.cryptomator.presentation.util.ContentResolverUtil
@@ -57,6 +65,12 @@ class SharedFilesPresenterTest {
 	private val getCloudListLauncher = mock<GetCloudListUseCase.Launcher>()
 	private val getUnverifiedVaultConfigUseCase = mock<GetUnverifiedVaultConfigUseCase>()
 	private val cloudFolderModelMapper = mock<CloudFolderModelMapper>()
+	private val uploadFilesUseCase = mock<UploadFilesUseCase>()
+	private val uploadLauncher = mock<UploadFilesUseCase.Launcher>()
+	private val contentResolverUtil = mock<ContentResolverUtil>()
+	private val uploadResultModelMapper = mock<UploadResultModelMapper>()
+	private val uploadResultModel = mock<UploadResultModel>()
+	private val sharedFile = mock<Uri>()
 	private val activity = mock<Activity>()
 	private val context = mock<Context>()
 	private val view = mock<SharedFilesView>()
@@ -76,6 +90,10 @@ class SharedFilesPresenterTest {
 		whenever(root.cloud).thenReturn(unlockedCloud)
 		whenever(unlockedCloud.vault).thenReturn(vault)
 		whenever(cloudFolderModelMapper.toModel(root)).thenReturn(rootModel)
+		whenever(uploadFilesUseCase.withParent(root)).thenReturn(uploadLauncher)
+		whenever(uploadLauncher.andFiles(any())).thenReturn(uploadLauncher)
+		whenever(contentResolverUtil.fileName(sharedFile)).thenReturn("IMG_1.jpg")
+		whenever(uploadResultModelMapper.toModel(any(), any(), any())).thenReturn(uploadResultModel)
 	}
 
 	@Test
@@ -86,10 +104,21 @@ class SharedFilesPresenterTest {
 		verify(view).showSaveWait(true)
 
 		val recreated = recreated(screen)
+		// a re-created share screen reads the shared files from its intent again
+		recreated.onFilesShared(listOf(sharedFile))
 		recreated.vaultUnlockedSharedFiles(unlocked())
 		rootFolderLoaded()
+		val existingNames = argumentCaptor<ResultHandler<List<CloudNode>>>()
+		verify(getCloudListLauncher).run(existingNames.capture())
+		existingNames.firstValue.onSuccess(emptyList())
 
-		verify(getCloudListLauncher).run(any<ResultHandler<List<CloudNode>>>())
+		val upload = argumentCaptor<ProgressAwareResultHandler<UploadResult, UploadState>>()
+		verify(uploadLauncher).run(upload.capture())
+		upload.firstValue.onSuccess(UploadResult(emptyList(), listOf(FailedUpload("IMG_1.jpg", UploadFailure(UploadFailure.Kind.SERVER_REFUSED, 403)))))
+		upload.firstValue.onFinished()
+
+		verify(view).showUploadResult(uploadResultModel)
+		verify(view, never()).finish()
 		verify(activity, never()).startActivityForResult(any(), any())
 	}
 
@@ -119,13 +148,14 @@ class SharedFilesPresenterTest {
 			mock<GetVaultListUseCase>(),
 			getRootFolderUseCase,
 			mock<GetDecryptedCloudForVaultUseCase>(),
-			mock<UploadFilesUseCase>(),
+			uploadFilesUseCase,
 			getCloudListUseCase,
-			mock<ContentResolverUtil>(),
+			contentResolverUtil,
 			mock<FileCacheUtils>(),
 			mock<AuthenticationExceptionHandler>(),
 			cloudFolderModelMapper,
 			mock<ProgressModelMapper>(),
+			uploadResultModelMapper,
 			UnlockWait(getUnverifiedVaultConfigUseCase, mock()),
 			mock<ExceptionHandlers>()
 		)

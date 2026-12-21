@@ -12,6 +12,10 @@ import org.cryptomator.domain.CloudType
 import org.cryptomator.domain.Vault
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.exception.BackendException
+import org.cryptomator.domain.exception.CancellationException
+import org.cryptomator.domain.exception.CloudNodeAlreadyExistsException
+import org.cryptomator.domain.exception.NoNetworkException
+import org.cryptomator.domain.exception.ServerRefusedException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
 import org.cryptomator.domain.repository.CloudContentRepository
 import org.cryptomator.domain.repository.RandomAccessContent
@@ -19,7 +23,10 @@ import org.cryptomator.domain.usecases.ProgressAware
 import org.cryptomator.domain.usecases.cloud.DataSource
 import org.cryptomator.domain.usecases.cloud.DownloadState
 import org.cryptomator.domain.usecases.cloud.UploadState
+import org.cryptomator.util.ExceptionUtil
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
 import java.io.OutputStream
 import java.util.Collections
 import java.util.WeakHashMap
@@ -167,8 +174,12 @@ class DispatchingCloudContentRepository @Inject constructor(
 	@Throws(BackendException::class)
 	override fun write(file: CloudFile, data: DataSource, progressAware: ProgressAware<UploadState>, replace: Boolean, size: Long): CloudFile {
 		return try {
-			file.cloud?.let { networkConnectionCheck.assertConnectionIsPresent(it) } ?: throw IllegalStateException("Parent's cloud shouldn't be null")
-			delegateFor(file).write(file, data, progressAware, replace, size)
+			val cloud = file.cloud?.also { networkConnectionCheck.assertConnectionIsPresent(it) } ?: throw IllegalStateException("Parent's cloud shouldn't be null")
+			try {
+				delegateFor(file).write(file, data, progressAware, replace, size)
+			} catch (e: Exception) {
+				throw noNetworkIfGone(cloud, e)
+			}
 		} catch (e: AuthenticationException) {
 			delegates.remove(file.cloud)
 			throw e
@@ -330,6 +341,13 @@ class DispatchingCloudContentRepository @Inject constructor(
 		} ?: throw IllegalStateException("CloudNode's cloud shouldn't be null")
 	}
 
+	// a write that loses the network rarely fails as such: the HTTP client connects anew and reports the failed
+	// connect, or the connection breaks before the system reports the loss
+	private fun noNetworkIfGone(cloud: Cloud, e: Exception): Exception {
+		val transportFailure = ExceptionUtil.contains(e, IOException::class.java) && NOT_TRANSPORT_FAILURES.none { ExceptionUtil.contains(e, it) }
+		return if (transportFailure && cloud.requiresNetwork() && !networkConnectionCheck.isPresent) NoNetworkException(e) else e
+	}
+
 	private fun delegateFor(cloud: Cloud): CloudContentRepository<Cloud, CloudNode, CloudFolder, CloudFile> {
 		while (true) {
 			val (source, changesBeforeBuild) = synchronized(delegates) {
@@ -356,5 +374,17 @@ class DispatchingCloudContentRepository @Inject constructor(
 			}
 		}
 		throw IllegalStateException("Unsupported cloud $cloud")
+	}
+
+	companion object {
+
+		private val NOT_TRANSPORT_FAILURES = listOf(
+			NoNetworkException::class.java,
+			AuthenticationException::class.java,
+			ServerRefusedException::class.java,
+			CloudNodeAlreadyExistsException::class.java,
+			CancellationException::class.java,
+			FileNotFoundException::class.java
+		)
 	}
 }
