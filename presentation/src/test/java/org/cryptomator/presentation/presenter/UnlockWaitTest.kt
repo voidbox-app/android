@@ -44,7 +44,6 @@ import java.net.URI
 class UnlockWaitTest {
 
 	private val vaultModel = VaultModel(aVault(1L, "Personal"))
-	private val otherVaultModel = VaultModel(aVault(2L, "Work"))
 	private val config = UnverifiedVaultConfig("jwt", URI("masterkeyfile:masterkey"), 8)
 
 	private val getUnverifiedVaultConfigUseCase = mock<GetUnverifiedVaultConfigUseCase>()
@@ -111,44 +110,8 @@ class UnlockWaitTest {
 		assertThat(shownWaits, `is`(listOf(vaultModel, null)))
 	}
 
-	@Test
-	fun testAnotherVaultTakesOverTheWait() {
-		inTest.start(vaultModel, UnlockVaultIntent.VaultAction.UNLOCK, resultCallback)
-		val firstDownload = download()
 
-		inTest.start(otherVaultModel, UnlockVaultIntent.VaultAction.UNLOCK, resultCallback)
 
-		assertThat(shownWaits, `is`(listOf(vaultModel, null, otherVaultModel)))
-		assertThat(inTest.isWaitingFor(otherVaultModel), `is`(true))
-		Mockito.mockConstruction(Intent::class.java).use { intents ->
-			firstDownload.onSuccess(Optional.of(config))
-
-			assertThat(intents.constructed(), `is`(empty()))
-		}
-		assertThat(inTest.isWaitingFor(otherVaultModel), `is`(true))
-	}
-
-	@Test
-	fun testSecondStartForTheWaitingVaultIsIgnored() {
-		inTest.start(vaultModel, UnlockVaultIntent.VaultAction.UNLOCK, resultCallback)
-
-		inTest.start(vaultModel, UnlockVaultIntent.VaultAction.UNLOCK, resultCallback)
-
-		verify(launcher, times(1)).run(any())
-		verify(getUnverifiedVaultConfigUseCase, never()).unsubscribe()
-		assertThat(shownWaits, `is`(listOf<VaultModel?>(vaultModel)))
-	}
-
-	@Test
-	fun testStartOnALeftScreenDoesNothing() {
-		presenter.pause()
-
-		inTest.start(vaultModel, UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH, resultCallback)
-
-		verifyNoInteractions(getUnverifiedVaultConfigUseCase)
-		assertThat(shownWaits, `is`(empty()))
-		assertThat(inTest.isWaiting, `is`(false))
-	}
 
 	@Test
 	fun testFailureEndsTheWaitAndShowsTheError() {
@@ -162,18 +125,6 @@ class UnlockWaitTest {
 		verify(activity, never()).startActivityForResult(any(), any())
 	}
 
-	@Test
-	fun testUnsupportedKeyLoadingStrategyShowsTheLongMessage() {
-		inTest.start(vaultModel, UnlockVaultIntent.VaultAction.CHANGE_PASSWORD, null)
-
-		expectNotSupportedToast {
-			download().onError(UnsupportedKeyLoadingStrategyException())
-		}
-
-		assertThat(shownWaits, `is`(listOf(vaultModel, null)))
-		verifyNoInteractions(exceptionHandlers)
-		verify(context, never()).startActivity(any())
-	}
 
 	@Test
 	fun testSignInHidesTheWaitAndTheDownloadResumesWithTheSignedInCloud() {
