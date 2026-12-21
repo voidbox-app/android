@@ -2,6 +2,37 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
+## 2.1.0-beta.1 – 2026-12-22
+
+### Security
+
+- A log file is kept only while debug mode is on. Turning debug mode off deletes the log; logs
+  of earlier versions are deleted on the first start after the update.
+- "Send log file" is available only while debug mode is on.
+- Debug mode and turning off "Block screenshots" or "Block app when obscured" take effect only
+  after a warning is confirmed.
+
+### Added
+
+- A "Danger zone" section in Settings with "Block screenshots", "Block app when obscured" and
+  "Debug mode".
+- A red strip at the top of the app's screens while debug mode is on.
+- A summary after a multi-file upload: the files that were not uploaded and the reason for each.
+- A progress indicator while a vault is prepared for unlocking.
+
+### Improved
+
+- A multi-file upload continues after a file that fails.
+- WebDAV and S3 requests interrupted by a loss of network are repeated when the network returns.
+- Auto upload with "Only on Wi-Fi" checks the connection before each file.
+- The share screen, the auto upload vault chooser and biometric settings keep their state on
+  rotation.
+
+### Fixed
+
+- The app appearing frozen between a tap on a vault and the unlock prompt.
+- Uploaded files not showing in the folder after another file of the same upload failed.
+
 ## 2.0.1 – 2026-12-15
 
 ### Fixed
