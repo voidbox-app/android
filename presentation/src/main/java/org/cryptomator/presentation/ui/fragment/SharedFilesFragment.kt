@@ -11,6 +11,7 @@ import org.cryptomator.presentation.presenter.SharedFilesPresenter
 import org.cryptomator.presentation.ui.adapter.SharedFilesAdapter
 import org.cryptomator.presentation.ui.adapter.SharedFilesAdapter.Callback
 import org.cryptomator.presentation.ui.adapter.SharedLocationsAdapter
+import org.cryptomator.presentation.ui.layout.ButtonWaitIndicator
 import javax.inject.Inject
 
 @Fragment
@@ -24,6 +25,8 @@ class SharedFilesFragment : BaseFragment<FragmentSharedFilesBinding>(FragmentSha
 
 	@Inject
 	lateinit var locationsAdapter: SharedLocationsAdapter
+
+	private lateinit var saveWait: ButtonWaitIndicator
 
 	override fun onResume() {
 		super.onResume()
@@ -48,6 +51,7 @@ class SharedFilesFragment : BaseFragment<FragmentSharedFilesBinding>(FragmentSha
 
 	override fun setupView() {
 		binding.receiveSaveLayout.saveFiles.setOnClickListener { presenter.onSaveButtonPressed(filesAdapter.all) }
+		saveWait = ButtonWaitIndicator(binding.receiveSaveLayout.saveFiles)
 		setupRecyclerView()
 	}
 
@@ -90,6 +94,14 @@ class SharedFilesFragment : BaseFragment<FragmentSharedFilesBinding>(FragmentSha
 
 	fun setUploadEnabled(enabled: Boolean) {
 		binding.receiveSaveLayout.saveFiles.isEnabled = enabled
+	}
+
+	fun showChooseLocationWait(waiting: Boolean) {
+		locationsAdapter.showChooseLocationWait(waiting)
+	}
+
+	fun showSaveWait(waiting: Boolean) {
+		saveWait.show(waiting)
 	}
 
 }

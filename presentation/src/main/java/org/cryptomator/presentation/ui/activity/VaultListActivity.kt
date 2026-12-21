@@ -142,6 +142,10 @@ class VaultListActivity : BaseActivity<ActivityLayoutObscureAwareBinding>(Activi
 		vaultListFragment().showVaults(vaultModelCollection)
 	}
 
+	override fun showUnlockWait(vault: VaultModel?) {
+		(getCurrentFragment(R.id.fragment_container) as? VaultListFragment)?.showUnlockWait(vault)
+	}
+
 	override fun showVaultCreationHint() {
 		vaultListFragment().showVaultCreationHint()
 	}

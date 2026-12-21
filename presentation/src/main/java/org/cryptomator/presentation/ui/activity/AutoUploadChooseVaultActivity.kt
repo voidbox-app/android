@@ -70,5 +70,9 @@ class AutoUploadChooseVaultActivity : BaseActivity<ActivityLayoutBinding>(Activi
 		autoUploadChooseVaultFragment().showChosenLocation(location)
 	}
 
+	override fun showChooseLocationWait(waiting: Boolean) {
+		autoUploadChooseVaultFragment().showChooseLocationWait(waiting)
+	}
+
 	private fun autoUploadChooseVaultFragment(): AutoUploadChooseVaultFragment = getCurrentFragment(R.id.fragment_container) as AutoUploadChooseVaultFragment
 }

@@ -188,6 +188,14 @@ class SharedFilesActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBi
 		sharedFilesFragment().setUploadEnabled(enabled)
 	}
 
+	override fun showChooseLocationWait(waiting: Boolean) {
+		sharedFilesFragment().showChooseLocationWait(waiting)
+	}
+
+	override fun showSaveWait(waiting: Boolean) {
+		sharedFilesFragment().showSaveWait(waiting)
+	}
+
 	override fun onUploadCanceled() {
 		presenter.onUploadCanceled()
 	}

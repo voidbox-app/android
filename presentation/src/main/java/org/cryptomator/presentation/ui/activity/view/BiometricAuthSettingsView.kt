@@ -7,5 +7,8 @@ interface BiometricAuthSettingsView : View {
 	fun renderVaultList(vaultModelCollection: List<VaultModel>)
 	fun clearVaultList()
 	fun showSetupBiometricAuthDialog()
+	fun showUnlockWait(vault: VaultModel?)
+	fun showStoredBiometricAuthState(vault: VaultModel)
+	fun showSavedVault(vault: VaultModel)
 
 }

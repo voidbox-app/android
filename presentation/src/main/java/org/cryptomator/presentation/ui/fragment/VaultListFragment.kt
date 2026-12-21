@@ -43,6 +43,10 @@ class VaultListFragment : BaseFragment<FragmentVaultListBinding>(FragmentVaultLi
 		override fun onVaultMoved(fromPosition: Int, toPosition: Int) {
 			vaultListPresenter.onVaultMoved(fromPosition, toPosition)
 		}
+
+		override fun onVaultDragStarted() {
+			vaultListPresenter.onVaultDragStarted()
+		}
 	}
 
 
@@ -71,6 +75,10 @@ class VaultListFragment : BaseFragment<FragmentVaultListBinding>(FragmentVaultLi
 	fun showVaults(vaultModelCollection: List<VaultModel>?) {
 		vaultsAdapter.clear()
 		vaultsAdapter.addAll(vaultModelCollection)
+	}
+
+	fun showUnlockWait(vault: VaultModel?) {
+		vaultsAdapter.showUnlockWait(vault?.vaultId)
 	}
 
 	fun showVaultCreationHint() {

@@ -1,7 +1,6 @@
 package org.cryptomator.presentation.presenter
 
 import android.os.Handler
-import android.widget.Toast
 import androidx.biometric.BiometricManager
 import com.google.common.base.Optional
 import org.cryptomator.domain.Cloud
@@ -10,10 +9,8 @@ import org.cryptomator.domain.Vault
 import org.cryptomator.domain.di.PerView
 import org.cryptomator.domain.exception.NetworkConnectionException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
-import org.cryptomator.domain.exception.vaultconfig.UnsupportedKeyLoadingStrategyException
 import org.cryptomator.domain.usecases.vault.ChangePasswordUseCase
 import org.cryptomator.domain.usecases.vault.DeleteVaultUseCase
-import org.cryptomator.domain.usecases.vault.GetUnverifiedVaultConfigUseCase
 import org.cryptomator.domain.usecases.vault.LockVaultUseCase
 import org.cryptomator.domain.usecases.vault.PrepareUnlockUseCase
 import org.cryptomator.domain.usecases.vault.RemoveStoredVaultPasswordsAndDisableBiometricAuthUseCase
@@ -44,7 +41,6 @@ import timber.log.Timber
 class UnlockVaultPresenter @Inject constructor(
 	private val changePasswordUseCase: ChangePasswordUseCase,
 	private val deleteVaultUseCase: DeleteVaultUseCase,
-	private val getUnverifiedVaultConfigUseCase: GetUnverifiedVaultConfigUseCase,
 	private val lockVaultUseCase: LockVaultUseCase,
 	private val unlockVaultUsingMasterkeyUseCase: UnlockVaultUsingMasterkeyUseCase,
 	private val prepareUnlockUseCase: PrepareUnlockUseCase,
@@ -78,65 +74,18 @@ class UnlockVaultPresenter @Inject constructor(
 			view?.getEncryptedPasswordWithBiometricAuthentication(intent.vaultModel())
 			return
 		}
-
-		val vault = intent.vaultModel().toVault()
-		getUnverifiedVaultConfigUseCase
-			.withVault(vault)
-			.run(object : DefaultResultHandler<Optional<UnverifiedVaultConfig>>() {
-				override fun onSuccess(unverifiedVaultConfig: Optional<UnverifiedVaultConfig>) {
-					onUnverifiedVaultConfigRetrieved(unverifiedVaultConfig)
-				}
-
-				override fun onError(e: Throwable) {
-					if (!authenticationExceptionHandler.handleAuthenticationException(this@UnlockVaultPresenter, e, ActivityResultCallbacks.authenticatedAfterGettingVaultConfig(vault))) {
-						showVaultConfigError(e)
-						finishWithResult(null)
-					}
-				}
-			})
+		// the opening screen downloaded the vault configuration file while it stayed usable, see UnlockWait
+		openPrompt(intent.unverifiedVaultConfig())
 	}
 
-	@Callback(dispatchResultOkOnly = false)
-	fun authenticatedAfterGettingVaultConfig(result: ActivityResult, vault: Vault) {
-		if (result.isResultOk) {
-			val cloud = result.getSingleResult(CloudModel::class.java).toCloud()
-			getUnverifiedVaultConfigUseCase
-				.withVault(Vault.aCopyOf(vault).withCloud(cloud).build())
-				.run(object : DefaultResultHandler<Optional<UnverifiedVaultConfig>>() {
-					override fun onSuccess(unverifiedVaultConfig: Optional<UnverifiedVaultConfig>) {
-						onUnverifiedVaultConfigRetrieved(unverifiedVaultConfig)
-					}
-
-					override fun onError(e: Throwable) {
-						showVaultConfigError(e)
-						finishWithResult(null)
-					}
-				})
-		} else {
-			view?.closeDialog()
-			val error = result.getSingleResult(Throwable::class.java)
-			error?.let { showError(it) }
-			finishWithResult(null)
-		}
-	}
-
-	private fun showVaultConfigError(e: Throwable) {
-		if (e is UnsupportedKeyLoadingStrategyException) {
-			// the screen closes right after, a short toast would be gone before it can be read
-			Toast.makeText(context(), R.string.error_vault_unlock_method_not_supported, Toast.LENGTH_LONG).show()
-		} else {
-			showError(e)
-		}
-	}
-
-	private fun onUnverifiedVaultConfigRetrieved(unverifiedVaultConfig: Optional<UnverifiedVaultConfig>) {
+	private fun openPrompt(unverifiedVaultConfig: UnverifiedVaultConfig?) {
 		when (intent.vaultAction()) {
 			UnlockVaultIntent.VaultAction.UNLOCK, UnlockVaultIntent.VaultAction.UNLOCK_FOR_BIOMETRIC_AUTH -> {
 				startedUsingPrepareUnlock = sharedPreferencesHandler.backgroundUnlockPreparation()
-				pendingUnlockFor(intent.vaultModel().toVault())?.unverifiedVaultConfig = unverifiedVaultConfig.orNull()
+				pendingUnlockFor(intent.vaultModel().toVault())?.unverifiedVaultConfig = unverifiedVaultConfig
 				unlockVault(intent.vaultModel())
 			}
-			UnlockVaultIntent.VaultAction.CHANGE_PASSWORD -> view?.showChangePasswordDialog(intent.vaultModel(), unverifiedVaultConfig.orNull())
+			UnlockVaultIntent.VaultAction.CHANGE_PASSWORD -> view?.showChangePasswordDialog(intent.vaultModel(), unverifiedVaultConfig)
 			else -> {}
 		}
 	}
@@ -470,7 +419,6 @@ class UnlockVaultPresenter @Inject constructor(
 		unsubscribeOnDestroy( //
 			changePasswordUseCase,  //
 			deleteVaultUseCase, //
-			getUnverifiedVaultConfigUseCase, //
 			lockVaultUseCase, //
 			unlockVaultUsingMasterkeyUseCase, //
 			prepareUnlockUseCase, //

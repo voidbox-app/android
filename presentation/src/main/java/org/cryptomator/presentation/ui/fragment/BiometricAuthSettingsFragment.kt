@@ -63,6 +63,18 @@ class BiometricAuthSettingsFragment : BaseFragment<FragmentSettingsBiometricAuth
 		adapter.addOrUpdate(vault)
 	}
 
+	fun showUnlockWait(vault: VaultModel?) {
+		adapter.showUnlockWait(vault?.vaultId)
+	}
+
+	fun showStoredBiometricAuthState(vault: VaultModel) {
+		adapter.rebind(vault.vaultId)
+	}
+
+	fun showSavedVault(vault: VaultModel) {
+		adapter.replaceIfShown(vault)
+	}
+
 	fun clearVaultList() {
 		adapter.clear()
 	}

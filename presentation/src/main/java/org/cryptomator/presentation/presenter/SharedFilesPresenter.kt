@@ -54,6 +54,7 @@ class SharedFilesPresenter @Inject constructor( //
 	private val cloudFolderModelMapper: CloudFolderModelMapper,  //
 	private val progressModelMapper: ProgressModelMapper,  //
 	private val uploadResultModelMapper: UploadResultModelMapper,  //
+	private val unlockWait: UnlockWait,  //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<SharedFilesView>(exceptionMappings) {
 
@@ -68,7 +69,11 @@ class SharedFilesPresenter @Inject constructor( //
 	@InstanceState
 	var location: CloudFolderModel? = null
 	private var hasFileNameConflict = false
-	private var authenticationState: AuthenticationState? = null
+
+	// kept for a re-creation by a theme, language or font-size change, or a process killed behind the unlock screen
+	@JvmField
+	@InstanceState
+	var authenticationState: AuthenticationState? = null
 	private var tmpTextFileUri: Uri? = null
 
 	fun onFileShared(uri: Uri) {
@@ -97,6 +102,10 @@ class SharedFilesPresenter @Inject constructor( //
 		val fileName = context().getString(R.string.screen_share_files_new_text_file)
 		tmpTextFileUri?.let { filesForUpload.add(createUploadFile(fileName, it)) }
 		Timber.tag("SharedText").i("Received text")
+	}
+
+	override fun resumed() {
+		unlockWait.attach()
 	}
 
 	fun initialize() {
@@ -140,14 +149,22 @@ class SharedFilesPresenter @Inject constructor( //
 			decryptedCloudFor(authenticatedVault)
 		} else {
 			if (!isPaused) {
-				requestActivityResult( //
-					ActivityResultCallbacks.vaultUnlockedSharedFiles(), //
-					Intents.unlockVaultIntent().withVaultModel(VaultModel(authenticatedVault)).withVaultAction(UnlockVaultIntent.VaultAction.UNLOCK)
-				)
+				unlockWait.start(VaultModel(authenticatedVault), UnlockVaultIntent.VaultAction.UNLOCK, ActivityResultCallbacks.vaultUnlockedSharedFiles())
 			}
 		}
 	}
 
+
+	@Callback(dispatchResultOkOnly = false)
+	fun unlockWaitAuthenticatedSharedFiles(result: ActivityResult, request: UnlockWait.Request) {
+		unlockWait.onAuthenticated(result, request)
+	}
+
+	private fun showUnlockWait(vault: VaultModel?) {
+		val inSaveButton = vault != null && authenticationState == AuthenticationState.INIT_ROOT
+		view?.showChooseLocationWait(vault != null && !inSaveButton)
+		view?.showSaveWait(inSaveButton)
+	}
 
 	@Callback
 	fun vaultUnlockedSharedFiles(result: ActivityResult) {
@@ -324,6 +341,9 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	fun onSaveButtonPressed(filesForUpload: List<SharedFileModel>) {
+		if (unlockWait.isWaiting) {
+			return
+		}
 		updateFileNames(filesForUpload)
 		when {
 			hasFileNameConflict() -> {
@@ -384,6 +404,9 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	fun onChooseLocationPressed() {
+		if (unlockWait.isWaiting) {
+			return
+		}
 		authenticate(selectedVault)
 	}
 
@@ -399,6 +422,9 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	fun onVaultSelected(vault: VaultModel?) {
+		if (vault == null || !unlockWait.isWaitingFor(vault)) {
+			unlockWait.cancel()
+		}
 		selectedVault = vault
 		view?.setUploadEnabled(vault != null)
 	}
@@ -412,7 +438,7 @@ class SharedFilesPresenter @Inject constructor( //
 		view?.closeDialog()
 	}
 
-	private enum class AuthenticationState {
+	enum class AuthenticationState {
 		CHOOSE_LOCATION, INIT_ROOT
 	}
 
@@ -425,7 +451,9 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	init {
+		unlockWait.setup(this, ActivityResultCallbacks::unlockWaitAuthenticatedSharedFiles) { vault -> showUnlockWait(vault) }
 		unsubscribeOnDestroy( //
+			unlockWait, //
 			getRootFolderUseCase,  //
 			getVaultListUseCase,  //
 			getDecryptedCloudForVaultUseCase,  //

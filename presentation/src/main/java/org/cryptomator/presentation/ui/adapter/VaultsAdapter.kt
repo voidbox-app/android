@@ -4,6 +4,7 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
 import com.google.android.material.color.MaterialColors
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ItemVaultBinding
@@ -26,7 +27,11 @@ internal constructor() : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnIte
 		fun onRowMoved(fromPosition: Int, toPosition: Int)
 
 		fun onVaultMoved(fromPosition: Int, toPosition: Int)
+
+		fun onVaultDragStarted()
 	}
+
+	private var waitingVaultId: Long? = null
 
 	override fun getItemBinding(inflater: LayoutInflater, parent: ViewGroup?, viewType: Int): ItemVaultBinding {
 		return ItemVaultBinding.inflate(inflater, parent, false)
@@ -54,6 +59,24 @@ internal constructor() : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnIte
 		return itemCollection.firstOrNull { it.vaultId == vaultId }
 	}
 
+	fun showUnlockWait(vaultId: Long?) {
+		if (waitingVaultId == vaultId) {
+			return
+		}
+		val previous = waitingVaultId
+		waitingVaultId = vaultId
+		previous?.let { notifyVaultChanged(it) }
+		vaultId?.let { notifyVaultChanged(it) }
+	}
+
+	private fun notifyVaultChanged(vaultId: Long) {
+		val position = itemCollection.indexOfFirst { it.vaultId == vaultId }
+		if (position >= 0) {
+			// a payload rebinds the same row instead of cross-fading it
+			notifyItemChanged(position, UNLOCK_WAIT_CHANGED)
+		}
+	}
+
 	inner class VaultViewHolder(private val binding: ItemVaultBinding) : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnItemInteractionListener, VaultViewHolder, ItemVaultBinding>.ItemViewHolder(binding.root) {
 
 		override fun bind(position: Int) {
@@ -62,6 +85,7 @@ internal constructor() : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnIte
 			binding.vaultName.text = vaultModel.name
 			binding.vaultPath.text = vaultModel.path
 			bindLeadingIcon(vaultModel)
+			bindUnlockWait(vaultModel.vaultId == waitingVaultId)
 			bindGroupShape(position)
 
 			binding.unlockedImage.visibility = if (vaultModel.isLocked) View.GONE else View.VISIBLE
@@ -85,6 +109,12 @@ internal constructor() : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnIte
 				binding.cloudImage.imageTintList = themeColor(com.google.android.material.R.attr.colorOnPrimaryContainer)
 				binding.cloudImageContainer.backgroundTintList = themeColor(com.google.android.material.R.attr.colorPrimaryContainer)
 			}
+		}
+
+		private fun bindUnlockWait(waiting: Boolean) {
+			binding.cloudImage.visibility = if (waiting) View.INVISIBLE else View.VISIBLE
+			binding.unlockWaitIndicator.visibility = if (waiting) View.VISIBLE else View.GONE
+			ViewCompat.setStateDescription(itemView, if (waiting) itemView.context.getString(R.string.unlock_wait_connecting) else null)
 		}
 
 		/** Rows form one group: 20dp corners at the group's ends, 4dp between neighbours. */
@@ -111,5 +141,14 @@ internal constructor() : RecyclerViewBaseAdapter<VaultModel, VaultsAdapter.OnIte
 
 	override fun onRowMoved(fromPosition: Int, toPosition: Int) {
 		callback.onRowMoved(fromPosition, toPosition)
+	}
+
+	override fun onDragStarted() {
+		callback.onVaultDragStarted()
+	}
+
+	private companion object {
+
+		const val UNLOCK_WAIT_CHANGED = "unlockWaitChanged"
 	}
 }

@@ -7,6 +7,7 @@ import org.cryptomator.presentation.databinding.ItemShareableLocationBinding
 import org.cryptomator.presentation.model.VaultModel
 import org.cryptomator.presentation.model.comparator.VaultPositionComparator
 import org.cryptomator.presentation.ui.adapter.SharedLocationsAdapter.VaultViewHolder
+import org.cryptomator.presentation.ui.layout.ButtonWaitIndicator
 import javax.inject.Inject
 
 class SharedLocationsAdapter @Inject
@@ -14,6 +15,7 @@ constructor() : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callb
 
 	private var selectedVault: VaultModel? = null
 	private var selectedLocation: String? = null
+	private var chooseLocationWaiting = false
 
 	interface Callback {
 
@@ -34,6 +36,17 @@ constructor() : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callb
 	fun setSelectedLocation(selectedLocation: String) {
 		this.selectedLocation = selectedLocation
 		replaceItem(this.selectedVault)
+	}
+
+	fun showChooseLocationWait(waiting: Boolean) {
+		if (chooseLocationWaiting == waiting) {
+			return
+		}
+		chooseLocationWaiting = waiting
+		val position = positionOf(selectedVault)
+		if (position >= 0) {
+			notifyItemChanged(position, UNLOCK_WAIT_CHANGED)
+		}
 	}
 
 	override fun getItemBinding(inflater: LayoutInflater, parent: ViewGroup?, viewType: Int): ItemShareableLocationBinding {
@@ -57,6 +70,7 @@ constructor() : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callb
 	inner class VaultViewHolder(private val binding: ItemShareableLocationBinding) : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callback, VaultViewHolder, ItemShareableLocationBinding>.ItemViewHolder(binding.root) {
 
 		private var boundVault: VaultModel? = null
+		private val chooseFolderWait = ButtonWaitIndicator(binding.chooseFolderLocation)
 
 		override fun bind(position: Int) {
 			removeListener()
@@ -78,7 +92,9 @@ constructor() : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callb
 						binding.chosenLocation.visibility = View.GONE
 					}
 					binding.chooseFolderLocation.visibility = View.VISIBLE
+					chooseFolderWait.show(chooseLocationWaiting)
 				} else {
+					chooseFolderWait.show(false)
 					binding.cloudImage.setImageResource(it.cloudImageResource)
 					binding.chosenLocation.visibility = View.GONE
 					binding.chooseFolderLocation.visibility = View.GONE
@@ -106,5 +122,10 @@ constructor() : RecyclerViewBaseAdapter<VaultModel, SharedLocationsAdapter.Callb
 			}
 			binding.chooseFolderLocation.setOnClickListener { callback.onChooseLocationPressed() }
 		}
+	}
+
+	private companion object {
+
+		const val UNLOCK_WAIT_CHANGED = "unlockWaitChanged"
 	}
 }

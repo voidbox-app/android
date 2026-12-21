@@ -17,5 +17,7 @@ interface SharedFilesView : View {
 	fun showUploadDialog(uploadingFiles: Int)
 	fun showUploadResult(result: UploadResultModel)
 	fun setUploadEnabled(enabled: Boolean)
+	fun showChooseLocationWait(waiting: Boolean)
+	fun showSaveWait(waiting: Boolean)
 
 }

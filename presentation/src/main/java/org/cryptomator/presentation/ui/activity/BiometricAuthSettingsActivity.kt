@@ -46,6 +46,18 @@ class BiometricAuthSettingsActivity : BaseActivity<ActivityLayoutBinding>(Activi
 		biometricAuthSettingsFragment().clearVaultList()
 	}
 
+	override fun showUnlockWait(vault: VaultModel?) {
+		biometricAuthSettingsFragment().showUnlockWait(vault)
+	}
+
+	override fun showStoredBiometricAuthState(vault: VaultModel) {
+		biometricAuthSettingsFragment().showStoredBiometricAuthState(vault)
+	}
+
+	override fun showSavedVault(vault: VaultModel) {
+		biometricAuthSettingsFragment().showSavedVault(vault)
+	}
+
 	private fun biometricAuthSettingsFragment(): BiometricAuthSettingsFragment = getCurrentFragment(R.id.fragment_container) as BiometricAuthSettingsFragment
 
 	override fun onSetupBiometricAuthInSystemClicked() {
