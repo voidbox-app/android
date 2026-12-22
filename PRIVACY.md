@@ -34,9 +34,11 @@ The **Workaround opening Microsoft files** option in the app settings is disable
 
 ## Logs
 
-Voidbox maintains a log file in its private application storage. The log is not sent automatically. It can be shared manually using **Send log file** in the app settings.
+By default, Voidbox keeps no log. A log file is written to the app's private storage only while **Debug mode** is on. Debug mode is off until the user turns it on in the app settings and confirms a warning.
 
-The log may contain file names and paths. Enabling **Debug mode** increases the amount of such information recorded. Passwords are not written to the log.
+While debug mode is on, the log records server addresses and user names, the path of each vault's folder on the server, names and paths of files and folders, including those inside vaults, error texts, and when each screen was opened. Passwords and file contents are not recorded.
+
+The log is not sent automatically. It can be shared manually using **Send log file**, which is available only while debug mode is on. Turning debug mode off deletes the log, including the copy prepared for sending.
 
 ## Permissions
 
