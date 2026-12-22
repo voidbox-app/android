@@ -55,7 +55,7 @@ further defined and clarified by the developer.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the developer at dev@vesmirov.com. All complaints will be reviewed
+reported to the developer at hi@voidbox.software. All complaints will be reviewed
 and investigated and will result in a response that is deemed necessary and
 appropriate to the circumstances. The developer keeps the identity of the
 reporter of an incident confidential.

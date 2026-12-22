@@ -313,7 +313,7 @@
 
 	<string name="screen_settings_section_social">Links</string>
 	<string name="screen_settings_website_label">Voidbox on GitHub</string>
-	<string name="screen_settings_website_uri" translatable="false">https://github.com/voidbox-app/android</string>
+	<string name="screen_settings_website_uri" translatable="false">https://github.com/voidbox-software/voidbox-android</string>
 
 	<string name="screen_settings_section_legal">Legal</string>
 	<string name="screen_settings_licenses_label">Licenses</string>
@@ -322,7 +322,7 @@
 	<string name="screen_settings_section_support">Support</string>
 	<string name="screen_settings_section_danger_zone">Danger zone</string>
 	<string name="screen_settings_contact_label">Request help</string>
-	<string name="screen_settings_support_uri" translatable="false">https://github.com/voidbox-app/android/issues</string>
+	<string name="screen_settings_support_uri" translatable="false">https://github.com/voidbox-software/voidbox-android/issues</string>
 	<string name="screen_settings_debug_mode_label">Debug mode</string>
 	<string name="screen_settings_debug_mode_summary_off">Records app actions to a log file on this phone</string>
 	<string name="screen_settings_debug_mode_summary_on">On. Actions are recorded to a log file on this phone. Turning it off deletes the log.</string>
@@ -331,7 +331,7 @@
 	<string name="debug_mode_strip">Debug mode is on: actions are recorded</string>
 	<string name="screen_settings_error_report_failed">Sending failed</string>
 	<string name="screen_settings_source_license_label">Voidbox license (GPLv3)</string>
-	<string name="screen_settings_source_license_uri" translatable="false">https://github.com/voidbox-app/android/blob/master/LICENSE.txt</string>
+	<string name="screen_settings_source_license_uri" translatable="false">https://github.com/voidbox-software/voidbox-android/blob/master/LICENSE.txt</string>
 
 	<string name="screen_settings_section_version">Version</string>
 

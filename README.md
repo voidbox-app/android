@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/voidbox-app/android/releases/latest"><img src="https://img.shields.io/github/v/release/voidbox-app/android?label=release&color=2357C6" alt="Latest release"></a>
-  <a href="https://github.com/voidbox-app/android/actions/workflows/ci.yml"><img src="https://github.com/voidbox-app/android/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
-  <a href="https://github.com/voidbox-app/android/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/voidbox-app/android/badges/coverage.json" alt="Test coverage"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/voidbox-app/android?color=2357C6" alt="License: GPLv3"></a>
+  <a href="https://github.com/voidbox-software/voidbox-android/releases/latest"><img src="https://img.shields.io/github/v/release/voidbox-software/voidbox-android?label=release&color=2357C6" alt="Latest release"></a>
+  <a href="https://github.com/voidbox-software/voidbox-android/actions/workflows/ci.yml"><img src="https://github.com/voidbox-software/voidbox-android/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://github.com/voidbox-software/voidbox-android/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/voidbox-software/voidbox-android/badges/coverage.json" alt="Test coverage"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/voidbox-software/voidbox-android?color=2357C6" alt="License: GPLv3"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/voidbox-app/android/releases/latest"><b>Download for Android</b></a>
+  <a href="https://github.com/voidbox-software/voidbox-android/releases/latest"><b>Download for Android</b></a>
   &nbsp;·&nbsp;
   <a href="#features">Features</a>
   &nbsp;·&nbsp;
@@ -91,8 +91,8 @@ Voidbox is available for Android 11 and later.
 
 | Source | Description |
 |---|---|
-| [GitHub Releases](https://github.com/voidbox-app/android/releases/latest) | Signed APKs with SHA-256 checksums |
-| [Obtainium](https://obtainium.imranr.dev) | Installation and automatic updates directly from GitHub: [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/voidbox-app/android) |
+| [GitHub Releases](https://github.com/voidbox-software/voidbox-android/releases/latest) | Signed APKs with SHA-256 checksums |
+| [Obtainium](https://obtainium.imranr.dev) | Installation and automatic updates directly from GitHub: [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/voidbox-software/voidbox-android) |
 | F-Droid | Publication planned |
 
 ## For developers

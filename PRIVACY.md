@@ -50,4 +50,4 @@ The log may contain file names and paths. Enabling **Debug mode** increases the 
 
 ## Contact
 
-dev@vesmirov.com
+hi@voidbox.software
