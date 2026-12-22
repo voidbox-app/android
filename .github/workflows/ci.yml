@@ -1,11 +1,12 @@
 name: CI
 
-# Unit tests with coverage and a debug APK, kept a week to try on a phone, for every PR and push to master.
+# Unit tests with coverage and a debug APK, kept a week to try on a phone, for every PR and push to
+# develop or master.
 
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [develop, master]
   workflow_dispatch:
 
 permissions:
@@ -72,9 +73,9 @@ jobs:
           path: "**/build/reports/tests/"
           retention-days: 7
 
-  # the README badge reads coverage.json from the `badges` branch
+  # the README badge reads coverage.json from the `badges` branch; like the CI badge it shows master
   badge:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     permissions:
