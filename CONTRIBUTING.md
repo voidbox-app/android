@@ -22,6 +22,7 @@ Cryptomator releases are not merged in full, and `upstream/<tag>` branches are n
 
 ## Code
 
+- Architecture and coding conventions: [CONVENTIONS.md](CONVENTIONS.md).
 - Follow the style of the surrounding code; reformat with Android Studio using the project code style in `.idea/codeStyles`.
 - Comment only what the code cannot say: a non-obvious reason, constraint or trap. Describe behaviour without referencing specific Android versions in comments.
 - Do not introduce custom cryptographic mechanisms, including keys, key derivation methods, ciphers or vault formats. Use Cryptomator's cryptographic implementation as it is used in Cryptomator. Changes in this area require prior discussion in an issue before they can be accepted.
