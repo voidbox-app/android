@@ -38,6 +38,7 @@ import org.cryptomator.presentation.util.FileNameValidator.Companion.isInvalidNa
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.util.file.FileCacheUtils
+import java.io.IOException
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -98,7 +99,13 @@ class SharedFilesPresenter @Inject constructor( //
 	}
 
 	fun onTextShared(text: String?) {
-		tmpTextFileUri = fileCacheUtils.tmpFile().withContent(text).create()
+		tmpTextFileUri = try {
+			fileCacheUtils.tmpFile().withContent(text).create()
+		} catch (e: IOException) {
+			showError(e)
+			finish()
+			return
+		}
 		val fileName = context().getString(R.string.screen_share_files_new_text_file)
 		tmpTextFileUri?.let { filesForUpload.add(createUploadFile(fileName, it)) }
 		Timber.tag("SharedText").i("Received text")

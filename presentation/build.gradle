@@ -195,6 +195,7 @@ dependencies {
 	testImplementation dependencies.mockitoKotlin
 	testImplementation dependencies.mockitoInline
 	testImplementation dependencies.hamcrest
+	testImplementation dependencies.kotlinxCoroutinesTest
 }
 
 configurations.configureEach {

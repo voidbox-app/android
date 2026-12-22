@@ -1,42 +1,36 @@
 package org.cryptomator.presentation.ui.dialog
 
-import android.content.Context
+import android.app.Dialog
 import android.content.DialogInterface
-import androidx.appcompat.app.AlertDialog
+import android.os.Bundle
+import androidx.fragment.app.DialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.cryptomator.presentation.R
 
-class UnsavedChangesDialog private constructor(private val context: Context) {
+class UnsavedChangesDialog : DialogFragment() {
 
-	private val callback: Callback
-
-	interface Callback {
-
-		fun onSaveChangesClicked()
-		fun onDiscardChangesClicked()
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		isCancelable = false
 	}
 
-	/** Returns the shown dialog, so that the editor can dismiss it when it closes because the vault was locked. */
-	fun show(): AlertDialog {
-		return MaterialAlertDialogBuilder(context) //
-			.setCancelable(false) //
+	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+		return MaterialAlertDialogBuilder(requireContext()) //
 			.setTitle(R.string.dialog_unsaved_changes_title) //
 			.setMessage(R.string.dialog_unsaved_changes_message) //
-			.setPositiveButton(R.string.dialog_unsaved_changes_save) { _: DialogInterface?, _: Int -> callback.onSaveChangesClicked() } //
-			.setNegativeButton(R.string.dialog_unsaved_changes_discard) { _: DialogInterface?, _: Int -> callback.onDiscardChangesClicked() } //
+			.setPositiveButton(R.string.dialog_unsaved_changes_save) { _: DialogInterface?, _: Int -> answer(save = true) } //
+			.setNegativeButton(R.string.dialog_unsaved_changes_discard) { _: DialogInterface?, _: Int -> answer(save = false) } //
 			.create()
-			.also { DialogWindowProtection.protect(it, context) }
-			.also { it.show() }
+			.also { DialogWindowProtection.protect(it, requireContext()) }
+	}
+
+	private fun answer(save: Boolean) {
+		parentFragmentManager.setFragmentResult(ANSWER, Bundle().apply { putBoolean(SAVE, save) })
 	}
 
 	companion object {
 
-		fun withContext(context: Context): UnsavedChangesDialog {
-			return UnsavedChangesDialog(context)
-		}
-	}
-
-	init {
-		callback = context as Callback
+		const val ANSWER = "unsavedChangesAnswer"
+		const val SAVE = "save"
 	}
 }

@@ -4,13 +4,9 @@ import android.content.Context
 import android.net.Uri
 import java.io.BufferedReader
 import java.io.File
-import java.io.FileNotFoundException
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
-import java.io.OutputStreamWriter
-import java.io.PrintWriter
 import java.io.StringWriter
 import java.nio.charset.StandardCharsets
 import java.util.UUID
@@ -38,20 +34,17 @@ class FileCacheUtils @Inject constructor(context: Context) {
 		uri.path?.let { File(it).delete() }
 	}
 
+	@Throws(IOException::class)
 	fun tmpFile(): TmpFileBuilder {
-		return try {
-			TmpFileBuilder(File.createTempFile(UUID.randomUUID().toString(), ".tmp", cacheDir))
-		} catch (e: IOException) {
-			throw IllegalStateException("Create tmp file ", e)
-		}
+		return TmpFileBuilder(File.createTempFile(UUID.randomUUID().toString(), ".tmp", cacheDir))
 	}
 
 	inner class TmpFileBuilder internal constructor(private val tmpFile: File) {
 
-		private var content: String? = null
+		private var content = ""
 
 		fun withContent(text: String?): TmpFileBuilder {
-			content = text
+			content = text.orEmpty()
 			return this
 		}
 
@@ -60,21 +53,15 @@ class FileCacheUtils @Inject constructor(context: Context) {
 			return this
 		}
 
+		@Throws(IOException::class)
 		fun create(): Uri {
-			writeToFile(tmpFile, content)
-			return Uri.fromFile(tmpFile)
-		}
-
-		private fun writeToFile(tmpFile: File, content: String?) {
-			open(tmpFile).use { writer -> writer.print(content) }
-		}
-
-		private fun open(tmpFile: File): PrintWriter {
-			return try {
-				PrintWriter(OutputStreamWriter(FileOutputStream(tmpFile), StandardCharsets.UTF_8))
-			} catch (e: FileNotFoundException) {
-				throw IllegalStateException("Opening ", e)
+			try {
+				tmpFile.writeText(content)
+			} catch (e: Throwable) {
+				tmpFile.delete()
+				throw e
 			}
+			return Uri.fromFile(tmpFile)
 		}
 	}
 

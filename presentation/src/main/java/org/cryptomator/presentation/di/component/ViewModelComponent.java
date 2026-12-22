@@ -1,0 +1,17 @@
+package org.cryptomator.presentation.di.component;
+
+import org.cryptomator.domain.di.PerView;
+import org.cryptomator.presentation.viewmodel.TextEditorViewModel;
+
+import dagger.Component;
+
+/**
+ * Built once per ViewModel, which outlives its Activity: nothing in this graph may need an Activity.
+ */
+@PerView
+@Component(dependencies = ApplicationComponent.class)
+public interface ViewModelComponent {
+
+	TextEditorViewModel.Factory textEditorViewModelFactory();
+
+}
