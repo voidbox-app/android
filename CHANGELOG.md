@@ -2,21 +2,7 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
-## 2.1.0-beta.2 – 2026-12-23
-
-### Fixed
-
-- Excessive progress logging during uploads and downloads in debug mode, which displaced useful
-  diagnostic entries.
-
-### Changed
-
-- Website, support and license links in Settings now point to the new project repository:
-  github.com/voidbox-software/android.
-- Updated contact addresses: security@voidbox.software for vulnerability reports and
-  hi@voidbox.software for general enquiries.
-
-## 2.1.0-beta.1 – 2026-12-22
+## 2.1.0 – 2026-12-23
 
 ### Security
 
@@ -30,7 +16,7 @@ All notable changes to Voidbox. Versions follow [semantic versioning](https://se
 
 - A "Danger zone" section in Settings with "Block screenshots", "Block app when obscured" and
   "Debug mode".
-- A red strip at the top of the app's screens while debug mode is on.
+- While debug mode is on, every screen shows a warning that actions are being recorded.
 - A summary after a multi-file upload: the files that were not uploaded and the reason for each.
 - A progress indicator while a vault is prepared for unlocking.
 
@@ -42,10 +28,19 @@ All notable changes to Voidbox. Versions follow [semantic versioning](https://se
 - The share screen, the auto upload vault chooser and biometric settings keep their state on
   rotation.
 
+### Changed
+
+- Website, support and license links in Settings now point to the new project repository:
+  github.com/voidbox-software/android.
+- Updated contact addresses: security@voidbox.software for vulnerability reports and
+  hi@voidbox.software for general enquiries.
+
 ### Fixed
 
 - The app appearing frozen between a tap on a vault and the unlock prompt.
 - Uploaded files not showing in the folder after another file of the same upload failed.
+- Excessive progress logging during uploads and downloads in debug mode, which displaced useful
+  diagnostic entries.
 
 ## 2.0.1 – 2026-12-15
 
