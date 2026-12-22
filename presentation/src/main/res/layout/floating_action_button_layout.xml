@@ -7,6 +7,5 @@
 	android:layout_gravity="bottom|end"
 	android:layout_marginEnd="@dimen/fab_margin"
 	android:layout_marginBottom="@dimen/fab_margin"
-	android:contentDescription="@string/screen_file_browser_actions_title"
 	app:layout_anchorGravity="bottom|right|end"
 	app:srcCompat="@drawable/ic_add_white" />
