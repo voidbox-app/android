@@ -316,7 +316,6 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
 		} else {
 			showDialog(GenericProgressDialog.create(progress))
 		}
-		Timber.tag("Progress").v("%s %d%%", progress.state().name(), progress.progress())
 	}
 
 	override fun finish() {
