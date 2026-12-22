@@ -26,7 +26,7 @@ Cryptomator releases are not merged in full, and `upstream/<tag>` branches are n
 - Follow the style of the surrounding code; reformat with Android Studio using the project code style in `.idea/codeStyles`.
 - Comment only what the code cannot say: a non-obvious reason, constraint or trap. Describe behaviour without referencing specific Android versions in comments.
 - Do not introduce custom cryptographic mechanisms, including keys, key derivation methods, ciphers or vault formats. Use Cryptomator's cryptographic implementation as it is used in Cryptomator. Changes in this area require prior discussion in an issue before they can be accepted.
-- Add or update all user-facing strings in English (`values/strings.xml`), Russian (`values-ru-rRU/strings.xml`) and Ukrainian (`values-uk-rUA/strings.xml`).
+- Add or update all user-facing strings in all seven interface languages: English (`values/strings.xml`), Russian (`values-ru-rRU`), Ukrainian (`values-uk-rUA`), German (`values-de-rDE`), French (`values-fr-rFR`), Spanish (`values-es-rES`) and Simplified Chinese (`values-zh-rCN`).
 - Voidbox supports Android 11 (API 30) and later. Code required solely for older Android versions is not accepted.
 
 ## Building and testing
