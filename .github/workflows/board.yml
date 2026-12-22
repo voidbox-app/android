@@ -29,7 +29,7 @@ jobs:
             echo "::warning::PROJECT_TOKEN is not set, the board was not updated"
             exit 0
           fi
-          # the board's own "Item closed" rule moves the card to Release; this has to come after it
+          # the board's own "Item closed" rule moves the card to To release; this has to come after it
           sleep 20
           item=$(gh api graphql -f id="$ISSUE_ID" -f query='
             query($id: ID!) {

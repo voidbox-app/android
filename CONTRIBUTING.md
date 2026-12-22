@@ -11,11 +11,11 @@ An issue found while reviewing the code: what happens in one paragraph, numbered
 ## Pull requests
 
 1. Open an issue first for anything bigger than a small fix, so the change can be agreed on.
-2. Branch from `master` as `<type>/<issue>-<topic>`, where the type is `feat`, `fix`, `docs`, `chore` or `ci`: `fix/42-folder-spinner`. Without an issue, put `ni` in place of the number: `fix/ni-folder-spinner`. Release branches use `release/<version>`.
+2. Branch from `develop` as `<type>/<issue>-<topic>`, where the type is `feat`, `fix`, `docs`, `chore` or `ci`: `fix/42-folder-spinner`. Without an issue, put `ni` in place of the number: `fix/ni-folder-spinner`. Release branches use `release/<version>`. A fix for something found in a beta branches from `master` and goes into `master`, which is then merged back into `develop`.
 3. Use one branch and one pull request per task. Keep distinct changes within the same task in separate commits.
 4. Keep CI green: it runs the unit tests and builds the APK. Follow the testing requirements below.
 5. For anything visible, attach screenshots and identify the device or emulator used for verification.
-6. Pull requests are squash-merged by default: the title and description become the commit message on `master`. Write the title in the imperative. If a pull request contains several independent changes in separate commits, a maintainer may use a merge commit to preserve them individually in the history.
+6. Pull requests are squash-merged into `develop` by default: the title and description become the commit message. Write the title in the imperative. If a pull request contains several independent changes in separate commits, a maintainer may use a merge commit to preserve them individually in the history. `develop` and `master` are always merged into each other with a merge commit, never a squash: a squash makes the two histories diverge.
 7. Follow the pull request description template: `Why`, `What`, a `Test:` line, `Fixes #N`, and `Not here:` for what is left out on purpose.
 
 Cryptomator releases are not merged in full, and `upstream/<tag>` branches are no longer used. Port individual upstream changes through standard pull requests, referencing the original Cryptomator pull request or commit in the description. See [RELEASING.md](RELEASING.md).

@@ -15,49 +15,64 @@ GitHub pre-release.
 
 ## Making a release
 
-1. Every change for the release is squash-merged into `master` through a pull request, and CI
-   is green.
-2. A pull request bumps `VERSION` and adds the release notes to `CHANGELOG.md`; merge it. The
-   release description on GitHub is taken from this version's section in `CHANGELOG.md`.
-3. Run **Actions → Release → Run workflow** (or `gh workflow run release.yml`). It builds the
-   release APK from `master`, signs it with the Voidbox key and publishes the release
-   `v<VERSION>` with `voidbox-<VERSION>.apk` and its `.sha256` checksum. A version that already has
-   a release is not rebuilt.
+1. Squash-merge all changes for the release into `develop` through pull requests. Ensure CI passes.
+2. Update `VERSION` and `CHANGELOG.md` through a pull request to `develop`. The GitHub release
+   description is taken from the corresponding changelog section.
+3. Merge `develop` into `master` through a pull request using a merge commit, never a squash merge.
 
-   A regular release (not a pre-release) also updates the project board: every issue in its
-   **Release** column gets the milestone `<VERSION>` and moves to **Done**.
-4. Install the published APK on a phone and check that it starts and opens a vault.
+   During beta testing: squash-merge fixes and updates to `VERSION` and `CHANGELOG.md` directly
+   into `master`, then merge `master` back into `develop` with a merge commit. Do not merge
+   `develop` into `master` between the first beta and the stable release. This process replaces
+   steps 1–3.
+4. Run **Actions → Release → Run workflow** (or `gh workflow run release.yml`).
 
-The APK is signed with one key for every channel, so users can move between GitHub, F-Droid and
-Google Play without reinstalling. The repository secrets `VOIDBOX_KEYSTORE_B64` and
-`VOIDBOX_KEYSTORE_PASSWORD` hold it; the keystore itself is never committed.
+   The workflow builds the APK from `master`, signs it with the Voidbox key and publishes
+   `v<VERSION>` with `voidbox-<VERSION>.apk` and its `.sha256` checksum. Already published versions
+   are skipped.
 
-The board is updated with the repository secret `PROJECT_TOKEN`, a token that can write to the
-organization's projects. Without it the release is published and the board is left as it is.
+   The workflow also updates the project board:
+
+   * **To release** — merged issues not yet included in a published build.
+   * **Beta** — issues included in a pre-release.
+   * **Done** — issues included in a stable release, with the `<VERSION>` milestone.
+
+   Issues not included in the build remain unchanged. Issues fixed directly in `master` are closed
+   unless GitHub has already closed them when merging `master` back into `develop` through a
+   closing keyword (`Fixes #N`) in the squash commit.
+
+   If the board update fails, re-run the failed job from the same workflow run. The release remains
+   published, and a new run would skip both the release and the board update.
+5. Install the published APK on a phone and verify that the app starts and opens a vault.
+
+All distribution channels use the same signing key, allowing users to switch between GitHub,
+F-Droid and Google Play without reinstalling. The keystore and its password are stored in the
+repository secrets `VOIDBOX_KEYSTORE_B64` and `VOIDBOX_KEYSTORE_PASSWORD`. The keystore itself is
+never committed.
+
+The board update requires `PROJECT_TOKEN` with write access to the organization's projects. Without
+it, the release is published but the board remains unchanged.
 
 ## Following Cryptomator
 
-Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/android) and
-uses its cryptographic implementation and vault format without modification. Voidbox does
-not introduce its own cryptographic mechanisms.
+Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/android) and uses its
+cryptographic implementation and vault format without modification. Voidbox does not introduce its
+own cryptographic mechanisms.
 
-Voidbox is developed as an independent project. Cryptomator releases are not merged in full;
-upstream changes are integrated selectively and with a delay.
+Voidbox is developed independently. Upstream changes are integrated selectively and with a delay
+rather than merging entire Cryptomator releases.
 
 When Cryptomator publishes a new version:
 
-1. **Review and prioritise.** Review the changes and decide which to integrate, defer or skip.
-   Priority is given to security fixes and changes to cryptographic components and the vault
-   format. Other changes are considered according to the project's development priorities.
-   Changes to components removed from Voidbox are skipped.
+1. **Review.** Decide which changes to integrate, defer or skip. Security fixes and changes to
+   cryptographic components and the vault format take priority. Other changes are evaluated against
+   Voidbox's development priorities. Changes to removed components are skipped.
 2. **Port.** Integrate each change through a separate pull request referencing the original
-   Cryptomator pull request or commit. Use `git cherry-pick -x` where the code matches upstream;
-   otherwise, port the change manually.
-3. **Verify.** Apply the standard testing requirements: run the unit tests and verify the
-   affected functionality on a device or emulator.
+   Cryptomator pull request or commit. Use `git cherry-pick -x` where possible; otherwise, port the
+   change manually.
+3. **Verify.** Run unit tests and verify the affected functionality on a device or emulator.
 
-The [`UPSTREAM_TAG`](UPSTREAM_TAG) file records the base Cryptomator version. It is updated
-only when the codebase moves in full to a new Cryptomator base version, not when individual
-changes are integrated.
+The [`UPSTREAM_TAG`](UPSTREAM_TAG) file records the base Cryptomator version. It is updated only
+when the entire codebase moves to a new upstream version, not when individual changes are
+integrated.
 
 The `master` branch is never rebased onto Cryptomator.
