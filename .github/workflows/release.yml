@@ -86,7 +86,7 @@ jobs:
             echo "- APK SHA-256 checksum: \`$checksum\`"
             echo "- Signing certificate SHA-256 fingerprint: \`$fingerprint\`"
             echo
-            echo "Verification instructions are available in [Verifying release signatures](https://github.com/voidbox-software/voidbox-android#verifying-release-signatures)."
+            echo "Verification instructions are available in [Verifying release signatures](https://github.com/voidbox-software/android#verifying-release-signatures)."
           } >> "$RUNNER_TEMP/release-notes.md"
 
       - name: Publish release

@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/voidbox-software/voidbox-android/security/advisories/new) or by email to security@voidbox.software. Do not open a public issue.
+Report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/voidbox-software/android/security/advisories/new) or by email to security@voidbox.software. Do not open a public issue.
 
 Include the affected version, what an attacker can achieve and how to reproduce the vulnerability. Reports receive a response within a week. Fixes are released as soon as they are ready. Credit is given to the reporter unless requested otherwise.
 
