@@ -1,63 +1,90 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.editor
 
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AlertDialog
+import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityLayoutBinding
 import org.cryptomator.presentation.intent.TextEditorIntent
-import org.cryptomator.presentation.presenter.TextEditorPresenter
-import org.cryptomator.presentation.ui.activity.view.TextEditorView
-import org.cryptomator.presentation.ui.dialog.UnsavedChangesDialog
-import org.cryptomator.presentation.ui.fragment.TextEditorFragment
-import org.cryptomator.presentation.util.VaultLockWatcher
+import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.screen.renderDialog
+import org.cryptomator.presentation.screen.renderWhileStarted
+import org.cryptomator.presentation.screen.viewModelComponent
+import org.cryptomator.presentation.ui.activity.BaseActivity
+import org.cryptomator.presentation.ui.dialog.GenericProgressDialog
 import org.cryptomator.presentation.util.requestCollectionAfterLock
-import javax.inject.Inject
 
 @Activity(debugModeStrip = false)
 class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBinding::inflate),
-	TextEditorView,
-	UnsavedChangesDialog.Callback,
 	SearchView.OnQueryTextListener {
-
-	@Inject
-	lateinit var textEditorPresenter: TextEditorPresenter
 
 	@InjectIntent
 	lateinit var textEditorIntent: TextEditorIntent
 
-	@Inject
-	lateinit var vaultLockWatcher: VaultLockWatcher
-
-	private var closedByLock = false
-	private var unsavedChangesDialog: AlertDialog? = null
-
-	override val textFileContent: String
-		get() = textEditorFragment().textFileContent
+	private val viewModel: TextEditorViewModel by viewModels {
+		viewModelFactory { initializer { viewModelComponent().textEditorViewModelFactory().create(textEditorIntent.textFile()) } }
+	}
 
 	override fun setupView() {
-		val file = textEditorIntent.textFile()
-		textEditorPresenter.setTextFile(file)
 		setupToolbar()
 		setupBackPressedCallback()
-		vaultLockWatcher.start(file) { closeAfterLock() }
-		// no announcement comes for a lock that happened before, e.g. an editor restored after process death while
-		// another vault is unlocked; checked before the editor's fragment is added and reads the file
-		if (vaultLockWatcher.isVaultLocked(file)) {
+		setupUnsavedChangesAnswer()
+		// not in render: the editor closes at once also in the background
+		lifecycleScope.launch {
+			viewModel.state.first { it.saved }
+			closeAfterSave()
+		}
+		lifecycleScope.launch {
+			viewModel.state.first { it.closedByLock }
 			closeAfterLock()
+		}
+		renderWhileStarted(viewModel.state, ::render)
+	}
+
+	private fun setupUnsavedChangesAnswer() {
+		supportFragmentManager.setFragmentResultListener(UnsavedChangesDialog.ANSWER, this) { _, answer ->
+			if (answer.getBoolean(UnsavedChangesDialog.SAVE)) {
+				viewModel.save(textEditorFragment().textFileContent)
+			} else {
+				viewModel.unsavedChangesDiscarded()
+				performDefaultBackPressed(backPressedCallback)
+			}
 		}
 	}
 
-	override fun createFragment(): Fragment? = if (closedByLock) null else TextEditorFragment()
+	private fun render(state: TextEditorState) {
+		supportFragmentManager.renderDialog(SAVE_PROGRESS, state.saving) { GenericProgressDialog.create(ProgressModel.GENERIC, locksOrientation = false) }
+		supportFragmentManager.renderDialog(UNSAVED_CHANGES, state.askingUnsavedChanges) { UnsavedChangesDialog() }
+		state.error?.let {
+			exceptionMappings.handle(this, it)
+			viewModel.errorShown()
+		}
+	}
+
+	private fun closeAfterSave() {
+		if (!isFinishing) {
+			showMessage(R.string.screen_text_editor_save_success)
+			finish()
+		}
+	}
+
+	override fun createFragment(): Fragment? = if (viewModel.state.value.closedByLock) null else TextEditorFragment()
 
 	private val backPressedCallback = object : OnBackPressedCallback(true) {
 		override fun handleOnBackPressed() {
-			textEditorPresenter.onBackPressed()
+			if (!viewModel.askBeforeClosing(textEditorFragment().textFileContent)) {
+				performDefaultBackPressed(this)
+			}
 		}
 	}
 
@@ -88,7 +115,7 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 
 	override fun onMenuItemSelected(itemId: Int): Boolean = when (itemId) {
 		R.id.action_save_changes -> {
-			textEditorPresenter.saveChanges()
+			viewModel.save(textEditorFragment().textFileContent)
 			true
 		}
 		R.id.action_search_previous -> {
@@ -120,6 +147,8 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		val searchView = menu.findItem(R.id.action_search).actionView as SearchView
 		searchView.setOnQueryTextListener(this)
+		// keeps the search term out of the saved state, which Android stores outside the app
+		searchView.isSaveFromParentEnabled = false
 
 		return super.onPrepareOptionsMenu(menu)
 	}
@@ -129,56 +158,24 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 		setSupportActionBar(binding.mtToolbar.toolbar)
 	}
 
-	override fun performBackPressed() {
-		performDefaultBackPressed(backPressedCallback)
-	}
-
-	override fun showUnsavedChangesDialog() {
-		unsavedChangesDialog = UnsavedChangesDialog.withContext(this).show()
-	}
-
-	override fun displayTextFileContent(textFileContent: String) {
-		textEditorFragment().displayTextFileContent(textFileContent)
-	}
-
-	override fun onSaveChangesClicked() {
-		textEditorPresenter.saveChanges()
-	}
-
-	override fun onDiscardChangesClicked() {
-		performBackPressed()
-	}
-
 	override fun vaultExpectedToBeUnlocked() {
-		closeAfterLock()
+		viewModel.onVaultLocked()
 	}
 
-	/**
-	 * The vault of the edited file is locked. Its key is gone, so the text cannot be saved: unsaved edits are dropped
-	 * without asking, an open dialog (unsaved changes, save progress, an error) is dismissed and the keyboard is hidden.
-	 * The text and the file name leave the screen before the close animation; the presenter stops a running save,
-	 * deletes the plaintext files and clears what it kept of the text. Finishing means no instance state is saved.
-	 * Once the editor is destroyed, a garbage collection is requested for the strings that held the text.
-	 */
+	/** Runs also in the background. The text and the file name leave the screen before the close animation. */
 	private fun closeAfterLock() {
-		if (closedByLock) {
-			return
-		}
-		closedByLock = true
-		vaultLockWatcher.stop()
-		// nothing that names the file or shows its text stays visible while the editor closes
 		binding.mtToolbar.toolbar.title = null
 		binding.mtToolbar.toolbar.collapseActionView()
-		unsavedChangesDialog?.dismiss()
-		unsavedChangesDialog = null
-		closeDialog()
 		(getCurrentFragment(R.id.fragment_container) as? TextEditorFragment)?.clearAfterLock()
-		textEditorPresenter.discardAfterLock()
 		finish()
 	}
 
 	override fun onDestroy() {
-		vaultLockWatcher.stop()
+		if (isChangingConfigurations) {
+			// not in the fragment's onDestroyView: detached by then, the field has lost its focus and may have lost its selection
+			(getCurrentFragment(R.id.fragment_container) as? TextEditorFragment)?.keepField()
+		}
+		val closedByLock = viewModel.state.value.closedByLock
 		super.onDestroy()
 		if (closedByLock) {
 			requestCollectionAfterLock()
@@ -186,4 +183,10 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	}
 
 	private fun textEditorFragment(): TextEditorFragment = getCurrentFragment(R.id.fragment_container) as TextEditorFragment
+
+	companion object {
+
+		private const val SAVE_PROGRESS = "saveProgress"
+		private const val UNSAVED_CHANGES = "unsavedChanges"
+	}
 }

@@ -62,7 +62,6 @@ class UploadFiles {
 	}
 
 	public UploadResult execute(ProgressAware<UploadState> progressAware) throws BackendException {
-		cancelled = false;
 		try {
 			return upload(progressAware);
 		} catch (BackendException | RuntimeException e) {

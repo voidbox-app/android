@@ -1,0 +1,131 @@
+# Code conventions
+
+This document complements `CONTRIBUTING.md` and defines the architectural and coding standards for Voidbox Android.
+
+## 1. Project structure
+
+The project is divided into three Gradle modules:
+
+- `presentation` — UI and screen logic.
+- `domain` — use cases, models and exceptions.
+- `data` — storage, databases and encryption.
+
+The `domain` and `data` modules are organised by component type. The `presentation` module is organised by feature.
+
+### Package organisation
+
+- Keep components used by a single feature within its feature package.
+- Place components used by multiple features in the appropriate shared packages.
+- Do not introduce direct dependencies between feature packages. Move shared components to the appropriate shared package instead.
+- Keep shared screen infrastructure in the `screen` package.
+- Keep Android resources in the corresponding module's `res` directory.
+- A screen moves into its feature package in the task that moves it to a ViewModel. Screens not yet moved stay in `presenter` and `ui`.
+- Name only screen classes with the endings `Activity`, `Fragment` and `Dialog`: classes with these endings are left out of the coverage report.
+
+## 2. Screen architecture
+
+### ViewModel
+
+- Use one `ScreenViewModel<S>` per screen.
+- Represent screen state as a single immutable class managed exclusively by the ViewModel.
+- Create the ViewModel in the Activity's `setupView()` using a private factory obtained through `viewModelComponent()`.
+- Declare a dedicated `…ViewModelFactory()` for each screen in `ViewModelComponent`.
+- Fragments obtain the ViewModel through `activityViewModels()` without additional arguments or casting the Activity.
+- Do not override `defaultViewModelProviderFactory`, as the default factory is also used by third-party libraries.
+- Do not hold references to Activity, Fragment, View or Context in the ViewModel.
+- Keep state used exclusively by an individual View within that View unless it must survive screen re-creation.
+- Split complex logic into separate components by responsibility.
+- Do not mix a Presenter and a ViewModel within the same screen.
+
+### State rendering
+
+- Render screen state through `renderWhileStarted`.
+- Screens must not select their own coroutine dispatcher.
+- State rendering must be idempotent.
+- Handle vault locking and terminal states that require closing the screen regardless of screen visibility.
+- Represent one-off actions, including errors and messages, as state and acknowledge them after handling. Do not use event channels.
+- Represent screen closure as a terminal state.
+- Keep errors as exception objects in state. Resolve localised messages through `ExceptionHandlers` when displaying them.
+
+### Dialogs
+
+- Render dialogs from screen state through `renderDialog`.
+- Assign each dialog its own tag.
+- Only the Activity shows and dismisses dialogs.
+- Return results through the Fragment Result API for every dismissal path and pass them to the ViewModel.
+- Do not lock screen orientation for dialogs.
+- Do not show dialogs while the screen is in the background.
+
+### Operations
+
+- Run use cases through `runUseCase` and the cancellable `execute` method.
+- Run local file operations through `runFileWork`.
+- Use both mechanisms within `attempt` in `viewModelScope`.
+- Do not treat cancellation as a failure.
+- Use `run(callback)` only in presenters.
+- Determine whether an operation may be started again from screen state.
+- Cancel operations when the ViewModel is cleared or the vault locks, not when the screen is re-created.
+
+### Data protection
+
+- Do not pass vault content or sensitive data to Android saved state. This includes file contents, names, paths, passwords, model objects and UI component arguments.
+- Disable automatic state saving for text fields containing sensitive data using `android:saveEnabled="false"`.
+- Retain the state of these fields exclusively in ViewModel memory across screen re-creation, including text, cursor position, selection and undo history.
+- Capture the text field's own snapshot (the field's `onSaveInstanceState()`) in the Activity's `onDestroy()`, before calling `super.onDestroy()`, only if `isChangingConfigurations` is true. Restore it through the field's `onRestoreInstanceState()`.
+- Do not use a `data class` for sensitive snapshots, as the generated `toString()` could expose their contents.
+- Add a short comment to code that prevents sensitive data from reaching Android saved state.
+- Prefix values consumed by a View only once with `pending`. The screen must acknowledge consumption. Actions that depend on these values remain unavailable until they have been consumed.
+- Operations must not capture sensitive data when created. Obtain the necessary data when the operation starts from a holder that is cleared when the vault locks.
+
+### Vault locking
+
+A ViewModel that handles vault content subscribes to vault state during initialisation.
+
+When the vault locks:
+
+- Cancel all running operations.
+- Delete temporary plaintext files.
+- Clear sensitive data.
+- Set the terminal state `closedByLock`.
+
+Guard all state updates against vault locking. Unguarded updates are permitted only when handling the lock itself and in `onCleared()`.
+
+The state guard does not replace operation cancellation.
+
+When the ViewModel is cleared, remove sensitive data and delete temporary plaintext files. Do not reset screen state.
+
+### ViewModel method naming
+
+- Use imperative verbs for actions: `save`, `keepField`, `keepSearch`.
+- Use past participles for acknowledgements: `errorShown`, `fieldContentTaken`.
+- Reserve the `on` prefix for external events: `onVaultLocked`.
+
+## 3. Coding standards
+
+### Platform and libraries
+
+- Prefer standard mechanisms provided by the platform and libraries.
+- Introduce custom mechanisms only when no suitable standard solution exists.
+- Explain the need for a custom mechanism in the pull request.
+
+### Comments
+
+- The purpose of code should be clear from its structure and naming.
+- Add comments where the purpose or necessity of code cannot be expressed clearly through the code itself.
+- Do not include Android version numbers in comments.
+
+### Refactoring
+
+- Refactoring must not change user-visible behaviour. Document unavoidable changes in the pull request.
+- Separate package moves from changes to logic.
+- Remove unused components, parameters, resources, imports and obsolete comments as part of the same change.
+- Extract shared abstractions when a second consumer appears.
+
+### Testing
+
+- Test meaningful behaviour rather than incidental implementation details.
+- A regression test must reproduce the problem in the absence of the fix.
+- Test ViewModels on the JVM using `kotlinx-coroutines-test` and a direct `OperationRunner`.
+- Use `StandardTestDispatcher` as the Main dispatcher when testing behaviour after cancellation.
+- Do not compare exception instances directly.
+- Cover shared operation infrastructure with dedicated unit tests.

@@ -22,7 +22,9 @@ class GenericProgressDialog : BaseDialog<BaseActivity<ActivityEmptyBinding>, Dia
 	override fun setupView() {
 		isCancelable = false
 		binding.llDialogProgress.llProgress.visibility = View.VISIBLE
-		enableOrientationChange(false)
+		if (requireArguments().getBoolean(LOCKS_ORIENTATION)) {
+			enableOrientationChange(false)
+		}
 		showProgress((requireArguments().getSerializable(INITIAL_PROGRESS) as ProgressModel))
 	}
 
@@ -44,10 +46,13 @@ class GenericProgressDialog : BaseDialog<BaseActivity<ActivityEmptyBinding>, Dia
 	companion object {
 
 		private const val INITIAL_PROGRESS = "initialProgress"
-		fun create(progressModel: ProgressModel): GenericProgressDialog {
+		private const val LOCKS_ORIENTATION = "locksOrientation"
+
+		fun create(progressModel: ProgressModel, locksOrientation: Boolean = true): GenericProgressDialog {
 			val dialog = GenericProgressDialog()
 			val args = Bundle()
 			args.putSerializable(INITIAL_PROGRESS, progressModel)
+			args.putBoolean(LOCKS_ORIENTATION, locksOrientation)
 			dialog.arguments = args
 			return dialog
 		}

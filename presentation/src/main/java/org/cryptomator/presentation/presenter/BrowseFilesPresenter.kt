@@ -89,6 +89,7 @@ import org.cryptomator.util.file.MimeType
 import org.cryptomator.util.file.MimeTypes
 import java.io.FileInputStream
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.io.Serializable
 import java.util.function.Supplier
 import javax.inject.Inject
@@ -1507,7 +1508,13 @@ class BrowseFilesPresenter @Inject constructor( //
 
 	fun onCreateNewTextFileClicked(parent: CloudFolderModel, fileName: String) {
 		view?.showProgress(ProgressModel(ProgressStateModel.CREATING_TEXT_FILE))
-		val tmpFileUri = fileCacheUtils.tmpFile().empty().create()
+		val tmpFileUri = try {
+			fileCacheUtils.tmpFile().empty().create()
+		} catch (e: IOException) {
+			view?.closeDialog()
+			showError(e)
+			return
+		}
 		uploadFilesUseCase //
 			.withParent(parent.toCloudNode()) //
 			.andFiles(listOf(createUploadFile(fileName, tmpFileUri, false))) //

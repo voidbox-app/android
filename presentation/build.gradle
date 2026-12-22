@@ -195,6 +195,7 @@ dependencies {
 	testImplementation dependencies.mockitoKotlin
 	testImplementation dependencies.mockitoInline
 	testImplementation dependencies.hamcrest
+	testImplementation dependencies.kotlinxCoroutinesTest
 }
 
 configurations.configureEach {
@@ -259,6 +260,10 @@ kover {
 				classes(
 					"org.cryptomator.presentation.ui.activity.*",
 					"org.cryptomator.presentation.ui.fragment.*",
+					"org.cryptomator.presentation.*Activity", "org.cryptomator.presentation.*Activity\$*",
+					"org.cryptomator.presentation.*Fragment", "org.cryptomator.presentation.*Fragment\$*",
+					"org.cryptomator.presentation.*Dialog", "org.cryptomator.presentation.*Dialog\$*",
+					"org.cryptomator.presentation.screen.StateRenderingKt*",
 					"org.cryptomator.presentation.ui.bottomsheet.*",
 					"org.cryptomator.presentation.ui.layout.*",
 					"org.cryptomator.presentation.ui.snackbar.*",

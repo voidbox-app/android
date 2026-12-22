@@ -75,7 +75,7 @@
 			android:windowSoftInputMode="stateVisible" />
 
 		<activity
-			android:name=".ui.activity.TextEditorActivity"
+			android:name=".editor.TextEditorActivity"
 			android:exported="false"
 			android:windowSoftInputMode="stateVisible" />
 

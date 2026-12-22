@@ -206,6 +206,37 @@ public class $simpleName implements org.cryptomator.generator.Unsubscribable {
                 .subscribe(subscriber);
         }
 
+#if ( $hasProgressAware )
+        public $resultClassName execute(final org.cryptomator.domain.usecases.ProgressAware<$progressStateName> progressAware,
+                                        final org.cryptomator.domain.usecases.CancelSignal cancelSignal) throws Exception {
+#else
+        public $resultClassName execute(final org.cryptomator.domain.usecases.CancelSignal cancelSignal) throws Exception {
+#end
+            validate();
+            final $implClassName local = new ${implClassName}(
+#foreach ( $injectedOrParam in $injectedAndParams )
+                #if ( $injectedOrParam.parameter )
+                    this.$injectedOrParam.lowerCaseName
+                #else
+                    ${simpleName}.this.$injectedOrParam.lowerCaseName
+                #end
+                #if( $foreach.hasNext ),#end
+#end
+            );
+#if ( $hasCancelHandler )
+            cancelSignal.onCancel(local::onCancel);
+#end
+            if (cancelSignal.isCancelled()) {
+                throw new org.cryptomator.domain.exception.CancellationException();
+            }
+#if ( $resultIsVoid )
+            local.execute(#if ( $hasProgressAware )progressAware#end);
+            return null;
+#else
+            return local.execute(#if ( $hasProgressAware )progressAware#end);
+#end
+        }
+
         private void validate() {
 #foreach( $parameter in $parameters )
     #if (!$parameter.optional)
@@ -283,6 +314,27 @@ public void run(final org.cryptomator.domain.usecases.ResultHandler<$resultClass
             .subscribeOn(io.reactivex.schedulers.Schedulers.from(threadExecutor))
             .observeOn(postExecutionThread.getScheduler())
             .subscribe(subscriber);
+    }
+
+    public $resultClassName execute(final org.cryptomator.domain.usecases.CancelSignal cancelSignal) throws Exception {
+        final $implClassName local = new ${implClassName}(
+#foreach ( $anInjected in $injected )
+            this.$anInjected.lowerCaseName
+            #if( $foreach.hasNext ),#end
+#end
+        );
+#if ( $hasCancelHandler )
+        cancelSignal.onCancel(local::onCancel);
+#end
+        if (cancelSignal.isCancelled()) {
+            throw new org.cryptomator.domain.exception.CancellationException();
+        }
+#if ( $resultIsVoid )
+        local.execute();
+        return null;
+#else
+        return local.execute();
+#end
     }
 
 #end ## $hasParameters
