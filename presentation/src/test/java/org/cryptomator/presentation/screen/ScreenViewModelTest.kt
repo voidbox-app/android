@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.viewmodel
+package org.cryptomator.presentation.screen
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

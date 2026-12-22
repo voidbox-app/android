@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.editor
 
 import android.view.Menu
 import android.view.MenuItem
@@ -15,15 +15,14 @@ import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityLayoutBinding
-import org.cryptomator.presentation.di.viewModelComponent
 import org.cryptomator.presentation.intent.TextEditorIntent
 import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.screen.renderDialog
+import org.cryptomator.presentation.screen.renderWhileStarted
+import org.cryptomator.presentation.screen.viewModelComponent
+import org.cryptomator.presentation.ui.activity.BaseActivity
 import org.cryptomator.presentation.ui.dialog.GenericProgressDialog
-import org.cryptomator.presentation.ui.dialog.UnsavedChangesDialog
-import org.cryptomator.presentation.ui.fragment.TextEditorFragment
 import org.cryptomator.presentation.util.requestCollectionAfterLock
-import org.cryptomator.presentation.viewmodel.TextEditorState
-import org.cryptomator.presentation.viewmodel.TextEditorViewModel
 
 @Activity(debugModeStrip = false)
 class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBinding::inflate),

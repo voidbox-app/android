@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.viewmodel
+package org.cryptomator.presentation.editor
 
 import android.net.Uri
 import android.os.Parcelable
@@ -15,6 +15,7 @@ import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
 import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
+import org.cryptomator.presentation.screen.OperationRunner
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.util.VaultLockWatcher

@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.fragment
+package org.cryptomator.presentation.editor
 
 import android.os.Bundle
 import android.text.InputFilter
@@ -19,11 +19,10 @@ import kotlinx.coroutines.launch
 import org.cryptomator.generator.Fragment
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.FragmentTextEditorBinding
+import org.cryptomator.presentation.ui.fragment.BaseFragment
 import org.cryptomator.presentation.ui.layout.applySystemBarsMargins
 import org.cryptomator.presentation.ui.layout.applySystemBarsPadding
 import org.cryptomator.presentation.ui.layout.attachFastScrollThumb
-import org.cryptomator.presentation.viewmodel.FieldContent
-import org.cryptomator.presentation.viewmodel.TextEditorViewModel
 
 @Fragment
 class TextEditorFragment : BaseFragment<FragmentTextEditorBinding>(FragmentTextEditorBinding::inflate) {

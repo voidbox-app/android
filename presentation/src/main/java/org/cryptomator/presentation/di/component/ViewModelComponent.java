@@ -1,7 +1,7 @@
 package org.cryptomator.presentation.di.component;
 
 import org.cryptomator.domain.di.PerView;
-import org.cryptomator.presentation.viewmodel.TextEditorViewModel;
+import org.cryptomator.presentation.editor.TextEditorViewModel;
 
 import dagger.Component;
 

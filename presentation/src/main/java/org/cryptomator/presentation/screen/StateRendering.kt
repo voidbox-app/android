@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.screen
 
 import androidx.activity.ComponentActivity
 import androidx.fragment.app.DialogFragment

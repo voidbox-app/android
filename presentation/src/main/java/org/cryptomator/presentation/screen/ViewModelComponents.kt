@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.di
+package org.cryptomator.presentation.screen
 
 import android.app.Activity
 import org.cryptomator.presentation.CryptomatorApp

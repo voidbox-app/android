@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.dialog
+package org.cryptomator.presentation.editor
 
 import android.app.Dialog
 import android.content.DialogInterface
@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.cryptomator.presentation.R
+import org.cryptomator.presentation.ui.dialog.DialogWindowProtection
 
 class UnsavedChangesDialog : DialogFragment() {
 
