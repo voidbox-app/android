@@ -2,6 +2,20 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
+## 2.1.0-beta.2 – 2026-12-23
+
+### Fixed
+
+- Excessive progress logging during uploads and downloads in debug mode, which displaced useful
+  diagnostic entries.
+
+### Changed
+
+- Website, support and license links in Settings now point to the new project repository:
+  github.com/voidbox-software/android.
+- Updated contact addresses: security@voidbox.software for vulnerability reports and
+  hi@voidbox.software for general enquiries.
+
 ## 2.1.0-beta.1 – 2026-12-22
 
 ### Security
