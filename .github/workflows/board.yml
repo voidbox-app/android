@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
-      PROJECT_OWNER: voidbox-app
+      PROJECT_OWNER: voidbox-software
       PROJECT_NUMBER: 1
       ISSUE_ID: ${{ github.event.issue.node_id }}
     steps:

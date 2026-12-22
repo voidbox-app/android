@@ -4,7 +4,7 @@ Please follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Reporting a bug or asking for a feature
 
-Open an [issue](https://github.com/voidbox-app/android/issues/new/choose) with the matching template. For a bug, include the Voidbox and Android versions, the cloud you use and the steps to reproduce. Security issues go through [SECURITY.md](SECURITY.md), not public issues.
+Open an [issue](https://github.com/voidbox-software/voidbox-android/issues/new/choose) with the matching template. For a bug, include the Voidbox and Android versions, the cloud you use and the steps to reproduce. Security issues go through [SECURITY.md](SECURITY.md), not public issues.
 
 An issue found while reviewing the code: what happens in one paragraph, numbered steps, then `Cause:` and `Expected:`, each one sentence or a short paragraph. Measurements, logs and code walkthroughs go into a comment, not the description.
 
