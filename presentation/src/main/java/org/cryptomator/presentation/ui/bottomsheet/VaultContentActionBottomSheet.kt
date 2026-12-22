@@ -1,5 +1,6 @@
 package org.cryptomator.presentation.ui.bottomsheet
 
+import android.content.Context
 import android.os.Bundle
 import org.cryptomator.generator.BottomSheet
 import org.cryptomator.presentation.R
@@ -19,7 +20,7 @@ class VaultContentActionBottomSheet : BaseBottomSheet<VaultContentActionBottomSh
 	override fun setupView() {
 		val folder = requireArguments().getSerializable(FOLDER_ARG) as CloudFolderModel
 
-		binding.title.text = String.format(getString(R.string.screen_file_browser_actions_title), folderPath(folder))
+		binding.title.text = title(requireContext(), folder)
 
 		binding.createNewFolder.setOnClickListener {
 			callback?.onCreateNewFolderClicked()
@@ -35,15 +36,6 @@ class VaultContentActionBottomSheet : BaseBottomSheet<VaultContentActionBottomSh
 		}
 	}
 
-	private fun folderPath(folder: CloudFolderModel): String {
-		val vault = folder.vault()
-		return if (vault == null) {
-			folder.path
-		} else {
-			vault.path + folder.path
-		}
-	}
-
 	companion object {
 
 		private const val FOLDER_ARG = "folder"
@@ -53,6 +45,18 @@ class VaultContentActionBottomSheet : BaseBottomSheet<VaultContentActionBottomSh
 			args.putSerializable(FOLDER_ARG, folder)
 			dialog.arguments = args
 			return dialog
+		}
+
+		fun title(context: Context, folder: CloudFolderModel): String =
+			context.getString(R.string.screen_file_browser_actions_title, folderPath(folder))
+
+		private fun folderPath(folder: CloudFolderModel): String {
+			val vault = folder.vault()
+			return if (vault == null) {
+				folder.path
+			} else {
+				vault.path + folder.path
+			}
 		}
 	}
 }

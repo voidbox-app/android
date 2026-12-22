@@ -29,6 +29,7 @@ import org.cryptomator.presentation.presenter.BrowseFilesPresenter
 import org.cryptomator.presentation.ui.adapter.BrowseFilesAdapter
 import org.cryptomator.presentation.ui.adapter.BrowseFilesLayout
 import org.cryptomator.presentation.ui.adapter.FirstVisibleItem
+import org.cryptomator.presentation.ui.bottomsheet.VaultContentActionBottomSheet
 import org.cryptomator.presentation.ui.layout.FittedText
 import org.cryptomator.presentation.util.FittingText
 import org.cryptomator.presentation.util.ResourceHelper.Companion.getPixelOffset
@@ -106,6 +107,7 @@ class BrowseFilesFragment : BaseFragment<FragmentBrowseFilesBinding>(FragmentBro
 	override fun setupView() {
 		setupNavigationMode()
 
+		binding.floatingActionButton.floatingActionButton.contentDescription = VaultContentActionBottomSheet.title(requireContext(), folder)
 		binding.floatingActionButton.floatingActionButton.setOnClickListener { browseFilesPresenter.onAddContentClicked() }
 		binding.chooseLocationLayout.chooseLocationButton.setOnClickListener { browseFilesPresenter.onFolderChosen(folder) }
 
