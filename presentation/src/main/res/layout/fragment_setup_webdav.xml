@@ -62,6 +62,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content">
 
+		<!-- saveEnabled="false" keeps the password out of the saved state, which Android stores outside the app -->
 		<com.google.android.material.textfield.TextInputEditText
 			android:id="@+id/password_edit_text"
 			android:layout_width="match_parent"
@@ -70,6 +71,7 @@
 			android:imeOptions="flagNoPersonalizedLearning"
 			android:inputType="textPassword"
 			android:maxLines="1"
+			android:saveEnabled="false"
 			android:singleLine="true" />
 
 	</com.google.android.material.textfield.TextInputLayout>

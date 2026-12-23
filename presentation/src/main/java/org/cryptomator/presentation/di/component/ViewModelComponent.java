@@ -1,6 +1,7 @@
 package org.cryptomator.presentation.di.component;
 
 import org.cryptomator.domain.di.PerView;
+import org.cryptomator.presentation.connection.webdav.WebDavAddOrChangeViewModel;
 import org.cryptomator.presentation.editor.TextEditorViewModel;
 
 import dagger.Component;
@@ -13,5 +14,7 @@ import dagger.Component;
 public interface ViewModelComponent {
 
 	TextEditorViewModel.Factory textEditorViewModelFactory();
+
+	WebDavAddOrChangeViewModel.Factory webDavAddOrChangeViewModelFactory();
 
 }
