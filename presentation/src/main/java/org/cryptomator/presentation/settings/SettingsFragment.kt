@@ -101,8 +101,10 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 	}
 
 	private val microsoftWorkaroundChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		onMicrosoftWorkaroundChanged(TRUE == newValue)
-		true
+		if (TRUE == newValue) {
+			viewModel.askMicrosoftWorkaround()
+		}
+		FALSE == newValue
 	}
 
 	private fun activity(): SettingsActivity = this.activity as SettingsActivity
@@ -210,12 +212,6 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 
 	fun disableAutoUpload() {
 		onUseAutoPhotoUploadChanged(false)
-	}
-
-	private fun onMicrosoftWorkaroundChanged(enabled: Boolean) {
-		if (enabled) {
-			viewModel.askMicrosoftWorkaround()
-		}
 	}
 
 	companion object {

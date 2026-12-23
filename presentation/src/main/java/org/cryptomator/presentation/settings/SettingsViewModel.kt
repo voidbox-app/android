@@ -82,7 +82,13 @@ class SettingsViewModel @AssistedInject constructor(
 			autoUploadJob.schedule()
 			askBatteryOptimizationsIfNeeded()
 		} else {
-			update { it.copy(photoPermissionsRefused = true, error = PermissionNotGrantedException(R.string.permission_snackbar_auth_auto_upload)) }
+			update {
+				it.copy(
+					askingBatteryOptimizations = false,
+					photoPermissionsRefused = true,
+					error = PermissionNotGrantedException(R.string.permission_snackbar_auth_auto_upload)
+				)
+			}
 		}
 	}
 
@@ -90,10 +96,12 @@ class SettingsViewModel @AssistedInject constructor(
 
 	fun askMicrosoftWorkaround() = update { it.copy(askingMicrosoftWorkaround = true) }
 
-	fun rejectMicrosoftWorkaround() {
-		preferences.setMicrosoftWorkaround(false)
+	fun acceptMicrosoftWorkaround() {
+		preferences.turnOnMicrosoftWorkaround()
 		update { it.copy(askingMicrosoftWorkaround = false) }
 	}
+
+	fun rejectMicrosoftWorkaround() = update { it.copy(askingMicrosoftWorkaround = false) }
 
 	fun warnBeforeDanger(warning: DangerWarning) = update { it.copy(dangerWarning = warning) }
 

@@ -258,8 +258,9 @@ constructor(context: Context) : SharedPreferences.OnSharedPreferenceChangeListen
 		defaultSharedPreferences.setValue(ASK_IGNORE_BATTERY_OPTIMIZATIONS_DIALOG_DISABLED, disable)
 	}
 
-	fun setMicrosoftWorkaround(enabled: Boolean) {
-		defaultSharedPreferences.setValue(MICROSOFT_WORKAROUND, enabled)
+	/** Written synchronously: the caller ends the process right after. */
+	fun turnOnMicrosoftWorkaround() {
+		defaultSharedPreferences.edit().putBoolean(MICROSOFT_WORKAROUND, true).commit()
 	}
 
 	fun microsoftWorkaround(): Boolean {

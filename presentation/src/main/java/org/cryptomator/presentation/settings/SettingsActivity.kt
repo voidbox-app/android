@@ -61,6 +61,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 		}
 		supportFragmentManager.setFragmentResultListener(MicrosoftWorkaroundDisclaimerDialog.ANSWER, this) { _, answer ->
 			if (answer.getBoolean(MicrosoftWorkaroundDisclaimerDialog.ACCEPTED)) {
+				viewModel.acceptMicrosoftWorkaround()
 				// process gets restarted so just exit it
 				exitProcess(0)
 			}

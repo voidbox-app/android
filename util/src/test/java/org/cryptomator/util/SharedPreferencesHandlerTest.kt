@@ -8,6 +8,7 @@ import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoMoreInteractions
+import org.mockito.kotlin.whenever
 
 class SharedPreferencesHandlerTest {
 
@@ -27,5 +28,15 @@ class SharedPreferencesHandlerTest {
 		verify(editor).remove("licenseToken")
 		verify(editor).commit()
 		verifyNoMoreInteractions(editor)
+	}
+
+	@Test
+	fun `the Microsoft workaround is written synchronously`() {
+		whenever(editor.putBoolean(any(), any())).thenReturn(editor)
+
+		SharedPreferencesHandler(context).turnOnMicrosoftWorkaround()
+
+		verify(editor).putBoolean("shareOfficeFilePublicly", true)
+		verify(editor).commit()
 	}
 }

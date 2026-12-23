@@ -91,14 +91,17 @@ class SettingsViewModelTest {
 	}
 
 	@Test
-	fun `a rejected Microsoft note turns the workaround off`() {
+	fun `the Microsoft workaround is turned on only when its note is accepted`() {
 		inTest.askMicrosoftWorkaround()
 		assertTrue(state.askingMicrosoftWorkaround)
-
 		inTest.rejectMicrosoftWorkaround()
-
 		assertFalse(state.askingMicrosoftWorkaround)
-		verify(preferences).setMicrosoftWorkaround(false)
+		verify(preferences, never()).turnOnMicrosoftWorkaround()
+
+		inTest.askMicrosoftWorkaround()
+		inTest.acceptMicrosoftWorkaround()
+		assertFalse(state.askingMicrosoftWorkaround)
+		verify(preferences).turnOnMicrosoftWorkaround()
 	}
 
 	@Test
@@ -134,6 +137,16 @@ class SettingsViewModelTest {
 
 		inTest.requestPhotoPermissions()
 		assertTrue(state.requestingPhotoPermissions)
+	}
+
+	@Test
+	fun `refused photo permissions withdraw the battery question asked at the start`() {
+		whenever(preferences.usePhotoUpload()).thenReturn(true)
+		assertTrue(state.askingBatteryOptimizations)
+
+		inTest.onPhotoPermissionsAnswered(false)
+
+		assertFalse(state.askingBatteryOptimizations)
 	}
 
 	@Test
