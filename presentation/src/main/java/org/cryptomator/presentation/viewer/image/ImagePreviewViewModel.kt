@@ -30,7 +30,9 @@ import org.cryptomator.presentation.util.OpenOnFirstWrite
 import org.cryptomator.presentation.util.VaultLockWatcher
 import org.cryptomator.util.ExceptionUtil
 import timber.log.Timber
+import java.io.FilterInputStream
 import java.io.IOException
+import java.io.InputStream
 import java.io.OutputStream
 
 /**
@@ -269,9 +271,14 @@ class ImagePreviewViewModel @AssistedInject constructor(
 				if (source == null || sink == null) {
 					throw FatalBackendException("Input- or OutputStream is null")
 				}
-				copyData.withSource(source).andTarget(sink).execute(signal)
+				copyData.withSource(source.stoppedByLock()).andTarget(sink).execute(signal)
 			}
 		}
+	}
+
+	private fun InputStream.stoppedByLock(): InputStream = object : FilterInputStream(this) {
+
+		override fun read(b: ByteArray, off: Int, len: Int): Int = if (current.closedByLock) throw CancellationException() else super.read(b, off, len)
 	}
 
 	fun messageShown() = updateUnlessLocked { it.copy(message = null) }

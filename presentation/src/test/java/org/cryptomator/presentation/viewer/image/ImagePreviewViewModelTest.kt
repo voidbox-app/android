@@ -30,12 +30,14 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import org.mockito.AdditionalAnswers
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.doAnswer
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.doThrow
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.spy
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
@@ -44,6 +46,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.io.OutputStream
 import java.util.concurrent.Executor
 
@@ -276,6 +279,31 @@ class ImagePreviewViewModelTest {
 	}
 
 	@Test
+	fun `a lock stops an export that is already copying`() {
+		val inTest = viewer()
+		val source = mock<InputStream>(defaultAnswer = AdditionalAnswers.delegatesTo(ByteArrayInputStream(LARGE_IMAGE)))
+
+		val exported = inTest.exportInterruptedBy(source) { inTest.onVaultLocked() }
+
+		assertTrue(exported.size() in 1 until LARGE_IMAGE.size)
+		assertEquals(ImagePreviewState(closedByLock = true), inTest.state.value)
+		verify(source).close()
+		verify(exported).close()
+	}
+
+	@Test
+	fun `an export that is already copying is completed when the viewer is closed without a lock`() {
+		val inTest = viewer()
+
+		val exported = inTest.exportInterruptedBy(ByteArrayInputStream(LARGE_IMAGE)) {
+			inTest.destroy()
+			inTest.viewerFinished()
+		}
+
+		assertEquals(LARGE_IMAGE.size, exported.size())
+	}
+
+	@Test
 	fun `an export awaited when Android destroyed the viewer is completed once by the viewer created again`() {
 		val key = listKey()
 		val target = mock<Uri>()
@@ -334,6 +362,26 @@ class ImagePreviewViewModelTest {
 		return imagePreviewLists.put(ImagePreviewFilesStore(files, opened))
 	}
 
+	/** [interrupt] comes while the first block is being written. */
+	private fun ImagePreviewViewModel.exportInterruptedBy(source: InputStream, interrupt: () -> Unit): ByteArrayOutputStream {
+		val target = mock<Uri>()
+		val exported = spy(object : ByteArrayOutputStream() {
+			override fun write(b: ByteArray, off: Int, len: Int) {
+				if (size() == 0) {
+					interrupt()
+				}
+				super.write(b, off, len)
+			}
+		})
+		whenever(contentResolverUtil.openInputStream(uris.getValue(files[1]))).thenReturn(source)
+		whenever(contentResolverUtil.openOutputStream(target)).thenReturn(exported)
+		export(1)
+		exportRequestLaunched()
+		onExportTargetChosen(target)
+		startWaitingRuns()
+		return exported
+	}
+
 	private fun ImagePreviewViewModel.awaitExportOfThird() = apply {
 		download(2)
 		startWaitingRuns()
@@ -375,4 +423,9 @@ class ImagePreviewViewModelTest {
 	private fun ImagePreviewViewModel.uriOf(index: Int): Uri? = (copyOf(index) as? DecryptedCopy.Available)?.uri
 
 	private fun ImagePreviewViewModel.imageIndexes(): List<Int> = state.value.images.map { it.index }
+
+	private companion object {
+
+		val LARGE_IMAGE = ByteArray(5 * 4096)
+	}
 }
