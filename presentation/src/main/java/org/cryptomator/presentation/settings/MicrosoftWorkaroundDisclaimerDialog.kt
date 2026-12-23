@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.dialog
+package org.cryptomator.presentation.settings
 
 import android.content.DialogInterface
 import androidx.appcompat.app.AlertDialog
@@ -6,6 +6,7 @@ import androidx.fragment.app.DialogFragment
 import org.cryptomator.generator.Dialog
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.DialogMicrosoftWorkaroundDisclaimerBinding
+import org.cryptomator.presentation.ui.dialog.BaseDialog
 
 @Dialog
 class MicrosoftWorkaroundDisclaimerDialog : BaseDialog<MicrosoftWorkaroundDisclaimerDialog.Callback, DialogMicrosoftWorkaroundDisclaimerBinding>(DialogMicrosoftWorkaroundDisclaimerBinding::inflate) {

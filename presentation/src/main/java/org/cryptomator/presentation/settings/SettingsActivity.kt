@@ -1,15 +1,12 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.settings
 
 import android.view.View
 import org.cryptomator.generator.Activity
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivitySettingsBinding
 import org.cryptomator.presentation.presenter.SettingsPresenter
+import org.cryptomator.presentation.ui.activity.BaseActivity
 import org.cryptomator.presentation.ui.activity.view.SettingsView
-import org.cryptomator.presentation.ui.dialog.AskIgnoreBatteryOptimizationsDialog
-import org.cryptomator.presentation.ui.dialog.DangerWarningDialog
-import org.cryptomator.presentation.ui.dialog.MicrosoftWorkaroundDisclaimerDialog
-import org.cryptomator.presentation.ui.fragment.SettingsFragment
 import javax.inject.Inject
 
 @Activity

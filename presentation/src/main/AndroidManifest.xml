@@ -123,7 +123,7 @@
 			android:name=".ui.activity.LicensesActivity"
 			android:exported="false" />
 		<activity
-			android:name=".ui.activity.SettingsActivity"
+			android:name=".settings.SettingsActivity"
 			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:exported="false" />
 		<activity

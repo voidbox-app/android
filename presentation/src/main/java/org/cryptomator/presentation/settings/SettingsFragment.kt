@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.fragment
+package org.cryptomator.presentation.settings
 
 import android.content.Intent
 import android.os.Bundle
@@ -20,10 +20,6 @@ import org.cryptomator.presentation.ui.activity.AutoUploadChooseVaultActivity
 import org.cryptomator.presentation.ui.activity.BiometricAuthSettingsActivity
 import org.cryptomator.presentation.ui.activity.CloudSettingsActivity
 import org.cryptomator.presentation.ui.activity.LicensesActivity
-import org.cryptomator.presentation.ui.activity.SettingsActivity
-import org.cryptomator.presentation.ui.dialog.DangerWarningDialog
-import org.cryptomator.presentation.ui.dialog.MicrosoftWorkaroundDisclaimerDialog
-import org.cryptomator.presentation.ui.layout.DangerSwitchPreference
 import org.cryptomator.presentation.ui.layout.PreferenceFragmentCompatLayout
 import org.cryptomator.util.SharedPreferencesHandler
 import org.cryptomator.util.file.LruFileCacheUtil
@@ -32,7 +28,6 @@ import java.lang.Boolean.TRUE
 import java.text.DecimalFormat
 import kotlin.math.log10
 import timber.log.Timber
-import org.cryptomator.presentation.ui.layout.PreferenceGroupDecoration
 
 class SettingsFragment : PreferenceFragmentCompatLayout() {
 

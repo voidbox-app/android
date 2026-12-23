@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.util
+package org.cryptomator.presentation.settings
 
 import android.content.Context
 import android.content.Intent

@@ -15,9 +15,9 @@ import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.logging.Logfiles
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.service.PhotoContentJob
+import org.cryptomator.presentation.settings.AskIgnoreBatteryOptimizationsDialog
+import org.cryptomator.presentation.settings.EmailBuilder
 import org.cryptomator.presentation.ui.activity.view.SettingsView
-import org.cryptomator.presentation.ui.dialog.AskIgnoreBatteryOptimizationsDialog
-import org.cryptomator.presentation.util.EmailBuilder
 import org.cryptomator.presentation.workflow.PermissionsResult
 import org.cryptomator.util.SharedPreferencesHandler
 import java.io.File

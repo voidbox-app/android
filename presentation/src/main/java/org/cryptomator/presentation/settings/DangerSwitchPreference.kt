@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.layout
+package org.cryptomator.presentation.settings
 
 import android.content.Context
 import android.content.res.ColorStateList

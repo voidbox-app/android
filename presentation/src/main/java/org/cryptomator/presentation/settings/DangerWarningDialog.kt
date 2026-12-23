@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.dialog
+package org.cryptomator.presentation.settings
 
 import android.content.DialogInterface
 import android.os.Bundle
@@ -8,6 +8,7 @@ import androidx.fragment.app.DialogFragment
 import org.cryptomator.generator.Dialog
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.DialogDangerWarningBinding
+import org.cryptomator.presentation.ui.dialog.BaseDialog
 
 @Dialog
 class DangerWarningDialog : BaseDialog<DangerWarningDialog.Callback, DialogDangerWarningBinding>(DialogDangerWarningBinding::inflate) {
