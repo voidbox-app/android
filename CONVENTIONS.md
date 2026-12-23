@@ -24,6 +24,16 @@ The `domain` and `data` modules are organised by component type. The `presentati
 
 ## 2. Screen architecture
 
+Screen architecture follows the principles of the [official Android architecture guide](https://developer.android.com/topic/architecture), while retaining Views and Dagger. Any deviations from these principles must be documented and justified here.
+
+### Responsibilities
+
+- The ViewModel owns the screen state, starts operations and tracks their progress, results and errors. It also holds pending UI requests, such as open dialogs and awaited results.
+- Separate components handle file, network, database and system service operations. The ViewModel delegates work to them.
+- Activities, Fragments and Views render state, forward events to the ViewModel and handle UI concerns: localisation, formatting, image decoding, navigation, toasts and snackbars.
+- A re-created screen renders the existing ViewModel state without reloading data or restarting operations.
+- Preferences managed by the preference library remain its responsibility.
+
 ### ViewModel
 
 - Use one `ScreenViewModel<S>` per screen.
@@ -39,7 +49,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 
 ### State rendering
 
-- Render screen state through `renderWhileStarted`.
+- Render screen state through `renderWhileStarted`, in the Activity and in each Fragment that draws from the state.
 - Screens must not select their own coroutine dispatcher.
 - State rendering must be idempotent.
 - Handle vault locking and terminal states that require closing the screen regardless of screen visibility.
@@ -60,6 +70,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 
 - Run use cases through `runUseCase` and the cancellable `execute` method.
 - Run local file operations through `runFileWork`.
+- Screens do not call operation classes directly. `OperationRunner` manages thread dispatching. This differs from the Android guide's recommendation for main-safe components because the classes inherited from Cryptomator use blocking operations.
 - Use both mechanisms within `attempt` in `viewModelScope`.
 - Do not treat cancellation as a failure.
 - Use `run(callback)` only in presenters.
@@ -82,7 +93,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 - Do not pass vault content or sensitive data to Android saved state. This includes file contents, names, paths, passwords, model objects and UI component arguments.
 - Disable automatic state saving for text fields containing sensitive data using `android:saveEnabled="false"`.
 - Retain the state of these fields exclusively in ViewModel memory across screen re-creation, including text, cursor position, selection and undo history.
-- Capture the text field's own snapshot (the field's `onSaveInstanceState()`) in the Activity's `onDestroy()`, before calling `super.onDestroy()`, only if `isChangingConfigurations` is true. Restore it through the field's `onRestoreInstanceState()`.
+- Capture the text field's own snapshot (the field's `onSaveInstanceState()`) in the Activity's `onDestroy()`, before calling `super.onDestroy()`, only if `isChangingConfigurations` is true. Restore the snapshot through the field's `onRestoreInstanceState()`. Capturing the snapshot in `onDestroy()` is a deliberate exception to the Android guide, ensuring that the latest input is preserved before the view is destroyed.
 - Do not use a `data class` for sensitive snapshots, as the generated `toString()` could expose their contents.
 - Add a short comment to code that prevents sensitive data from reaching Android saved state.
 - Do not pass sensitive data in a dialog's result: an undelivered Fragment Result is written to saved state.
