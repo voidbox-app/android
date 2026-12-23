@@ -18,6 +18,7 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.PermissionNotGrantedException
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.screen.OperationRunner
+import org.cryptomator.util.crypto.UnrecoverableStorageKeyException
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -36,6 +37,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.security.UnrecoverableKeyException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class WebDavAddOrChangeViewModelTest {
@@ -83,6 +85,24 @@ class WebDavAddOrChangeViewModelTest {
 		assertTrue(inTest.state.value.error is CloudAlreadyExistsException)
 		assertFalse(inTest.state.value.connecting)
 		assertFalse(inTest.state.value.stored)
+	}
+
+	@Test
+	fun `a password that cannot be encrypted is reported and the form can be sent again`() {
+		whenever(passwordCryptor.encrypt("secret")).thenThrow(UnrecoverableStorageKeyException(UnrecoverableKeyException())).thenReturn("encrypted")
+		val inTest = form()
+
+		inTest.connect(ADDRESS, "alice", "secret")
+
+		assertTrue(inTest.state.value.error is UnrecoverableStorageKeyException)
+		assertFalse(inTest.state.value.connecting)
+		verify(connectToWebDav, never()).withCloud(any())
+		verify(addOrChange, never()).withCloud(any())
+
+		inTest.errorShown()
+		inTest.connect(ADDRESS, "alice", "secret")
+
+		assertEquals(WebDavAddOrChangeState(stored = true), inTest.state.value)
 	}
 
 	@Test

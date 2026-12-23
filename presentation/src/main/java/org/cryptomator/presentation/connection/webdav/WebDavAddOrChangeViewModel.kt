@@ -92,12 +92,18 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 		val problem = inputProblem(address, userName, password)
 		update { it.copy(redirectAddress = null, message = problem) }
 		if (problem == null) {
+			val encryptedPassword = try {
+				passwordCryptor.encrypt(password)
+			} catch (e: RuntimeException) {
+				update { it.copy(error = e) }
+				return
+			}
 			testAndStore(
 				WebDavCloud.aWebDavCloudCloud() //
 					.withId(connectionId) //
 					.withUrl(address.removeSuffix("/")) //
 					.withUsername(userName) //
-					.withPassword(passwordCryptor.encrypt(password)) //
+					.withPassword(encryptedPassword) //
 					.withCertificate(certificate) //
 					.build()
 			)
