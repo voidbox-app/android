@@ -20,7 +20,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 - Keep shared screen infrastructure in the `screen` package.
 - Keep Android resources in the corresponding module's `res` directory.
 - A screen moves into its feature package in the task that moves it to a ViewModel. Screens not yet moved stay in `presenter` and `ui`.
-- Name only screen classes with the endings `Activity`, `Fragment` and `Dialog`: classes with these endings are left out of the coverage report.
+- Classes whose names end as listed in the coverage filter of `presentation/build.gradle` are left out of the coverage report. Use these endings only for screen classes.
 
 ## 2. Screen architecture
 
@@ -85,6 +85,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 - Capture the text field's own snapshot (the field's `onSaveInstanceState()`) in the Activity's `onDestroy()`, before calling `super.onDestroy()`, only if `isChangingConfigurations` is true. Restore it through the field's `onRestoreInstanceState()`.
 - Do not use a `data class` for sensitive snapshots, as the generated `toString()` could expose their contents.
 - Add a short comment to code that prevents sensitive data from reaching Android saved state.
+- Do not pass sensitive data in a dialog's result: an undelivered Fragment Result is written to saved state.
 - Prefix values consumed by a View only once with `pending`. The screen must acknowledge consumption. Actions that depend on these values remain unavailable until they have been consumed.
 - Operations must not capture sensitive data when created. Obtain the necessary data when the operation starts from a holder that is cleared when the vault locks. On a screen without a vault, clear the holder when the data is no longer needed and in `onCleared()`.
 
