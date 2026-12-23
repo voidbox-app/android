@@ -90,20 +90,10 @@ The `domain` and `data` modules are organised by component type. The `presentati
 
 ### Vault locking
 
-A ViewModel that handles vault content subscribes to vault state during initialisation.
-
-When the vault locks:
-
-- Cancel all running operations.
-- Delete temporary plaintext files.
-- Clear sensitive data.
-- Set the terminal state `closedByLock`.
-
-Guard all state updates against vault locking. Unguarded updates are permitted only when handling the lock itself and in `onCleared()`.
-
-The state guard does not replace operation cancellation.
-
-When the ViewModel is cleared, remove sensitive data and delete temporary plaintext files. Do not reset screen state.
+- A ViewModel that handles vault content extends `VaultContentViewModel` and calls `closeWhenLocked(file)` in `init`, after its fields are set. When the vault locks, the base class cancels running operations, calls `discardContent()` and sets the terminal state `closedByLock`.
+- In `discardContent()`, delete temporary plaintext files and clear sensitive data.
+- Change state through `updateUnlessLocked`. Use `update` only in `onCleared()`.
+- When the ViewModel is cleared, remove sensitive data and delete temporary plaintext files. Do not reset screen state.
 
 ### ViewModel method naming
 
@@ -124,6 +114,7 @@ When the ViewModel is cleared, remove sensitive data and delete temporary plaint
 - The purpose of code should be clear from its structure and naming.
 - Add comments where the purpose or necessity of code cannot be expressed clearly through the code itself.
 - Do not include Android version numbers in comments.
+- Describe each shared class in `screen` at its declaration: what it is for and what its user must provide.
 
 ### Refactoring
 
