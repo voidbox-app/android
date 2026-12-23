@@ -6,10 +6,10 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.Toast
-import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.activityViewModels
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
@@ -30,6 +30,9 @@ import kotlin.math.log10
 import timber.log.Timber
 
 class SettingsFragment : PreferenceFragmentCompatLayout() {
+
+	// must not be used in onCreatePreferences itself: it runs before the Activity creates the ViewModel
+	private val viewModel: SettingsViewModel by activityViewModels()
 
 	private lateinit var sharedPreferencesHandler: SharedPreferencesHandler
 
@@ -54,7 +57,7 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 	}
 
 	private val sendErrorReportClickListener = Preference.OnPreferenceClickListener {
-		onSendErrorReportClicked()
+		viewModel.prepareErrorReport()
 		true
 	}
 
@@ -181,32 +184,24 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 	}
 
 	private fun setupDangerZone() {
-		warnBeforeDanger(SharedPreferencesHandler.SECURE_SCREEN, R.string.dialog_secure_screen_warning_title, R.string.dialog_disable_secure_screen_disclaimer_hint, R.string.dialog_protection_turn_off)
-		warnBeforeDanger(SharedPreferencesHandler.DISABLE_APP_WHEN_OBSCURED, R.string.dialog_app_obscured_warning_title, R.string.dialog_disable_app_obscured_disclaimer_hint, R.string.dialog_protection_turn_off)
-		warnBeforeDanger(SharedPreferencesHandler.DEBUG_MODE, R.string.dialog_debug_mode_warning_title, R.string.dialog_debug_mode_warning_message, R.string.dialog_debug_mode_turn_on)
-	}
-
-	private fun warnBeforeDanger(key: String, @StringRes title: Int, @StringRes message: Int, @StringRes confirmButton: Int) {
-		(findPreference(key) as DangerSwitchPreference?)?.onDangerRequested = {
-			activity().showDialog(DangerWarningDialog.newInstance(key, title, message, confirmButton))
+		DangerWarning.entries.forEach { warning ->
+			dangerSwitch(warning)?.onDangerRequested = { viewModel.warnBeforeDanger(warning) }
 		}
 	}
 
-	fun confirmDanger(key: String) {
-		(findPreference(key) as DangerSwitchPreference?)?.confirmDanger()
+	fun confirmDanger(warning: DangerWarning) {
+		dangerSwitch(warning)?.confirmDanger()
 	}
+
+	private fun dangerSwitch(warning: DangerWarning): DangerSwitchPreference? = findPreference(warning.preferenceKey)
 
 	private fun showSendErrorReport(debugMode: Boolean) {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.isVisible = debugMode
 	}
 
-	private fun onSendErrorReportClicked() {
-		activity().presenter().onSendErrorReportClicked()
-	}
-
 	private fun onUseAutoPhotoUploadChanged(enabled: Boolean) {
 		if (enabled) {
-			activity().grantLocalStoragePermissionForAutoUpload()
+			viewModel.requestPhotoPermissions()
 		} else {
 			PhotoContentJob.cancelJob(activity().applicationContext)
 		}
@@ -219,16 +214,8 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 
 	private fun onMicrosoftWorkaroundChanged(enabled: Boolean) {
 		if (enabled) {
-			activity().showDialog(MicrosoftWorkaroundDisclaimerDialog.newInstance())
+			viewModel.askMicrosoftWorkaround()
 		}
-	}
-
-	fun deactivateMicrosoftWorkaround() {
-		sharedPreferencesHandler.setMicrosoftWorkaround(false)
-	}
-
-	fun rootView(): View {
-		return activity().findViewById(R.id.activity_root_view)
 	}
 
 	companion object {

@@ -1,27 +1,21 @@
 package org.cryptomator.presentation.settings
 
 import android.content.DialogInterface
+import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.DialogFragment
 import org.cryptomator.generator.Dialog
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.DialogMicrosoftWorkaroundDisclaimerBinding
 import org.cryptomator.presentation.ui.dialog.BaseDialog
 
 @Dialog
-class MicrosoftWorkaroundDisclaimerDialog : BaseDialog<MicrosoftWorkaroundDisclaimerDialog.Callback, DialogMicrosoftWorkaroundDisclaimerBinding>(DialogMicrosoftWorkaroundDisclaimerBinding::inflate) {
-
-	interface Callback {
-
-		fun onMicrosoftDisclaimerAccepted()
-		fun onMicrosoftDisclaimerRejected()
-	}
+class MicrosoftWorkaroundDisclaimerDialog : BaseDialog<SettingsActivity, DialogMicrosoftWorkaroundDisclaimerBinding>(DialogMicrosoftWorkaroundDisclaimerBinding::inflate) {
 
 	public override fun setupDialog(builder: AlertDialog.Builder): android.app.Dialog {
 		builder //
 			.setTitle(R.string.dialog_microsoft_workaround_disclaimer_title) //
-			.setPositiveButton(getString(R.string.dialog_microsoft_workaround_positive_button)) { _: DialogInterface, _: Int -> callback?.onMicrosoftDisclaimerAccepted() } //
-			.setNegativeButton(getString(R.string.dialog_microsoft_workaround_negative_button)) { _: DialogInterface, _: Int -> callback?.onMicrosoftDisclaimerRejected() }
+			.setPositiveButton(getString(R.string.dialog_microsoft_workaround_positive_button)) { _: DialogInterface, _: Int -> answer(accepted = true) } //
+			.setNegativeButton(getString(R.string.dialog_microsoft_workaround_negative_button)) { _: DialogInterface, _: Int -> answer(accepted = false) }
 		return builder.create()
 	}
 
@@ -31,13 +25,16 @@ class MicrosoftWorkaroundDisclaimerDialog : BaseDialog<MicrosoftWorkaroundDiscla
 
 	override fun onCancel(dialog: DialogInterface) {
 		super.onCancel(dialog)
-		callback?.onMicrosoftDisclaimerRejected()
+		answer(accepted = false)
+	}
+
+	private fun answer(accepted: Boolean) {
+		parentFragmentManager.setFragmentResult(ANSWER, Bundle().apply { putBoolean(ACCEPTED, accepted) })
 	}
 
 	companion object {
 
-		fun newInstance(): DialogFragment {
-			return MicrosoftWorkaroundDisclaimerDialog()
-		}
+		const val ANSWER = "microsoftWorkaroundDisclaimerAnswer"
+		const val ACCEPTED = "accepted"
 	}
 }
