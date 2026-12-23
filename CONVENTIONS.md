@@ -66,6 +66,17 @@ The `domain` and `data` modules are organised by component type. The `presentati
 - Determine whether an operation may be started again from screen state.
 - Cancel operations when the ViewModel is cleared or the vault locks, not when the screen is re-created.
 
+### Results from other screens and the system
+
+- Register Activity Result launchers unconditionally as properties of the Activity.
+- The ViewModel records which result it is waiting for, ignores any other result and does not start the operation again until that result arrives. If the result decides something that is stored, such as a setting, decide by the stored value: the record in memory is lost when the process ends.
+
+### Forms
+
+- Set stored values in `onViewCreated`, before Android restores typed text, and add text watchers after that.
+- Leave fields that are not sensitive to Android's own saving, so that typed text survives process death.
+- After process death, a sensitive field is empty.
+
 ### Data protection
 
 - Do not pass vault content or sensitive data to Android saved state. This includes file contents, names, paths, passwords, model objects and UI component arguments.
@@ -75,7 +86,7 @@ The `domain` and `data` modules are organised by component type. The `presentati
 - Do not use a `data class` for sensitive snapshots, as the generated `toString()` could expose their contents.
 - Add a short comment to code that prevents sensitive data from reaching Android saved state.
 - Prefix values consumed by a View only once with `pending`. The screen must acknowledge consumption. Actions that depend on these values remain unavailable until they have been consumed.
-- Operations must not capture sensitive data when created. Obtain the necessary data when the operation starts from a holder that is cleared when the vault locks.
+- Operations must not capture sensitive data when created. Obtain the necessary data when the operation starts from a holder that is cleared when the vault locks. On a screen without a vault, clear the holder when the data is no longer needed and in `onCleared()`.
 
 ### Vault locking
 
