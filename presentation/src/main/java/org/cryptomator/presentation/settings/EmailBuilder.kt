@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.util
+package org.cryptomator.presentation.settings
 
 import android.content.Context
 import android.content.Intent
@@ -7,14 +7,9 @@ import java.io.File
 
 class EmailBuilder private constructor() {
 
-	private var recipient: String? = null
 	private var subject: String? = null
 	private var body: String? = null
 	private val attachments: MutableList<File> = ArrayList()
-	fun to(recipient: String?): EmailBuilder {
-		this.recipient = recipient
-		return this
-	}
 
 	fun withSubject(subject: String?): EmailBuilder {
 		this.subject = subject
@@ -35,7 +30,6 @@ class EmailBuilder private constructor() {
 		validate()
 		val intent = Intent(Intent.ACTION_SEND_MULTIPLE)
 		intent.type = "text/plain"
-		recipient?.let { intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(it)) }
 		intent.putExtra(Intent.EXTRA_SUBJECT, subject)
 		intent.putExtra(Intent.EXTRA_TEXT, body)
 		intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

@@ -1,7 +1,7 @@
 package org.cryptomator.presentation.intent;
 
 import org.cryptomator.generator.Intent;
-import org.cryptomator.presentation.ui.activity.SettingsActivity;
+import org.cryptomator.presentation.settings.SettingsActivity;
 
 @Intent(SettingsActivity.class)
 public interface SettingsIntent {

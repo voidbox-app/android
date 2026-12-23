@@ -123,8 +123,7 @@
 			android:name=".ui.activity.LicensesActivity"
 			android:exported="false" />
 		<activity
-			android:name=".ui.activity.SettingsActivity"
-			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+			android:name=".settings.SettingsActivity"
 			android:exported="false" />
 		<activity
 			android:name=".connection.webdav.WebDavAddOrChangeActivity"

@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.layout
+package org.cryptomator.presentation.settings
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue

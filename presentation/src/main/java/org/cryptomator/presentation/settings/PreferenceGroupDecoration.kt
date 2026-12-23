@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.layout
+package org.cryptomator.presentation.settings
 
 import android.graphics.Canvas
 import android.graphics.Paint

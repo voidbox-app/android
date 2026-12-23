@@ -118,7 +118,7 @@
 			android:title="@string/screen_settings_stream_media" />
 
 		<SwitchPreferenceCompat
-			android:defaultValue="true"
+			android:defaultValue="false"
 			android:key="lruCache"
 			android:summary="@string/screen_settings_lru_cache_toggle_summary"
 			android:title="@string/screen_settings_lru_cache_toggle" />
@@ -152,23 +152,23 @@
 
 	</PreferenceCategory>
 
-	<org.cryptomator.presentation.ui.layout.DangerPreferenceCategory android:title="@string/screen_settings_section_danger_zone">
+	<org.cryptomator.presentation.settings.DangerPreferenceCategory android:title="@string/screen_settings_section_danger_zone">
 
-		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
+		<org.cryptomator.presentation.settings.DangerSwitchPreference
 			android:defaultValue="true"
 			android:key="secureScreen"
 			android:summary="@string/screen_settings_secure_screen_summary"
 			android:title="@string/screen_settings_secure_screen"
 			app:dangerWhenChecked="false" />
 
-		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
+		<org.cryptomator.presentation.settings.DangerSwitchPreference
 			android:defaultValue="true"
 			android:key="disableAppWhenObscured"
 			android:summary="@string/screen_settings_block_app_when_obscured_summary"
 			android:title="@string/screen_settings_block_app_when_obscured"
 			app:dangerWhenChecked="false" />
 
-		<org.cryptomator.presentation.ui.layout.DangerSwitchPreference
+		<org.cryptomator.presentation.settings.DangerSwitchPreference
 			android:defaultValue="false"
 			android:key="debugMode"
 			android:summaryOff="@string/screen_settings_debug_mode_summary_off"
@@ -181,7 +181,7 @@
 			android:summary="@string/screen_settings_error_report_summary"
 			android:title="@string/screen_settings_error_report_label" />
 
-	</org.cryptomator.presentation.ui.layout.DangerPreferenceCategory>
+	</org.cryptomator.presentation.settings.DangerPreferenceCategory>
 
 	<PreferenceCategory android:title="@string/screen_settings_advanced_settings">
 
