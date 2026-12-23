@@ -75,14 +75,6 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 			viewModel.photoPermissionsRequested()
 			photoPermissions.launch(requiredPhotoPermissions())
 		}
-		if (state.photoPermissionsRefused) {
-			settingsFragment().disableAutoUpload()
-			viewModel.photoUploadTurnedOff()
-		}
-		state.confirmedDanger?.let {
-			settingsFragment().confirmDanger(it)
-			viewModel.confirmedDangerApplied()
-		}
 		state.errorReport?.let {
 			viewModel.errorReportShared()
 			shareErrorReport(it.archive)
@@ -131,8 +123,6 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 			.append("Device ").append(Build.MODEL) //
 			.toString()
 	}
-
-	private fun settingsFragment(): SettingsFragment = supportFragmentManager.findFragmentByTag("SettingsFragment") as SettingsFragment
 
 	override fun snackbarView(): View = binding.root
 

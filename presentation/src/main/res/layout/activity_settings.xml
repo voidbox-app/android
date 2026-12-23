@@ -15,7 +15,6 @@
 		android:id="@+id/settings_fragment"
 		android:name="org.cryptomator.presentation.settings.SettingsFragment"
 		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:tag="SettingsFragment" />
+		android:layout_height="match_parent" />
 
 </LinearLayout>

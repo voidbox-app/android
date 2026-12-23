@@ -2,10 +2,12 @@ package org.cryptomator.presentation.settings
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.PermissionNotGrantedException
@@ -14,10 +16,12 @@ import org.cryptomator.util.SharedPreferencesHandler
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
+import org.mockito.kotlin.doAnswer
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
@@ -33,7 +37,12 @@ class SettingsViewModelTest {
 	private val preferences = mock<SharedPreferencesHandler>()
 	private val autoUploadJob = mock<AutoUploadJob> { on { isBatteryUseOptimized() } doReturn true }
 	private val errorReportArchive = mock<ErrorReportArchive>()
-	private val inTest by lazy { SettingsViewModel(preferences, autoUploadJob, errorReportArchive, OperationRunner({ it.run() }, StandardTestDispatcher(scheduler))) }
+	private var cachedBytes = 5L
+	private val fileCache = mock<FileCache> {
+		on { size() } doAnswer { cachedBytes }
+		on { clear() } doAnswer { cachedBytes = 0 }
+	}
+	private val inTest by lazy { SettingsViewModel(preferences, autoUploadJob, errorReportArchive, fileCache, OperationRunner({ it.run() }, StandardTestDispatcher(scheduler))) }
 
 	private val state
 		get() = inTest.state.value
@@ -162,10 +171,10 @@ class SettingsViewModelTest {
 		scheduler.advanceUntilIdle()
 
 		verify(errorReportArchive).create()
-		assertEquals(SettingsState(errorReport = ErrorReport(archive)), state)
+		assertEquals(SettingsState(errorReport = ErrorReport(archive), cacheSize = 5), state)
 
 		inTest.errorReportShared()
-		assertEquals(SettingsState(), state)
+		assertEquals(SettingsState(cacheSize = 5), state)
 	}
 
 	@Test
@@ -174,9 +183,40 @@ class SettingsViewModelTest {
 
 		inTest.prepareErrorReport()
 		scheduler.advanceUntilIdle()
-		assertEquals(SettingsState(errorMessage = R.string.screen_settings_error_report_failed), state)
+		assertEquals(SettingsState(errorMessage = R.string.screen_settings_error_report_failed, cacheSize = 5), state)
 
 		inTest.errorMessageShown()
-		assertEquals(SettingsState(), state)
+		assertEquals(SettingsState(cacheSize = 5), state)
+	}
+
+	@Test
+	fun `turning the photo upload off cancels its job`() {
+		inTest.photoUploadTurnedOff()
+
+		verify(autoUploadJob).cancel()
+	}
+
+	@Test
+	fun `the cache is counted at creation and not again for a re-created screen`() = runTest(scheduler) {
+		assertNull(state.cacheSize)
+
+		repeat(2) {
+			scheduler.advanceUntilIdle()
+			assertEquals(5L, inTest.state.first().cacheSize)
+		}
+		scheduler.advanceUntilIdle()
+
+		verify(fileCache).size()
+	}
+
+	@Test
+	fun `the cache is cleared once at a time and counted again afterwards`() {
+		inTest.clearCache()
+		inTest.clearCache()
+		assertTrue(state.clearingCache)
+		scheduler.advanceUntilIdle()
+
+		verify(fileCache).clear()
+		assertEquals(SettingsState(cacheSize = 0), state)
 	}
 }

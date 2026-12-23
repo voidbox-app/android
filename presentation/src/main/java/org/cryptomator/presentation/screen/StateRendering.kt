@@ -2,8 +2,10 @@ package org.cryptomator.presentation.screen
 
 import androidx.activity.ComponentActivity
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +18,15 @@ import kotlinx.coroutines.launch
  * Uses a non-immediate dispatcher to avoid rendering during a fragment
  * transaction, where [renderDialog] would fail.
  */
-fun <S> ComponentActivity.renderWhileStarted(state: StateFlow<S>, render: (S) -> Unit) {
+fun <S> ComponentActivity.renderWhileStarted(state: StateFlow<S>, render: (S) -> Unit) = collectWhileStarted(state, render)
+
+/**
+ * Renders what a Fragment draws itself while its view is at least STARTED.
+ * Call from `onViewCreated`. Dialogs stay with the Activity.
+ */
+fun <S> Fragment.renderWhileStarted(state: StateFlow<S>, render: (S) -> Unit) = viewLifecycleOwner.collectWhileStarted(state, render)
+
+private fun <S> LifecycleOwner.collectWhileStarted(state: StateFlow<S>, render: (S) -> Unit) {
 	lifecycleScope.launch(Dispatchers.Main) {
 		repeatOnLifecycle(Lifecycle.State.STARTED) { state.collect(render) }
 	}

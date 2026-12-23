@@ -15,14 +15,13 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import org.cryptomator.presentation.BuildConfig
 import org.cryptomator.presentation.R
-import org.cryptomator.presentation.service.PhotoContentJob
+import org.cryptomator.presentation.screen.renderWhileStarted
 import org.cryptomator.presentation.ui.activity.AutoUploadChooseVaultActivity
 import org.cryptomator.presentation.ui.activity.BiometricAuthSettingsActivity
 import org.cryptomator.presentation.ui.activity.CloudSettingsActivity
 import org.cryptomator.presentation.ui.activity.LicensesActivity
 import org.cryptomator.presentation.ui.layout.PreferenceFragmentCompatLayout
 import org.cryptomator.util.SharedPreferencesHandler
-import org.cryptomator.util.file.LruFileCacheUtil
 import java.lang.Boolean.FALSE
 import java.lang.Boolean.TRUE
 import java.text.DecimalFormat
@@ -44,16 +43,30 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		listView.setPadding(inset, 0, inset, listView.paddingBottom)
 		listView.clipToPadding = false
 		listView.addItemDecoration(PreferenceGroupDecoration(preferenceScreen, listView))
+		renderWhileStarted(viewModel.state, ::render)
+	}
+
+	private fun render(state: SettingsState) {
+		showLruCacheSize(state.cacheSize)
+		if (state.photoPermissionsRefused) {
+			(findPreference(SharedPreferencesHandler.PHOTO_UPLOAD) as SwitchPreferenceCompat?)?.isChecked = false
+			viewModel.photoUploadTurnedOff()
+		}
+		state.confirmedDanger?.let {
+			dangerSwitch(it)?.confirmDanger()
+			viewModel.confirmedDangerApplied()
+		}
 	}
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		sharedPreferencesHandler = SharedPreferencesHandler(activity())
 		addPreferencesFromResource(R.xml.preferences)
 		isBiometricAuthenticationNotAvailableRemovePreference()
-		showSendErrorReport(sharedPreferencesHandler.debugMode())
+		showSendErrorReport(dangerSwitch(DangerWarning.DEBUG_MODE)?.isChecked == true)
 		setupDangerZone()
 		setupAppVersion()
-		setupLruCacheSize()
+		setupListeners()
+		setupLinks()
 	}
 
 	private val sendErrorReportClickListener = Preference.OnPreferenceClickListener {
@@ -68,20 +81,22 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 	}
 
 	private val clearCacheClickListener = Preference.OnPreferenceClickListener {
-		LruFileCacheUtil(requireContext()).clear()
-		setupLruCacheSize()
+		viewModel.clearCache()
 		true
 	}
 
 	private val useAutoPhotoUploadChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
-		onUseAutoPhotoUploadChanged(TRUE == newValue)
+		if (TRUE == newValue) {
+			viewModel.requestPhotoPermissions()
+		} else {
+			viewModel.photoUploadTurnedOff()
+		}
 		true
 	}
 
 	private val useLruChangedListener = Preference.OnPreferenceChangeListener { _, newValue ->
 		if (FALSE == newValue) {
-			LruFileCacheUtil(requireContext()).clear()
-			setupLruCacheSize()
+			viewModel.clearCache()
 		}
 		Toast.makeText(context, context?.getString(R.string.screen_settings_lru_cache_changed__restart_toast), Toast.LENGTH_SHORT).show()
 		true
@@ -138,11 +153,11 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		}
 	}
 
-	private fun setupLruCacheSize() {
-		val preference = findPreference(DISPLAY_LRU_CACHE_SIZE_ITEM_KEY) as Preference?
+	private fun showLruCacheSize(size: Long?) {
+		(findPreference(DISPLAY_LRU_CACHE_SIZE_ITEM_KEY) as Preference?)?.summary = size?.let(::lruCacheSummary)
+	}
 
-		val size = LruFileCacheUtil(requireContext()).totalSize()
-
+	private fun lruCacheSummary(size: Long): CharSequence {
 		val readableSize: String = if (size > 0) {
 			val units = arrayOf("B", "KB", "MB", "GB", "TB")
 			val unitIndex = (log10(size.toDouble()) / 3).toInt()
@@ -161,13 +176,10 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 			ForegroundColorSpan(ContextCompat.getColor(activity(), R.color.textColorLight)), //
 			0, lruCacheSize.length, 0
 		)
-		preference?.summaryProvider = Preference.SummaryProvider<Preference> {
-			lruCacheSize
-		}
+		return lruCacheSize
 	}
 
-	override fun onResume() {
-		super.onResume()
+	private fun setupListeners() {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.onPreferenceClickListener = sendErrorReportClickListener
 		(findPreference(LRU_CACHE_CLEAR_ITEM_KEY) as Preference?)?.onPreferenceClickListener = clearCacheClickListener
 		(findPreference(SharedPreferencesHandler.DEBUG_MODE) as Preference?)?.onPreferenceChangeListener = debugModeChangedListener
@@ -178,7 +190,9 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		(findPreference(SharedPreferencesHandler.USE_LRU_CACHE) as Preference?)?.onPreferenceChangeListener = useLruChangedListener
 		(findPreference(SharedPreferencesHandler.LRU_CACHE_SIZE) as Preference?)?.onPreferenceChangeListener = useLruChangedListener
 		(findPreference(SharedPreferencesHandler.MICROSOFT_WORKAROUND) as Preference?)?.onPreferenceChangeListener = microsoftWorkaroundChangeListener
+	}
 
+	private fun setupLinks() {
 		(findPreference(SharedPreferencesHandler.CLOUD_SETTINGS) as Preference?)?.intent = Intent(context, CloudSettingsActivity::class.java)
 		(findPreference(SharedPreferencesHandler.BIOMETRIC_AUTHENTICATION) as Preference?)?.intent = Intent(context, BiometricAuthSettingsActivity::class.java)
 		(findPreference(SharedPreferencesHandler.PHOTO_UPLOAD_VAULT) as Preference?)?.intent = Intent(context, AutoUploadChooseVaultActivity::class.java)
@@ -191,27 +205,10 @@ class SettingsFragment : PreferenceFragmentCompatLayout() {
 		}
 	}
 
-	fun confirmDanger(warning: DangerWarning) {
-		dangerSwitch(warning)?.confirmDanger()
-	}
-
 	private fun dangerSwitch(warning: DangerWarning): DangerSwitchPreference? = findPreference(warning.preferenceKey)
 
 	private fun showSendErrorReport(debugMode: Boolean) {
 		(findPreference(SEND_ERROR_REPORT_ITEM_KEY) as Preference?)?.isVisible = debugMode
-	}
-
-	private fun onUseAutoPhotoUploadChanged(enabled: Boolean) {
-		if (enabled) {
-			viewModel.requestPhotoPermissions()
-		} else {
-			PhotoContentJob.cancelJob(activity().applicationContext)
-		}
-		(findPreference(SharedPreferencesHandler.PHOTO_UPLOAD) as SwitchPreferenceCompat?)?.isChecked = enabled
-	}
-
-	fun disableAutoUpload() {
-		onUseAutoPhotoUploadChanged(false)
 	}
 
 	companion object {

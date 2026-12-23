@@ -24,6 +24,8 @@ data class SettingsState(
 	val errorReport: ErrorReport? = null,
 	@StringRes val errorMessage: Int? = null,
 	val error: Throwable? = null,
+	val cacheSize: Long? = null,
+	val clearingCache: Boolean = false,
 )
 
 data class ErrorReport(val archive: File?)
@@ -32,6 +34,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val preferences: SharedPreferencesHandler,
 	private val autoUploadJob: AutoUploadJob,
 	private val errorReportArchive: ErrorReportArchive,
+	private val fileCache: FileCache,
 	operations: OperationRunner,
 ) : ScreenViewModel<SettingsState>(SettingsState(), operations) {
 
@@ -47,6 +50,7 @@ class SettingsViewModel @AssistedInject constructor(
 		if (preferences.usePhotoUpload()) {
 			askBatteryOptimizationsIfNeeded()
 		}
+		countCache()
 	}
 
 	private fun askBatteryOptimizationsIfNeeded() {
@@ -92,7 +96,43 @@ class SettingsViewModel @AssistedInject constructor(
 		}
 	}
 
-	fun photoUploadTurnedOff() = update { it.copy(photoPermissionsRefused = false) }
+	fun photoUploadTurnedOff() {
+		autoUploadJob.cancel()
+		update { it.copy(photoPermissionsRefused = false) }
+	}
+
+	private fun countCache() {
+		viewModelScope.launch {
+			attempt {
+				runFileWork { fileCache.size() }
+			}.onSuccess { size ->
+				// a clearing can finish first, its count is the newer one
+				update { it.copy(cacheSize = it.cacheSize ?: size) }
+			}.onFailure { error ->
+				Timber.e(error, "Counting the cache failed")
+			}
+		}
+	}
+
+	fun clearCache() {
+		if (current.clearingCache) {
+			return
+		}
+		update { it.copy(clearingCache = true) }
+		viewModelScope.launch {
+			attempt {
+				runFileWork {
+					fileCache.clear()
+					fileCache.size()
+				}
+			}.onSuccess { size ->
+				update { it.copy(clearingCache = false, cacheSize = size) }
+			}.onFailure { error ->
+				Timber.e(error, "Clearing the cache failed")
+				update { it.copy(clearingCache = false) }
+			}
+		}
+	}
 
 	fun askMicrosoftWorkaround() = update { it.copy(askingMicrosoftWorkaround = true) }
 
