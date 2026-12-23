@@ -10,17 +10,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.github.panpf.zoomimage.subsampling.ImageSource
 import com.google.android.material.button.MaterialButton
 import com.github.panpf.zoomimage.view.zoom.OnViewTapListener
 import kotlinx.coroutines.Job
-import org.cryptomator.generator.Unsubscribable
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.FragmentImagePreviewBinding
 import org.cryptomator.presentation.di.HasComponent
 import org.cryptomator.presentation.di.component.ActivityComponent
-import org.cryptomator.presentation.model.ImagePreviewFile
-import org.cryptomator.presentation.presenter.ImagePreviewPresenter
 import org.cryptomator.presentation.ui.imagepreview.PixelSize
 import org.cryptomator.presentation.ui.imagepreview.VaultImageSource
 import org.cryptomator.presentation.ui.imagepreview.ViewerScalesCalculator
@@ -30,17 +28,15 @@ import javax.inject.Inject
 class ImagePreviewFragment : Fragment() {
 
 	@Inject
-	lateinit var presenter: ImagePreviewPresenter
-
-	@Inject
 	lateinit var fileSizeHelper: FileSizeHelper
 
+	private val viewModel: ImagePreviewViewModel by activityViewModels()
+
+	val imageIndex: Int
+		get() = requireArguments().getInt(ARG_IMAGE_INDEX)
+
 	private var binding: FragmentImagePreviewBinding? = null
-
-	private var imagePreviewFile: ImagePreviewFile? = null
-
-	// ends this page's download; asked for with the view, so ended with it
-	private var download: Unsubscribable? = null
+	private var shownCopy: DecryptedCopy? = null
 
 	private var created: Boolean = false
 	private var onViewCreatedCalled: Boolean = false
@@ -102,24 +98,34 @@ class ImagePreviewFragment : Fragment() {
 		updateOutput()
 	}
 
-	/**
-	 * A page leaves the pager's window, is rebuilt after a deletion, or goes with the viewer (closed, locked, recreated)
-	 * only through here, and its result could only be shown in this view: so its download ends here, and a download
-	 * still waiting does not hold up the pages that are still wanted.
-	 */
 	override fun onDestroyView() {
-		download?.unsubscribe()
-		download = null
+		if (isLeft()) {
+			viewModel.cancelDownload(imageIndex)
+		}
+		shownCopy = null
 		releaseImage()
 		binding = null
 		super.onDestroyView()
 	}
 
-	fun setupView() {
-		binding?.imageView?.onViewTapListener = OnViewTapListener { _, _ -> presenter.onImagePreviewClicked() }
-		imagePreviewFile = requireArguments().getParcelable(ARG_IMAGE_PREVIEW_FILE)
-		imagePreviewFile?.let { imagePreviewFile ->
-			imagePreviewFile.uri?.let { showImage(it) } ?: run { download = presenter.onMissingImagePreviewFile(imagePreviewFile) }
+	/** False when the page only goes with a re-created viewer. */
+	private fun isLeft(): Boolean = parentFragmentManager.fragments.none { it is ImagePreviewFragment && it.imageIndex == imageIndex }
+
+	private fun setupView() {
+		binding?.imageView?.onViewTapListener = OnViewTapListener { _, _ -> (activity as? ImagePreviewActivity)?.toggleSystemUi() }
+		viewModel.download(imageIndex)
+		viewModel.state.value.image(imageIndex)?.let { show(it.copy) }
+	}
+
+	fun show(copy: DecryptedCopy) {
+		if (binding == null || copy === shownCopy) {
+			return
+		}
+		shownCopy = copy
+		when (copy) {
+			is DecryptedCopy.Available -> showImage(copy.uri)
+			DecryptedCopy.Unavailable -> showDecodeError()
+			DecryptedCopy.Absent, DecryptedCopy.Downloading -> Unit
 		}
 	}
 
@@ -236,7 +242,7 @@ class ImagePreviewFragment : Fragment() {
 			}
 			HeavyAction.OPEN_IN_ANOTHER_APP -> {
 				setText(R.string.screen_image_preview_heavy_open_elsewhere)
-				setOnClickListener { presenter.onShareImageClicked(uri) }
+				setOnClickListener { (activity as? ImagePreviewActivity)?.share(uri) }
 			}
 		}
 	}
@@ -316,24 +322,12 @@ class ImagePreviewFragment : Fragment() {
 		shownBitmap = null
 	}
 
-	/** Called when this page's download has finished; no URI means the download left no copy to show. */
-	fun showAndUpdateImage(imagePreviewFile: ImagePreviewFile?) {
-		this.imagePreviewFile = imagePreviewFile
-		imagePreviewFile?.uri?.let { showImage(it) } ?: showDecodeError()
-	}
-
-	fun imagePreviewFile(): ImagePreviewFile? = imagePreviewFile
-
 	companion object {
 
-		private const val ARG_IMAGE_PREVIEW_FILE = "previewFile"
+		private const val ARG_IMAGE_INDEX = "imageIndex"
 
-		fun newInstance(imagePreviewFile: ImagePreviewFile): ImagePreviewFragment {
-			val args = Bundle()
-			args.putParcelable(ARG_IMAGE_PREVIEW_FILE, imagePreviewFile)
-			val fragment = ImagePreviewFragment()
-			fragment.arguments = args
-			return fragment
+		fun newInstance(imageIndex: Int): ImagePreviewFragment = ImagePreviewFragment().apply {
+			arguments = Bundle().apply { putInt(ARG_IMAGE_INDEX, imageIndex) }
 		}
 	}
 

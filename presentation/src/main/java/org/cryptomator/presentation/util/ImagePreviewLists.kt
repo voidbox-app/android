@@ -11,9 +11,9 @@ import javax.inject.Singleton
 /**
  * The images the viewer pages through, handed from the file browser to the viewer in memory only: the list holds the
  * decrypted names and paths, so it is never written to disk, and for a large folder it is too big for an Intent. Each
- * viewer gets its own list under a random key that its Intent carries, so a recreated viewer finds its list again and
- * a second viewer never sees another's. A list goes when its viewer finishes and when the vault of its images is
- * locked (CryptorsService); after process death there is none.
+ * viewer gets its own list under a random key that its Intent carries, so a second viewer never sees another's. A list
+ * goes when its viewer finishes and when the vault of its images is locked (CryptorsService); after process death there
+ * is none.
  */
 @Singleton
 class ImagePreviewLists @Inject constructor(private val vaultRepository: VaultRepository) {

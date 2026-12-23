@@ -1,6 +1,7 @@
 package org.cryptomator.presentation.viewer.image
 
 import org.cryptomator.presentation.ui.imagepreview.HeifRegionDecoder
+import org.cryptomator.presentation.ui.imagepreview.turnBitmap
 
 /** How the window shows a page: as an ordinary picture, in a wide colour gamut, or with HDR highlights. */
 internal enum class OutputMode {
