@@ -43,6 +43,13 @@ class AuthenticationExceptionHandlerTest {
 	}
 
 	@Test
+	fun testIntentForAScreenWithoutPresenterIsMarkedAsUnsaved() = withIntents {
+		inTest.signInIntentOfUnsavedConnection(mock(), error)
+
+		verify(intentBuilder).withUnsavedConnection(true)
+	}
+
+	@Test
 	fun testOtherErrorsAreNotHandled() = withIntents {
 		assertFalse(inTest.handleAuthenticationExceptionOfUnsavedConnection(presenter, IllegalStateException(), callback))
 	}

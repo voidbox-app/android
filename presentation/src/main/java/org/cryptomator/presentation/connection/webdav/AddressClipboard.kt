@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.util
+package org.cryptomator.presentation.connection.webdav
 
 import android.content.ClipData
 import android.content.ClipboardManager
