@@ -6,8 +6,6 @@ import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import java.nio.file.Files
-import java.nio.file.NoSuchFileException
-import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import timber.log.Timber
 
@@ -38,33 +36,15 @@ class LruFileCacheUtil(context: Context) {
 	}
 
 	private fun size(cacheFolder: File): Long {
-		var sum: Long = 0
-		try {
-			sum = Files //
-				.walk(cacheFolder.toPath()) //
-				.map { path: Path -> path.toFile() } //
-				.filter { node: File -> node.isFile } //
-				.mapToLong { file: File -> file.length() } //
-				.sum()
-		} catch (e: IOException) {
-			if (e !is NoSuchFileException) {
-				Timber.tag("LruFileCacheUtil").e(e, "Failed to delete preview image")
-			}
-		}
-		return sum
+		return cacheFolder.walkTopDown()
+			.filter { it.isFile }
+			.sumOf { it.length() }
 	}
 
 	fun clear() {
 		Cache.values().forEach { cache ->
-			try {
-				Files.walk(resolve(cache).toPath()) //
-					.map { obj: Path -> obj.toFile() } //
-					.sorted(Comparator.reverseOrder()) //
-					.forEach { obj: File -> obj.delete() }
-			} catch (e: IOException) {
-				if (e !is NoSuchFileException) {
-					Timber.tag("LruFileCacheUtil").e(e, "Failed to delete preview image")
-				}
+			if (!resolve(cache).deleteRecursively()) {
+				Timber.tag("LruFileCacheUtil").w("Failed to clear a cloud's file cache completely")
 			}
 		}
 	}
