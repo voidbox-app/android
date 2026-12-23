@@ -1,4 +1,7 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
+
+import org.cryptomator.presentation.ui.imagepreview.PixelSize
+import org.cryptomator.presentation.ui.imagepreview.PreviewGeometry
 
 /** How the platform decoders hold an image while they decode it to the preview size. */
 internal enum class DecodeLayout {

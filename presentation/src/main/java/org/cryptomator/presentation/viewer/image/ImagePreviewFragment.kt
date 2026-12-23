@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.fragment
+package org.cryptomator.presentation.viewer.image
 
 import android.app.ActivityManager
 import android.graphics.Bitmap
@@ -21,17 +21,7 @@ import org.cryptomator.presentation.di.HasComponent
 import org.cryptomator.presentation.di.component.ActivityComponent
 import org.cryptomator.presentation.model.ImagePreviewFile
 import org.cryptomator.presentation.presenter.ImagePreviewPresenter
-import org.cryptomator.presentation.ui.activity.ImagePreviewActivity
-import org.cryptomator.presentation.ui.imagepreview.DeviceMemory
-import org.cryptomator.presentation.ui.imagepreview.HeavyAction
-import org.cryptomator.presentation.ui.imagepreview.HeavyChoice
-import org.cryptomator.presentation.ui.imagepreview.HeavyImageRule
-import org.cryptomator.presentation.ui.imagepreview.ImageInput
-import org.cryptomator.presentation.ui.imagepreview.ImageOutputReadout
-import org.cryptomator.presentation.ui.imagepreview.ImagePreviewDecoder
-import org.cryptomator.presentation.ui.imagepreview.PageOutput
 import org.cryptomator.presentation.ui.imagepreview.PixelSize
-import org.cryptomator.presentation.ui.imagepreview.SerialDecodeQueue
 import org.cryptomator.presentation.ui.imagepreview.VaultImageSource
 import org.cryptomator.presentation.ui.imagepreview.ViewerScalesCalculator
 import org.cryptomator.presentation.util.FileSizeHelper

@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertTrue

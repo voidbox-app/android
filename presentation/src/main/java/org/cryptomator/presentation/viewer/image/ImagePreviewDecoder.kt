@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
 import android.content.ContentResolver
 import android.content.res.AssetFileDescriptor
@@ -20,6 +20,8 @@ import android.system.Os
 import androidx.exifinterface.media.ExifInterface
 import com.github.panpf.zoomimage.subsampling.internal.ExifOrientationHelper
 import com.github.panpf.zoomimage.util.IntSizeCompat
+import org.cryptomator.presentation.ui.imagepreview.PixelSize
+import org.cryptomator.presentation.ui.imagepreview.PreviewGeometry
 import java.io.FileDescriptor
 import java.io.IOException
 import java.io.InputStream

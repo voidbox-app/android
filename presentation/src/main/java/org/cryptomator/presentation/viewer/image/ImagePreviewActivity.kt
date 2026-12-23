@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.viewer.image
 
 import android.content.pm.ActivityInfo
 import android.net.Uri
@@ -26,12 +26,9 @@ import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudNodeModel
 import org.cryptomator.presentation.model.ImagePreviewFile
 import org.cryptomator.presentation.presenter.ImagePreviewPresenter
+import org.cryptomator.presentation.ui.activity.BaseActivity
 import org.cryptomator.presentation.ui.activity.view.ImagePreviewView
 import org.cryptomator.presentation.ui.dialog.ConfirmDeleteCloudNodeDialog
-import org.cryptomator.presentation.ui.fragment.ImagePreviewFragment
-import org.cryptomator.presentation.ui.imagepreview.ImageOutputReadout
-import org.cryptomator.presentation.ui.imagepreview.OutputMode
-import org.cryptomator.presentation.ui.imagepreview.PageOutput
 import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.util.ImagePreviewLists
 import org.cryptomator.presentation.util.VaultLockWatcher

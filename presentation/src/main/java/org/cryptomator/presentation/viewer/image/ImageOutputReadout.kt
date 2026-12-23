@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
 import android.content.res.Configuration
 import android.graphics.Bitmap

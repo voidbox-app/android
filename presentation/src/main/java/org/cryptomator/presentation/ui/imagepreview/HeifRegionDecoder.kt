@@ -13,6 +13,7 @@ import com.github.panpf.zoomimage.subsampling.internal.ExifOrientationHelper
 import com.github.panpf.zoomimage.util.IntRectCompat
 import com.github.panpf.zoomimage.util.IntSizeCompat
 import okio.buffer
+import org.cryptomator.presentation.viewer.image.turnBitmap
 import java.io.IOException
 import java.io.InputStream
 
@@ -34,7 +35,7 @@ import java.io.InputStream
  *
  * It can be removed, together with its factory registration in [VaultImageView], once ZoomImage's own decoder turns
  * HEIF tiles by the container rotation read from the whole file, or takes the orientation from the app, and keeps a
- * tile's gain map and colour space through the turn; [OutputModeRule.tileTurn] then changes with it.
+ * tile's gain map and colour space through the turn; `OutputModeRule.tileTurn` then changes with it.
  */
 internal class HeifRegionDecoder(private val source: VaultImageSource, imageInfo: ImageInfo? = null) : RegionDecoder {
 
