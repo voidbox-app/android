@@ -11,8 +11,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /**
- * Not on the immediate dispatcher, which lifecycleScope uses by itself: a state change inside a fragment transaction
- * would be rendered within it, and [renderDialog] throws there.
+ * Renders the current state and subsequent updates while the Activity is at least STARTED.
+ *
+ * Uses a non-immediate dispatcher to avoid rendering during a fragment
+ * transaction, where [renderDialog] would fail.
  */
 fun <S> ComponentActivity.renderWhileStarted(state: StateFlow<S>, render: (S) -> Unit) {
 	lifecycleScope.launch(Dispatchers.Main) {
@@ -20,7 +22,10 @@ fun <S> ComponentActivity.renderWhileStarted(state: StateFlow<S>, render: (S) ->
 	}
 }
 
-/** Only from [renderWhileStarted]. */
+/**
+ * Keeps the dialog identified by [tag] in sync with [visible].
+ * Call only from [renderWhileStarted].
+ */
 fun FragmentManager.renderDialog(tag: String, visible: Boolean, create: () -> DialogFragment) {
 	val dialog = findFragmentByTag(tag) as DialogFragment?
 	if (visible && dialog == null) {

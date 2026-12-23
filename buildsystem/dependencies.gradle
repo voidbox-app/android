@@ -76,8 +76,9 @@ ext {
 
 	// on a version bump, re-read the code that copies ZoomImage internals or works around its defects, in
 	// presentation/src/main/java/org/cryptomator/presentation/ui/imagepreview/: PreviewGeometry.kt (largestTilePixels),
-	// ImagePreviewDecoder.kt (turnBitmap), HeifRegionDecoder.kt (with Factory.accept), VaultImageView.kt
-	// (VaultImageSource) and OutputModeRule.kt (ZOOMIMAGE_TURN_KEEPS_GAINMAP)
+	// HeifRegionDecoder.kt (turnBitmap, with Factory.accept) and VaultImageView.kt (VaultImageSource), and in
+	// presentation/src/main/java/org/cryptomator/presentation/viewer/image/: OutputModeRule.kt
+	// (ZOOMIMAGE_TURN_KEEPS_GAINMAP)
 	zoomImageVersion = '1.7.0'
 	media3Version = '1.4.1'
 

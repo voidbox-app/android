@@ -1,9 +1,9 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
-import org.cryptomator.presentation.ui.imagepreview.DecodeLayout.COEFFICIENTS
-import org.cryptomator.presentation.ui.imagepreview.DecodeLayout.DEEP_FULL_FRAME
-import org.cryptomator.presentation.ui.imagepreview.DecodeLayout.FULL_FRAME
-import org.cryptomator.presentation.ui.imagepreview.DecodeLayout.ROWS
+import org.cryptomator.presentation.viewer.image.DecodeLayout.COEFFICIENTS
+import org.cryptomator.presentation.viewer.image.DecodeLayout.DEEP_FULL_FRAME
+import org.cryptomator.presentation.viewer.image.DecodeLayout.FULL_FRAME
+import org.cryptomator.presentation.viewer.image.DecodeLayout.ROWS
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue

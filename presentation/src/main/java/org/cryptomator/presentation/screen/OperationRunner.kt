@@ -10,6 +10,12 @@ import org.cryptomator.domain.usecases.CancelSignal
 import java.util.concurrent.Executor
 import javax.inject.Inject
 
+/**
+ * Runs screen operations off the main thread. Used through [ScreenViewModel].
+ *
+ * [runUseCase] queues use cases on the shared worker pool with a [CancelSignal].
+ * [runFileWork] runs local file operations outside that pool.
+ */
 class OperationRunner(private val pool: Executor, private val io: CoroutineDispatcher) {
 
 	@Inject

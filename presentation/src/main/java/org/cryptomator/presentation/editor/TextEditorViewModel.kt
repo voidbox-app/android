@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import org.cryptomator.domain.exception.CancellationException
 import org.cryptomator.domain.exception.ParentFolderIsNullException
@@ -17,7 +16,8 @@ import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.presenter.UriBasedDataSource
 import org.cryptomator.presentation.screen.OperationRunner
-import org.cryptomator.presentation.screen.ScreenViewModel
+import org.cryptomator.presentation.screen.VaultContentState
+import org.cryptomator.presentation.screen.VaultContentViewModel
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.util.VaultLockWatcher
@@ -31,8 +31,8 @@ data class TextEditorState(
 	val search: Search = Search(),
 	val error: Throwable? = null,
 	val saved: Boolean = false,
-	val closedByLock: Boolean = false,
-) {
+	override val closedByLock: Boolean = false,
+) : VaultContentState {
 
 	data class Search(val query: String? = null, val position: Int = 0)
 }
@@ -52,9 +52,9 @@ class TextEditorViewModel @AssistedInject constructor(
 	private val fileCacheUtils: FileCacheUtils,
 	private val fileUtil: FileUtil,
 	private val contentResolverUtil: ContentResolverUtil,
-	private val vaultLockWatcher: VaultLockWatcher,
+	vaultLockWatcher: VaultLockWatcher,
 	operations: OperationRunner,
-) : ScreenViewModel<TextEditorState>(TextEditorState(), operations) {
+) : VaultContentViewModel<TextEditorState>(TextEditorState(), operations, vaultLockWatcher) {
 
 	@AssistedFactory
 	interface Factory {
@@ -69,10 +69,8 @@ class TextEditorViewModel @AssistedInject constructor(
 	private val currentPlaintextFile = AtomicReference<Uri?>()
 
 	init {
-		vaultLockWatcher.start(file, ::onVaultLocked)
-		if (vaultLockWatcher.isVaultLocked(file)) {
-			onVaultLocked()
-		} else {
+		closeWhenLocked(file)
+		if (!current.closedByLock) {
 			readFile()
 		}
 	}
@@ -158,20 +156,16 @@ class TextEditorViewModel @AssistedInject constructor(
 
 	fun errorShown() = updateUnlessLocked { it.copy(error = null) }
 
-	fun onVaultLocked() {
-		if (current.closedByLock) {
-			return
-		}
-		vaultLockWatcher.stop()
-		viewModelScope.coroutineContext.cancelChildren()
+	override fun discardContent() {
 		deletePlaintextFile()
 		fileUtil.fileFor(file).delete()
 		dropTexts()
-		update { TextEditorState(saved = it.saved, closedByLock = true) }
 	}
 
+	override fun closedByLock(state: TextEditorState) = TextEditorState(saved = state.saved, closedByLock = true)
+
 	override fun onCleared() {
-		vaultLockWatcher.stop()
+		super.onCleared()
 		deletePlaintextFile()
 		dropTexts()
 		update { it.copy(pendingFieldContent = null) }
@@ -186,8 +180,6 @@ class TextEditorViewModel @AssistedInject constructor(
 		get() = original != null && current.pendingFieldContent == null
 
 	private fun hasUnsavedChanges(text: String): Boolean = original != null && original != text
-
-	private fun updateUnlessLocked(change: (TextEditorState) -> TextEditorState) = update { if (it.closedByLock) it else change(it) }
 
 	private fun deletePlaintextFile() {
 		currentPlaintextFile.getAndSet(null)?.let(fileCacheUtils::deleteTmpFile)

@@ -3,6 +3,7 @@ package org.cryptomator.presentation.ui.imagepreview
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
+import android.graphics.Matrix
 import android.graphics.Rect
 import android.os.Build
 import com.github.panpf.zoomimage.subsampling.ImageInfo
@@ -34,7 +35,7 @@ import java.io.InputStream
  *
  * It can be removed, together with its factory registration in [VaultImageView], once ZoomImage's own decoder turns
  * HEIF tiles by the container rotation read from the whole file, or takes the orientation from the app, and keeps a
- * tile's gain map and colour space through the turn; [OutputModeRule.tileTurn] then changes with it.
+ * tile's gain map and colour space through the turn; `OutputModeRule.tileTurn` then changes with it.
  */
 internal class HeifRegionDecoder(private val source: VaultImageSource, imageInfo: ImageInfo? = null) : RegionDecoder {
 
@@ -134,4 +135,31 @@ internal class HeifRegionDecoder(private val source: VaultImageSource, imageInfo
 
 		override fun toString(): String = "HeifRegionDecoder"
 	}
+}
+
+/**
+ * [bitmap] turned as [helper] turns it, the same matrix (mirror, then rotation, then moved back into view), but with
+ * the platform's matrix-based `Bitmap.createBitmap`, which keeps the colour space of [bitmap] and, from API 34,
+ * transforms its gain map with the same matrix and attaches it (AOSP `Bitmap.java`, `createBitmap` and
+ * `transformGainmap`). ZoomImage's own `applyToBitmap` draws into a new sRGB bitmap and loses both. Quarter turns and
+ * mirrors move whole pixels, so the result is the same picture as the helper's. Returns [bitmap] itself when the
+ * orientation needs no turn; otherwise a new bitmap, and [bitmap] stays the caller's to free.
+ *
+ * The matrix order is a copy of ZoomImage 1.7.0's own turn (`ExifOrientationHelper.applyToBitmap`) and has to be
+ * checked again on every ZoomImage upgrade.
+ */
+internal fun turnBitmap(helper: ExifOrientationHelper, bitmap: Bitmap): Bitmap {
+	val rotated = helper.rotationDegrees % 360 != 0
+	if (!helper.isFlipped && !rotated) {
+		return bitmap
+	}
+	val matrix = Matrix().apply {
+		if (helper.isFlipped) {
+			postScale(-1f, 1f)
+		}
+		if (rotated) {
+			postRotate(helper.rotationDegrees.toFloat())
+		}
+	}
+	return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
 }

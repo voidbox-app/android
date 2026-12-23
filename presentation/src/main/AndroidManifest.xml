@@ -148,7 +148,7 @@
 			android:launchMode="singleTask" />
 
 		<activity
-			android:name=".ui.activity.ImagePreviewActivity"
+			android:name=".viewer.image.ImagePreviewActivity"
 			android:exported="false"
 			android:theme="@style/FullscreenTheme" />
 

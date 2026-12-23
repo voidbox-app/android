@@ -9,6 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.cryptomator.domain.usecases.CancelSignal
 
+/**
+ * Base class for screen ViewModels.
+ *
+ * The screen observes [state], which subclasses modify through [update].
+ * Operations run through [runUseCase] or [runFileWork], both within [attempt].
+ */
 abstract class ScreenViewModel<S : Any>(initial: S, private val operations: OperationRunner) : ViewModel() {
 
 	private val mutableState = MutableStateFlow(initial)
@@ -28,6 +34,9 @@ abstract class ScreenViewModel<S : Any>(initial: S, private val operations: Oper
 	/** For work on local files, which must not queue behind transfers. */
 	protected suspend fun <T> runFileWork(block: () -> T): T = operations.runFileWork(block)
 
+	/**
+	 * Returns the outcome of [block] as a [Result], propagating cancellation.
+	 */
 	protected suspend fun <T> attempt(block: suspend () -> T): Result<T> {
 		return try {
 			Result.success(block())

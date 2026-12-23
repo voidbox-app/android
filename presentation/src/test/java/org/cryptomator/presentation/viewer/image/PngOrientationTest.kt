@@ -1,10 +1,12 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
 import android.util.Log
 import com.github.panpf.zoomimage.subsampling.ImageInfo
 import com.github.panpf.zoomimage.subsampling.internal.AndroidRegionDecoder
 import com.github.panpf.zoomimage.subsampling.internal.checkImageInfo
 import com.github.panpf.zoomimage.util.IntSizeCompat
+import org.cryptomator.presentation.ui.imagepreview.PixelSize
+import org.cryptomator.presentation.ui.imagepreview.PreviewGeometry
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow

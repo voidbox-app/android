@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.imagepreview
+package org.cryptomator.presentation.viewer.image
 
 import android.content.ContentResolver
 import android.content.res.AssetFileDescriptor
@@ -6,7 +6,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ColorSpace
 import android.graphics.ImageDecoder
-import android.graphics.Matrix
 import android.graphics.drawable.Animatable
 import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Drawable
@@ -20,6 +19,9 @@ import android.system.Os
 import androidx.exifinterface.media.ExifInterface
 import com.github.panpf.zoomimage.subsampling.internal.ExifOrientationHelper
 import com.github.panpf.zoomimage.util.IntSizeCompat
+import org.cryptomator.presentation.ui.imagepreview.PixelSize
+import org.cryptomator.presentation.ui.imagepreview.PreviewGeometry
+import org.cryptomator.presentation.ui.imagepreview.turnBitmap
 import java.io.FileDescriptor
 import java.io.IOException
 import java.io.InputStream
@@ -382,33 +384,6 @@ internal fun readExifOrientation(open: () -> InputStream): Int = try {
 		.takeIf { it in 1..8 } ?: ExifInterface.ORIENTATION_NORMAL
 } catch (e: Throwable) {
 	ExifInterface.ORIENTATION_NORMAL
-}
-
-/**
- * [bitmap] turned as [helper] turns it, the same matrix (mirror, then rotation, then moved back into view), but with
- * the platform's matrix-based `Bitmap.createBitmap`, which keeps the colour space of [bitmap] and, from API 34,
- * transforms its gain map with the same matrix and attaches it (AOSP `Bitmap.java`, `createBitmap` and
- * `transformGainmap`). ZoomImage's own `applyToBitmap` draws into a new sRGB bitmap and loses both. Quarter turns and
- * mirrors move whole pixels, so the result is the same picture as the helper's. Returns [bitmap] itself when the
- * orientation needs no turn; otherwise a new bitmap, and [bitmap] stays the caller's to free.
- *
- * The matrix order is a copy of ZoomImage 1.7.0's own turn (`ExifOrientationHelper.applyToBitmap`) and has to be
- * checked again on every ZoomImage upgrade.
- */
-internal fun turnBitmap(helper: ExifOrientationHelper, bitmap: Bitmap): Bitmap {
-	val rotated = helper.rotationDegrees % 360 != 0
-	if (!helper.isFlipped && !rotated) {
-		return bitmap
-	}
-	val matrix = Matrix().apply {
-		if (helper.isFlipped) {
-			postScale(-1f, 1f)
-		}
-		if (rotated) {
-			postRotate(helper.rotationDegrees.toFloat())
-		}
-	}
-	return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
 }
 
 /** Whether [this] carries a gain map; gain maps exist from API 34. */
