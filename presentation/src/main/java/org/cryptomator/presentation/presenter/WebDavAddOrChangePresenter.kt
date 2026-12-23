@@ -11,12 +11,12 @@ import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
 import org.cryptomator.generator.Callback
 import org.cryptomator.presentation.R
+import org.cryptomator.presentation.connection.webdav.AddressClipboard
 import org.cryptomator.presentation.exception.ExceptionHandlers
 import org.cryptomator.presentation.model.CloudModel
 import org.cryptomator.presentation.model.ProgressModel
 import org.cryptomator.presentation.model.ProgressStateModel
 import org.cryptomator.presentation.ui.activity.view.WebDavAddOrChangeView
-import org.cryptomator.presentation.util.AddressClipboard
 import org.cryptomator.presentation.workflow.ActivityResult
 import org.cryptomator.presentation.workflow.AuthenticationExceptionHandler
 import org.cryptomator.presentation.workflow.PermissionsResult

@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.activity
+package org.cryptomator.presentation.connection.webdav
 
 import androidx.fragment.app.Fragment
 import org.cryptomator.generator.Activity
@@ -7,8 +7,8 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityLayoutBinding
 import org.cryptomator.presentation.intent.WebDavAddOrChangeIntent
 import org.cryptomator.presentation.presenter.WebDavAddOrChangePresenter
+import org.cryptomator.presentation.ui.activity.BaseActivity
 import org.cryptomator.presentation.ui.activity.view.WebDavAddOrChangeView
-import org.cryptomator.presentation.ui.fragment.WebDavAddOrChangeFragment
 import javax.inject.Inject
 
 @Activity

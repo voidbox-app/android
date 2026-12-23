@@ -127,7 +127,7 @@
 			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:exported="false" />
 		<activity
-			android:name=".ui.activity.WebDavAddOrChangeActivity"
+			android:name=".connection.webdav.WebDavAddOrChangeActivity"
 			android:exported="false" />
 		<activity
 			android:name=".ui.activity.NextcloudLoginActivity"

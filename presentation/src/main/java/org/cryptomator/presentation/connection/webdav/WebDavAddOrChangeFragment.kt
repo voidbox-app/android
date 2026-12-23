@@ -1,4 +1,4 @@
-package org.cryptomator.presentation.ui.fragment
+package org.cryptomator.presentation.connection.webdav
 
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
@@ -9,6 +9,7 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.FragmentSetupWebdavBinding
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.presenter.WebDavAddOrChangePresenter
+import org.cryptomator.presentation.ui.fragment.BaseFragment
 import org.cryptomator.util.crypto.CredentialCryptor
 import org.cryptomator.util.crypto.FatalCryptoException
 import javax.inject.Inject
