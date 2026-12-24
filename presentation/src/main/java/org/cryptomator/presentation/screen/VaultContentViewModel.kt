@@ -53,6 +53,7 @@ abstract class VaultContentViewModel<S : VaultContentState>(
 	protected abstract fun closedByLock(state: S): S
 
 	// Decrypted copies in the cache stay when a screen is closed, as another app may still be reading a shared one. They are deleted when the last vault
-	// is locked, or by the lock of their own vault while the screen is open; epic #45 ("Decrypt in memory: no plaintext on disk") removes them for good.
+	// is locked, by the lock of their own vault while the screen is open, or at the next start of the app; epic #45 ("Decrypt in memory: no plaintext on
+	// disk") removes them for good.
 	override fun onCleared() = vaultLockWatcher.stop()
 }

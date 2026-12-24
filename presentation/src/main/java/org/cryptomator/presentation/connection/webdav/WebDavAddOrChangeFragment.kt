@@ -9,6 +9,7 @@ import androidx.fragment.app.activityViewModels
 import org.cryptomator.generator.Fragment
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.FragmentSetupWebdavBinding
+import org.cryptomator.presentation.screen.renderWhileStarted
 import org.cryptomator.presentation.ui.fragment.BaseFragment
 
 @Fragment
@@ -16,23 +17,36 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 
 	private val viewModel: WebDavAddOrChangeViewModel by activityViewModels()
 
+	private var storedValuesShown = false
+
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 		binding.urlPortEditText.text?.length?.let { binding.urlPortEditText.setSelection(it) }
-		viewModel.state.value.pendingContent?.let { takeContent(it, restored = savedInstanceState != null) }
+		storedValuesShown = savedInstanceState?.getBoolean(STORED_VALUES_SHOWN) ?: false
+		(viewModel.state.value.pendingContent as? FormContent.PasswordSnapshot)?.let {
+			binding.passwordEditText.onRestoreInstanceState(it.state)
+			viewModel.contentTaken()
+		}
+		renderWhileStarted(viewModel.state, ::render)
 	}
 
-	private fun takeContent(content: FormContent, restored: Boolean) {
-		when (content) {
-			is FormContent.StoredConnection -> {
-				binding.urlPortEditText.setText(content.address)
-				binding.userNameEditText.setText(content.userName)
-				// the platform puts a typed address over the stored one next, and the stored password belongs only to the stored one
-				if (!restored) {
-					binding.passwordEditText.setText(content.password)
-				}
-			}
-			is FormContent.PasswordSnapshot -> binding.passwordEditText.onRestoreInstanceState(content.state)
+	override fun onSaveInstanceState(outState: Bundle) {
+		super.onSaveInstanceState(outState)
+		outState.putBoolean(STORED_VALUES_SHOWN, storedValuesShown)
+	}
+
+	private fun render(state: WebDavAddOrChangeState) {
+		listOf(binding.urlPortEditText, binding.userNameEditText, binding.passwordEditText, binding.createCloudButton).forEach { it.isEnabled = !state.loading }
+		(state.pendingContent as? FormContent.StoredConnection)?.let(::takeStoredValues)
+	}
+
+	private fun takeStoredValues(connection: FormContent.StoredConnection) {
+		// after process death the platform has put back what was typed, and the stored password belongs only to the stored address
+		if (!storedValuesShown) {
+			binding.urlPortEditText.setText(connection.address)
+			binding.userNameEditText.setText(connection.userName)
+			binding.passwordEditText.setText(connection.password)
+			storedValuesShown = true
 		}
 		viewModel.contentTaken()
 	}
@@ -46,7 +60,7 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 			}
 			false
 		}
-		// here and not in onViewCreated: the values set or restored until now are no edits of the user
+		// here and not in onViewCreated: the text Android restored until now is no edit of the user
 		binding.urlPortEditText.doAfterTextChanged {
 			viewModel.forgetRedirectAddress()
 			showHttpWarningIfRequired()
@@ -87,5 +101,10 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 
 	fun hideKeyboard() {
 		hideKeyboard(binding.passwordEditText)
+	}
+
+	private companion object {
+
+		const val STORED_VALUES_SHOWN = "storedValuesShown"
 	}
 }

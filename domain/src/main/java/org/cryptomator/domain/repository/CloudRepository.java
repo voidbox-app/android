@@ -20,6 +20,8 @@ public interface CloudRepository {
 
 	List<Cloud> allClouds() throws BackendException;
 
+	Cloud load(Long id) throws BackendException;
+
 	Cloud store(Cloud cloud) throws BackendException;
 
 	/**

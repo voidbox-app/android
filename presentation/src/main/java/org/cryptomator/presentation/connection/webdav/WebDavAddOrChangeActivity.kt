@@ -38,7 +38,7 @@ class WebDavAddOrChangeActivity : BaseActivity<ActivityLayoutBinding>(ActivityLa
 	lateinit var webDavAddOrChangeIntent: WebDavAddOrChangeIntent
 
 	private val viewModel: WebDavAddOrChangeViewModel by viewModels {
-		viewModelFactory { initializer { viewModelComponent().webDavAddOrChangeViewModelFactory().create(webDavAddOrChangeIntent.webDavCloud()) } }
+		viewModelFactory { initializer { viewModelComponent().webDavAddOrChangeViewModelFactory().create(webDavAddOrChangeIntent.connectionId()) } }
 	}
 
 	private val localNetworkPermission = registerForActivityResult(RequestPermission()) { viewModel.onLocalNetworkPermissionAnswered(it) }
@@ -54,6 +54,10 @@ class WebDavAddOrChangeActivity : BaseActivity<ActivityLayoutBinding>(ActivityLa
 	override fun createFragment(): Fragment = WebDavAddOrChangeFragment()
 
 	private fun render(state: WebDavAddOrChangeState) {
+		if (state.connectionUnavailable) {
+			finish()
+			return
+		}
 		val fragment = webDavAddOrChangeFragment()
 		fragment?.showRedirectAddress(state.redirectAddress)
 		if (state.connecting) {

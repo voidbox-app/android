@@ -17,10 +17,10 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.ImagePreviewFilesStore
 import org.cryptomator.presentation.screen.OperationRunner
+import org.cryptomator.presentation.screen.ScreenArguments
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileIcon
 import org.cryptomator.presentation.util.FileUtil
-import org.cryptomator.presentation.util.ImagePreviewLists
 import org.cryptomator.presentation.util.VaultLockWatcher
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -71,7 +71,7 @@ class ImagePreviewViewModelTest {
 	}
 	private val contentResolverUtil = mock<ContentResolverUtil>()
 	private val vaultLockWatcher = mock<VaultLockWatcher>()
-	private val imagePreviewLists = ImagePreviewLists(mock())
+	private val screenArguments = ScreenArguments(mock())
 
 	@BeforeEach
 	fun setup() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -272,7 +272,7 @@ class ImagePreviewViewModelTest {
 
 		verify(vaultLockWatcher).stop()
 		verifyNoInteractions(repository)
-		assertNull(imagePreviewLists.get(key))
+		assertNull(screenArguments.get(key))
 	}
 
 	@Test
@@ -378,7 +378,7 @@ class ImagePreviewViewModelTest {
 	fun `a lock while the viewer is destroyed closes it on return and drops its export`() {
 		val key = listKey()
 		viewModel(key).awaitExportOfThird().destroy()
-		imagePreviewLists.clear()
+		screenArguments.remove(key)
 
 		val inTest = viewModel(key)
 		inTest.onExportTargetChosen(mock())
@@ -392,7 +392,7 @@ class ImagePreviewViewModelTest {
 
 	private fun listKey(files: List<CloudFileModel> = this.files, opened: Int = 1): String {
 		copyOf(files[opened]).createNewFile()
-		return imagePreviewLists.put(ImagePreviewFilesStore(files, opened))
+		return screenArguments.put(ImagePreviewFilesStore(files, opened), vault = null)
 	}
 
 	/** [interrupt] comes while the first block is being written. */
@@ -433,7 +433,7 @@ class ImagePreviewViewModelTest {
 	private fun viewModel(imageListKey: String): ImagePreviewViewModel {
 		val operations = OperationRunner(Executor { waitingRuns += it }, Dispatchers.Unconfined)
 		return ImagePreviewViewModel(
-			imageListKey, imagePreviewLists, DownloadFilesUseCase(mock(), mock(), repository), DeleteNodesUseCase(mock(), mock(), repository),
+			imageListKey, screenArguments, DownloadFilesUseCase(mock(), mock(), repository), DeleteNodesUseCase(mock(), mock(), repository),
 			CopyDataUseCase(mock(), mock()), fileUtil, contentResolverUtil, vaultLockWatcher, operations
 		)
 	}

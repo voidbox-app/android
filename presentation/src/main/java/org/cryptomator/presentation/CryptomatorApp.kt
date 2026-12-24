@@ -94,7 +94,7 @@ class CryptomatorApp : Application(), HasComponent<ApplicationComponent> {
 					it.setFileUtil(applicationComponent.fileUtil())
 					it.setThumbnailCache(applicationComponent.thumbnailCache())
 					it.setFolderListingCache(applicationComponent.folderListingCache())
-					it.setImagePreviewLists(applicationComponent.imagePreviewLists())
+					it.setScreenArguments(applicationComponent.screenArguments())
 				}
 				updateService()
 			}

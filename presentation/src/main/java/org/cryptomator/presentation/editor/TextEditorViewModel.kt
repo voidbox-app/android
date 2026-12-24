@@ -16,6 +16,7 @@ import org.cryptomator.domain.usecases.cloud.UploadFilesUseCase
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.presenter.UriBasedDataSource
 import org.cryptomator.presentation.screen.OperationRunner
+import org.cryptomator.presentation.screen.ScreenArguments
 import org.cryptomator.presentation.screen.VaultContentState
 import org.cryptomator.presentation.screen.VaultContentViewModel
 import org.cryptomator.presentation.util.ContentResolverUtil
@@ -47,7 +48,8 @@ sealed interface FieldContent {
 }
 
 class TextEditorViewModel @AssistedInject constructor(
-	@Assisted private val file: CloudFileModel,
+	@Assisted private val fileKey: String,
+	private val screenArguments: ScreenArguments,
 	private val uploadFiles: UploadFilesUseCase,
 	private val fileCacheUtils: FileCacheUtils,
 	private val fileUtil: FileUtil,
@@ -59,8 +61,14 @@ class TextEditorViewModel @AssistedInject constructor(
 	@AssistedFactory
 	interface Factory {
 
-		fun create(file: CloudFileModel): TextEditorViewModel
+		fun create(fileKey: String): TextEditorViewModel
 	}
+
+	@Volatile
+	private var file = screenArguments.get(fileKey) as CloudFileModel?
+
+	val fileName: String?
+		get() = file?.name
 
 	private var original: String? = null
 
@@ -69,7 +77,12 @@ class TextEditorViewModel @AssistedInject constructor(
 	private val currentPlaintextFile = AtomicReference<Uri?>()
 
 	init {
-		closeWhenLocked(file)
+		val opened = file
+		if (opened == null) {
+			onVaultLocked()
+		} else {
+			closeWhenLocked(opened)
+		}
 		if (!current.closedByLock) {
 			readFile()
 		}
@@ -78,7 +91,7 @@ class TextEditorViewModel @AssistedInject constructor(
 	private fun readFile() {
 		viewModelScope.launch {
 			attempt {
-				runFileWork { fileCacheUtils.read(checkNotNull(contentResolverUtil.openInputStream(fileUtil.contentUriFor(file)))) }
+				runFileWork { fileCacheUtils.read(checkNotNull(contentResolverUtil.openInputStream(fileUtil.contentUriFor(openedFile())))) }
 			}.onSuccess { text ->
 				original = text
 				updateUnlessLocked { it.copy(pendingFieldContent = FieldContent.FileText(text)) }
@@ -127,6 +140,7 @@ class TextEditorViewModel @AssistedInject constructor(
 	}
 
 	private fun upload(signal: CancelSignal) {
+		val file = openedFile()
 		val parent = file.parent ?: throw ParentFolderIsNullException(file.name)
 		val plaintextFile = writePlaintextFile()
 		currentPlaintextFile.set(plaintextFile)
@@ -149,6 +163,8 @@ class TextEditorViewModel @AssistedInject constructor(
 		}
 	}
 
+	private fun openedFile(): CloudFileModel = file ?: throw CancellationException()
+
 	private fun writePlaintextFile(): Uri {
 		val text = textToSave.getAndSet(null) ?: throw CancellationException()
 		return fileCacheUtils.tmpFile().withContent(text).create()
@@ -158,20 +174,24 @@ class TextEditorViewModel @AssistedInject constructor(
 
 	override fun discardContent() {
 		deletePlaintextFile()
-		fileUtil.fileFor(file).delete()
-		dropTexts()
+		file?.let { fileUtil.fileFor(it).delete() }
+		dropFile()
+		screenArguments.remove(fileKey)
 	}
 
 	override fun closedByLock(state: TextEditorState) = TextEditorState(saved = state.saved, closedByLock = true)
 
+	fun editorFinished() = screenArguments.remove(fileKey)
+
 	override fun onCleared() {
 		super.onCleared()
 		deletePlaintextFile()
-		dropTexts()
+		dropFile()
 		update { it.copy(pendingFieldContent = null) }
 	}
 
-	private fun dropTexts() {
+	private fun dropFile() {
+		file = null
 		original = null
 		textToSave.set(null)
 	}

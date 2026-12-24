@@ -11,9 +11,9 @@ import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import org.cryptomator.data.cloud.crypto.Cryptors;
+import org.cryptomator.presentation.screen.ScreenArguments;
 import org.cryptomator.presentation.util.FileUtil;
 import org.cryptomator.presentation.util.FolderListingCache;
-import org.cryptomator.presentation.util.ImagePreviewLists;
 import org.cryptomator.presentation.util.ThumbnailCache;
 import org.cryptomator.util.LockTimeout;
 import org.cryptomator.util.SharedPreferencesHandler;
@@ -68,7 +68,7 @@ public class CryptorsService extends Service {
 	private FileUtil fileUtil;
 	private ThumbnailCache thumbnailCache;
 	private FolderListingCache folderListingCache;
-	private ImagePreviewLists imagePreviewLists;
+	private ScreenArguments screenArguments;
 
 	public static Intent lockAllIntent(Context context) {
 		Intent lockAllIntent = new Intent(context, CryptorsService.class);
@@ -161,12 +161,8 @@ public class CryptorsService extends Service {
 				folderListingCache.evictLockedVaults();
 			}
 		}
-		if (imagePreviewLists != null) {
-			if (unlocked == 0) {
-				imagePreviewLists.clear();
-			} else {
-				imagePreviewLists.evictLockedVaults();
-			}
+		if (screenArguments != null) {
+			screenArguments.evictLockedVaults();
 		}
 		if (unlocked == 0) {
 			if (fileUtil != null) {
@@ -250,8 +246,8 @@ public class CryptorsService extends Service {
 			folderListingCache = cache;
 		}
 
-		public void setImagePreviewLists(ImagePreviewLists lists) {
-			imagePreviewLists = lists;
+		public void setScreenArguments(ScreenArguments arguments) {
+			screenArguments = arguments;
 		}
 	}
 

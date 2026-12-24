@@ -16,6 +16,7 @@ import org.cryptomator.domain.usecases.cloud.UploadResult
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.CloudFolderModel
 import org.cryptomator.presentation.screen.OperationRunner
+import org.cryptomator.presentation.screen.ScreenArguments
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileUtil
 import org.cryptomator.presentation.util.VaultLockWatcher
@@ -64,6 +65,8 @@ class TextEditorViewModelTest {
 	private val fileUtil = mock<FileUtil>()
 	private val contentResolverUtil = mock<ContentResolverUtil>()
 	private val vaultLockWatcher = mock<VaultLockWatcher>()
+	private val screenArguments = ScreenArguments(mock())
+	private val fileKey = screenArguments.put(file, vault = null)
 
 	private val decryptedCopy by lazy { File(decryptedFolder, "notes.txt").apply { createNewFile() } }
 
@@ -129,6 +132,7 @@ class TextEditorViewModelTest {
 		doAnswer { deleted = true }.whenever(fileCacheUtils).deleteTmpFile(plaintextFile)
 		whenever(upload.execute(any(), any())).thenAnswer {
 			it.getArgument<CancelSignal>(1).onCancel { stopped = true }
+			screenArguments.remove(fileKey)
 			inTest.onVaultLocked()
 			deletedByLock = deleted
 			UploadResult(emptyList(), emptyList())
@@ -139,6 +143,7 @@ class TextEditorViewModelTest {
 		assertTrue(stopped)
 		assertTrue(deletedByLock)
 		assertFalse(decryptedCopy.exists())
+		assertNull(inTest.fileName)
 		assertEquals(TextEditorState(closedByLock = true), inTest.state.value)
 	}
 
@@ -157,13 +162,22 @@ class TextEditorViewModelTest {
 	}
 
 	@Test
-	fun `an editor created with its vault locked closes without reading the file`() {
+	fun `an editor created with its vault locked closes without reading the file and leaves nothing of it`() {
 		whenever(vaultLockWatcher.isVaultLocked(file)).thenReturn(true)
 
 		val inTest = editor()
 
 		assertTrue(inTest.state.value.closedByLock)
 		verify(contentResolverUtil, never()).openInputStream(any())
+		assertFalse(decryptedCopy.exists())
+		assertNull(screenArguments.get(fileKey))
+	}
+
+	@Test
+	fun `an editor whose file is gone closes`() {
+		editor().editorFinished()
+
+		assertEquals(TextEditorState(closedByLock = true), editor().state.value)
 	}
 
 	@Test
@@ -201,7 +215,7 @@ class TextEditorViewModelTest {
 
 	private fun editor(opened: Boolean = true): TextEditorViewModel {
 		val operations = OperationRunner(Executor { it.run() }, StandardTestDispatcher(scheduler))
-		return TextEditorViewModel(file, uploadFiles, fileCacheUtils, fileUtil, contentResolverUtil, vaultLockWatcher, operations).also {
+		return TextEditorViewModel(fileKey, screenArguments, uploadFiles, fileCacheUtils, fileUtil, contentResolverUtil, vaultLockWatcher, operations).also {
 			if (opened) {
 				scheduler.advanceUntilIdle()
 				it.fieldContentTaken()

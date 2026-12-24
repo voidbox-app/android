@@ -1,6 +1,7 @@
 package org.cryptomator.presentation.util
 
 import android.content.Context
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -25,5 +26,17 @@ class FileUtilTest {
 		assertFalse(File(cache, "thumbnails").exists())
 		assertFalse(earlier.exists())
 		assertTrue(current.exists())
+	}
+
+	@Test
+	fun cleanupDeletesFreshDecryptedCopiesAndNoOtherFreshFile() {
+		val context = mock<Context> { on { cacheDir } doReturn cache }
+		val files = listOf("decrypted/notes.txt", "decrypted/autoUploadImageFileNames", "logs/0.txt", "0a1b.tmp").map { File(cache, it) }
+		files.forEach { it.parentFile!!.mkdirs() }
+		files.forEach { it.writeText("x") }
+
+		FileUtil(context, mock()).cleanup()
+
+		assertEquals(files.drop(1), files.filter { it.exists() })
 	}
 }

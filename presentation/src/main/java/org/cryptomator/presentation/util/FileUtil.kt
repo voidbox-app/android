@@ -27,6 +27,9 @@ class FileUtil @Inject constructor(private val context: Context, private val mim
 	private var decryptedFileStorage: File = File(context.cacheDir, "decrypted")
 
 	fun cleanup() {
+		// TODO: temporary workaround, to be removed with epic #45 ("Decrypt in memory: no plaintext on disk"):
+		// decrypted copies stay behind when the process ends, and the screen that comes back no longer knows its file.
+		cleanupDecryptedFiles()
 		// Temporary: thumbnails stored by the 1.x versions are not used any more. These lines can go once nobody
 		// updates from a 1.x version.
 		File(context.cacheDir, THUMBNAILS_OF_1_X).takeIf { it.exists() }?.deleteRecursively()

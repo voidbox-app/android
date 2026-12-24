@@ -14,10 +14,10 @@ import org.cryptomator.domain.repository.CloudRepository;
 import org.cryptomator.domain.repository.VaultRepository;
 import org.cryptomator.presentation.di.module.ApplicationModule;
 import org.cryptomator.presentation.di.module.ThreadModule;
+import org.cryptomator.presentation.screen.ScreenArguments;
 import org.cryptomator.presentation.util.ContentResolverUtil;
 import org.cryptomator.presentation.util.FileUtil;
 import org.cryptomator.presentation.util.FolderListingCache;
-import org.cryptomator.presentation.util.ImagePreviewLists;
 import org.cryptomator.presentation.util.ThumbnailCache;
 import org.cryptomator.presentation.util.VaultMedia;
 import org.cryptomator.presentation.util.OfflineFiles;
@@ -54,7 +54,7 @@ public interface ApplicationComponent {
 
 	FolderListingCache folderListingCache();
 
-	ImagePreviewLists imagePreviewLists();
+	ScreenArguments screenArguments();
 
 	ContentResolverUtil contentResolverUtil();
 

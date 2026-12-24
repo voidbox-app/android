@@ -84,7 +84,8 @@ Screen architecture follows the principles of the [official Android architecture
 
 ### Forms
 
-- Set stored values in `onViewCreated`, before Android restores typed text, and add text watchers after that.
+- Populate the form with stored values only once, when loading completes. Keep fields disabled while loading.
+- Programmatic changes must not trigger actions intended only for user input.
 - Leave fields that are not sensitive to Android's own saving, so that typed text survives process death.
 - After process death, a sensitive field is empty.
 
