@@ -36,9 +36,7 @@ class WebDavAddOrChangeFragment : BaseFragment<FragmentSetupWebdavBinding>(Fragm
 	}
 
 	private fun render(state: WebDavAddOrChangeState) {
-		val editable = !state.loading || storedValuesShown
-		listOf(binding.urlPortEditText, binding.userNameEditText, binding.passwordEditText).forEach { it.isEnabled = editable }
-		binding.createCloudButton.isEnabled = !state.loading
+		listOf(binding.urlPortEditText, binding.userNameEditText, binding.passwordEditText, binding.createCloudButton).forEach { it.isEnabled = !state.loading }
 		(state.pendingContent as? FormContent.StoredConnection)?.let(::takeStoredValues)
 	}
 
