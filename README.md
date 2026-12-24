@@ -81,7 +81,7 @@ Voidbox preserves Cryptomator's original encryption mechanisms and vault format 
 
 The main focus of Voidbox development is building functionality around the existing cryptographic architecture: working with vault contents directly inside the app, extending file handling capabilities, and minimising the presence of unencrypted data on the device.
 
-Changes from the original project are integrated selectively and with a delay relative to upstream. Priority is given to security fixes and to changes in the cryptographic components and the vault format. The base Cryptomator version is specified in the [UPSTREAM_TAG](UPSTREAM_TAG) file.
+Voidbox is developed independently. Each Cryptomator release is reviewed, and relevant changes are integrated selectively. Security fixes and changes to cryptographic components and the vault format take priority.
 
 Voidbox is an independent project and is not affiliated with Skymatic GmbH. Cryptomator is a trademark of Skymatic GmbH.
 
