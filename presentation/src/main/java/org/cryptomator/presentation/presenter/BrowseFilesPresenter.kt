@@ -67,6 +67,7 @@ import org.cryptomator.presentation.model.mappers.CloudNodeModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressModelMapper
 import org.cryptomator.presentation.model.mappers.ProgressStateModelMapper
 import org.cryptomator.presentation.model.mappers.UploadResultModelMapper
+import org.cryptomator.presentation.screen.ScreenArguments
 import org.cryptomator.presentation.service.OpenWritableFileNotification
 import org.cryptomator.presentation.ui.activity.view.BrowseFilesView
 import org.cryptomator.presentation.ui.dialog.ExportCloudFilesDialog
@@ -109,7 +110,6 @@ import java.util.Optional
 import org.cryptomator.domain.CloudType
 import org.cryptomator.presentation.util.FileIcon
 import org.cryptomator.presentation.util.FolderListingCache
-import org.cryptomator.presentation.util.ImagePreviewLists
 import org.cryptomator.presentation.util.ThumbnailCache
 import org.cryptomator.presentation.util.ThumbnailSize
 import org.cryptomator.presentation.util.RandomAccessMediaDataSource
@@ -158,7 +158,7 @@ class BrowseFilesPresenter @Inject constructor( //
 	private val vaultMedia: VaultMedia, //
 	private val offlineFiles: OfflineFiles, //
 	private val folderListingCache: FolderListingCache, //
-	private val imagePreviewLists: ImagePreviewLists, //
+	private val screenArguments: ScreenArguments, //
 	exceptionMappings: ExceptionHandlers
 ) : Presenter<BrowseFilesView>(exceptionMappings) {
 
@@ -625,21 +625,22 @@ class BrowseFilesPresenter @Inject constructor( //
 	private fun viewFile(cloudFile: CloudFileModel) {
 		val lowerFileName = cloudFile.name.lowercase()
 		if (lowerFileName.endsWith(".txt") || lowerFileName.endsWith(".md") || lowerFileName.endsWith(".todo")) {
-			val intent = Intents.textEditorIntent()
-				.withTextFile(cloudFile)
-				.build(this)
-			startIntent(intent)
+			openInTextEditor(cloudFile)
 		} else if (lowerFileName.endsWith(".pdf")) {
 			startIntent(Intents.pdfPreviewIntent().withPdfFile(cloudFile).build(this))
 		} else if (isMediaType(cloudFile.name, "video") || isMediaType(cloudFile.name, "audio")) {
 			startIntent(Intents.mediaPreviewIntent().withMediaFile(cloudFile).build(this))
 		} else if (isImageMediaType(cloudFile.name)) {
 			val cloudFileNodes = previewCloudFileNodes
-			val imageListKey = imagePreviewLists.put(ImagePreviewFilesStore(cloudFileNodes, cloudFileNodes.indexOf(cloudFile)))
+			val imageListKey = screenArguments.put(ImagePreviewFilesStore(cloudFileNodes, cloudFileNodes.indexOf(cloudFile)), thumbnailCache.vaultOf(cloudFile))
 			startIntent(Intents.imagePreviewIntent().withImageListKey(imageListKey))
 		} else {
 			viewExternalFile(cloudFile)
 		}
+	}
+
+	private fun openInTextEditor(textFile: CloudFileModel) {
+		startIntent(Intents.textEditorIntent().withTextFileKey(screenArguments.put(textFile, thumbnailCache.vaultOf(textFile))))
 	}
 
 	// --- thumbnails: fetched one at a time into memory, never written to disk unencrypted
@@ -1490,10 +1491,7 @@ class BrowseFilesPresenter @Inject constructor( //
 						view?.hideProgress(textFile)
 					}
 					if (internalEditor) {
-						val editorIntent = Intents.textEditorIntent()
-							.withTextFile(textFile)
-							.build(this@BrowseFilesPresenter)
-						startIntent(editorIntent)
+						openInTextEditor(textFile)
 					} else {
 						viewExternalFile(textFile)
 					}

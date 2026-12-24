@@ -32,7 +32,7 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	lateinit var textEditorIntent: TextEditorIntent
 
 	private val viewModel: TextEditorViewModel by viewModels {
-		viewModelFactory { initializer { viewModelComponent().textEditorViewModelFactory().create(textEditorIntent.textFile()) } }
+		viewModelFactory { initializer { viewModelComponent().textEditorViewModelFactory().create(textEditorIntent.textFileKey()) } }
 	}
 
 	override fun setupView() {
@@ -149,7 +149,7 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 	}
 
 	private fun setupToolbar() {
-		binding.mtToolbar.toolbar.title = textEditorIntent.textFile().name
+		binding.mtToolbar.toolbar.title = viewModel.fileName
 		setSupportActionBar(binding.mtToolbar.toolbar)
 	}
 
@@ -171,6 +171,9 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 			(getCurrentFragment(R.id.fragment_container) as? TextEditorFragment)?.keepField()
 		}
 		val closedByLock = viewModel.state.value.closedByLock
+		if (isFinishing) {
+			viewModel.editorFinished()
+		}
 		super.onDestroy()
 		if (closedByLock) {
 			requestCollectionAfterLock()

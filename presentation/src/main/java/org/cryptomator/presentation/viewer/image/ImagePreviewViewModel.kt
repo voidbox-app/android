@@ -21,11 +21,11 @@ import org.cryptomator.presentation.R
 import org.cryptomator.presentation.model.CloudFileModel
 import org.cryptomator.presentation.model.ImagePreviewFilesStore
 import org.cryptomator.presentation.screen.OperationRunner
+import org.cryptomator.presentation.screen.ScreenArguments
 import org.cryptomator.presentation.screen.VaultContentState
 import org.cryptomator.presentation.screen.VaultContentViewModel
 import org.cryptomator.presentation.util.ContentResolverUtil
 import org.cryptomator.presentation.util.FileUtil
-import org.cryptomator.presentation.util.ImagePreviewLists
 import org.cryptomator.presentation.util.OpenOnFirstWrite
 import org.cryptomator.presentation.util.VaultLockWatcher
 import org.cryptomator.util.ExceptionUtil
@@ -76,7 +76,7 @@ sealed interface DecryptedCopy {
 
 class ImagePreviewViewModel @AssistedInject constructor(
 	@Assisted private val imageListKey: String,
-	private val imagePreviewLists: ImagePreviewLists,
+	private val screenArguments: ScreenArguments,
 	private val downloadFiles: DownloadFilesUseCase,
 	private val deleteNodes: DeleteNodesUseCase,
 	private val copyData: CopyDataUseCase,
@@ -98,7 +98,7 @@ class ImagePreviewViewModel @AssistedInject constructor(
 
 	// looked up on every use: once a lock has dropped the list, nothing may be read from it
 	private val imageList: ImagePreviewFilesStore?
-		get() = imagePreviewLists.get(imageListKey)
+		get() = screenArguments.get(imageListKey) as ImagePreviewFilesStore?
 
 	init {
 		val list = imageList
@@ -308,12 +308,12 @@ class ImagePreviewViewModel @AssistedInject constructor(
 	override fun discardContent() {
 		listedFiles.forEach { fileUtil.fileFor(it).delete() }
 		listedFiles = emptyList()
-		imagePreviewLists.remove(imageListKey)
+		screenArguments.remove(imageListKey)
 	}
 
 	override fun closedByLock(state: ImagePreviewState) = ImagePreviewState(controlsHidden = state.controlsHidden, allDeleted = state.allDeleted, closedByLock = true)
 
-	fun viewerFinished() = imagePreviewLists.remove(imageListKey)
+	fun viewerFinished() = screenArguments.remove(imageListKey)
 
 	override fun onCleared() {
 		super.onCleared()
