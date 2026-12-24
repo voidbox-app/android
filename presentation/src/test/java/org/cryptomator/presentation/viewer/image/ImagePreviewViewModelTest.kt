@@ -96,7 +96,7 @@ class ImagePreviewViewModelTest {
 
 		inTest.download(0)
 		inTest.download(2)
-		inTest.cancelDownload(0)
+		inTest.pageLeft(0)
 		startWaitingRuns()
 		verify(repository, times(1)).read(any(), anyOrNull(), any(), any())
 		assertEquals(uris[files[2]], inTest.uriOf(2))
@@ -106,10 +106,13 @@ class ImagePreviewViewModelTest {
 		startWaitingRuns()
 		verify(repository, times(2)).read(any(), anyOrNull(), any(), any())
 		assertEquals(uris[files[0]], inTest.uriOf(0))
+
+		inTest.pageLeft(0)
+		assertEquals(uris[files[0]], inTest.uriOf(0))
 	}
 
 	@Test
-	fun `a failed download is reported once, shown on its page and tried again when the page is built again`() {
+	fun `a failed download is reported once, still shown on a re-created page and tried again when its page was left and is built again`() {
 		val inTest = viewer()
 		whenever(repository.read(any(), anyOrNull(), any(), any())).doAnswer {
 			it.getArgument<OutputStream>(2).write(1)
@@ -126,7 +129,37 @@ class ImagePreviewViewModelTest {
 		assertNull(inTest.state.value.error)
 
 		inTest.download(0)
+		assertEquals(DecryptedCopy.Unavailable, inTest.copyOf(0))
+
+		inTest.pageLeft(0)
+		inTest.download(0)
 		assertEquals(DecryptedCopy.Downloading, inTest.copyOf(0))
+	}
+
+	@Test
+	fun `the answer on a heavy image stays with it and its copy, also after a deletion moved the pages up`() {
+		val inTest = viewer()
+
+		inTest.keepHeavyChoice(2, HeavyChoice.COMPRESSED)
+		inTest.pageLeft(2)
+		inTest.deleteImage(0)
+		inTest.deletedImageRemoved()
+		inTest.keepHeavyChoice(1, HeavyChoice.ORIGINAL)
+
+		assertEquals(listOf(HeavyChoice.ORIGINAL, HeavyChoice.COMPRESSED), inTest.state.value.images.map { it.heavyChoice })
+		assertEquals(uris[files[1]], inTest.uriOf(1))
+	}
+
+	@Test
+	fun `hidden controls stay hidden until the next tap, also while a lock closes the viewer`() {
+		val inTest = viewer()
+		repeat(2) { inTest.toggleControls() }
+		assertFalse(inTest.state.value.controlsHidden)
+
+		inTest.toggleControls()
+		inTest.onVaultLocked()
+
+		assertEquals(ImagePreviewState(controlsHidden = true, closedByLock = true), inTest.state.value)
 	}
 
 	@Test

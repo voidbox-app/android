@@ -58,7 +58,7 @@ internal enum class HeavyAction {
 }
 
 /** How a page decodes an image the person chose to see from its placeholder. */
-internal enum class HeavyChoice { COMPRESSED, ORIGINAL }
+enum class HeavyChoice { COMPRESSED, ORIGINAL }
 
 /**
  * The device's memory as the rule judges it: [total] (`ActivityManager.MemoryInfo.totalMem`) sets both boundaries,

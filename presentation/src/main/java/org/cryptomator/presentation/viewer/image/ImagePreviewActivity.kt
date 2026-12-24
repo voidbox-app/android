@@ -7,33 +7,31 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
-import android.view.View.GONE
 import android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
 import android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
 import android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 import android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-import android.view.View.VISIBLE
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnLayout
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityImagePreviewBinding
 import org.cryptomator.presentation.intent.ImagePreviewIntent
 import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.screen.closeAtOnceWhenVaultLocks
+import org.cryptomator.presentation.screen.closeAtOnceWhenWorkIsDone
 import org.cryptomator.presentation.screen.renderDialog
 import org.cryptomator.presentation.screen.renderWhileStarted
 import org.cryptomator.presentation.screen.viewModelComponent
@@ -58,8 +56,6 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 
 	private val exportTarget = registerForActivityResult(CreateOpenableDocument()) { viewModel.onExportTargetChosen(it) }
 
-	private var isSystemUiVisible = true
-
 	// the page whose output the window's colour mode follows; null while the window is in the default mode
 	private var outputPage: ImagePreviewFragment? = null
 
@@ -76,15 +72,8 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 	}
 
 	override fun setupView() {
-		// not in render: the viewer closes at once also in the background
-		lifecycleScope.launch {
-			viewModel.state.first { it.allDeleted }
-			closeAfterLastDeletion()
-		}
-		lifecycleScope.launch {
-			viewModel.state.first { it.closedByLock }
-			closeAfterLock()
-		}
+		closeAtOnceWhenWorkIsDone(viewModel.state, { it.allDeleted }, ::closeAfterLastDeletion)
+		closeAtOnceWhenVaultLocks(viewModel.state, ::closeAfterLock)
 		if (viewModel.state.value.closedByLock) {
 			return
 		}
@@ -105,15 +94,16 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 		setupToolbar(setupViewPager())
 		setupStatusBar()
 		toggleFullScreen()
-		attachSystemUiVisibilityChangeListener()
+		renderControls(viewModel.state.value.controlsHidden)
 		renderWhileStarted(viewModel.state, ::render)
 	}
 
 	private fun render(state: ImagePreviewState) {
+		renderControls(state.controlsHidden)
 		supportFragmentManager.renderDialog(DELETE_QUESTION, state.askingToDelete != null) { DeleteImageDialog() }
 		supportFragmentManager.renderDialog(DELETE_PROGRESS, state.deleting) { GenericProgressDialog.create(ProgressModel.GENERIC, locksOrientation = false) }
 		supportFragmentManager.fragments.filterIsInstance<ImagePreviewFragment>().forEach { page ->
-			state.image(page.imageIndex)?.let { page.show(it.copy) }
+			state.image(page.imageIndex)?.let(page::show)
 		}
 		if (state.pendingRemoval != null) {
 			// until its first layout the pager has not taken up the pages Android restored, and would show them at their old positions
@@ -131,6 +121,13 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 			exceptionMappings.handle(this, it)
 			viewModel.errorShown()
 		}
+	}
+
+	private fun renderControls(hidden: Boolean) {
+		val uiOptions = window.decorView.systemUiVisibility
+		window.decorView.systemUiVisibility = if (hidden) uiOptions or SYSTEM_UI_FLAG_HIDE_NAVIGATION else uiOptions and SYSTEM_UI_FLAG_HIDE_NAVIGATION.inv()
+		if (hidden) supportActionBar?.hide() else supportActionBar?.show()
+		binding.controlView.isVisible = !hidden
 	}
 
 	private fun removeDeletedImage() {
@@ -188,13 +185,6 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 		else -> super.onMenuItemSelected(itemId)
 	}
 
-	private fun attachSystemUiVisibilityChangeListener() {
-		window.decorView.setOnSystemUiVisibilityChangeListener { flags ->
-			val visible = flags and SYSTEM_UI_FLAG_HIDE_NAVIGATION == 0
-			setControlViewVisibility(if (visible) VISIBLE else GONE)
-		}
-	}
-
 	/**
 	 * Show or hide full screen.
 	 */
@@ -214,23 +204,6 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 		window.decorView.systemUiVisibility = newUiOptions
 	}
 
-	internal fun toggleSystemUi() {
-		toggleNavigationBar()
-		if (isSystemUiVisible) hideToolbar() else showToolbar()
-		isSystemUiVisible = !isSystemUiVisible
-	}
-
-	/**
-	 * Show or hide navigation bar.
-	 */
-	private fun toggleNavigationBar() {
-		var newUiOptions = window.decorView.systemUiVisibility
-
-		newUiOptions = newUiOptions xor SYSTEM_UI_FLAG_HIDE_NAVIGATION
-
-		window.decorView.systemUiVisibility = newUiOptions
-	}
-
 	override fun vaultExpectedToBeUnlocked() {
 		viewModel.onVaultLocked()
 	}
@@ -238,7 +211,9 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 	private fun closeAfterLastDeletion() {
 		if (!isFinishing) {
 			binding.viewPager.adapter = null
-			showMessage(R.string.dialog_no_more_images_to_display)
+			if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+				showMessage(R.string.dialog_no_more_images_to_display)
+			}
 			finish()
 		}
 	}
@@ -308,20 +283,8 @@ class ImagePreviewActivity : BaseActivity<ActivityImagePreviewBinding>(ActivityI
 		}
 	}
 
-	private fun setControlViewVisibility(visibility: Int) {
-		binding.controlView.visibility = visibility
-	}
-
 	private fun onImageChanged(position: Int) {
 		updateTitle(position)
-	}
-
-	private fun hideToolbar() {
-		supportActionBar?.hide()
-	}
-
-	private fun showToolbar() {
-		supportActionBar?.show()
 	}
 
 	inner class ImagePreviewSliderAdapter(fm: FragmentManager) : FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {

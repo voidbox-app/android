@@ -7,11 +7,8 @@ import androidx.activity.result.contract.ActivityResultContracts.StartActivityFo
 import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
@@ -22,6 +19,7 @@ import org.cryptomator.presentation.model.ProgressStateModel
 import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.presenter.AuthenticateCloudPresenter
 import org.cryptomator.presentation.presenter.Presenter
+import org.cryptomator.presentation.screen.closeAtOnceWhenWorkIsDone
 import org.cryptomator.presentation.screen.renderDialog
 import org.cryptomator.presentation.screen.renderWhileStarted
 import org.cryptomator.presentation.screen.viewModelComponent
@@ -49,12 +47,7 @@ class WebDavAddOrChangeActivity : BaseActivity<ActivityLayoutBinding>(ActivityLa
 	override fun setupView() {
 		binding.mtToolbar.toolbar.setTitle(R.string.screen_webdav_settings_title)
 		setSupportActionBar(binding.mtToolbar.toolbar)
-		// not in render: the form closes at once also in the background
-		lifecycleScope.launch {
-			viewModel.state.first { it.stored }
-			setResult(RESULT_OK)
-			finish()
-		}
+		closeAtOnceWhenWorkIsDone(viewModel.state, { it.stored }, ::closeAfterStoring)
 		renderWhileStarted(viewModel.state, ::render)
 	}
 
@@ -81,6 +74,11 @@ class WebDavAddOrChangeActivity : BaseActivity<ActivityLayoutBinding>(ActivityLa
 			exceptionMappings.handle(this, it)
 			viewModel.errorShown()
 		}
+	}
+
+	private fun closeAfterStoring() {
+		setResult(RESULT_OK)
+		finish()
 	}
 
 	private fun launch(request: ConnectionRequest) = when (request) {

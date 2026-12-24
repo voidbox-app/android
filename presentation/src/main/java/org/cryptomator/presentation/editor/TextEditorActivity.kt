@@ -6,17 +6,17 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import org.cryptomator.generator.Activity
 import org.cryptomator.generator.InjectIntent
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.databinding.ActivityLayoutBinding
 import org.cryptomator.presentation.intent.TextEditorIntent
 import org.cryptomator.presentation.model.ProgressModel
+import org.cryptomator.presentation.screen.closeAtOnceWhenVaultLocks
+import org.cryptomator.presentation.screen.closeAtOnceWhenWorkIsDone
 import org.cryptomator.presentation.screen.renderDialog
 import org.cryptomator.presentation.screen.renderWhileStarted
 import org.cryptomator.presentation.screen.viewModelComponent
@@ -39,15 +39,8 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 		setupToolbar()
 		setupBackPressedCallback()
 		setupUnsavedChangesAnswer()
-		// not in render: the editor closes at once also in the background
-		lifecycleScope.launch {
-			viewModel.state.first { it.saved }
-			closeAfterSave()
-		}
-		lifecycleScope.launch {
-			viewModel.state.first { it.closedByLock }
-			closeAfterLock()
-		}
+		closeAtOnceWhenWorkIsDone(viewModel.state, { it.saved }, ::closeAfterSave)
+		closeAtOnceWhenVaultLocks(viewModel.state, ::closeAfterLock)
 		renderWhileStarted(viewModel.state, ::render)
 	}
 
@@ -73,7 +66,9 @@ class TextEditorActivity : BaseActivity<ActivityLayoutBinding>(ActivityLayoutBin
 
 	private fun closeAfterSave() {
 		if (!isFinishing) {
-			showMessage(R.string.screen_text_editor_save_success)
+			if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+				showMessage(R.string.screen_text_editor_save_success)
+			}
 			finish()
 		}
 	}

@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -29,6 +30,28 @@ fun <S> Fragment.renderWhileStarted(state: StateFlow<S>, render: (S) -> Unit) = 
 private fun <S> LifecycleOwner.collectWhileStarted(state: StateFlow<S>, render: (S) -> Unit) {
 	lifecycleScope.launch(Dispatchers.Main) {
 		repeatOnLifecycle(Lifecycle.State.STARTED) { state.collect(render) }
+	}
+}
+
+/**
+ * Calls [close] as soon as the vault of the screen is locked, whether the screen is visible or not, so that nothing
+ * decrypted stays on it.
+ */
+fun ComponentActivity.closeAtOnceWhenVaultLocks(state: StateFlow<VaultContentState>, close: () -> Unit) = closeAtOnceWhen(state, { it.closedByLock }, close)
+
+/**
+ * Calls [close] as soon as [isDone] says that the screen has finished its work, whether the screen is visible or not.
+ * [close] shows a message only if the screen is visible.
+ *
+ * Temporary, until the data layer keeps the state of operations (epic #164): today only the ViewModel that started the
+ * work knows that it is done, so a finished screen waiting for the user could be re-created as an unfinished one.
+ */
+fun <S> ComponentActivity.closeAtOnceWhenWorkIsDone(state: StateFlow<S>, isDone: (S) -> Boolean, close: () -> Unit) = closeAtOnceWhen(state, isDone, close)
+
+private fun <S> ComponentActivity.closeAtOnceWhen(state: StateFlow<S>, reached: (S) -> Boolean, close: () -> Unit) {
+	lifecycleScope.launch {
+		state.first(reached)
+		close()
 	}
 }
 
