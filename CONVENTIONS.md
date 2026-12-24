@@ -52,7 +52,7 @@ Screen architecture follows the principles of the [official Android architecture
 - Render screen state through `renderWhileStarted`, in the Activity and in each Fragment that draws from the state.
 - Screens must not select their own coroutine dispatcher.
 - State rendering must be idempotent.
-- Handle vault locking and terminal states that require closing the screen regardless of screen visibility.
+- Vault locking and operation completion that closes the screen are handled regardless of screen visibility. Both are deliberate exceptions to the Android guide. Vault locking requires immediate closure for security reasons. Handling completion in the background is temporary until #164. All other states are handled only while the screen is visible.
 - Represent one-off actions, including errors and messages, as state and acknowledge them after handling. Do not use event channels.
 - Represent screen closure as a terminal state.
 - Keep errors as exception objects in state. Resolve localised messages through `ExceptionHandlers` when displaying them.
