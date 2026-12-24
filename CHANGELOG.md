@@ -2,6 +2,18 @@
 
 All notable changes to Voidbox. Versions follow [semantic versioning](https://semver.org).
 
+## 2.1.1 – 2026-12-24
+
+### Security
+
+- Password fields no longer expose hidden text through accessibility services or accessibility
+  text searches. Previously, accessibility services could read vault passwords during entry, as
+  well as stored WebDAV passwords and S3 keys when editing a connection.
+
+### Changed
+
+- Screen readers no longer read hidden passwords, including stored WebDAV passwords and S3 keys.
+
 ## 2.1.0 – 2026-12-23
 
 ### Security
