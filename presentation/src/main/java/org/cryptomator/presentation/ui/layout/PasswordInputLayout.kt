@@ -7,7 +7,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.material.textfield.TextInputLayout
 
-/** The parent of every password field: a plain [TextInputLayout] gives accessibility services the typed text while the screen shows dots. */
 class PasswordInputLayout @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs) {
 
 	init {

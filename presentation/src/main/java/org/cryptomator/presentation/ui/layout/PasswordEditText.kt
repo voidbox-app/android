@@ -5,7 +5,6 @@ import android.util.AttributeSet
 import android.view.View
 import com.google.android.material.textfield.TextInputEditText
 
-/** Every password field: a plain [TextInputEditText] answers an accessibility service's search by text from the typed text while the screen shows dots. */
 class PasswordEditText(context: Context, attrs: AttributeSet?) : TextInputEditText(context, attrs) {
 
 	override fun findViewsWithText(outViews: ArrayList<View>, searched: CharSequence?, flags: Int) {
