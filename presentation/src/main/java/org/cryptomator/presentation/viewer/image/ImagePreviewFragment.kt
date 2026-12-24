@@ -36,7 +36,7 @@ class ImagePreviewFragment : Fragment() {
 		get() = requireArguments().getInt(ARG_IMAGE_INDEX)
 
 	private var binding: FragmentImagePreviewBinding? = null
-	private var shownCopy: DecryptedCopy? = null
+	private var shownImage: ViewedImage? = null
 
 	private var created: Boolean = false
 	private var onViewCreatedCalled: Boolean = false
@@ -100,9 +100,9 @@ class ImagePreviewFragment : Fragment() {
 
 	override fun onDestroyView() {
 		if (isLeft()) {
-			viewModel.cancelDownload(imageIndex)
+			viewModel.pageLeft(imageIndex)
 		}
-		shownCopy = null
+		shownImage = null
 		releaseImage()
 		binding = null
 		super.onDestroyView()
@@ -112,28 +112,24 @@ class ImagePreviewFragment : Fragment() {
 	private fun isLeft(): Boolean = parentFragmentManager.fragments.none { it is ImagePreviewFragment && it.imageIndex == imageIndex }
 
 	private fun setupView() {
-		binding?.imageView?.onViewTapListener = OnViewTapListener { _, _ -> (activity as? ImagePreviewActivity)?.toggleSystemUi() }
+		binding?.imageView?.onViewTapListener = OnViewTapListener { _, _ -> viewModel.toggleControls() }
 		viewModel.download(imageIndex)
-		viewModel.state.value.image(imageIndex)?.let { show(it.copy) }
+		viewModel.state.value.image(imageIndex)?.let(::show)
 	}
 
-	fun show(copy: DecryptedCopy) {
-		if (binding == null || copy === shownCopy) {
+	fun show(image: ViewedImage) {
+		if (binding == null || image === shownImage) {
 			return
 		}
-		shownCopy = copy
-		when (copy) {
-			is DecryptedCopy.Available -> showImage(copy.uri)
+		shownImage = image
+		when (val copy = image.copy) {
+			is DecryptedCopy.Available -> showImage(copy.uri, image.heavyChoice)
 			DecryptedCopy.Unavailable -> showDecodeError()
 			DecryptedCopy.Absent, DecryptedCopy.Downloading -> Unit
 		}
 	}
 
-	/**
-	 * [choice]: what the person chose on this page's placeholder. Every other decode, the neighbour pages' included,
-	 * stops at the placeholder for a heavy image (see [ImagePreviewDecoder.decode]).
-	 */
-	private fun showImage(uri: Uri, choice: HeavyChoice? = null) {
+	private fun showImage(uri: Uri, choice: HeavyChoice?) {
 		val binding = binding ?: return
 		releaseImage()
 		binding.errorMessage.visibility = View.GONE
@@ -225,20 +221,15 @@ class ImagePreviewFragment : Fragment() {
 		binding.heavyPlaceholder.visibility = View.VISIBLE
 	}
 
-	/**
-	 * A "show" action hides the placeholder and decodes this page again with the person's choice, behind the usual
-	 * loading indicator ([showImage]). "Open in another app" is the viewer's share action, the same handler as the
-	 * share icon.
-	 */
 	private fun MaterialButton.offer(action: HeavyAction, uri: Uri) {
 		when (action) {
 			HeavyAction.SHOW_COMPRESSED -> {
 				setText(R.string.screen_image_preview_heavy_compressed)
-				setOnClickListener { showImage(uri, HeavyChoice.COMPRESSED) }
+				setOnClickListener { viewModel.keepHeavyChoice(imageIndex, HeavyChoice.COMPRESSED) }
 			}
 			HeavyAction.SHOW_ORIGINAL -> {
 				setText(R.string.screen_image_preview_heavy_original)
-				setOnClickListener { showImage(uri, HeavyChoice.ORIGINAL) }
+				setOnClickListener { viewModel.keepHeavyChoice(imageIndex, HeavyChoice.ORIGINAL) }
 			}
 			HeavyAction.OPEN_IN_ANOTHER_APP -> {
 				setText(R.string.screen_image_preview_heavy_open_elsewhere)

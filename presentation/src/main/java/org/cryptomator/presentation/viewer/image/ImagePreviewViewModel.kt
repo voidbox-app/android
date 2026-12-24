@@ -41,6 +41,7 @@ import java.io.OutputStream
  */
 data class ImagePreviewState(
 	val images: List<ViewedImage> = emptyList(),
+	val controlsHidden: Boolean = false,
 	val askingToDelete: Int? = null,
 	val deleting: Boolean = false,
 	val pendingRemoval: Int? = null,
@@ -55,7 +56,12 @@ data class ImagePreviewState(
 }
 
 /** [index] is the image's place in the opened list. Plain classes on purpose: a data class would print the URI, which names the file. */
-class ViewedImage(val index: Int, val file: CloudFileModel, val copy: DecryptedCopy = DecryptedCopy.Absent)
+class ViewedImage(val index: Int, val file: CloudFileModel, val copy: DecryptedCopy = DecryptedCopy.Absent, val heavyChoice: HeavyChoice? = null) {
+
+	fun withCopy(copy: DecryptedCopy) = ViewedImage(index, file, copy, heavyChoice)
+
+	fun withHeavyChoice(choice: HeavyChoice) = ViewedImage(index, file, copy, choice)
+}
 
 sealed interface DecryptedCopy {
 
@@ -116,9 +122,12 @@ class ImagePreviewViewModel @AssistedInject constructor(
 	/** The page shown until the pager restores its own: the opened image, or the next one if it was deleted. */
 	fun firstPage(): Int = current.images.indexOfFirst { it.index >= openedIndex }.let { if (it < 0) current.images.lastIndex else it }
 
+	fun toggleControls() = updateUnlessLocked { it.copy(controlsHidden = !it.controlsHidden) }
+
+	fun keepHeavyChoice(index: Int, choice: HeavyChoice) = updateUnlessLocked { state -> state.withImage(index) { it.withHeavyChoice(choice) } }
+
 	fun download(index: Int) {
-		val copy = current.image(index)?.copy
-		if (copy == null || copy is DecryptedCopy.Available || copy == DecryptedCopy.Downloading || index == current.pendingRemoval) {
+		if (current.image(index)?.copy != DecryptedCopy.Absent || index == current.pendingRemoval) {
 			return
 		}
 		updateUnlessLocked { it.withCopy(index, DecryptedCopy.Downloading) }
@@ -133,10 +142,13 @@ class ImagePreviewViewModel @AssistedInject constructor(
 		}
 	}
 
-	/** A download still waiting for a thread must not hold up the pages that are still wanted. */
-	fun cancelDownload(index: Int) {
+	/**
+	 * A download still waiting for a thread must not hold up the pages that are still wanted. A failure is forgotten here,
+	 * so that coming back to the page tries again, while a page re-created with the screen finds it and shows it.
+	 */
+	fun pageLeft(index: Int) {
 		downloads.remove(index)?.cancel()
-		if (current.image(index)?.copy == DecryptedCopy.Downloading) {
+		if (current.image(index)?.copy !is DecryptedCopy.Available) {
 			updateUnlessLocked { it.withCopy(index, DecryptedCopy.Absent) }
 		}
 	}
@@ -194,8 +206,10 @@ class ImagePreviewViewModel @AssistedInject constructor(
 		else -> withCopy(index, DecryptedCopy.Unavailable).copy(error = error)
 	}
 
-	private fun ImagePreviewState.withCopy(index: Int, copy: DecryptedCopy): ImagePreviewState =
-		copy(images = images.map { if (it.index == index) ViewedImage(index, it.file, copy) else it })
+	private fun ImagePreviewState.withCopy(index: Int, copy: DecryptedCopy): ImagePreviewState = withImage(index) { it.withCopy(copy) }
+
+	private fun ImagePreviewState.withImage(index: Int, change: (ViewedImage) -> ViewedImage): ImagePreviewState =
+		copy(images = images.map { if (it.index == index) change(it) else it })
 
 	fun askBeforeDeleting(index: Int) {
 		if (current.askingToDelete == null && !current.deleting && current.pendingRemoval == null && !current.allDeleted) {
@@ -297,7 +311,7 @@ class ImagePreviewViewModel @AssistedInject constructor(
 		imagePreviewLists.remove(imageListKey)
 	}
 
-	override fun closedByLock(state: ImagePreviewState) = ImagePreviewState(allDeleted = state.allDeleted, closedByLock = true)
+	override fun closedByLock(state: ImagePreviewState) = ImagePreviewState(controlsHidden = state.controlsHidden, allDeleted = state.allDeleted, closedByLock = true)
 
 	fun viewerFinished() = imagePreviewLists.remove(imageListKey)
 
