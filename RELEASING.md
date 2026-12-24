@@ -58,8 +58,8 @@ Voidbox is based on [Cryptomator for Android](https://github.com/cryptomator/and
 cryptographic implementation and vault format without modification. Voidbox does not introduce its
 own cryptographic mechanisms.
 
-Voidbox is developed independently. Upstream changes are integrated selectively and with a delay
-rather than merging entire Cryptomator releases.
+Voidbox is developed independently. Cryptomator releases are not merged in full. Each release is
+reviewed, and relevant changes are integrated selectively.
 
 When Cryptomator publishes a new version:
 
@@ -70,9 +70,5 @@ When Cryptomator publishes a new version:
    Cryptomator pull request or commit. Use `git cherry-pick -x` where possible; otherwise, port the
    change manually.
 3. **Verify.** Run unit tests and verify the affected functionality on a device or emulator.
-
-The [`UPSTREAM_TAG`](UPSTREAM_TAG) file records the base Cryptomator version. It is updated only
-when the entire codebase moves to a new upstream version, not when individual changes are
-integrated.
 
 The `master` branch is never rebased onto Cryptomator.
