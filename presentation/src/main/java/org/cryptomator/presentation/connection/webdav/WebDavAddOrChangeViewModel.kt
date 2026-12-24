@@ -14,17 +14,21 @@ import org.cryptomator.domain.exception.NotFoundException
 import org.cryptomator.domain.exception.authentication.AuthenticationException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
+import org.cryptomator.domain.usecases.CancelSignal
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
+import org.cryptomator.domain.usecases.cloud.GetCloudByIdUseCase
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.PermissionNotGrantedException
-import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.screen.OperationRunner
 import org.cryptomator.presentation.screen.ScreenViewModel
 import org.cryptomator.util.ExceptionUtil
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.jvm.optionals.getOrNull
+import timber.log.Timber
 
 data class WebDavAddOrChangeState(
+	val loading: Boolean = false,
 	val pendingContent: FormContent? = null,
 	val connecting: Boolean = false,
 	val redirectAddress: String? = null,
@@ -32,6 +36,7 @@ data class WebDavAddOrChangeState(
 	@StringRes val message: Int? = null,
 	val error: Throwable? = null,
 	val stored: Boolean = false,
+	val connectionUnavailable: Boolean = false,
 )
 
 /** Plain classes on purpose: a data class would print the password, and so would the state that holds it. */
@@ -43,6 +48,8 @@ sealed interface FormContent {
 	class PasswordSnapshot(val state: Parcelable) : FormContent
 }
 
+private class LoadedConnection(val content: FormContent.StoredConnection, val certificate: String?, val passwordFailure: Throwable?)
+
 sealed interface ConnectionRequest {
 
 	data object LocalNetworkPermission : ConnectionRequest
@@ -51,7 +58,8 @@ sealed interface ConnectionRequest {
 }
 
 class WebDavAddOrChangeViewModel @AssistedInject constructor(
-	@Assisted storedConnection: WebDavCloudModel?,
+	@Assisted private val connectionId: Long?,
+	private val getCloudById: GetCloudByIdUseCase,
 	private val connectToWebDav: ConnectToWebDavUseCase,
 	private val addOrChangeCloudConnection: AddOrChangeCloudConnectionUseCase,
 	private val passwordCryptor: WebDavPasswordCryptor,
@@ -61,22 +69,41 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 	@AssistedFactory
 	interface Factory {
 
-		fun create(storedConnection: WebDavCloudModel?): WebDavAddOrChangeViewModel
+		fun create(connectionId: Long?): WebDavAddOrChangeViewModel
 	}
 
-	private val connectionId = storedConnection?.id()
-	private val certificate = storedConnection?.certificate()
+	private var certificate: String? = null
 
-	// operations take the connection from here when they start, so that nothing queued holds its password
+	// operations take the connection and the typed password from here when they start, so that nothing queued holds a password
 	@Volatile
 	private var connection: WebDavCloud? = null
+	private val typedPassword = AtomicReference<String?>()
 	private var awaited: ConnectionRequest? = null
 
 	init {
-		storedConnection?.let { stored ->
-			val content = FormContent.StoredConnection(stored.url(), stored.username(), passwordCryptor.decryptOrEmpty(stored.accessToken()))
-			update { it.copy(pendingContent = content) }
+		connectionId?.let(::loadConnection)
+	}
+
+	private fun loadConnection(id: Long) {
+		update { it.copy(loading = true) }
+		viewModelScope.launch {
+			attempt {
+				runUseCase { signal -> readConnection(id, signal) }
+			}.onSuccess { loaded ->
+				certificate = loaded.certificate
+				update { it.copy(loading = false, pendingContent = loaded.content, error = loaded.passwordFailure) }
+			}.onFailure { error ->
+				Timber.tag("WebDavAddOrChangeViewModel").e(error, "Failed to load the connection")
+				update { it.copy(loading = false, connectionUnavailable = true) }
+			}
 		}
+	}
+
+	private fun readConnection(id: Long, signal: CancelSignal): LoadedConnection {
+		val stored = getCloudById.withId(id).execute(signal) as WebDavCloud
+		val password = runCatching { passwordCryptor.decrypt(stored.password()) }
+		val content = FormContent.StoredConnection(stored.url(), stored.username(), password.getOrDefault(""))
+		return LoadedConnection(content, stored.certificate(), password.exceptionOrNull())
 	}
 
 	fun contentTaken() = update { it.copy(pendingContent = null) }
@@ -86,24 +113,18 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 	fun forgetRedirectAddress() = update { it.copy(redirectAddress = null) }
 
 	fun connect(address: String, userName: String, password: String) {
-		if (current.connecting || current.request != null || awaited != null || current.stored || current.pendingContent != null) {
+		if (current.loading || current.connecting || current.request != null || awaited != null || current.stored || current.pendingContent != null) {
 			return
 		}
 		val problem = inputProblem(address, userName, password)
 		update { it.copy(redirectAddress = null, message = problem) }
 		if (problem == null) {
-			val encryptedPassword = try {
-				passwordCryptor.encrypt(password)
-			} catch (e: RuntimeException) {
-				update { it.copy(error = e) }
-				return
-			}
+			typedPassword.set(password)
 			testAndStore(
 				WebDavCloud.aWebDavCloudCloud() //
 					.withId(connectionId) //
 					.withUrl(address.removeSuffix("/")) //
 					.withUsername(userName) //
-					.withPassword(encryptedPassword) //
 					.withCertificate(certificate) //
 					.build()
 			)
@@ -124,7 +145,7 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 		update { it.copy(connecting = true) }
 		viewModelScope.launch {
 			attempt {
-				runUseCase { signal -> connectToWebDav.withCloud(connectionInUse()).execute(signal) }
+				runUseCase { signal -> connectToWebDav.withCloud(connectionWithEncryptedPassword()).execute(signal) }
 				runUseCase { signal -> addOrChangeCloudConnection.withCloud(connectionInUse()).execute(signal) }
 			}.onSuccess {
 				connection = null
@@ -136,6 +157,12 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 				}
 			}
 		}
+	}
+
+	private fun connectionWithEncryptedPassword(): WebDavCloud {
+		val entered = connectionInUse()
+		val password = typedPassword.getAndSet(null) ?: return entered
+		return WebDavCloud.aCopyOf(entered).withPassword(passwordCryptor.encrypt(password)).build().also { connection = it }
 	}
 
 	private fun connectionInUse(): WebDavCloud = connection ?: throw CancellationException()
@@ -188,6 +215,7 @@ class WebDavAddOrChangeViewModel @AssistedInject constructor(
 
 	override fun onCleared() {
 		connection = null
+		typedPassword.set(null)
 		awaited = null
 		update { it.copy(pendingContent = null, request = null) }
 	}

@@ -1,22 +1,26 @@
 package org.cryptomator.presentation.connection.webdav
 
 import android.os.Parcelable
+import androidx.lifecycle.ViewModelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.cryptomator.domain.WebDavCloud
 import org.cryptomator.domain.exception.CloudAlreadyExistsException
 import org.cryptomator.domain.exception.NotFoundException
+import org.cryptomator.domain.exception.UnableToDecryptWebdavPasswordException
 import org.cryptomator.domain.exception.authentication.LocalNetworkPermissionMissingException
 import org.cryptomator.domain.exception.authentication.WebDavCertificateUntrustedAuthenticationException
 import org.cryptomator.domain.exception.authentication.WebDavSignInRedirectedException
 import org.cryptomator.domain.usecases.cloud.AddOrChangeCloudConnectionUseCase
 import org.cryptomator.domain.usecases.cloud.ConnectToWebDavUseCase
+import org.cryptomator.domain.usecases.cloud.GetCloudByIdUseCase
 import org.cryptomator.presentation.R
 import org.cryptomator.presentation.exception.PermissionNotGrantedException
-import org.cryptomator.presentation.model.WebDavCloudModel
 import org.cryptomator.presentation.screen.OperationRunner
 import org.cryptomator.util.crypto.UnrecoverableStorageKeyException
 import org.junit.jupiter.api.AfterEach
@@ -38,18 +42,21 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import java.security.UnrecoverableKeyException
+import java.util.concurrent.Executor
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class WebDavAddOrChangeViewModelTest {
 
 	private val cloud = WebDavCloud.aWebDavCloudCloud().withId(1L).withUrl(ADDRESS).withUsername("alice").withPassword("encrypted").withCertificate("certificate").build()
+	private val reading = mock<GetCloudByIdUseCase.Launcher> { on { execute(any()) } doReturn cloud }
+	private val getCloudById = mock<GetCloudByIdUseCase> { on { withId(1L) } doReturn reading }
 	private val connection = mock<ConnectToWebDavUseCase.Launcher>()
 	private val connectToWebDav = mock<ConnectToWebDavUseCase> { on { withCloud(any()) } doReturn connection }
 	private val storing = mock<AddOrChangeCloudConnectionUseCase.Launcher>()
 	private val addOrChange = mock<AddOrChangeCloudConnectionUseCase> { on { withCloud(any()) } doReturn storing }
 	private val passwordCryptor = mock<WebDavPasswordCryptor> {
 		on { encrypt("secret") } doReturn "encrypted"
-		on { decryptOrEmpty("encrypted") } doReturn "secret"
+		on { decrypt("encrypted") } doReturn "secret"
 	}
 
 	@BeforeEach
@@ -191,7 +198,7 @@ class WebDavAddOrChangeViewModelTest {
 	@Test
 	fun `the password field crosses a re-creation but never replaces values the form has not taken`() {
 		val snapshot = mock<Parcelable>()
-		val inTest = form(stored = WebDavCloudModel(cloud))
+		val inTest = form(connectionId = 1L)
 
 		inTest.keepPassword(snapshot)
 		inTest.connect(ADDRESS, "alice", "secret")
@@ -206,12 +213,74 @@ class WebDavAddOrChangeViewModelTest {
 
 	@Test
 	fun `an edited connection keeps its id and certificate`() {
-		val inTest = form(stored = WebDavCloudModel(cloud)).apply { contentTaken() }
+		val inTest = form(connectionId = 1L).apply { contentTaken() }
 
 		inTest.connect("https://other.example.com", "bob", "secret")
 
 		val stored = argumentCaptor<WebDavCloud>().apply { verify(addOrChange).withCloud(capture()) }.firstValue
 		assertEquals(listOf(1L, "https://other.example.com", "bob", "encrypted", "certificate"), stored.values())
+	}
+
+	@Test
+	fun `a form still reading its connection sends nothing`() {
+		val inTest = form(connectionId = 1L, operations = OperationRunner({ }, Dispatchers.Unconfined))
+
+		inTest.connect(ADDRESS, "alice", "secret")
+
+		assertEquals(WebDavAddOrChangeState(loading = true), inTest.state.value)
+	}
+
+	@Test
+	fun `a form whose connection is gone closes`() {
+		whenever(reading.execute(any())).thenAnswer { throw NotFoundException() }
+
+		assertEquals(WebDavAddOrChangeState(connectionUnavailable = true), form(connectionId = 1L).state.value)
+	}
+
+	@Test
+	fun `a stored password that cannot be decrypted is reported and left empty`() {
+		whenever(passwordCryptor.decrypt("encrypted")).thenThrow(UnableToDecryptWebdavPasswordException(UnrecoverableStorageKeyException(UnrecoverableKeyException())))
+
+		val inTest = form(connectionId = 1L)
+
+		assertTrue(inTest.state.value.error is UnableToDecryptWebdavPasswordException)
+		val stored = inTest.state.value.pendingContent as FormContent.StoredConnection
+		assertEquals(listOf(ADDRESS, "alice", ""), listOf(stored.address, stored.userName, stored.password))
+	}
+
+	@Test
+	fun `passwords are decrypted and encrypted by the worker pool, not on the main thread`() {
+		val mainThread = TestCoroutineScheduler().also { Dispatchers.setMain(StandardTestDispatcher(it)) }
+		var onPool = false
+		val decryptedOnPool = mutableListOf<Boolean>()
+		val encryptedOnPool = mutableListOf<Boolean>()
+		whenever(passwordCryptor.decrypt("encrypted")).thenAnswer { "secret".also { decryptedOnPool += onPool } }
+		whenever(passwordCryptor.encrypt("secret")).thenAnswer { "encrypted".also { encryptedOnPool += onPool } }
+		val pool = Executor {
+			onPool = true
+			it.run()
+			onPool = false
+		}
+
+		val inTest = form(connectionId = 1L, operations = OperationRunner(pool, Dispatchers.Unconfined))
+		mainThread.advanceUntilIdle()
+		inTest.contentTaken()
+		inTest.connect(ADDRESS, "alice", "secret")
+		mainThread.advanceUntilIdle()
+
+		assertEquals(listOf(true), decryptedOnPool)
+		assertEquals(listOf(true), encryptedOnPool)
+	}
+
+	@Test
+	fun `a closed form does not keep a typed password whose encryption still waits`() {
+		val inTest = form(operations = OperationRunner({ }, Dispatchers.Unconfined))
+		inTest.connect(ADDRESS, "alice", "secret")
+		assertTrue("secret" in inTest.printedFields())
+
+		ViewModelStore().also { it.put("form", inTest) }.clear()
+
+		assertFalse("secret" in inTest.printedFields())
 	}
 
 	@Test
@@ -245,8 +314,10 @@ class WebDavAddOrChangeViewModelTest {
 		return form().also { it.connect(ADDRESS, "alice", "secret") }.also { verify(addOrChange, never()).withCloud(any()) }
 	}
 
-	private fun form(stored: WebDavCloudModel? = null, operations: OperationRunner = OperationRunner({ it.run() }, Dispatchers.Unconfined)) =
-		WebDavAddOrChangeViewModel(stored, connectToWebDav, addOrChange, passwordCryptor, operations)
+	private fun form(connectionId: Long? = null, operations: OperationRunner = OperationRunner({ it.run() }, Dispatchers.Unconfined)) =
+		WebDavAddOrChangeViewModel(connectionId, getCloudById, connectToWebDav, addOrChange, passwordCryptor, operations)
+
+	private fun WebDavAddOrChangeViewModel.printedFields() = javaClass.declaredFields.onEach { it.isAccessible = true }.map { "${it.get(this)}" }
 
 	private fun WebDavCloud.values() = listOf(id(), url(), username(), password(), certificate())
 

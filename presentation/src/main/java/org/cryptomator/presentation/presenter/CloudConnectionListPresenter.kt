@@ -187,7 +187,7 @@ class CloudConnectionListPresenter @Inject constructor( //
 				requestActivityResult(
 					ActivityResultCallbacks.addChangeMultiCloud(),  //
 					Intents.webDavAddOrChangeIntent() //
-						.withWebDavCloud(cloudModel as WebDavCloudModel)
+						.withConnectionId((cloudModel as WebDavCloudModel).id())
 				)
 			}
 			cloudModel.cloudType() == CloudTypeModel.S3 -> {

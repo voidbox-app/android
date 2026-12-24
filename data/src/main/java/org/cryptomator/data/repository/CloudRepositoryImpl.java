@@ -4,6 +4,7 @@ import com.google.common.base.Optional;
 
 import org.cryptomator.data.cloud.crypto.CryptoCloudFactory;
 import org.cryptomator.data.db.dao.CloudDao;
+import org.cryptomator.data.db.entities.CloudEntity;
 import org.cryptomator.data.db.mappers.CloudEntityMapper;
 import org.cryptomator.domain.Cloud;
 import org.cryptomator.domain.CloudFolder;
@@ -12,6 +13,7 @@ import org.cryptomator.domain.UnverifiedVaultConfig;
 import org.cryptomator.domain.Vault;
 import org.cryptomator.domain.WebDavCloud;
 import org.cryptomator.domain.exception.BackendException;
+import org.cryptomator.domain.exception.NotFoundException;
 import org.cryptomator.domain.repository.CloudRepository;
 import org.cryptomator.domain.usecases.cloud.Flag;
 import org.cryptomator.domain.usecases.vault.UnlockToken;
@@ -58,6 +60,15 @@ class CloudRepositoryImpl implements CloudRepository {
 	@Override
 	public List<Cloud> allClouds() throws BackendException {
 		return mapper.fromEntities(cloudDao.loadAll());
+	}
+
+	@Override
+	public Cloud load(Long id) throws BackendException {
+		CloudEntity entity = cloudDao.load(id);
+		if (entity == null) {
+			throw new NotFoundException();
+		}
+		return mapper.fromEntity(entity);
 	}
 
 	@Override
